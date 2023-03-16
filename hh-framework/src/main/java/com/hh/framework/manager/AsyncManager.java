@@ -9,7 +9,7 @@ import com.hh.common.utils.spring.SpringUtils;
 /**
  * 异步任务管理器
  * 
- * @author ruoyi
+ * @author hh
  */
 public class AsyncManager
 {

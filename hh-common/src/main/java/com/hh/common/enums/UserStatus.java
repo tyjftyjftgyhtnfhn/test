@@ -3,7 +3,7 @@ package com.hh.common.enums;
 /**
  * 用户状态
  * 
- * @author ruoyi
+ * @author hh
  */
 public enum UserStatus
 {

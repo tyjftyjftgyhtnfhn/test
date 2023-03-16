@@ -10,8 +10,8 @@ import com.hh.common.enums.OperatorType;
 
 /**
  * 自定义操作日志记录注解
- * 
- * @author ruoyi
+ *
+ * @author hh
  *
  */
 @Target({ ElementType.PARAMETER, ElementType.METHOD })

@@ -24,7 +24,7 @@ import com.hh.system.service.ISysMenuService;
 /**
  * 菜单信息
  * 
- * @author ruoyi
+ * @author hh
  */
 @RestController
 @RequestMapping("/system/menu")

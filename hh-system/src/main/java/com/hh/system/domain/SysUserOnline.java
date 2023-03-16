@@ -3,7 +3,7 @@ package com.hh.system.domain;
 /**
  * 当前在线会话
  * 
- * @author ruoyi
+ * @author hh
  */
 public class SysUserOnline
 {

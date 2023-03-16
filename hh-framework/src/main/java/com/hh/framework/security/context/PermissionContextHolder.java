@@ -6,8 +6,8 @@ import com.hh.common.core.text.Convert;
 
 /**
  * 权限信息
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class PermissionContextHolder
 {

@@ -2,8 +2,8 @@ package com.hh.common.enums;
 
 /**
  * 操作人类别
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public enum OperatorType
 {

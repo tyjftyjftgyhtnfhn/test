@@ -2,8 +2,8 @@ package com.hh.common.exception.job;
 
 /**
  * 计划策略异常
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class TaskException extends Exception
 {

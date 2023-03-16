@@ -9,7 +9,7 @@ import com.hh.system.domain.vo.RouterVo;
 /**
  * 菜单 业务层
  * 
- * @author ruoyi
+ * @author hh
  */
 public interface ISysMenuService
 {

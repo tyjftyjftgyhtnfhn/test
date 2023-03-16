@@ -4,8 +4,8 @@ import com.hh.common.utils.StringUtils;
 
 /**
  * 缓存信息
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class SysCache
 {

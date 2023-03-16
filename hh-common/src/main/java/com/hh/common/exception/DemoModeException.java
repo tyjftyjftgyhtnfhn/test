@@ -2,8 +2,8 @@ package com.hh.common.exception;
 
 /**
  * 演示模式异常
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class DemoModeException extends RuntimeException
 {

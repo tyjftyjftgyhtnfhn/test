@@ -7,7 +7,7 @@ import com.hh.common.utils.DateUtils;
 /**
  * JVM相关信息
  * 
- * @author ruoyi
+ * @author hh
  */
 public class Jvm
 {

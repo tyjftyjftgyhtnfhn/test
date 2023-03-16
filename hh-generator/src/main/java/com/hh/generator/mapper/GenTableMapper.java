@@ -6,7 +6,7 @@ import com.hh.generator.domain.GenTable;
 /**
  * 业务 数据层
  * 
- * @author ruoyi
+ * @author hh
  */
 public interface GenTableMapper
 {

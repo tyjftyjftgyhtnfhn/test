@@ -2,8 +2,8 @@ package com.hh.common.exception;
 
 /**
  * 全局异常
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class GlobalException extends RuntimeException
 {

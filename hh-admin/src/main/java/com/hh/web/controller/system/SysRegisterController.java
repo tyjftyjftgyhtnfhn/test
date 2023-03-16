@@ -13,8 +13,8 @@ import com.hh.system.service.ISysConfigService;
 
 /**
  * 注册验证
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 @RestController
 public class SysRegisterController extends BaseController

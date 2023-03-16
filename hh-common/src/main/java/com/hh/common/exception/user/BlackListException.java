@@ -2,8 +2,8 @@ package com.hh.common.exception.user;
 
 /**
  * 黑名单IP异常类
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class BlackListException extends UserException
 {

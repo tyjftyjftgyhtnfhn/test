@@ -28,7 +28,7 @@ import com.hh.system.service.ISysMenuService;
 /**
  * 菜单 业务层处理
  * 
- * @author ruoyi
+ * @author hh
  */
 @Service
 public class SysMenuServiceImpl implements ISysMenuService

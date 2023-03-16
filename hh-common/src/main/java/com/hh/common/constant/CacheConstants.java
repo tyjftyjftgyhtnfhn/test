@@ -2,8 +2,8 @@ package com.hh.common.constant;
 
 /**
  * 缓存的key 常量
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class CacheConstants
 {

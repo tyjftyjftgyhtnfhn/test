@@ -3,7 +3,7 @@ package com.hh.common.constant;
 /**
  * 返回状态码
  * 
- * @author ruoyi
+ * @author hh
  */
 public class HttpStatus
 {

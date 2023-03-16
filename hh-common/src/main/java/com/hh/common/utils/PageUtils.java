@@ -7,8 +7,8 @@ import com.hh.common.utils.sql.SqlUtil;
 
 /**
  * 分页工具类
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class PageUtils extends PageHelper
 {

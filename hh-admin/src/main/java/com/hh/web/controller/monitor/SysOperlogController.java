@@ -22,7 +22,7 @@ import com.hh.system.service.ISysOperLogService;
 /**
  * 操作日志记录
  * 
- * @author ruoyi
+ * @author hh
  */
 @RestController
 @RequestMapping("/monitor/operlog")

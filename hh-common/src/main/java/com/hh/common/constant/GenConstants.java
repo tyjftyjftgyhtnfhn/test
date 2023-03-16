@@ -2,8 +2,8 @@ package com.hh.common.constant;
 
 /**
  * 代码生成通用常量
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class GenConstants
 {

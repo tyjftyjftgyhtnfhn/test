@@ -5,7 +5,7 @@ import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.StringUtils;
 
 /**
- * @author ruoyi 序列生成类
+ * @author hh 序列生成类
  */
 public class Seq
 {

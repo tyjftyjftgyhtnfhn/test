@@ -2,8 +2,8 @@ package com.hh.common.enums;
 
 /**
  * 数据源
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public enum DataSourceType
 {

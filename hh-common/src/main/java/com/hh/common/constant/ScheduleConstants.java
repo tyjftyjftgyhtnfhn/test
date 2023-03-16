@@ -2,8 +2,8 @@ package com.hh.common.constant;
 
 /**
  * 任务调度通用常量
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class ScheduleConstants
 {

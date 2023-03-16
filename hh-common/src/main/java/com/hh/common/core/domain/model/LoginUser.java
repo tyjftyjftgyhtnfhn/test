@@ -10,7 +10,7 @@ import com.hh.common.core.domain.entity.SysUser;
 /**
  * 登录用户身份权限
  * 
- * @author ruoyi
+ * @author hh
  */
 public class LoginUser implements UserDetails
 {

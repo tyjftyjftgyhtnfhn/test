@@ -5,8 +5,8 @@ import com.hh.common.utils.StringUtils;
 
 /**
  * 基础异常
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class BaseException extends RuntimeException
 {

@@ -2,8 +2,8 @@ package com.hh.common.enums;
 
 /**
  * 操作状态
- * 
- * @author ruoyi
+ *
+ * @author hh
  *
  */
 public enum BusinessStatus

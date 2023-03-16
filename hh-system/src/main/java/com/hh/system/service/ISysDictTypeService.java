@@ -7,7 +7,7 @@ import com.hh.common.core.domain.entity.SysDictType;
 /**
  * 字典 业务层
  * 
- * @author ruoyi
+ * @author hh
  */
 public interface ISysDictTypeService
 {

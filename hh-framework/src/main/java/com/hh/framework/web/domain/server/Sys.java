@@ -2,8 +2,8 @@ package com.hh.framework.web.domain.server;
 
 /**
  * 系统相关信息
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class Sys
 {

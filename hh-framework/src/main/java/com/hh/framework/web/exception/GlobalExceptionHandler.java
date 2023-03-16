@@ -17,8 +17,8 @@ import com.hh.common.utils.StringUtils;
 
 /**
  * 全局异常处理器
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler

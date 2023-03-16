@@ -2,8 +2,8 @@ package com.hh.common.utils;
 
 /**
  * 处理并记录日志文件
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class LogUtils
 {

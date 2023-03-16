@@ -5,7 +5,7 @@ import com.hh.common.utils.Arith;
 /**
  * 內存相关信息
  * 
- * @author ruoyi
+ * @author hh
  */
 public class Mem
 {

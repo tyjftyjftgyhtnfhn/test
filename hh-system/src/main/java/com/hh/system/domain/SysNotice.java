@@ -10,7 +10,7 @@ import com.hh.common.xss.Xss;
 /**
  * 通知公告表 sys_notice
  * 
- * @author ruoyi
+ * @author hh
  */
 public class SysNotice extends BaseEntity
 {

@@ -1,12 +1,6 @@
 package com.hh.common.utils.file;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Paths;
-import java.util.Objects;
-import org.apache.commons.io.FilenameUtils;
-import org.springframework.web.multipart.MultipartFile;
-import com.hh.common.config.RuoYiConfig;
+import com.hh.common.config.HhConfig;
 import com.hh.common.constant.Constants;
 import com.hh.common.exception.file.FileNameLengthLimitExceededException;
 import com.hh.common.exception.file.FileSizeLimitExceededException;
@@ -14,11 +8,18 @@ import com.hh.common.exception.file.InvalidExtensionException;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.uuid.Seq;
+import org.apache.commons.io.FilenameUtils;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Paths;
+import java.util.Objects;
 
 /**
  * 文件上传工具类
  *
- * @author ruoyi
+ * @author hh
  */
 public class FileUploadUtils
 {
@@ -35,7 +36,7 @@ public class FileUploadUtils
     /**
      * 默认上传的地址
      */
-    private static String defaultBaseDir = RuoYiConfig.getProfile();
+    private static String defaultBaseDir = HhConfig.getProfile();
 
     public static void setDefaultBaseDir(String defaultBaseDir)
     {
@@ -142,7 +143,7 @@ public class FileUploadUtils
 
     public static final String getPathFileName(String uploadDir, String fileName) throws IOException
     {
-        int dirLastIndex = RuoYiConfig.getProfile().length() + 1;
+        int dirLastIndex = HhConfig.getProfile().length() + 1;
         String currentDir = StringUtils.substring(uploadDir, dirLastIndex);
         return Constants.RESOURCE_PREFIX + "/" + currentDir + "/" + fileName;
     }

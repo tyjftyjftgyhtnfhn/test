@@ -3,7 +3,7 @@ package com.hh.common.enums;
 /**
  * 业务操作类型
  * 
- * @author ruoyi
+ * @author hh
  */
 public enum BusinessType
 {

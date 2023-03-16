@@ -16,8 +16,8 @@ import com.hh.common.enums.HttpMethod;
 
 /**
  * 防止XSS攻击的过滤器
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class XssFilter implements Filter
 {

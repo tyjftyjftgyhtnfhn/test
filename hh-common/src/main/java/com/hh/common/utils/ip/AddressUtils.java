@@ -4,15 +4,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
-import com.hh.common.config.RuoYiConfig;
+import com.hh.common.config.HhConfig;
 import com.hh.common.constant.Constants;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.http.HttpUtils;
 
 /**
  * 获取地址类
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class AddressUtils
 {
@@ -31,7 +31,7 @@ public class AddressUtils
         {
             return "内网IP";
         }
-        if (RuoYiConfig.isAddressEnabled())
+        if (HhConfig.isAddressEnabled())
         {
             try
             {

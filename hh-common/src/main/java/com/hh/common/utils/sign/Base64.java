@@ -3,7 +3,7 @@ package com.hh.common.utils.sign;
 /**
  * Base64工具类
  * 
- * @author ruoyi
+ * @author hh
  */
 public final class Base64
 {

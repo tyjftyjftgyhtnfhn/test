@@ -4,8 +4,8 @@ import com.hh.common.utils.StringUtils;
 
 /**
  * 分页数据
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class PageDomain
 {

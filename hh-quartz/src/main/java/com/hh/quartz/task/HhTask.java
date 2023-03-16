@@ -5,11 +5,11 @@ import com.hh.common.utils.StringUtils;
 
 /**
  * 定时任务调度测试
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
-@Component("ryTask")
-public class RyTask
+@Component("hhTask")
+public class HhTask
 {
     public void ryMultipleParams(String s, Boolean b, Long l, Double d, Integer i)
     {

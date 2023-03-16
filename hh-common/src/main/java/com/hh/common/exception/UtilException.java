@@ -2,8 +2,8 @@ package com.hh.common.exception;
 
 /**
  * 工具类异常
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class UtilException extends RuntimeException
 {

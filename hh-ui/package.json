@@ -1,8 +1,8 @@
 {
-  "name": "ruoyi",
-  "version": "3.8.5",
+  "name": "hh",
+  "version": "1.0.0",
   "description": "管理系统",
-  "author": "若依",
+  "author": "hh",
   "license": "MIT",
   "scripts": {
     "dev": "vue-cli-service serve",

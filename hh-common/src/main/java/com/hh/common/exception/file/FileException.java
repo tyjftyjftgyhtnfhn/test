@@ -4,8 +4,8 @@ import com.hh.common.exception.base.BaseException;
 
 /**
  * 文件信息异常类
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class FileException extends BaseException
 {

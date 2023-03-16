@@ -3,7 +3,7 @@ package com.hh.common.utils.uuid;
 /**
  * ID生成器工具类
  * 
- * @author ruoyi
+ * @author hh
  */
 public class IdUtils
 {

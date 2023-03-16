@@ -6,8 +6,8 @@ import com.hh.common.constant.Constants;
 
 /**
  * VelocityEngine工厂
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class VelocityInitializer
 {

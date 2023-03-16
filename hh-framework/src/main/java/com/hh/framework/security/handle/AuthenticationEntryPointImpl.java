@@ -15,8 +15,8 @@ import com.hh.common.utils.StringUtils;
 
 /**
  * 认证失败处理类 返回未授权
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 @Component
 public class AuthenticationEntryPointImpl implements AuthenticationEntryPoint, Serializable

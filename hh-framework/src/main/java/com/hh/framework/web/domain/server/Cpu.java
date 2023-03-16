@@ -4,8 +4,8 @@ import com.hh.common.utils.Arith;
 
 /**
  * CPU相关信息
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class Cpu
 {

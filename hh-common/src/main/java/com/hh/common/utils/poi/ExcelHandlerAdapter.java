@@ -2,14 +2,14 @@ package com.hh.common.utils.poi;
 
 /**
  * Excel数据格式处理适配器
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public interface ExcelHandlerAdapter
 {
     /**
      * 格式化
-     * 
+     *
      * @param value 单元格数据值
      * @param args excel注解args参数组
      *

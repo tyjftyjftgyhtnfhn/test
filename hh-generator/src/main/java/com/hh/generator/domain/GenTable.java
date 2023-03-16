@@ -1,17 +1,18 @@
 package com.hh.generator.domain;
 
-import java.util.List;
-import javax.validation.Valid;
-import javax.validation.constraints.NotBlank;
-import org.apache.commons.lang3.ArrayUtils;
 import com.hh.common.constant.GenConstants;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.utils.StringUtils;
+import org.apache.commons.lang3.ArrayUtils;
+
+import javax.validation.Valid;
+import javax.validation.constraints.NotBlank;
+import java.util.List;
 
 /**
  * 业务表 gen_table
- * 
- * @author ruoyi
+ *
+ * @author hh
  */
 public class GenTable extends BaseEntity
 {
