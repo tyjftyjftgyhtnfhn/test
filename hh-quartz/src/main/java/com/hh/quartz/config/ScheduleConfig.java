@@ -1,19 +1,19 @@
-//package com.hh.quartz.config;
+// package com.hh.quartz.config;
 //
-//import org.springframework.context.annotation.Bean;
-//import org.springframework.context.annotation.Configuration;
-//import org.springframework.scheduling.quartz.SchedulerFactoryBean;
-//import javax.sql.DataSource;
-//import java.util.Properties;
+// import org.springframework.context.annotation.Bean;
+// import org.springframework.context.annotation.Configuration;
+// import org.springframework.scheduling.quartz.SchedulerFactoryBean;
+// import javax.sql.DataSource;
+// import java.util.Properties;
 //
-///**
+// /**
 // * 定时任务配置（单机部署建议删除此类和qrtz数据库表，默认走内存会最高效）
-// * 
+// *
 // * @author hh
 // */
-//@Configuration
-//public class ScheduleConfig
-//{
+// @Configuration
+// public class ScheduleConfig
+// {
 //    @Bean
 //    public SchedulerFactoryBean schedulerFactoryBean(DataSource dataSource)
 //    {
@@ -22,7 +22,7 @@
 //
 //        // quartz参数
 //        Properties prop = new Properties();
-//        prop.put("org.quartz.scheduler.instanceName", "RuoyiScheduler");
+//        prop.put("org.quartz.scheduler.instanceName", "HhScheduler");
 //        prop.put("org.quartz.scheduler.instanceId", "AUTO");
 //        // 线程池配置
 //        prop.put("org.quartz.threadPool.class", "org.quartz.simpl.SimpleThreadPool");
@@ -42,7 +42,7 @@
 //        prop.put("org.quartz.jobStore.tablePrefix", "QRTZ_");
 //        factory.setQuartzProperties(prop);
 //
-//        factory.setSchedulerName("RuoyiScheduler");
+//        factory.setSchedulerName("HhScheduler");
 //        // 延时启动
 //        factory.setStartupDelay(1);
 //        factory.setApplicationContextSchedulerContextKey("applicationContextKey");
@@ -54,4 +54,4 @@
 //
 //        return factory;
 //    }
-//}
+// }
