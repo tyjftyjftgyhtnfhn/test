@@ -6,13 +6,13 @@
 
     <groupId>com.hh</groupId>
     <artifactId>hh</artifactId>
-    <version>3.8.5</version>
+    <version>1.0.0</version>
 
     <name>hh</name>
     <description>管理系统</description>
 
     <properties>
-        <hh.version>3.8.5</hh.version>
+        <hh.version>1.0.0</hh.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
