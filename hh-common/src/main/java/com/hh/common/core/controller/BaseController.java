@@ -1,16 +1,10 @@
 package com.hh.common.core.controller;
 
-import java.beans.PropertyEditorSupport;
-import java.util.Date;
-import java.util.List;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.web.bind.WebDataBinder;
-import org.springframework.web.bind.annotation.InitBinder;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.domain.AjaxResult;
+import com.hh.common.core.domain.R;
 import com.hh.common.core.domain.model.LoginUser;
 import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
@@ -20,6 +14,14 @@ import com.hh.common.utils.PageUtils;
 import com.hh.common.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.sql.SqlUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.InitBinder;
+
+import java.beans.PropertyEditorSupport;
+import java.util.Date;
+import java.util.List;
 
 /**
  * web层通用数据处理
@@ -80,7 +82,7 @@ public class BaseController
      * 响应请求分页数据
      */
     @SuppressWarnings({ "rawtypes", "unchecked" })
-    protected TableDataInfo getDataTable(List<?> list)
+    protected <T> TableDataInfo<T> getDataTable(List<T> list)
     {
         TableDataInfo rspData = new TableDataInfo();
         rspData.setCode(HttpStatus.SUCCESS);
@@ -147,6 +149,17 @@ public class BaseController
     protected AjaxResult toAjax(int rows)
     {
         return rows > 0 ? AjaxResult.success() : AjaxResult.error();
+    }
+
+    /**
+     * 响应返回结果
+     *
+     * @param rows 影响行数
+     * @return 操作结果
+     */
+    protected R toR(int rows)
+    {
+        return rows > 0 ? R.ok() : R.fail();
     }
 
     /**

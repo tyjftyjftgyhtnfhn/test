@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hh.system.mapper.TestCommonMapper">
+    
+    <resultMap type="TestCommon" id="TestCommonResult">
+        <result property="id"    column="id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="title"    column="title"    />
+        <result property="level"    column="level"    />
+        <result property="sendDocNo"    column="send_doc_no"    />
+        <result property="sendDocUnit"    column="send_doc_unit"    />
+        <result property="publishTime"    column="publish_time"    />
+        <result property="deadline"    column="deadline"    />
+        <result property="label"    column="label"    />
+        <result property="content"    column="content"    />
+        <result property="money"    column="money"    />
+        <result property="views"    column="views"    />
+        <result property="newfileId"    column="newfileId"    />
+        <result property="imageId"    column="imageId"    />
+    </resultMap>
+
+    <sql id="selectTestCommonVo">
+        select id, create_by, create_time, update_by, update_time, del_flag, title, level, send_doc_no, send_doc_unit, publish_time, deadline, label, content, money, views, newfileId, imageId from test_common
+    </sql>
+
+    <select id="selectTestCommonList" parameterType="TestCommon" resultMap="TestCommonResult">
+        <include refid="selectTestCommonVo"/>
+        <where>  
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="level != null "> and level = #{level}</if>
+            <if test="sendDocNo != null  and sendDocNo != ''"> and send_doc_no = #{sendDocNo}</if>
+            <if test="sendDocUnit != null  and sendDocUnit != ''"> and send_doc_unit = #{sendDocUnit}</if>
+            <if test="publishTime != null "> and publish_time = #{publishTime}</if>
+            <if test="deadline != null "> and deadline = #{deadline}</if>
+            <if test="label != null  and label != ''"> and label = #{label}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="money != null "> and money = #{money}</if>
+            <if test="views != null "> and views = #{views}</if>
+            <if test="newfileId != null  and newfileId != ''"> and newfileId = #{newfileId}</if>
+            <if test="imageId != null  and imageId != ''"> and imageId = #{imageId}</if>
+        </where>
+    </select>
+    
+    <select id="selectTestCommonById" parameterType="Long" resultMap="TestCommonResult">
+        <include refid="selectTestCommonVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTestCommon" parameterType="TestCommon" useGeneratedKeys="true" keyProperty="id">
+        insert into test_common
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="title != null">title,</if>
+            <if test="level != null">level,</if>
+            <if test="sendDocNo != null">send_doc_no,</if>
+            <if test="sendDocUnit != null">send_doc_unit,</if>
+            <if test="publishTime != null">publish_time,</if>
+            <if test="deadline != null">deadline,</if>
+            <if test="label != null">label,</if>
+            <if test="content != null">content,</if>
+            <if test="money != null">money,</if>
+            <if test="views != null">views,</if>
+            <if test="newfileId != null">newfileId,</if>
+            <if test="imageId != null">imageId,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="title != null">#{title},</if>
+            <if test="level != null">#{level},</if>
+            <if test="sendDocNo != null">#{sendDocNo},</if>
+            <if test="sendDocUnit != null">#{sendDocUnit},</if>
+            <if test="publishTime != null">#{publishTime},</if>
+            <if test="deadline != null">#{deadline},</if>
+            <if test="label != null">#{label},</if>
+            <if test="content != null">#{content},</if>
+            <if test="money != null">#{money},</if>
+            <if test="views != null">#{views},</if>
+            <if test="newfileId != null">#{newfileId},</if>
+            <if test="imageId != null">#{imageId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTestCommon" parameterType="TestCommon">
+        update test_common
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="level != null">level = #{level},</if>
+            <if test="sendDocNo != null">send_doc_no = #{sendDocNo},</if>
+            <if test="sendDocUnit != null">send_doc_unit = #{sendDocUnit},</if>
+            <if test="publishTime != null">publish_time = #{publishTime},</if>
+            <if test="deadline != null">deadline = #{deadline},</if>
+            <if test="label != null">label = #{label},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="money != null">money = #{money},</if>
+            <if test="views != null">views = #{views},</if>
+            <if test="newfileId != null">newfileId = #{newfileId},</if>
+            <if test="imageId != null">imageId = #{imageId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTestCommonById" parameterType="Long">
+        delete from test_common where id = #{id}
+    </delete>
+
+    <delete id="deleteTestCommonByIds" parameterType="String">
+        delete from test_common where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
