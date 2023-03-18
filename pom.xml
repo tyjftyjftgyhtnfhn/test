@@ -169,6 +169,13 @@
                 <version>${hh.version}</version>
             </dependency>
 
+            <!-- 通用工具-->
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-web</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -179,6 +186,7 @@
         <module>hh-quartz</module>
         <module>hh-generator</module>
         <module>hh-common</module>
+        <module>hh-web</module>
     </modules>
     <packaging>pom</packaging>
 

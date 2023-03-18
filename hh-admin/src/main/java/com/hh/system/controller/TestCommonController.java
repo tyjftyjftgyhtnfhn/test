@@ -75,6 +75,7 @@ public class TestCommonController extends BaseController
     @PostMapping
     public R add(@RequestBody TestCommon testCommon)
     {
+        int a  = 1;
         return toR(testCommonService.insertTestCommon(testCommon));
     }
 
