@@ -22,6 +22,11 @@
             <artifactId>hh-web</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-common</artifactId>
+        </dependency>
+
         <!-- spring-boot-devtools -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
