@@ -10,10 +10,10 @@ import com.hh.system.domain.TestCommon;
 import com.hh.system.service.ITestCommonService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
@@ -26,9 +26,9 @@ import java.util.List;
 @Api("常规演示Controller")
 @RestController
 @RequestMapping("/system/common")
-public class TestCommonController extends BaseController
+public class TestCommonController extends BaseController<ITestCommonService,TestCommon>
 {
-    @Autowired
+    @Resource
     private ITestCommonService testCommonService;
 
     /**
@@ -40,7 +40,7 @@ public class TestCommonController extends BaseController
     public TableDataInfo<TestCommon> list(TestCommon testCommon)
     {
         startPage();
-        List<TestCommon> list = testCommonService.selectTestCommonList(testCommon);
+        List<TestCommon> list = testCommonService.selectList(testCommon);
         return getDataTable(list);
     }
 
@@ -52,7 +52,7 @@ public class TestCommonController extends BaseController
     @PostMapping("/export")
     public void export(HttpServletResponse response, TestCommon testCommon)
     {
-        List<TestCommon> list = testCommonService.selectTestCommonList(testCommon);
+        List<TestCommon> list = testCommonService.selectList(testCommon);
         ExcelUtil<TestCommon> util = new ExcelUtil<TestCommon>(TestCommon.class);
         util.exportExcel(response, list, "常规演示数据");
     }
@@ -64,7 +64,7 @@ public class TestCommonController extends BaseController
     @GetMapping(value = "/{id}")
     public R<TestCommon> getInfo(@PathVariable("id") Long id)
     {
-        return R.ok(testCommonService.selectTestCommonById(id));
+        return R.ok(testCommonService.selectById(id));
     }
 
     /**
@@ -76,7 +76,7 @@ public class TestCommonController extends BaseController
     public R add(@RequestBody TestCommon testCommon)
     {
         int a  = 1;
-        return toR(testCommonService.insertTestCommon(testCommon));
+        return toR(testCommonService.insert(testCommon));
     }
 
     /**
@@ -87,7 +87,7 @@ public class TestCommonController extends BaseController
     @PutMapping
     public R edit(@RequestBody TestCommon testCommon)
     {
-        return toR(testCommonService.updateTestCommon(testCommon));
+        return toR(testCommonService.update(testCommon));
     }
 
     /**
@@ -98,6 +98,6 @@ public class TestCommonController extends BaseController
     @DeleteMapping("/{ids}")
     public R remove(@PathVariable Long[] ids)
     {
-        return toR(testCommonService.deleteTestCommonByIds(ids));
+        return toR(testCommonService.deleteByIds(ids));
     }
 }

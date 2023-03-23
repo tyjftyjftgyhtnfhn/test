@@ -1,5 +1,6 @@
 package com.hh.common.utils;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -9,9 +10,10 @@ import com.hh.common.exception.ServiceException;
 
 /**
  * 安全服务工具类
- * 
+ *
  * @author hh
  */
+@Slf4j
 public class SecurityUtils
 {
     /**
@@ -43,7 +45,23 @@ public class SecurityUtils
             throw new ServiceException("获取部门ID异常", HttpStatus.UNAUTHORIZED);
         }
     }
-    
+
+    /**
+     * 获取用户账户, 不抛异常
+     **/
+    public static String getUsernameNe()
+    {
+        try
+        {
+            return getLoginUser().getUsername();
+        }
+        catch (Exception e)
+        {
+            log.error("获取用户账户异常");
+            return null;
+        }
+    }
+
     /**
      * 获取用户账户
      **/
@@ -109,7 +127,7 @@ public class SecurityUtils
 
     /**
      * 是否为管理员
-     * 
+     *
      * @param userId 用户ID
      * @return 结果
      */
