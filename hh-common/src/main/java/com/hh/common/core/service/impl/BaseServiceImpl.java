@@ -7,12 +7,14 @@ import com.hh.common.core.service.IBaseService;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.SecurityUtils;
 import com.hh.common.utils.reflect.ReflectUtils;
+import com.hh.common.utils.uuid.IdUtils;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
 
 import javax.annotation.Resource;
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -100,7 +102,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @return 结果
      */
     @Override
-    public int deleteByIds(Serializable[] ids)
+    public int deleteByIds(Collection<? extends Serializable> ids)
     {
         return getBaseMapper().deleteByIds(ids);
     }
@@ -123,7 +125,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
                 insertFill(record);
                 mapper.insert(record);
                 batch++;
-                if (batch == 500) {
+                if (batch == 800) {
                     session.commit();
                     session.clearCache();
                     batch = 0;
@@ -134,6 +136,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     }
 
     /**
+     * TODO min 批量更新性能提升不大，待跟进处理
      * 批量更新
      * @param list
      */
@@ -151,7 +154,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
                 updateFill(record);
                 mapper.update(record);
                 batch++;
-                if (batch == 1000) {
+                if (batch == 800) {
                     session.commit();
                     session.clearCache();
                     batch = 0;
@@ -161,38 +164,12 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
         }
     }
 
-    // /**
-    //  * 批量删除
-    //  * @param list
-    //  */
-    // @Override
-    // public void batchDelete(final List<Serializable> list)
-    // {
-    //     if (CollUtil.isEmpty(list)) {
-    //         return;
-    //     }
-    //     try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false))
-    //     {
-    //         BaseMapper mapper = session.getMapper(currentMapperClass());
-    //         int batch = 0;
-    //         for (Serializable record : list) {
-    //             mapper.deleteById(record);
-    //             batch++;
-    //             if (batch == 1000) {
-    //                 session.commit();
-    //                 session.clearCache();
-    //                 batch = 0;
-    //             }
-    //         }
-    //         session.commit();
-    //     }
-    // }
-
     /**
      * 新增填充
      * @param entity
      */
     private void insertFill(T entity) {
+        entity.setId(IdUtils.snowflakeId());
         entity.setCreateBy(SecurityUtils.getUsernameNe());
         entity.setCreateTime(DateUtils.getNowDate());
     }

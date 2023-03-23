@@ -3,6 +3,7 @@ package com.hh.common.core.mapper;
 import com.hh.common.core.domain.BaseEntity;
 
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -59,5 +60,5 @@ public interface BaseMapper<T extends BaseEntity>
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */
-    int deleteByIds(Serializable[] ids);
+    int deleteByIds(Collection<? extends Serializable> ids);
 }

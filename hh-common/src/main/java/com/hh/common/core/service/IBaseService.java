@@ -3,6 +3,7 @@ package com.hh.common.core.service;
 import com.hh.common.core.domain.BaseEntity;
 
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -59,7 +60,7 @@ public interface IBaseService<T extends BaseEntity>
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */
-    int deleteByIds(Serializable[] ids);
+    int deleteByIds(Collection<? extends Serializable> ids);
 
     /**
      * 批量新增
@@ -73,9 +74,4 @@ public interface IBaseService<T extends BaseEntity>
      */
     void batchUpdate(List<T> list);
 
-    // /**
-    //  * 批量删除
-    //  * @param list
-    //  */
-    // void batchDelete(List<Serializable> list);
 }

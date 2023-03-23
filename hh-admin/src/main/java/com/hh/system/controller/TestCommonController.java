@@ -93,10 +93,11 @@ public class TestCommonController extends BaseController<ITestCommonService,Test
     /**
      * 删除常规演示
      */
+    @ApiOperation("删除常规演示")
     @PreAuthorize("@ss.hasPermi('system:common:remove')")
     @Log(title = "常规演示", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
-    public R remove(@PathVariable Long[] ids)
+    public R remove(@PathVariable List<Long> ids)
     {
         return toR(testCommonService.deleteByIds(ids));
     }

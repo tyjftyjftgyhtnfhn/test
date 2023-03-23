@@ -13,6 +13,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Slf4j
@@ -60,16 +61,16 @@ public class TestCommonServiceImplTest {
         log.info("耗时：{}", end - start);
     }
 
-    // @Test
-    // public void batchDelete()
-    // {
-    //     long start = System.currentTimeMillis();
-    //     List<TestCommon> list = testCommonService.selectList(new TestCommon());
-    //     List<Long> ids = list.stream().map(TestCommon::getId).collect(Collectors.toList());
-    //     testCommonService.batchDelete(ids);
-    //     long end = System.currentTimeMillis();
-    //     log.info("耗时：{}", end - start);
-    // }
+    @Test
+    public void batchDelete()
+    {
+        long start = System.currentTimeMillis();
+        List<TestCommon> list = testCommonService.selectList(new TestCommon());
+        List<Long> ids = list.stream().map(TestCommon::getId).collect(Collectors.toList());
+        testCommonService.deleteByIds(ids);
+        long end = System.currentTimeMillis();
+        log.info("耗时：{}", end - start);
+    }
 
     @Resource
     private ITestCommonService testCommonService;
