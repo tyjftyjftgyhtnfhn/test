@@ -25,12 +25,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="imageId"    column="imageId"    />
     </resultMap>
 
-    <sql id="selectTestCommonVo">
+    <sql id="selectVo">
         select id, create_by, create_time, update_by, update_time, del_flag, title, level, send_doc_no, send_doc_unit, publish_time, deadline, label, content, money, views, newfileId, imageId from test_common
     </sql>
 
     <select id="selectList" parameterType="TestCommon" resultMap="TestCommonResult">
-        <include refid="selectTestCommonVo"/>
+        <include refid="selectVo"/>
         <where>
             <if test="title != null  and title != ''"> and title = #{title}</if>
             <if test="level != null "> and level = #{level}</if>
@@ -48,7 +48,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </select>
 
     <select id="selectById" parameterType="Long" resultMap="TestCommonResult">
-        <include refid="selectTestCommonVo"/>
+        <include refid="selectVo"/>
         where id = #{id}
     </select>
 
@@ -95,33 +95,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="imageId != null">#{imageId},</if>
          </trim>
     </insert>
-
-    <update id="updateBatchById">
-        <foreach collection="list" item="item" separator=";">
-            update test_common
-            <trim prefix="SET" suffixOverrides=",">
-                <if test="item.createBy != null">create_by = #{item.createBy},</if>
-                <if test="item.createTime != null">create_time = #{item.createTime},</if>
-                <if test="item.updateBy != null">update_by = #{item.updateBy},</if>
-                <if test="item.updateTime != null">update_time = #{item.updateTime},</if>
-                <if test="item.delFlag != null">del_flag = #{item.delFlag},</if>
-                <if test="item.title != null">title = #{item.title},</if>
-                <if test="item.level != null">level = #{item.level},</if>
-                <if test="item.sendDocNo != null">send_doc_no = #{item.sendDocNo},</if>
-                <if test="item.sendDocUnit != null">send_doc_unit = #{item.sendDocUnit},</if>
-                <if test="item.publishTime != null">publish_time = #{item.publishTime},</if>
-                <if test="item.deadline != null">deadline = #{item.deadline},</if>
-                <if test="item.label != null">label = #{item.label},</if>
-                <if test="item.content != null">content = #{item.content},</if>
-                <if test="item.money != null">money = #{item.money},</if>
-                <if test="item.views != null">views = #{item.views},</if>
-                <if test="item.newfileId != null">newfileId = #{item.newfileId},</if>
-                <if test="item.imageId != null">imageId = #{item.imageId},</if>
-            </trim>
-            where id = #{item.id}
-        </foreach>
-    </update>
-
 
     <update id="update" parameterType="TestCommon">
         update test_common

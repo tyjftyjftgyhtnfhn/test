@@ -1,10 +1,10 @@
 package com.hh.system.service.impl;
 
 import com.hh.common.core.service.impl.BaseServiceImpl;
-import com.hh.system.domain.TestCommon;
-import com.hh.system.mapper.TestCommonMapper;
-import com.hh.system.service.ITestCommonService;
 import org.springframework.stereotype.Service;
+import com.hh.system.mapper.TestCommonMapper;
+import com.hh.system.domain.TestCommon;
+import com.hh.system.service.ITestCommonService;
 
 import javax.annotation.Resource;
 
@@ -12,7 +12,7 @@ import javax.annotation.Resource;
  * 常规演示Service业务层处理
  *
  * @author hh
- * @date 2023-03-17
+ * @date 2023-03-23
  */
 @Service
 public class TestCommonServiceImpl extends BaseServiceImpl<TestCommon> implements ITestCommonService

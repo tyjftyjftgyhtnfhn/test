@@ -1,10 +1,7 @@
 package com.hh.system.service.impl;
 
 
-import com.hh.common.utils.DateUtils;
-import com.hh.common.utils.SecurityUtils;
 import com.hh.system.domain.TestCommon;
-import com.hh.system.mapper.TestCommonMapper;
 import com.hh.system.service.ITestCommonService;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -74,36 +71,4 @@ public class TestCommonServiceImplTest {
 
     @Resource
     private ITestCommonService testCommonService;
-
-    @Resource
-    private TestCommonMapper testCommonMapper;
-
-
-    /**
-     * 批量插入
-     * @return
-     */
-    @Test
-    public void batchInsertEntity(){
-        long start = System.currentTimeMillis();
-        List<TestCommon> list = testCommonService.selectList(new TestCommon());
-        int batch = 0;
-        List<TestCommon> list1 = new ArrayList<>();
-        for (TestCommon record : list) {
-            record.setTitle("测试");
-            record.setCreateBy(SecurityUtils.getUsernameNe());
-            record.setCreateTime(DateUtils.getNowDate());
-            list1.add(record);
-            batch++;
-            if (batch == 1000) {
-                testCommonMapper.updateBatchById(list1);
-                list1 = new ArrayList<>();
-                batch = 0;
-            }
-        }
-        long end = System.currentTimeMillis();
-        log.info("耗时：{}", end - start);
-    }
-
-
 }
