@@ -31,16 +31,17 @@ import java.util.List;
  *
  * @author hh
  */
-public class BaseController<S extends IBaseService, T extends BaseEntity>
+public class BaseController<T extends BaseEntity>
+// public class BaseController<S extends IBaseService, T extends BaseEntity>
 {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @Resource
-    protected S baseService;
-
-    public S getBaseService() {
-        return this.baseService;
-    }
+    // @Resource
+    // protected S baseService;
+    //
+    // public S getBaseService() {
+    //     return this.baseService;
+    // }
 
     /**
      * 将前台传递过来的日期格式的字符串，自动转化为Date类型
