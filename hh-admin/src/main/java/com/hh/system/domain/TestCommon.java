@@ -20,10 +20,6 @@ public class TestCommon extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 主键id */
-    @ApiModelProperty("ID")
-    private Long id;
-
     /** 删除标志（0代表存在 2代表删除） */
     private String delFlag;
 
@@ -78,15 +74,6 @@ public class TestCommon extends BaseEntity
     @Excel(name = "图片")
     private String imageId;
 
-    public void setId(Long id)
-    {
-        this.id = id;
-    }
-
-    public Long getId()
-    {
-        return id;
-    }
     public void setDelFlag(String delFlag)
     {
         this.delFlag = delFlag;
