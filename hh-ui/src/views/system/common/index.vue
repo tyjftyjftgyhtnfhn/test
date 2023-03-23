@@ -390,7 +390,7 @@ export default {
     handleExport() {
       this.download('system/common/export', {
         ...this.queryParams
-      }, `common_${new Date().getTime()}.xlsx`)
+      }, `常规演示_${new Date().getTime()}.xlsx`)
     }
   }
 };

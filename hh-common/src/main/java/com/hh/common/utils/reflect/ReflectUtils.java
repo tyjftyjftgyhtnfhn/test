@@ -1,19 +1,21 @@
 package com.hh.common.utils.reflect;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.lang.reflect.ParameterizedType;
-import java.lang.reflect.Type;
-import java.util.Date;
+import com.hh.common.core.domain.BaseEntity;
+import com.hh.common.core.mapper.BaseMapper;
+import com.hh.common.core.text.Convert;
+import com.hh.common.utils.DateUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
 import org.apache.poi.ss.usermodel.DateUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.hh.common.core.text.Convert;
-import com.hh.common.utils.DateUtils;
+import org.springframework.aop.framework.AdvisedSupport;
+import org.springframework.aop.framework.AopProxy;
+import org.springframework.aop.framework.AopProxyUtils;
+import org.springframework.aop.support.AopUtils;
+
+import java.lang.reflect.*;
+import java.util.Date;
 
 /**
  * 反射工具类. 提供调用getter/setter方法, 访问私有变量, 调用私有方法, 获取泛型类型Class, 被AOP过的真实类等工具函数.
@@ -406,5 +408,57 @@ public class ReflectUtils
             return new RuntimeException(msg, ((InvocationTargetException) e).getTargetException());
         }
         return new RuntimeException(msg, e);
+    }
+
+    /**
+     * 获取 目标对象
+     * @param proxy 代理对象
+     * @return 目标对象
+     * @throws Exception
+     */
+    public static Object getTarget(Object proxy) {
+        try {
+            if (!AopUtils.isAopProxy(proxy)) {
+                return proxy;
+            }
+            //判断是jdk还是cglib代理
+            if (AopUtils.isJdkDynamicProxy(proxy)) {
+                proxy = getJdkDynamicProxyTargetObject(proxy);
+            } else {
+                proxy = getCglibProxyTargetObject(proxy);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("获取 目标对象");
+        }
+        return getTarget(proxy);
+    }
+
+    public static <T extends BaseEntity, M extends BaseMapper<T>> Class<M> getMapperTarget(M mapper) {
+        Class<M> mapperClass = null;
+        Class<?>[] classes = AopProxyUtils.proxiedUserInterfaces(mapper);
+        if (classes.length > 0) {
+            mapperClass = (Class<M>) classes[0];
+        }
+        return mapperClass;
+    }
+
+    private static Object getCglibProxyTargetObject(Object proxy) throws Exception {
+        Field h = proxy.getClass().getDeclaredField("CGLIB$CALLBACK_0");
+        h.setAccessible(true);
+        Object dynamicAdvisedInterceptor = h.get(proxy);
+        Field advised = dynamicAdvisedInterceptor.getClass().getDeclaredField("advised");
+        advised.setAccessible(true);
+        Object target = ((AdvisedSupport) advised.get(dynamicAdvisedInterceptor)).getTargetSource().getTarget();
+        return target;
+    }
+
+    private static Object getJdkDynamicProxyTargetObject(Object proxy) throws Exception {
+        Field h = proxy.getClass().getSuperclass().getDeclaredField("h");
+        h.setAccessible(true);
+        AopProxy aopProxy = (AopProxy) h.get(proxy);
+        Field advised = aopProxy.getClass().getDeclaredField("advised");
+        advised.setAccessible(true);
+        Object target = ((AdvisedSupport) advised.get(aopProxy)).getTargetSource().getTarget();
+        return target;
     }
 }

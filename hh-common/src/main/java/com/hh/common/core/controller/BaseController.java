@@ -4,11 +4,13 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.domain.AjaxResult;
+import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.core.domain.R;
 import com.hh.common.core.domain.model.LoginUser;
 import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
+import com.hh.common.core.service.IBaseService;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.PageUtils;
 import com.hh.common.utils.SecurityUtils;
@@ -19,6 +21,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
 
+import javax.annotation.Resource;
 import java.beans.PropertyEditorSupport;
 import java.util.Date;
 import java.util.List;
@@ -28,9 +31,16 @@ import java.util.List;
  *
  * @author hh
  */
-public class BaseController
+public class BaseController<S extends IBaseService, T extends BaseEntity>
 {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Resource
+    protected S baseService;
+
+    public S getBaseService() {
+        return this.baseService;
+    }
 
     /**
      * 将前台传递过来的日期格式的字符串，自动转化为Date类型
