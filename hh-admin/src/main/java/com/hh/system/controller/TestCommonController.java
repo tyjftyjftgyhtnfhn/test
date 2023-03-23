@@ -1,29 +1,32 @@
 package com.hh.system.controller;
 
+import java.util.List;
+import javax.servlet.http.HttpServletResponse;
+import javax.annotation.Resource;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import com.hh.common.annotation.Log;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.R;
-import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.enums.BusinessType;
-import com.hh.common.utils.poi.ExcelUtil;
 import com.hh.system.domain.TestCommon;
 import com.hh.system.service.ITestCommonService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
-
-import javax.annotation.Resource;
-import javax.servlet.http.HttpServletResponse;
-import java.util.List;
+import com.hh.common.utils.poi.ExcelUtil;
+import com.hh.common.core.page.TableDataInfo;
 
 /**
  * 常规演示Controller
  *
  * @author hh
- * @date 2023-03-17
+ * @date 2023-03-23
  */
-@Api("常规演示Controller")
 @RestController
 @RequestMapping("/system/common")
 public class TestCommonController extends BaseController<ITestCommonService,TestCommon>
@@ -34,7 +37,6 @@ public class TestCommonController extends BaseController<ITestCommonService,Test
     /**
      * 查询常规演示列表
      */
-    @ApiOperation("查询常规演示列表")
     @PreAuthorize("@ss.hasPermi('system:common:list')")
     @GetMapping("/list")
     public TableDataInfo<TestCommon> list(TestCommon testCommon)
@@ -75,7 +77,6 @@ public class TestCommonController extends BaseController<ITestCommonService,Test
     @PostMapping
     public R add(@RequestBody TestCommon testCommon)
     {
-        int a  = 1;
         return toR(testCommonService.insert(testCommon));
     }
 
@@ -93,10 +94,9 @@ public class TestCommonController extends BaseController<ITestCommonService,Test
     /**
      * 删除常规演示
      */
-    @ApiOperation("删除常规演示")
     @PreAuthorize("@ss.hasPermi('system:common:remove')")
     @Log(title = "常规演示", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{ids}")
+	@DeleteMapping("/{ids}")
     public R remove(@PathVariable List<Long> ids)
     {
         return toR(testCommonService.deleteByIds(ids));
