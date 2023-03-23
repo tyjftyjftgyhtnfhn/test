@@ -50,10 +50,10 @@ public class ${ClassName}Controller extends BaseController<I${ClassName}Service,
         return getDataTable(list);
     }
 #elseif($table.tree)
-    public AjaxResult list(${ClassName} ${className})
+    public R<List<${ClassName}>> list(${ClassName} ${className})
     {
-        List<${ClassName}> list = ${className}Service.select${ClassName}List(${className});
-        return success(list);
+        List<${ClassName}> list = ${className}Service.selectList(${className});
+        return R.ok(list);
     }
 #end
 

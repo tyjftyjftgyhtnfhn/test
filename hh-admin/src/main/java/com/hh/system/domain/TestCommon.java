@@ -18,11 +18,6 @@ public class TestCommon extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-
-
-
-
-
     /** 删除标志（0代表存在 2代表删除） */
     private String delFlag;
 

@@ -3,6 +3,8 @@ package com.hh.system.controller;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 import javax.annotation.Resource;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,7 +31,7 @@ import com.hh.common.core.page.TableDataInfo;
  */
 @RestController
 @RequestMapping("/system/common")
-public class TestCommonController extends BaseController<ITestCommonService,TestCommon>
+public class TestCommonController extends BaseController<TestCommon>
 {
     @Resource
     private ITestCommonService testCommonService;
