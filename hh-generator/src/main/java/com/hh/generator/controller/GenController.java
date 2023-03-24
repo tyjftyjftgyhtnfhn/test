@@ -1,11 +1,11 @@
 package com.hh.generator.controller;
 
-import com.hh.common.annotation.Log;
+import com.hh.log.annotaion.Log;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.text.Convert;
-import com.hh.common.enums.BusinessType;
+import com.hh.log.enums.BusinessType;
 import com.hh.generator.domain.GenTable;
 import com.hh.generator.domain.GenTableColumn;
 import com.hh.generator.service.IGenTableColumnService;
