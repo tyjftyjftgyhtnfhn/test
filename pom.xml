@@ -16,7 +16,10 @@
         <module>hh-admin</module>
         <module>hh-framework</module>
         <module>hh-common</module>
-        <module>hh-modules</module>
+        <module>hh-generator</module>
+        <module>hh-quartz</module>
+        <module>hh-system</module>
+        <module>hh-web</module>
     </modules>
 
     <properties>
