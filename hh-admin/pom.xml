@@ -16,17 +16,6 @@
     </description>
 
     <dependencies>
-        <!-- 抽离web相关类-->
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-web</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-common</artifactId>
-        </dependency>
-
         <!-- spring-boot-devtools -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -38,6 +27,29 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
+        </dependency>
+
+        <!-- Mysql驱动包 -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+        </dependency>
+
+        <!-- 定时任务-->
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-quartz</artifactId>
+        </dependency>
+
+        <!-- 代码生成-->
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-generator</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-system-biz</artifactId>
         </dependency>
     </dependencies>
 

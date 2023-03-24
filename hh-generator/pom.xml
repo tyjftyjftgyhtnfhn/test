@@ -35,6 +35,11 @@
             <artifactId>hh-common</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-operatelog</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>
