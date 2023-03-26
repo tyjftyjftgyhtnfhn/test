@@ -141,17 +141,10 @@
                 <version>${hutool.version}</version>
             </dependency>
 
-            <!-- 定时任务-->
+            <!-- 通用工具-->
             <dependency>
                 <groupId>com.hh</groupId>
-                <artifactId>hh-quartz</artifactId>
-                <version>${hh.version}</version>
-            </dependency>
-
-            <!-- 代码生成-->
-            <dependency>
-                <groupId>com.hh</groupId>
-                <artifactId>hh-generator</artifactId>
+                <artifactId>hh-common</artifactId>
                 <version>${hh.version}</version>
             </dependency>
 
@@ -190,6 +183,27 @@
                 <version>${hh.version}</version>
             </dependency>
 
+            <!-- 缓存服务-->
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-redis</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <!-- 定时任务-->
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-quartz</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <!-- 代码生成-->
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-generator</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
             <!-- 系统模块api-->
             <dependency>
                 <groupId>com.hh</groupId>
@@ -204,19 +218,6 @@
                 <version>${hh.version}</version>
             </dependency>
 
-            <!-- 缓存服务-->
-            <dependency>
-                <groupId>com.hh</groupId>
-                <artifactId>hh-redis</artifactId>
-                <version>${hh.version}</version>
-            </dependency>
-
-            <!-- 通用工具-->
-            <dependency>
-                <groupId>com.hh</groupId>
-                <artifactId>hh-common</artifactId>
-                <version>${hh.version}</version>
-            </dependency>
         </dependencies>
     </dependencyManagement>
 

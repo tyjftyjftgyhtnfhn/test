@@ -23,5 +23,6 @@
         <module>hh-redis</module>
         <module>hh-swagger</module>
         <module>hh-security</module>
+        <module>hh-excel</module>
     </modules>
 </project>
