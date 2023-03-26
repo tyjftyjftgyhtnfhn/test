@@ -40,6 +40,15 @@
             <artifactId>hh-operatelog</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-mybatis</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

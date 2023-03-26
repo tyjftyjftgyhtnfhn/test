@@ -48,5 +48,20 @@
             <groupId>com.hh</groupId>
             <artifactId>hh-system-api</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-captcha</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-mybatis</artifactId>
+        </dependency>
     </dependencies>
 </project>

@@ -1,6 +1,6 @@
 package com.hh.generator.domain;
 
-import com.hh.common.constant.GenConstants;
+import com.hh.generator.constant.GenConstants;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.utils.StringUtils;
 import org.apache.commons.lang3.ArrayUtils;

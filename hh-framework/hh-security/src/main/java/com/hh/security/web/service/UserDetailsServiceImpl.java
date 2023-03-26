@@ -2,7 +2,7 @@ package com.hh.security.web.service;
 
 import com.hh.common.core.domain.entity.SysUser;
 import com.hh.common.core.domain.model.LoginUser;
-import com.hh.common.enums.UserStatus;
+import com.hh.security.enums.UserStatus;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
 import com.hh.system.api.ISysUserService;

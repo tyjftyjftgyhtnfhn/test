@@ -1,16 +1,17 @@
 package com.hh.security.config;
 
-import java.util.HashMap;
-import java.util.Map;
-import javax.servlet.DispatcherType;
+import com.hh.common.utils.StringUtils;
+import com.hh.security.filter.RepeatableFilter;
+import com.hh.security.filter.XssFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import com.hh.common.filter.RepeatableFilter;
-import com.hh.common.filter.XssFilter;
-import com.hh.common.utils.StringUtils;
+
+import javax.servlet.DispatcherType;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Filter配置

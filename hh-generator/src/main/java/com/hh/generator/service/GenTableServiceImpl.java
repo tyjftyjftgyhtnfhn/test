@@ -3,7 +3,7 @@ package com.hh.generator.service;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.hh.common.constant.Constants;
-import com.hh.common.constant.GenConstants;
+import com.hh.generator.constant.GenConstants;
 import com.hh.common.core.text.CharsetKit;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.SecurityUtils;

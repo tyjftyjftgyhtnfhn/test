@@ -6,7 +6,7 @@ import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.file.FileUploadUtils;
 import com.hh.common.utils.file.FileUtils;
-import com.hh.security.config.ServerConfig;
+import com.hh.system.config.ServerConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

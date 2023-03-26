@@ -7,7 +7,7 @@ import java.util.Set;
 import org.apache.velocity.VelocityContext;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
-import com.hh.common.constant.GenConstants;
+import com.hh.generator.constant.GenConstants;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.generator.domain.GenTable;
@@ -15,7 +15,7 @@ import com.hh.generator.domain.GenTableColumn;
 
 /**
  * 模板处理工具类
- * 
+ *
  * @author hh
  */
 public class VelocityUtils
@@ -234,7 +234,7 @@ public class VelocityUtils
 
     /**
      * 根据列类型获取导入包
-     * 
+     *
      * @param genTable 业务表对象
      * @return 返回需要导入的包列表
      */
@@ -264,7 +264,7 @@ public class VelocityUtils
 
     /**
      * 根据列类型获取字典组
-     * 
+     *
      * @param genTable 业务表对象
      * @return 返回字典组
      */
@@ -283,7 +283,7 @@ public class VelocityUtils
 
     /**
      * 添加字典列表
-     * 
+     *
      * @param dicts 字典列表
      * @param columns 列集合
      */

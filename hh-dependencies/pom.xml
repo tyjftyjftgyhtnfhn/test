@@ -190,6 +190,24 @@
                 <version>${hh.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-web</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-captcha</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-mybatis</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
             <!-- 定时任务-->
             <dependency>
                 <groupId>com.hh</groupId>

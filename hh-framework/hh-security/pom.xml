@@ -12,7 +12,7 @@
     <artifactId>hh-security</artifactId>
 
     <description>
-        security安全模块
+        security用户的认证、权限的校验
     </description>
 
     <dependencies>
@@ -33,18 +33,6 @@
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>druid-spring-boot-starter</artifactId>
-        </dependency>
-
-        <!-- 验证码 -->
-        <dependency>
-            <groupId>pro.fessional</groupId>
-            <artifactId>kaptcha</artifactId>
-            <exclusions>
-                <exclusion>
-                    <artifactId>javax.servlet-api</artifactId>
-                    <groupId>javax.servlet</groupId>
-                </exclusion>
-            </exclusions>
         </dependency>
 
         <!-- 获取系统信息 -->
