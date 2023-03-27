@@ -1,7 +1,7 @@
 package com.hh.system.mapper;
 
 import java.util.List;
-import com.hh.common.core.domain.entity.SysDictType;
+import com.hh.system.domain.SysDictType;
 
 /**
  * 字典表 数据层

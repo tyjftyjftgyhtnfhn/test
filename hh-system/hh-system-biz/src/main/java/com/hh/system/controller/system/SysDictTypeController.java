@@ -1,14 +1,15 @@
 package com.hh.system.controller.system;
 
-import com.hh.log.annotaion.Log;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.entity.SysDictType;
+import com.hh.system.domain.SysDictType;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.excel.poi.utils.ExcelUtil;
+import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.utils.poi.ExcelUtil;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.system.service.ISysDictTypeService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +26,7 @@ import java.util.List;
 @RequestMapping("/system/dict/type")
 public class SysDictTypeController extends BaseController
 {
-    @Autowired
+    @Resource
     private ISysDictTypeService dictTypeService;
 
     @PreAuthorize("@ss.hasPermi('system:dict:list')")
@@ -69,7 +70,7 @@ public class SysDictTypeController extends BaseController
         {
             return error("新增字典'" + dict.getDictName() + "'失败，字典类型已存在");
         }
-        dict.setCreateBy(getUsername());
+        dict.setCreateBy(SecurityUtils.getUsername());
         return toAjax(dictTypeService.insertDictType(dict));
     }
 
@@ -85,7 +86,7 @@ public class SysDictTypeController extends BaseController
         {
             return error("修改字典'" + dict.getDictName() + "'失败，字典类型已存在");
         }
-        dict.setUpdateBy(getUsername());
+        dict.setUpdateBy(SecurityUtils.getUsername());
         return toAjax(dictTypeService.updateDictType(dict));
     }
 

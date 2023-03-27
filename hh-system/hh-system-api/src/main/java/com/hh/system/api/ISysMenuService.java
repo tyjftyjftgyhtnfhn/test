@@ -1,7 +1,7 @@
 package com.hh.system.api;
 
-import com.hh.common.core.domain.TreeSelect;
-import com.hh.common.core.domain.entity.SysMenu;
+import com.hh.system.api.domain.vo.TreeSelect;
+import com.hh.system.api.domain.SysMenu;
 import com.hh.system.api.domain.vo.RouterVo;
 
 import java.util.List;

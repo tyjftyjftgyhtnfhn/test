@@ -11,7 +11,7 @@ import org.quartz.SchedulerException;
 import org.quartz.TriggerBuilder;
 import org.quartz.TriggerKey;
 import com.hh.common.constant.Constants;
-import com.hh.common.constant.ScheduleConstants;
+import com.hh.quartz.constant.ScheduleConstants;
 import com.hh.common.exception.job.TaskException;
 import com.hh.common.exception.job.TaskException.Code;
 import com.hh.common.utils.StringUtils;

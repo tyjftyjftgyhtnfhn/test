@@ -4,14 +4,14 @@ import com.hh.log.annotaion.Log;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.model.LoginUser;
+import com.hh.system.api.LoginUser;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.redis.cache.RedisCache;
 import com.hh.log.enums.BusinessType;
 import com.hh.common.utils.StringUtils;
 import com.hh.system.domain.SysUserOnline;
 import com.hh.system.service.ISysUserOnlineService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,10 +29,10 @@ import java.util.List;
 @RequestMapping("/monitor/online")
 public class SysUserOnlineController extends BaseController
 {
-    @Autowired
+    @Resource
     private ISysUserOnlineService userOnlineService;
 
-    @Autowired
+    @Resource
     private RedisCache redisCache;
 
     @PreAuthorize("@ss.hasPermi('monitor:online:list')")

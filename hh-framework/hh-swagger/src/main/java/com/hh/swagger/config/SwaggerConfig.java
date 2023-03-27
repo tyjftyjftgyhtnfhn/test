@@ -3,7 +3,6 @@ package com.hh.swagger.config;
 import com.hh.common.config.HhConfig;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.models.auth.In;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +14,7 @@ import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spi.service.contexts.SecurityContext;
 import springfox.documentation.spring.web.plugins.Docket;
 
+import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,7 +27,7 @@ import java.util.List;
 public class SwaggerConfig
 {
     /** 系统基础配置 */
-    @Autowired
+    @Resource
     private HhConfig hhConfig;
 
     /** 是否开启swagger */

@@ -2,7 +2,7 @@ package com.hh.system.mapper;
 
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
-import com.hh.common.core.domain.entity.SysMenu;
+import com.hh.system.api.domain.SysMenu;
 
 /**
  * 菜单表 数据层
@@ -36,7 +36,7 @@ public interface SysMenuMapper
 
     /**
      * 根据角色ID查询权限
-     * 
+     *
      * @param roleId 角色ID
      * @return 权限列表
      */
@@ -67,7 +67,7 @@ public interface SysMenuMapper
 
     /**
      * 根据角色ID查询菜单树信息
-     * 
+     *
      * @param roleId 角色ID
      * @param menuCheckStrictly 菜单树选择项是否关联显示
      * @return 选中菜单列表

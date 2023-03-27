@@ -1,6 +1,6 @@
 package com.hh.security.config.properties;
 
-import com.hh.common.annotation.Anonymous;
+import com.hh.security.anaotation.Anonymous;
 import org.apache.commons.lang3.RegExUtils;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.InitializingBean;

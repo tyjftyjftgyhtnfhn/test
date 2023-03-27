@@ -1,17 +1,17 @@
 package com.hh.system.controller.monitor;
 
-import com.hh.log.annotaion.Log;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.excel.poi.utils.ExcelUtil;
+import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.utils.poi.ExcelUtil;
-import com.hh.system.api.domain.SysOperLog;
 import com.hh.system.api.ISysOperLogService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.hh.system.api.domain.SysOperLog;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
@@ -24,7 +24,7 @@ import java.util.List;
 @RequestMapping("/monitor/operlog")
 public class SysOperlogController extends BaseController
 {
-    @Autowired
+    @Resource
     private ISysOperLogService operLogService;
 
     @PreAuthorize("@ss.hasPermi('monitor:operlog:list')")

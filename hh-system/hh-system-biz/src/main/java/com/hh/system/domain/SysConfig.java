@@ -4,8 +4,8 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-import com.hh.common.annotation.Excel;
-import com.hh.common.annotation.Excel.ColumnType;
+import com.hh.excel.poi.annotation.Excel;
+import com.hh.excel.poi.annotation.Excel.ColumnType;
 import com.hh.common.core.domain.BaseEntity;
 
 /**

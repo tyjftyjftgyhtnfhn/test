@@ -1,7 +1,7 @@
 package com.hh.system.service;
 
-import com.hh.common.core.domain.TreeSelect;
-import com.hh.common.core.domain.entity.SysDept;
+import com.hh.system.api.domain.vo.TreeSelect;
+import com.hh.system.api.domain.SysDept;
 
 import java.util.List;
 

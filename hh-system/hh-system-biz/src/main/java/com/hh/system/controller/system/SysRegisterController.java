@@ -2,11 +2,11 @@ package com.hh.system.controller.system;
 
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.model.RegisterBody;
+import com.hh.system.api.model.RegisterBody;
 import com.hh.common.utils.StringUtils;
 import com.hh.system.service.SysRegisterService;
 import com.hh.system.service.ISysConfigService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,10 +19,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class SysRegisterController extends BaseController
 {
-    @Autowired
+    @Resource
     private SysRegisterService registerService;
 
-    @Autowired
+    @Resource
     private ISysConfigService configService;
 
     @PostMapping("/register")

@@ -3,7 +3,7 @@ package com.hh.test.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.hh.common.annotation.Excel;
+import com.hh.excel.poi.annotation.Excel;
 import com.hh.common.core.domain.BaseEntity;
 import lombok.Data;
 

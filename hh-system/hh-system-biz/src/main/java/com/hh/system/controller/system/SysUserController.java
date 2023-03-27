@@ -3,20 +3,20 @@ package com.hh.system.controller.system;
 import com.hh.log.annotaion.Log;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.entity.SysDept;
-import com.hh.common.core.domain.entity.SysRole;
-import com.hh.common.core.domain.entity.SysUser;
+import com.hh.system.api.domain.SysDept;
+import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.domain.SysUser;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
-import com.hh.common.utils.poi.ExcelUtil;
+import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.system.service.ISysDeptService;
 import com.hh.system.service.ISysPostService;
 import com.hh.system.api.ISysRoleService;
 import com.hh.system.api.ISysUserService;
 import org.apache.commons.lang3.ArrayUtils;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -35,16 +35,16 @@ import java.util.stream.Collectors;
 @RequestMapping("/system/user")
 public class SysUserController extends BaseController
 {
-    @Autowired
+    @Resource
     private ISysUserService userService;
 
-    @Autowired
+    @Resource
     private ISysRoleService roleService;
 
-    @Autowired
+    @Resource
     private ISysDeptService deptService;
 
-    @Autowired
+    @Resource
     private ISysPostService postService;
 
     /**
@@ -76,7 +76,7 @@ public class SysUserController extends BaseController
     {
         ExcelUtil<SysUser> util = new ExcelUtil<SysUser>(SysUser.class);
         List<SysUser> userList = util.importExcel(file.getInputStream());
-        String operName = getUsername();
+        String operName = SecurityUtils.getUsername();
         String message = userService.importUser(userList, updateSupport, operName);
         return success(message);
     }
@@ -130,7 +130,7 @@ public class SysUserController extends BaseController
         {
             return error("新增用户'" + user.getUserName() + "'失败，邮箱账号已存在");
         }
-        user.setCreateBy(getUsername());
+        user.setCreateBy(SecurityUtils.getUsername());
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
         return toAjax(userService.insertUser(user));
     }
@@ -157,7 +157,7 @@ public class SysUserController extends BaseController
         {
             return error("修改用户'" + user.getUserName() + "'失败，邮箱账号已存在");
         }
-        user.setUpdateBy(getUsername());
+        user.setUpdateBy(SecurityUtils.getUsername());
         return toAjax(userService.updateUser(user));
     }
 
@@ -169,7 +169,8 @@ public class SysUserController extends BaseController
     @DeleteMapping("/{userIds}")
     public AjaxResult remove(@PathVariable Long[] userIds)
     {
-        if (ArrayUtils.contains(userIds, getUserId()))
+        Long userId = SecurityUtils.getUserId();
+        if (ArrayUtils.contains(userIds, userId))
         {
             return error("当前用户不能删除");
         }
@@ -187,7 +188,7 @@ public class SysUserController extends BaseController
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
-        user.setUpdateBy(getUsername());
+        user.setUpdateBy(SecurityUtils.getUsername());
         return toAjax(userService.resetPwd(user));
     }
 
@@ -201,7 +202,7 @@ public class SysUserController extends BaseController
     {
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
-        user.setUpdateBy(getUsername());
+        user.setUpdateBy(SecurityUtils.getUsername());
         return toAjax(userService.updateUserStatus(user));
     }
 

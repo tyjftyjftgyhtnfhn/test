@@ -2,7 +2,7 @@ package com.hh.security.web.service;
 
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
-import com.hh.common.core.domain.model.LoginUser;
+import com.hh.system.api.LoginUser;
 import com.hh.common.utils.ServletUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.AddressUtils;
@@ -13,7 +13,7 @@ import eu.bitwalker.useragentutils.UserAgent;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -48,7 +48,7 @@ public class TokenService
 
     private static final Long MILLIS_MINUTE_TEN = 20 * 60 * 1000L;
 
-    @Autowired
+    @Resource
     private RedisCache redisCache;
 
     /**

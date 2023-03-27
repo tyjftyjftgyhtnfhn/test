@@ -1,7 +1,7 @@
 package com.hh.system.service.impl;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 import com.hh.system.api.domain.SysLogininfor;
 import com.hh.system.mapper.SysLogininforMapper;
@@ -16,7 +16,7 @@ import com.hh.system.api.ISysLogininforService;
 public class SysLogininforServiceImpl implements ISysLogininforService
 {
 
-    @Autowired
+    @Resource
     private SysLogininforMapper logininforMapper;
 
     /**

@@ -2,7 +2,7 @@ package com.hh.system.controller.system;
 
 import com.hh.common.config.HhConfig;
 import com.hh.common.utils.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class SysIndexController
 {
     /** 系统基础配置 */
-    @Autowired
+    @Resource
     private HhConfig hhConfig;
 
     /**

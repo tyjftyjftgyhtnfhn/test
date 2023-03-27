@@ -1,7 +1,7 @@
 package com.hh.system.service.impl;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 import com.hh.system.api.domain.SysOperLog;
 import com.hh.system.mapper.SysOperLogMapper;
@@ -15,7 +15,7 @@ import com.hh.system.api.ISysOperLogService;
 @Service
 public class SysOperLogServiceImpl implements ISysOperLogService
 {
-    @Autowired
+    @Resource
     private SysOperLogMapper operLogMapper;
 
     /**

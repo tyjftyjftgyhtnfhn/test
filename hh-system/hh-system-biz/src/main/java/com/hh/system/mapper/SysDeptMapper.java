@@ -2,7 +2,7 @@ package com.hh.system.mapper;
 
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
-import com.hh.common.core.domain.entity.SysDept;
+import com.hh.system.api.domain.SysDept;
 
 /**
  * 部门管理 数据层

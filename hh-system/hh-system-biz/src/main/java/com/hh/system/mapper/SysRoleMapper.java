@@ -1,7 +1,7 @@
 package com.hh.system.mapper;
 
 import java.util.List;
-import com.hh.common.core.domain.entity.SysRole;
+import com.hh.system.api.domain.SysRole;
 
 /**
  * 角色表 数据层

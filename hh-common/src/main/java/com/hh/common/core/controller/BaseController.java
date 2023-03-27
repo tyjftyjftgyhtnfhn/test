@@ -6,14 +6,11 @@ import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.core.domain.R;
-import com.hh.common.core.domain.model.LoginUser;
 import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
-import com.hh.common.core.service.IBaseService;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.PageUtils;
-import com.hh.common.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.sql.SqlUtil;
 import org.slf4j.Logger;
@@ -21,7 +18,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
 
-import javax.annotation.Resource;
 import java.beans.PropertyEditorSupport;
 import java.util.Date;
 import java.util.List;
@@ -192,35 +188,4 @@ public class BaseController<T extends BaseEntity>
         return StringUtils.format("redirect:{}", url);
     }
 
-    /**
-     * 获取用户缓存信息
-     */
-    public LoginUser getLoginUser()
-    {
-        return SecurityUtils.getLoginUser();
-    }
-
-    /**
-     * 获取登录用户id
-     */
-    public Long getUserId()
-    {
-        return getLoginUser().getUserId();
-    }
-
-    /**
-     * 获取登录部门id
-     */
-    public Long getDeptId()
-    {
-        return getLoginUser().getDeptId();
-    }
-
-    /**
-     * 获取登录用户名
-     */
-    public String getUsername()
-    {
-        return getLoginUser().getUsername();
-    }
 }

@@ -1,20 +1,20 @@
 package com.hh.system.service.impl;
 
 import com.hh.common.constant.UserConstants;
-import com.hh.common.core.domain.TreeSelect;
-import com.hh.common.core.domain.entity.SysDept;
-import com.hh.common.core.domain.entity.SysRole;
-import com.hh.common.core.domain.entity.SysUser;
+import com.hh.system.api.domain.vo.TreeSelect;
+import com.hh.system.api.domain.SysDept;
+import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.domain.SysUser;
 import com.hh.common.core.text.Convert;
 import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.spring.SpringUtils;
-import com.hh.framework.datascope.annotaion.DataScope;
+import com.hh.datascope.annotaion.DataScope;
 import com.hh.system.mapper.SysDeptMapper;
 import com.hh.system.mapper.SysRoleMapper;
 import com.hh.system.service.ISysDeptService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -30,10 +30,10 @@ import java.util.stream.Collectors;
 @Service
 public class SysDeptServiceImpl implements ISysDeptService
 {
-    @Autowired
+    @Resource
     private SysDeptMapper deptMapper;
 
-    @Autowired
+    @Resource
     private SysRoleMapper roleMapper;
 
     /**
