@@ -1,13 +1,13 @@
 package com.hh.system.service.impl;
 
 import com.hh.common.constant.UserConstants;
-import com.hh.common.core.domain.entity.SysRole;
-import com.hh.common.core.domain.entity.SysUser;
+import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.domain.SysUser;
 import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.spring.SpringUtils;
-import com.hh.framework.datascope.annotaion.DataScope;
+import com.hh.datascope.annotaion.DataScope;
 import com.hh.system.domain.SysRoleDept;
 import com.hh.system.domain.SysRoleMenu;
 import com.hh.system.api.domain.SysUserRole;
@@ -16,7 +16,7 @@ import com.hh.system.mapper.SysRoleMapper;
 import com.hh.system.mapper.SysRoleMenuMapper;
 import com.hh.system.mapper.SysUserRoleMapper;
 import com.hh.system.api.ISysRoleService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,16 +30,16 @@ import java.util.*;
 @Service
 public class SysRoleServiceImpl implements ISysRoleService
 {
-    @Autowired
+    @Resource
     private SysRoleMapper roleMapper;
 
-    @Autowired
+    @Resource
     private SysRoleMenuMapper roleMenuMapper;
 
-    @Autowired
+    @Resource
     private SysUserRoleMapper userRoleMapper;
 
-    @Autowired
+    @Resource
     private SysRoleDeptMapper roleDeptMapper;
 
     /**

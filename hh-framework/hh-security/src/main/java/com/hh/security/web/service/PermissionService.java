@@ -1,10 +1,10 @@
 package com.hh.security.web.service;
 
-import com.hh.common.core.domain.entity.SysRole;
-import com.hh.common.core.domain.model.LoginUser;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.LoginUser;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
-import com.hh.framework.datascope.context.PermissionContextHolder;
+import com.hh.security.context.PermissionContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 

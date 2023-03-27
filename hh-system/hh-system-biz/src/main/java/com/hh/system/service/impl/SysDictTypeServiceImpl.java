@@ -1,22 +1,23 @@
 package com.hh.system.service.impl;
 
+import com.hh.common.constant.UserConstants;
+import com.hh.common.exception.ServiceException;
+import com.hh.common.utils.StringUtils;
+import com.hh.dict.utils.DictUtils;
+import com.hh.system.api.domain.SysDictData;
+import com.hh.system.domain.SysDictType;
+import com.hh.system.mapper.SysDictDataMapper;
+import com.hh.system.mapper.SysDictTypeMapper;
+import com.hh.system.service.ISysDictTypeService;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.annotation.PostConstruct;
+import javax.annotation.Resource;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-import javax.annotation.PostConstruct;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import com.hh.common.constant.UserConstants;
-import com.hh.common.core.domain.entity.SysDictData;
-import com.hh.common.core.domain.entity.SysDictType;
-import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.DictUtils;
-import com.hh.common.utils.StringUtils;
-import com.hh.system.mapper.SysDictDataMapper;
-import com.hh.system.mapper.SysDictTypeMapper;
-import com.hh.system.service.ISysDictTypeService;
 
 /**
  * 字典 业务层处理
@@ -26,10 +27,10 @@ import com.hh.system.service.ISysDictTypeService;
 @Service
 public class SysDictTypeServiceImpl implements ISysDictTypeService
 {
-    @Autowired
+    @Resource
     private SysDictTypeMapper dictTypeMapper;
 
-    @Autowired
+    @Resource
     private SysDictDataMapper dictDataMapper;
 
     /**
@@ -73,7 +74,7 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
     @Override
     public List<SysDictData> selectDictDataByType(String dictType)
     {
-        List<SysDictData> dictDatas = DictUtils.getDictCache(dictType);
+        List<SysDictData> dictDatas = DictUtils.getDictCache(dictType, SysDictData.class);
         if (StringUtils.isNotEmpty(dictDatas))
         {
             return dictDatas;

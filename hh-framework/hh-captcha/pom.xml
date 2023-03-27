@@ -15,8 +15,7 @@
         captcha验证码
     </description>
 
-    <dependencies>
-        <!-- 验证码 -->
+    <dependencies><!-- 验证码 -->
         <dependency>
             <groupId>pro.fessional</groupId>
             <artifactId>kaptcha</artifactId>

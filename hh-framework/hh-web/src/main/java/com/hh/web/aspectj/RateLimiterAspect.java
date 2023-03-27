@@ -1,21 +1,21 @@
 package com.hh.web.aspectj;
 
-import com.hh.common.enums.LimitType;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.web.anaotation.RateLimiter;
+import com.hh.web.enums.LimitType;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.script.RedisScript;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.Resource;
 import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.List;
@@ -35,13 +35,13 @@ public class RateLimiterAspect
 
     private RedisScript<Long> limitScript;
 
-    @Autowired
+    @Resource
     public void setRedisTemplate1(RedisTemplate<Object, Object> redisTemplate)
     {
         this.redisTemplate = redisTemplate;
     }
 
-    @Autowired
+    @Resource
     public void setLimitScript(RedisScript<Long> limitScript)
     {
         this.limitScript = limitScript;

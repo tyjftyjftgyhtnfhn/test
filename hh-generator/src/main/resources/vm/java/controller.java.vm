@@ -18,7 +18,7 @@ import com.hh.common.core.domain.R;
 import com.hh.log.enums.BusinessType;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
-import com.hh.common.utils.poi.ExcelUtil;
+import com.hh.excel.poi.utils.ExcelUtil;
 #if($table.crud || $table.sub)
 import com.hh.common.core.page.TableDataInfo;
 #elseif($table.tree)

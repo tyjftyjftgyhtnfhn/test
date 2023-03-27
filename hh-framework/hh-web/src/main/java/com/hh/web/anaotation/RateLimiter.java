@@ -1,7 +1,7 @@
 package com.hh.web.anaotation;
 
 import com.hh.common.constant.CacheConstants;
-import com.hh.common.enums.LimitType;
+import com.hh.web.enums.LimitType;
 
 import java.lang.annotation.*;
 

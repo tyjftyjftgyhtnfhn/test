@@ -16,13 +16,10 @@
     </description>
 
     <dependencies>
-        <!-- 通用工具-->
         <dependency>
             <groupId>com.hh</groupId>
-            <artifactId>hh-common</artifactId>
+            <artifactId>hh-excel</artifactId>
         </dependency>
-
-
     </dependencies>
 
 </project>

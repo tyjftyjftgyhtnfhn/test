@@ -1,29 +1,24 @@
 package com.hh.system.service.impl;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import com.hh.common.constant.Constants;
 import com.hh.common.constant.UserConstants;
-import com.hh.common.core.domain.TreeSelect;
-import com.hh.common.core.domain.entity.SysMenu;
-import com.hh.common.core.domain.entity.SysRole;
-import com.hh.common.core.domain.entity.SysUser;
-import com.hh.common.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
+import com.hh.security.utils.SecurityUtils;
+import com.hh.system.api.ISysMenuService;
+import com.hh.system.api.domain.SysMenu;
+import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.vo.MetaVo;
 import com.hh.system.api.domain.vo.RouterVo;
+import com.hh.system.api.domain.vo.TreeSelect;
 import com.hh.system.mapper.SysMenuMapper;
 import com.hh.system.mapper.SysRoleMapper;
 import com.hh.system.mapper.SysRoleMenuMapper;
-import com.hh.system.api.ISysMenuService;
+import javax.annotation.Resource;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 菜单 业务层处理
@@ -35,13 +30,13 @@ public class SysMenuServiceImpl implements ISysMenuService
 {
     public static final String PREMISSION_STRING = "perms[\"{0}\"]";
 
-    @Autowired
+    @Resource
     private SysMenuMapper menuMapper;
 
-    @Autowired
+    @Resource
     private SysRoleMapper roleMapper;
 
-    @Autowired
+    @Resource
     private SysRoleMenuMapper roleMenuMapper;
 
     /**

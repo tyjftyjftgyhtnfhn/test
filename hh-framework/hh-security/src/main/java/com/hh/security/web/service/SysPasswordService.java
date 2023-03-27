@@ -2,16 +2,16 @@ package com.hh.security.web.service;
 
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
-import com.hh.common.core.domain.entity.SysUser;
+import com.hh.system.api.domain.SysUser;
 import com.hh.redis.cache.RedisCache;
 import com.hh.common.exception.user.UserPasswordNotMatchException;
 import com.hh.common.exception.user.UserPasswordRetryLimitExceedException;
-import com.hh.common.manager.AsyncManager;
+import com.hh.thread.manager.AsyncManager;
 import com.hh.common.utils.MessageUtils;
-import com.hh.common.utils.SecurityUtils;
-import com.hh.security.manager.factory.AsyncFactory;
+import com.hh.security.utils.SecurityUtils;
+import com.hh.thread.manager.factory.AsyncFactory;
 import com.hh.security.security.context.AuthenticationContextHolder;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class SysPasswordService
 {
-    @Autowired
+    @Resource
     private RedisCache redisCache;
 
     @Value(value = "${user.password.maxRetryCount}")

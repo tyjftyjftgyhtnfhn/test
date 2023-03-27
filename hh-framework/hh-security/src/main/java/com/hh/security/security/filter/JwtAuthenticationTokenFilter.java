@@ -1,10 +1,10 @@
 package com.hh.security.security.filter;
 
-import com.hh.common.core.domain.model.LoginUser;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.system.api.LoginUser;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.security.web.service.TokenService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
@@ -25,7 +25,7 @@ import java.io.IOException;
 @Component
 public class JwtAuthenticationTokenFilter extends OncePerRequestFilter
 {
-    @Autowired
+    @Resource
     private TokenService tokenService;
 
     @Override

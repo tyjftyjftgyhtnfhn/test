@@ -1,6 +1,6 @@
 package com.hh.test.domain;
 
-import com.hh.common.annotation.Excel;
+import com.hh.excel.poi.annotation.Excel;
 import com.hh.common.core.domain.TreeEntity;
 import lombok.Data;
 

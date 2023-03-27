@@ -5,12 +5,10 @@ import org.apache.ibatis.io.VFS;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.boot.autoconfigure.SpringBootVFS;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.core.io.DefaultResourceLoader;
-import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.core.type.classreading.CachingMetadataReaderFactory;
@@ -18,6 +16,7 @@ import org.springframework.core.type.classreading.MetadataReader;
 import org.springframework.core.type.classreading.MetadataReaderFactory;
 import org.springframework.util.ClassUtils;
 
+import javax.annotation.Resource;
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -33,7 +32,7 @@ import java.util.List;
 @Configuration
 public class MyBatisConfig
 {
-    @Autowired
+    @Resource
     private Environment env;
 
     static final String DEFAULT_RESOURCE_PATTERN = "**/*.class";
@@ -50,11 +49,11 @@ public class MyBatisConfig
                 List<String> result = new ArrayList<String>();
                 aliasesPackage = ResourcePatternResolver.CLASSPATH_ALL_URL_PREFIX
                         + ClassUtils.convertClassNameToResourcePath(aliasesPackage.trim()) + "/" + DEFAULT_RESOURCE_PATTERN;
-                Resource[] resources = resolver.getResources(aliasesPackage);
+                org.springframework.core.io.Resource[] resources = resolver.getResources(aliasesPackage);
                 if (resources != null && resources.length > 0)
                 {
                     MetadataReader metadataReader = null;
-                    for (Resource resource : resources)
+                    for (org.springframework.core.io.Resource resource : resources)
                     {
                         if (resource.isReadable())
                         {
@@ -92,17 +91,17 @@ public class MyBatisConfig
         return typeAliasesPackage;
     }
 
-    public Resource[] resolveMapperLocations(String[] mapperLocations)
+    public org.springframework.core.io.Resource[] resolveMapperLocations(String[] mapperLocations)
     {
         ResourcePatternResolver resourceResolver = new PathMatchingResourcePatternResolver();
-        List<Resource> resources = new ArrayList<Resource>();
+        List<org.springframework.core.io.Resource> resources = new ArrayList<org.springframework.core.io.Resource>();
         if (mapperLocations != null)
         {
             for (String mapperLocation : mapperLocations)
             {
                 try
                 {
-                    Resource[] mappers = resourceResolver.getResources(mapperLocation);
+                    org.springframework.core.io.Resource[] mappers = resourceResolver.getResources(mapperLocation);
                     resources.addAll(Arrays.asList(mappers));
                 }
                 catch (IOException e)
@@ -111,7 +110,7 @@ public class MyBatisConfig
                 }
             }
         }
-        return resources.toArray(new Resource[resources.size()]);
+        return resources.toArray(new org.springframework.core.io.Resource[resources.size()]);
     }
 
     @Bean

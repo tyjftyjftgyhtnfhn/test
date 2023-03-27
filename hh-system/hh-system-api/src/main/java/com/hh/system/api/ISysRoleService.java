@@ -1,6 +1,6 @@
 package com.hh.system.api;
 
-import com.hh.common.core.domain.entity.SysRole;
+import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUserRole;
 
 import java.util.List;

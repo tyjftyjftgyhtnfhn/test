@@ -1,8 +1,8 @@
 package com.hh.system.api.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.hh.common.annotation.Excel;
-import com.hh.common.annotation.Excel.ColumnType;
+import com.hh.excel.poi.annotation.Excel;
+import com.hh.excel.poi.annotation.Excel.ColumnType;
 import com.hh.common.core.domain.BaseEntity;
 
 import java.util.Date;

@@ -208,6 +208,24 @@
                 <version>${hh.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-thread</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-excel</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-dict</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
             <!-- 定时任务-->
             <dependency>
                 <groupId>com.hh</groupId>

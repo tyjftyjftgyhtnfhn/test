@@ -9,7 +9,7 @@ import com.hh.redis.cache.RedisCache;
 import com.hh.common.utils.sign.Base64;
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.system.service.ISysConfigService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.util.FastByteArrayOutputStream;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,10 +35,10 @@ public class CaptchaController
     @Resource(name = "captchaProducerMath")
     private Producer captchaProducerMath;
 
-    @Autowired
+    @Resource
     private RedisCache redisCache;
 
-    @Autowired
+    @Resource
     private ISysConfigService configService;
     /**
      * 生成验证码

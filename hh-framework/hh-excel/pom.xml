@@ -15,4 +15,10 @@
         excel操作模块
     </description>
 
+    <dependencies>
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-dict</artifactId>
+        </dependency>
+    </dependencies>
 </project>
