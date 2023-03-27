@@ -3,17 +3,17 @@ package com.hh.security.security.handle;
 import com.alibaba.fastjson2.JSON;
 import com.hh.common.constant.Constants;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.model.LoginUser;
 import com.hh.common.utils.ServletUtils;
 import com.hh.common.utils.StringUtils;
-import com.hh.common.manager.AsyncManager;
-import com.hh.security.manager.factory.AsyncFactory;
 import com.hh.security.web.service.TokenService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.hh.system.api.LoginUser;
+import com.hh.thread.manager.AsyncManager;
+import com.hh.thread.manager.factory.AsyncFactory;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.logout.LogoutSuccessHandler;
 
+import javax.annotation.Resource;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -27,7 +27,7 @@ import java.io.IOException;
 @Configuration
 public class LogoutSuccessHandlerImpl implements LogoutSuccessHandler
 {
-    @Autowired
+    @Resource
     private TokenService tokenService;
 
     /**

@@ -4,16 +4,16 @@ import com.hh.log.annotaion.Log;
 import com.hh.common.config.HhConfig;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.entity.SysUser;
-import com.hh.common.core.domain.model.LoginUser;
+import com.hh.system.api.domain.SysUser;
+import com.hh.system.api.LoginUser;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.file.FileUploadUtils;
 import com.hh.common.utils.file.MimeTypeUtils;
 import com.hh.security.web.service.TokenService;
 import com.hh.system.api.ISysUserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,10 +26,10 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/system/user/profile")
 public class SysProfileController extends BaseController
 {
-    @Autowired
+    @Resource
     private ISysUserService userService;
 
-    @Autowired
+    @Resource
     private TokenService tokenService;
 
     /**
@@ -38,7 +38,7 @@ public class SysProfileController extends BaseController
     @GetMapping
     public AjaxResult profile()
     {
-        LoginUser loginUser = getLoginUser();
+        LoginUser loginUser = SecurityUtils.getLoginUser();
         SysUser user = loginUser.getUser();
         AjaxResult ajax = AjaxResult.success(user);
         ajax.put("roleGroup", userService.selectUserRoleGroup(loginUser.getUsername()));
@@ -53,7 +53,7 @@ public class SysProfileController extends BaseController
     @PutMapping
     public AjaxResult updateProfile(@RequestBody SysUser user)
     {
-        LoginUser loginUser = getLoginUser();
+        LoginUser loginUser = SecurityUtils.getLoginUser();
         SysUser sysUser = loginUser.getUser();
         user.setUserName(sysUser.getUserName());
         if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user))
@@ -88,7 +88,7 @@ public class SysProfileController extends BaseController
     @PutMapping("/updatePwd")
     public AjaxResult updatePwd(String oldPassword, String newPassword)
     {
-        LoginUser loginUser = getLoginUser();
+        LoginUser loginUser = SecurityUtils.getLoginUser();
         String userName = loginUser.getUsername();
         String password = loginUser.getPassword();
         if (!SecurityUtils.matchesPassword(oldPassword, password))
@@ -118,7 +118,7 @@ public class SysProfileController extends BaseController
     {
         if (!file.isEmpty())
         {
-            LoginUser loginUser = getLoginUser();
+            LoginUser loginUser = SecurityUtils.getLoginUser();
             String avatar = FileUploadUtils.upload(HhConfig.getAvatarPath(), file, MimeTypeUtils.IMAGE_EXTENSION);
             if (userService.updateUserAvatar(loginUser.getUsername(), avatar))
             {

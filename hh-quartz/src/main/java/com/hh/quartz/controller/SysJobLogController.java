@@ -2,7 +2,7 @@ package com.hh.quartz.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +15,7 @@ import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.utils.poi.ExcelUtil;
+import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.quartz.domain.SysJobLog;
 import com.hh.quartz.service.ISysJobLogService;
 
@@ -28,7 +28,7 @@ import com.hh.quartz.service.ISysJobLogService;
 @RequestMapping("/monitor/jobLog")
 public class SysJobLogController extends BaseController
 {
-    @Autowired
+    @Resource
     private ISysJobLogService jobLogService;
 
     /**

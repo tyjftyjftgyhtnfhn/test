@@ -1,6 +1,6 @@
 package com.hh.system.service;
 
-import com.hh.common.core.domain.model.LoginUser;
+import com.hh.system.api.LoginUser;
 import com.hh.system.domain.SysUserOnline;
 
 /**

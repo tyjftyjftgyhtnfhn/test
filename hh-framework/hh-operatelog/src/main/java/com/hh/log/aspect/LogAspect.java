@@ -1,17 +1,17 @@
 package com.hh.log.aspect;
 
 import com.alibaba.fastjson2.JSON;
-import com.hh.common.core.domain.model.LoginUser;
+import com.hh.system.api.LoginUser;
 import com.hh.common.enums.HttpMethod;
-import com.hh.common.manager.AsyncManager;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.thread.manager.AsyncManager;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.ServletUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessStatus;
 import com.hh.log.filter.PropertyPreExcludeFilter;
-import com.hh.security.manager.factory.AsyncFactory;
+import com.hh.thread.manager.factory.AsyncFactory;
 import com.hh.system.api.domain.SysOperLog;
 import org.apache.commons.lang3.ArrayUtils;
 import org.aspectj.lang.JoinPoint;

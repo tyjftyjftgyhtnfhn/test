@@ -3,7 +3,7 @@ package com.hh.quartz.domain;
 import java.util.Date;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-import com.hh.common.annotation.Excel;
+import com.hh.excel.poi.annotation.Excel;
 import com.hh.common.core.domain.BaseEntity;
 
 /**

@@ -7,7 +7,7 @@ import org.quartz.JobExecutionException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.hh.common.constant.Constants;
-import com.hh.common.constant.ScheduleConstants;
+import com.hh.quartz.constant.ScheduleConstants;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.bean.BeanUtils;

@@ -3,10 +3,10 @@ package com.hh.generator.service;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.hh.common.constant.Constants;
-import com.hh.common.constant.GenConstants;
+import com.hh.generator.constant.GenConstants;
 import com.hh.common.core.text.CharsetKit;
 import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.generator.domain.GenTable;
 import com.hh.generator.domain.GenTableColumn;
@@ -22,7 +22,7 @@ import org.apache.velocity.VelocityContext;
 import org.apache.velocity.app.Velocity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -48,10 +48,10 @@ public class GenTableServiceImpl implements IGenTableService
 {
     private static final Logger log = LoggerFactory.getLogger(GenTableServiceImpl.class);
 
-    @Autowired
+    @Resource
     private GenTableMapper genTableMapper;
 
-    @Autowired
+    @Resource
     private GenTableColumnMapper genTableColumnMapper;
 
     /**

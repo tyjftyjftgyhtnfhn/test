@@ -1,7 +1,7 @@
 package com.hh.system.service;
 
 import java.util.List;
-import com.hh.common.core.domain.entity.SysDictData;
+import com.hh.system.api.domain.SysDictData;
 
 /**
  * 字典 业务层

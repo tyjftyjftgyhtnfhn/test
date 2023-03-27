@@ -3,21 +3,20 @@ package com.hh.system.service;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
 import com.hh.common.constant.UserConstants;
-import com.hh.common.core.domain.entity.SysUser;
-import com.hh.common.core.domain.model.LoginUser;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.exception.user.*;
-import com.hh.common.manager.AsyncManager;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.redis.cache.RedisCache;
-import com.hh.security.manager.factory.AsyncFactory;
 import com.hh.security.security.context.AuthenticationContextHolder;
 import com.hh.security.web.service.TokenService;
 import com.hh.system.api.ISysUserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.hh.system.api.LoginUser;
+import com.hh.system.api.domain.SysUser;
+import com.hh.thread.manager.AsyncManager;
+import com.hh.thread.manager.factory.AsyncFactory;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -34,19 +33,19 @@ import javax.annotation.Resource;
 @Component
 public class SysLoginService
 {
-    @Autowired
+    @Resource
     private TokenService tokenService;
 
     @Resource
     private AuthenticationManager authenticationManager;
 
-    @Autowired
+    @Resource
     private RedisCache redisCache;
 
-    @Autowired
+    @Resource
     private ISysUserService userService;
 
-    @Autowired
+    @Resource
     private ISysConfigService configService;
 
     /**

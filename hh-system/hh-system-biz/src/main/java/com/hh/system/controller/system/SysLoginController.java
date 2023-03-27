@@ -2,14 +2,14 @@ package com.hh.system.controller.system;
 
 import com.hh.common.constant.Constants;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.entity.SysMenu;
-import com.hh.common.core.domain.entity.SysUser;
-import com.hh.common.core.domain.model.LoginBody;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.system.api.domain.SysMenu;
+import com.hh.system.api.domain.SysUser;
+import com.hh.system.api.model.LoginBody;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.system.service.SysLoginService;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.system.api.ISysMenuService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,13 +26,13 @@ import java.util.Set;
 @RestController
 public class SysLoginController
 {
-    @Autowired
+    @Resource
     private SysLoginService loginService;
 
-    @Autowired
+    @Resource
     private ISysMenuService menuService;
 
-    @Autowired
+    @Resource
     private SysPermissionService permissionService;
 
     /**

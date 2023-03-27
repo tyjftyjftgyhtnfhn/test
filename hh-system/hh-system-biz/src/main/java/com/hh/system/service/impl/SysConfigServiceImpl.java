@@ -11,7 +11,7 @@ import com.hh.datasource.enums.DataSourceType;
 import com.hh.system.domain.SysConfig;
 import com.hh.system.mapper.SysConfigMapper;
 import com.hh.system.service.ISysConfigService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
@@ -30,7 +30,7 @@ public class SysConfigServiceImpl implements ISysConfigService
     @Resource
     private SysConfigMapper configMapper;
 
-    @Autowired
+    @Resource
     private RedisCache redisCache;
 
     /**

@@ -1,16 +1,17 @@
 package com.hh.system.controller.system;
 
-import com.hh.log.annotaion.Log;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.entity.SysDictData;
+import com.hh.system.api.domain.SysDictData;
 import com.hh.common.core.page.TableDataInfo;
-import com.hh.log.enums.BusinessType;
 import com.hh.common.utils.StringUtils;
-import com.hh.common.utils.poi.ExcelUtil;
+import com.hh.excel.poi.utils.ExcelUtil;
+import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.system.service.ISysDictDataService;
 import com.hh.system.service.ISysDictTypeService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -28,10 +29,10 @@ import java.util.List;
 @RequestMapping("/system/dict/data")
 public class SysDictDataController extends BaseController
 {
-    @Autowired
+    @Resource
     private ISysDictDataService dictDataService;
 
-    @Autowired
+    @Resource
     private ISysDictTypeService dictTypeService;
 
     @PreAuthorize("@ss.hasPermi('system:dict:list')")
@@ -85,7 +86,7 @@ public class SysDictDataController extends BaseController
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysDictData dict)
     {
-        dict.setCreateBy(getUsername());
+        dict.setCreateBy(SecurityUtils.getUsername());
         return toAjax(dictDataService.insertDictData(dict));
     }
 
@@ -97,7 +98,7 @@ public class SysDictDataController extends BaseController
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysDictData dict)
     {
-        dict.setUpdateBy(getUsername());
+        dict.setUpdateBy(SecurityUtils.getUsername());
         return toAjax(dictDataService.updateDictData(dict));
     }
 

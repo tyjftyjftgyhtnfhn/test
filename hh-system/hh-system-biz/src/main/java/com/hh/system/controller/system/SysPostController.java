@@ -1,14 +1,15 @@
 package com.hh.system.controller.system;
 
-import com.hh.log.annotaion.Log;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.excel.poi.utils.ExcelUtil;
+import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.utils.poi.ExcelUtil;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.system.domain.SysPost;
 import com.hh.system.service.ISysPostService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +26,7 @@ import java.util.List;
 @RequestMapping("/system/post")
 public class SysPostController extends BaseController
 {
-    @Autowired
+    @Resource
     private ISysPostService postService;
 
     /**
@@ -76,7 +77,7 @@ public class SysPostController extends BaseController
         {
             return error("新增岗位'" + post.getPostName() + "'失败，岗位编码已存在");
         }
-        post.setCreateBy(getUsername());
+        post.setCreateBy(SecurityUtils.getUsername());
         return toAjax(postService.insertPost(post));
     }
 
@@ -96,7 +97,7 @@ public class SysPostController extends BaseController
         {
             return error("修改岗位'" + post.getPostName() + "'失败，岗位编码已存在");
         }
-        post.setUpdateBy(getUsername());
+        post.setUpdateBy(SecurityUtils.getUsername());
         return toAjax(postService.updatePost(post));
     }
 

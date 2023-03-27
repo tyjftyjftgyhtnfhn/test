@@ -1,6 +1,6 @@
 package com.hh.generator.util;
 
-import com.hh.common.constant.GenConstants;
+import com.hh.generator.constant.GenConstants;
 import com.hh.common.utils.StringUtils;
 import com.hh.generator.config.GenConfig;
 import com.hh.generator.domain.GenTable;

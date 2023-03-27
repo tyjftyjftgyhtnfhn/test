@@ -2,22 +2,23 @@ package com.hh.system.controller.system;
 
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.entity.SysDept;
-import com.hh.common.core.domain.entity.SysRole;
-import com.hh.common.core.domain.entity.SysUser;
-import com.hh.common.core.domain.model.LoginUser;
+import com.hh.system.api.domain.SysDept;
+import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.domain.SysUser;
+import com.hh.system.api.LoginUser;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
-import com.hh.common.utils.poi.ExcelUtil;
+import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.domain.SysUserRole;
-import com.hh.system.service.ISysDeptService;
 import com.hh.system.api.ISysRoleService;
 import com.hh.system.api.ISysUserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.hh.system.api.domain.SysUserRole;
+import com.hh.system.service.ISysDeptService;
+import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -34,19 +35,19 @@ import java.util.List;
 @RequestMapping("/system/role")
 public class SysRoleController extends BaseController
 {
-    @Autowired
+    @Resource
     private ISysRoleService roleService;
 
-    @Autowired
+    @Resource
     private TokenService tokenService;
 
-    @Autowired
+    @Resource
     private SysPermissionService permissionService;
 
-    @Autowired
+    @Resource
     private ISysUserService userService;
 
-    @Autowired
+    @Resource
     private ISysDeptService deptService;
 
     @PreAuthorize("@ss.hasPermi('system:role:list')")
@@ -95,7 +96,7 @@ public class SysRoleController extends BaseController
         {
             return error("新增角色'" + role.getRoleName() + "'失败，角色权限已存在");
         }
-        role.setCreateBy(getUsername());
+        role.setCreateBy(SecurityUtils.getUsername());
         return toAjax(roleService.insertRole(role));
 
     }
@@ -118,12 +119,12 @@ public class SysRoleController extends BaseController
         {
             return error("修改角色'" + role.getRoleName() + "'失败，角色权限已存在");
         }
-        role.setUpdateBy(getUsername());
+        role.setUpdateBy(SecurityUtils.getUsername());
 
         if (roleService.updateRole(role) > 0)
         {
             // 更新缓存用户权限
-            LoginUser loginUser = getLoginUser();
+            LoginUser loginUser = SecurityUtils.getLoginUser();
             if (StringUtils.isNotNull(loginUser.getUser()) && !loginUser.getUser().isAdmin())
             {
                 loginUser.setPermissions(permissionService.getMenuPermission(loginUser.getUser()));
@@ -158,7 +159,7 @@ public class SysRoleController extends BaseController
     {
         roleService.checkRoleAllowed(role);
         roleService.checkRoleDataScope(role.getRoleId());
-        role.setUpdateBy(getUsername());
+        role.setUpdateBy(SecurityUtils.getUsername());
         return toAjax(roleService.updateRoleStatus(role));
     }
 

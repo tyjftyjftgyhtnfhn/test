@@ -1,6 +1,6 @@
 package com.hh.system.api;
 
-import com.hh.common.core.domain.entity.SysUser;
+import com.hh.system.api.domain.SysUser;
 
 import java.util.List;
 

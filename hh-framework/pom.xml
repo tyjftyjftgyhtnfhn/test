@@ -23,5 +23,11 @@
         <module>hh-redis</module>
         <module>hh-swagger</module>
         <module>hh-security</module>
+        <module>hh-excel</module>
+        <module>hh-web</module>
+        <module>hh-captcha</module>
+        <module>hh-mybatis</module>
+        <module>hh-thread</module>
+        <module>hh-dict</module>
     </modules>
 </project>

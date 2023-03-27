@@ -3,18 +3,18 @@ package com.hh.system.service;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
 import com.hh.common.constant.UserConstants;
-import com.hh.common.core.domain.entity.SysUser;
-import com.hh.common.core.domain.model.RegisterBody;
+import com.hh.system.api.domain.SysUser;
+import com.hh.system.api.model.RegisterBody;
 import com.hh.common.exception.user.CaptchaException;
 import com.hh.common.exception.user.CaptchaExpireException;
-import com.hh.common.manager.AsyncManager;
+import com.hh.thread.manager.AsyncManager;
 import com.hh.common.utils.MessageUtils;
-import com.hh.common.utils.SecurityUtils;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.redis.cache.RedisCache;
-import com.hh.security.manager.factory.AsyncFactory;
+import com.hh.thread.manager.factory.AsyncFactory;
 import com.hh.system.api.ISysUserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import javax.annotation.Resource;
 import org.springframework.stereotype.Component;
 
 /**
@@ -25,13 +25,13 @@ import org.springframework.stereotype.Component;
 @Component
 public class SysRegisterService
 {
-    @Autowired
+    @Resource
     private ISysUserService userService;
 
-    @Autowired
+    @Resource
     private ISysConfigService configService;
 
-    @Autowired
+    @Resource
     private RedisCache redisCache;
 
     /**
