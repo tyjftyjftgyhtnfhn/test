@@ -5,7 +5,6 @@ import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.core.mapper.BaseMapper;
 import com.hh.common.core.service.IBaseService;
 import com.hh.common.utils.DateUtils;
-import com.hh.common.utils.SecurityUtils;
 import com.hh.common.utils.reflect.ReflectUtils;
 import com.hh.common.utils.uuid.IdUtils;
 import org.apache.ibatis.session.ExecutorType;
@@ -170,7 +169,8 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      */
     private void insertFill(T entity) {
         entity.setId(IdUtils.snowflakeId());
-        entity.setCreateBy(SecurityUtils.getUsernameNe());
+        // TODO min 等拆分完成，再决定怎么处理
+        // entity.setCreateBy(SecurityUtils.getUsernameNe());
         entity.setCreateTime(DateUtils.getNowDate());
     }
 
@@ -179,7 +179,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @param entity
      */
     private void updateFill(T entity) {
-        entity.setUpdateBy(SecurityUtils.getUsernameNe());
+        // entity.setUpdateBy(SecurityUtils.getUsernameNe());
         entity.setUpdateTime(DateUtils.getNowDate());
     }
 }
