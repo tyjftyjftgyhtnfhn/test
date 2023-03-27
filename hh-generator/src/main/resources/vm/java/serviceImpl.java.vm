@@ -1,0 +1,38 @@
+package ${packageName}.service.impl;
+
+import com.hh.common.core.service.impl.BaseServiceImpl;
+#foreach ($column in $columns)
+#if($column.javaField == 'createTime' || $column.javaField == 'updateTime')
+#break
+#end
+#end
+import org.springframework.stereotype.Service;
+#if($table.sub)
+import java.util.ArrayList;
+import com.hh.common.utils.StringUtils;
+import org.springframework.transaction.annotation.Transactional;
+import ${packageName}.domain.${subClassName};
+#end
+import ${packageName}.mapper.${ClassName}Mapper;
+import ${packageName}.domain.${ClassName};
+import ${packageName}.service.I${ClassName}Service;
+
+import javax.annotation.Resource;
+
+/**
+ * ${functionName}Service业务层处理
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+@Service
+public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> implements I${ClassName}Service
+{
+    @Resource
+    private ${ClassName}Mapper ${className}Mapper;
+
+    @Override
+    public ${ClassName}Mapper getBaseMapper() {
+        return ${className}Mapper;
+    }
+}
