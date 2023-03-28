@@ -1,6 +1,6 @@
 package ${packageName}.mapper;
 
-import com.hh.common.core.mapper.BaseMapper;
+import com.hh.mybatis.mapper.BaseMapper;
 import ${packageName}.domain.${ClassName};
 
 /**
