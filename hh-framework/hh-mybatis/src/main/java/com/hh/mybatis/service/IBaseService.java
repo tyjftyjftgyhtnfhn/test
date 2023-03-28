@@ -1,4 +1,4 @@
-package com.hh.common.core.mapper;
+package com.hh.mybatis.service;
 
 import com.hh.common.core.domain.BaseEntity;
 
@@ -7,12 +7,12 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * BaseMapper接口
+ * Service接口
  *
  * @author hh
  * @date 2023-03-17
  */
-public interface BaseMapper<T extends BaseEntity>
+public interface IBaseService<T extends BaseEntity>
 {
     /**
      * 根据id查询
@@ -61,4 +61,17 @@ public interface BaseMapper<T extends BaseEntity>
      * @return 结果
      */
     int deleteByIds(Collection<? extends Serializable> ids);
+
+    /**
+     * 批量新增
+     * @param list
+     */
+    void batchInsert(List<T> list);
+
+    /**
+     * 批量更新
+     * @param list
+     */
+    void batchUpdate(List<T> list);
+
 }

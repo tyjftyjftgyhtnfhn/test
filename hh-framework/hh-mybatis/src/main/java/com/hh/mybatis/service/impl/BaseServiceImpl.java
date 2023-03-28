@@ -1,15 +1,15 @@
-package com.hh.common.core.service.impl;
+package com.hh.mybatis.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.common.core.mapper.BaseMapper;
-import com.hh.common.core.service.IBaseService;
+import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.common.utils.DateUtils;
-import com.hh.common.utils.reflect.ReflectUtils;
 import com.hh.common.utils.uuid.IdUtils;
+import com.hh.mybatis.service.IBaseService;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
+import org.springframework.aop.framework.AopProxyUtils;
 
 import javax.annotation.Resource;
 import java.io.Serializable;
@@ -30,7 +30,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     protected abstract BaseMapper<T> getBaseMapper();
 
     private Class<BaseMapper<T>> currentMapperClass() {
-        return ReflectUtils.getMapperTarget(getBaseMapper());
+        return getMapperTarget(getBaseMapper());
     }
     /**
      * 根据id查询
@@ -181,5 +181,14 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     private void updateFill(T entity) {
         // entity.setUpdateBy(SecurityUtils.getUsernameNe());
         entity.setUpdateTime(DateUtils.getNowDate());
+    }
+
+    public static <T extends BaseEntity, M extends BaseMapper<T>> Class<M> getMapperTarget(M mapper) {
+        Class<M> mapperClass = null;
+        Class<?>[] classes = AopProxyUtils.proxiedUserInterfaces(mapper);
+        if (classes.length > 0) {
+            mapperClass = (Class<M>) classes[0];
+        }
+        return mapperClass;
     }
 }

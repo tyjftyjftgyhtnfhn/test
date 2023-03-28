@@ -1,6 +1,6 @@
 package com.hh.test.service;
 
-import com.hh.common.core.service.IBaseService;
+import com.hh.mybatis.service.IBaseService;
 import com.hh.test.domain.TestCommon;
 
 /**
