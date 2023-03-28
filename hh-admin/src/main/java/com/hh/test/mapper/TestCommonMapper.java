@@ -1,6 +1,6 @@
 package com.hh.test.mapper;
 
-import com.hh.common.core.mapper.BaseMapper;
+import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.test.domain.TestCommon;
 
 /**
