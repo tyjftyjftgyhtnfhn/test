@@ -1,4 +1,4 @@
-package com.hh.common.core.page;
+package com.hh.mybatis.domain;
 
 import com.hh.common.core.text.Convert;
 import com.hh.common.utils.ServletUtils;

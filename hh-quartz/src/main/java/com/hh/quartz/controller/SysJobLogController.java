@@ -1,23 +1,19 @@
 package com.hh.quartz.controller;
 
-import java.util.List;
-import javax.servlet.http.HttpServletResponse;
-import javax.annotation.Resource;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import com.hh.log.annotaion.Log;
-import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.page.TableDataInfo;
-import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.excel.poi.utils.ExcelUtil;
+import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.controller.BaseController;
 import com.hh.quartz.domain.SysJobLog;
 import com.hh.quartz.service.ISysJobLogService;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.util.List;
 
 /**
  * 调度日志操作处理

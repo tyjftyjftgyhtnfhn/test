@@ -1,19 +1,19 @@
 package com.hh.system.controller.system;
 
-import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.controller.BaseController;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.domain.SysConfig;
 import com.hh.system.service.ISysConfigService;
-import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 

@@ -1,12 +1,12 @@
 package com.hh.system.controller.system;
 
-import com.hh.common.core.controller.BaseController;
+import com.hh.mybatis.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.system.api.domain.SysDept;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.LoginUser;
-import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.excel.poi.utils.ExcelUtil;

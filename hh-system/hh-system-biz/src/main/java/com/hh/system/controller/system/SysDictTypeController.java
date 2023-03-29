@@ -1,9 +1,9 @@
 package com.hh.system.controller.system;
 
-import com.hh.common.core.controller.BaseController;
+import com.hh.mybatis.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.system.domain.SysDictType;
-import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;

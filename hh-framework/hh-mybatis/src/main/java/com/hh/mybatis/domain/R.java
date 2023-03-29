@@ -1,7 +1,8 @@
-package com.hh.common.core.domain;
+package com.hh.mybatis.domain;
+
+import com.hh.common.constant.HttpStatus;
 
 import java.io.Serializable;
-import com.hh.common.constant.HttpStatus;
 
 /**
  * 响应信息主体

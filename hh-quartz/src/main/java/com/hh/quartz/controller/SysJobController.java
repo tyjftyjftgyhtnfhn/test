@@ -1,24 +1,24 @@
 package com.hh.quartz.controller;
 
 import com.hh.common.constant.Constants;
-import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.common.exception.job.TaskException;
 import com.hh.common.utils.StringUtils;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.controller.BaseController;
 import com.hh.quartz.domain.SysJob;
 import com.hh.quartz.service.ISysJobService;
 import com.hh.quartz.util.CronUtils;
 import com.hh.quartz.util.ScheduleUtils;
 import com.hh.security.utils.SecurityUtils;
 import org.quartz.SchedulerException;
-import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 

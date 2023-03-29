@@ -1,8 +1,11 @@
 package com.hh.common.utils;
 
+import com.github.pagehelper.util.StringUtil;
+import com.hh.common.exception.ServiceException;
+import org.apache.commons.lang3.exception.ExceptionUtils;
+
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import org.apache.commons.lang3.exception.ExceptionUtils;
 
 /**
  * 错误信息处理类。
@@ -35,5 +38,24 @@ public class ExceptionUtil
             return "null";
         }
         return StringUtils.defaultString(msg);
+    }
+
+    /**
+     * 处理消息是否显示中文
+     */
+    public static String handleMsg(String msg, Exception e)
+    {
+        if (e instanceof ServiceException)
+        {
+            if (StringUtil.isEmpty(msg))
+            {
+                return e.getMessage();
+            }
+            else
+            {
+                return msg + "：" + e.getMessage();
+            }
+        }
+        return msg;
     }
 }

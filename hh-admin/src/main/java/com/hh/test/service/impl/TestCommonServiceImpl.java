@@ -1,10 +1,10 @@
 package com.hh.test.service.impl;
 
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import org.springframework.stereotype.Service;
-import com.hh.test.mapper.TestCommonMapper;
 import com.hh.test.domain.TestCommon;
+import com.hh.test.mapper.TestCommonMapper;
 import com.hh.test.service.ITestCommonService;
+import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 

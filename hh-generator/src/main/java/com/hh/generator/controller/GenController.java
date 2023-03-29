@@ -1,21 +1,21 @@
 package com.hh.generator.controller;
 
-import com.hh.log.annotaion.Log;
-import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.common.core.text.Convert;
-import com.hh.log.enums.BusinessType;
 import com.hh.generator.domain.GenTable;
 import com.hh.generator.domain.GenTableColumn;
 import com.hh.generator.service.IGenTableColumnService;
 import com.hh.generator.service.IGenTableService;
+import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.controller.BaseController;
 import org.apache.commons.io.IOUtils;
-import javax.annotation.Resource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.HashMap;
