@@ -2,10 +2,12 @@ package com.hh.mybatis.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.common.utils.DateUtils;
+import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.uuid.IdUtils;
+import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.mybatis.service.IBaseService;
+import com.hh.security.utils.SecurityUtils;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
@@ -169,8 +171,9 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      */
     private void insertFill(T entity) {
         entity.setId(IdUtils.snowflakeId());
-        // TODO min 等拆分完成，再决定怎么处理
-        // entity.setCreateBy(SecurityUtils.getUsernameNe());
+        if (StringUtils.isEmpty(entity.getCreateBy())) {
+            entity.setCreateBy(SecurityUtils.getUsernameNe());
+        }
         entity.setCreateTime(DateUtils.getNowDate());
     }
 
@@ -179,7 +182,9 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @param entity
      */
     private void updateFill(T entity) {
-        // entity.setUpdateBy(SecurityUtils.getUsernameNe());
+        if (StringUtils.isEmpty(entity.getCreateBy())) {
+            entity.setUpdateBy(SecurityUtils.getUsernameNe());
+        }
         entity.setUpdateTime(DateUtils.getNowDate());
     }
 

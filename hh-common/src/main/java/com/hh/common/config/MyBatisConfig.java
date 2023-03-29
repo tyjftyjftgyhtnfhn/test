@@ -1,4 +1,4 @@
-package com.hh.mybatis.config;
+package com.hh.common.config;
 
 import com.hh.common.utils.StringUtils;
 import org.apache.ibatis.io.VFS;

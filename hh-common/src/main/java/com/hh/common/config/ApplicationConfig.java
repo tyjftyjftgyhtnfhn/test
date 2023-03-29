@@ -1,4 +1,4 @@
-package com.hh.mybatis.config;
+package com.hh.common.config;
 
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
