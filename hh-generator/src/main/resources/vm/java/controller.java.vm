@@ -77,7 +77,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @GetMapping(value = "/{${pkColumn.javaField}}")
     public R<${ClassName}> getInfo(@PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField})
     {
-        return getBaseInfo(id);
+        return getBaseInfo(${pkColumn.javaField});
     }
 
     /**
@@ -110,6 +110,6 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
 	@DeleteMapping("/{${pkColumn.javaField}s}")
     public R remove(@PathVariable List<${pkColumn.javaType}> ${pkColumn.javaField}s)
     {
-        return baserRemove(ids);
+        return baserRemove(${pkColumn.javaField}s);
     }
 }

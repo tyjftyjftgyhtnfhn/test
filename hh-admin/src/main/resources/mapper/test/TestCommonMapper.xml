@@ -35,12 +35,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="title != null  and title != ''"> and title = #{title}</if>
             <if test="level != null "> and level = #{level}</if>
             <if test="sendDocNo != null  and sendDocNo != ''"> and send_doc_no = #{sendDocNo}</if>
-            <if test="sendDocUnit != null  and sendDocUnit != ''"> and send_doc_unit = #{sendDocUnit}</if>
+            <if test="sendDocUnit != null  and sendDocUnit != ''"> and send_doc_unit like concat('%', #{sendDocUnit}, '%')</if>
             <if test="publishTime != null "> and publish_time = #{publishTime}</if>
-            <if test="deadline != null "> and deadline = #{deadline}</if>
+            <if test="params.beginDeadline != null and params.beginDeadline != '' and params.endDeadline != null and params.endDeadline != ''"> and deadline between #{params.beginDeadline} and #{params.endDeadline}</if>
             <if test="label != null  and label != ''"> and label = #{label}</if>
             <if test="content != null  and content != ''"> and content = #{content}</if>
-            <if test="money != null "> and money = #{money}</if>
+            <if test="money != null "> and money &gt; #{money}</if>
             <if test="views != null "> and views = #{views}</if>
             <if test="newfileId != null  and newfileId != ''"> and newfileId = #{newfileId}</if>
             <if test="imageId != null  and imageId != ''"> and imageId = #{imageId}</if>

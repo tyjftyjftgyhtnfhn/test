@@ -31,7 +31,7 @@
 
         <dependency>
             <groupId>com.hh</groupId>
-            <artifactId>hh-operatelog</artifactId>
+            <artifactId>hh-captcha</artifactId>
         </dependency>
 
         <dependency>
@@ -43,21 +43,5 @@
             <groupId>com.hh</groupId>
             <artifactId>hh-web</artifactId>
         </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-captcha</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-mybatis</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-excel</artifactId>
-        </dependency>
-
     </dependencies>
 </project>

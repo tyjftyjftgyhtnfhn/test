@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hh.flow.mapper.FlowFlowableMapper">
+
+    <resultMap type="FlowFlowable" id="FlowFlowableResult">
+        <result property="id"    column="id"    />
+        <result property="businessId"    column="business_id"    />
+        <result property="flowCode"    column="flow_code"    />
+        <result property="flowName"    column="flow_name"    />
+        <result property="flowVersion"    column="flow_version"    />
+        <result property="userCode"    column="user_code"    />
+        <result property="userName"    column="user_name"    />
+        <result property="infoId"    column="info_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectVo">
+        select id, business_id, flow_code, flow_name, flow_version, user_code, user_name, info_id, create_by, create_time, update_by, update_time, del_flag from flow_flowable
+    </sql>
+
+    <select id="selectList" parameterType="FlowFlowable" resultMap="FlowFlowableResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="businessId != null  and businessId != ''"> and business_id = #{businessId}</if>
+            <if test="flowCode != null  and flowCode != ''"> and flow_code = #{flowCode}</if>
+            <if test="flowName != null  and flowName != ''"> and flow_name like concat('%', #{flowName}, '%')</if>
+            <if test="flowVersion != null  and flowVersion != ''"> and flow_version = #{flowVersion}</if>
+            <if test="userCode != null  and userCode != ''"> and user_code = #{userCode}</if>
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="infoId != null "> and info_id = #{infoId}</if>
+        </where>
+    </select>
+
+    <select id="selectById" parameterType="Long" resultMap="FlowFlowableResult">
+        <include refid="selectVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="FlowFlowable">
+        insert into flow_flowable
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="businessId != null and businessId != ''">business_id,</if>
+            <if test="flowCode != null and flowCode != ''">flow_code,</if>
+            <if test="flowName != null and flowName != ''">flow_name,</if>
+            <if test="flowVersion != null and flowVersion != ''">flow_version,</if>
+            <if test="userCode != null and userCode != ''">user_code,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="infoId != null">info_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="businessId != null and businessId != ''">#{businessId},</if>
+            <if test="flowCode != null and flowCode != ''">#{flowCode},</if>
+            <if test="flowName != null and flowName != ''">#{flowName},</if>
+            <if test="flowVersion != null and flowVersion != ''">#{flowVersion},</if>
+            <if test="userCode != null and userCode != ''">#{userCode},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="infoId != null">#{infoId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="update" parameterType="FlowFlowable">
+        update flow_flowable
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="businessId != null and businessId != ''">business_id = #{businessId},</if>
+            <if test="flowCode != null and flowCode != ''">flow_code = #{flowCode},</if>
+            <if test="flowName != null and flowName != ''">flow_name = #{flowName},</if>
+            <if test="flowVersion != null and flowVersion != ''">flow_version = #{flowVersion},</if>
+            <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="infoId != null">info_id = #{infoId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        delete from flow_flowable where id = #{id}
+    </delete>
+
+    <delete id="deleteByIds" parameterType="Long">
+        delete from flow_flowable where id in
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

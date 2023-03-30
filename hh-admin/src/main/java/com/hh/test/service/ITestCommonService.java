@@ -7,7 +7,7 @@ import com.hh.test.domain.TestCommon;
  * 常规演示Service接口
  *
  * @author hh
- * @date 2023-03-25
+ * @date 2023-03-29
  */
 public interface ITestCommonService extends IBaseService<TestCommon>
 {

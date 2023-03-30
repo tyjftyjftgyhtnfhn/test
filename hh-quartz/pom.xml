@@ -29,35 +29,9 @@
             </exclusions>
         </dependency>
 
-        <!-- 通用工具-->
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-common</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-operatelog</artifactId>
-        </dependency>
-
         <dependency>
             <groupId>com.hh</groupId>
             <artifactId>hh-web</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-mybatis</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-web</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-excel</artifactId>
         </dependency>
     </dependencies>
 

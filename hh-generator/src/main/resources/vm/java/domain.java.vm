@@ -4,10 +4,13 @@ package ${packageName}.domain;
 import ${import};
 #end
 import com.hh.excel.poi.annotation.Excel;
-#if($table.crud || $table.sub)
-#elseif($table.tree)
-#end
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+#if($table.crud || $table.sub)
+import com.hh.common.core.domain.BaseEntity;
+#elseif($table.tree)
+import com.hh.common.core.domain.TreeEntity;
+#end
 
 /**
  * ${functionName}对象 ${tableName}
@@ -21,6 +24,7 @@ import lombok.Data;
 #set($Entity="TreeEntity")
 #end
 @Data
+@EqualsAndHashCode(callSuper = true)
 public class ${ClassName} extends ${Entity}
 {
     private static final long serialVersionUID = 1L;

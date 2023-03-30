@@ -4,16 +4,18 @@ import java.math.BigDecimal;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hh.excel.poi.annotation.Excel;
-import com.hh.common.core.domain.BaseEntity;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import com.hh.common.core.domain.BaseEntity;
 
 /**
  * 常规演示对象 test_common
  *
  * @author hh
- * @date 2023-03-25
+ * @date 2023-03-29
  */
 @Data
+@EqualsAndHashCode(callSuper = true)
 public class TestCommon extends BaseEntity
 {
     private static final long serialVersionUID = 1L;

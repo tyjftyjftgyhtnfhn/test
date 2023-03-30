@@ -29,5 +29,6 @@
         <module>hh-mybatis</module>
         <module>hh-thread</module>
         <module>hh-dict</module>
+        <module>hh-flow</module>
     </modules>
 </project>
