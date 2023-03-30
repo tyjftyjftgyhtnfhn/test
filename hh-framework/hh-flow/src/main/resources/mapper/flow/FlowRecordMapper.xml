@@ -24,28 +24,48 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select id, flow_status, flow_from, flow_to, flow_from_name, flow_to_name, user_code, user_name, flowable_id, message, condition_value, create_by, create_time, update_by, update_time, del_flag from flow_record
+        select t.id, t.flow_status, t.flow_from, t.flow_to, t.flow_from_name, t.flow_to_name, t.user_code, t.user_name,
+               t.flowable_id, t.message, t.condition_value, t.create_by, t.create_time, t.update_by, t.update_time, t.del_flag from flow_record t
     </sql>
 
     <select id="selectList" parameterType="FlowRecord" resultMap="FlowRecordResult">
         <include refid="selectVo"/>
         <where>
-            <if test="flowStatus != null "> and flow_status = #{flowStatus}</if>
-            <if test="flowFrom != null  and flowFrom != ''"> and flow_from = #{flowFrom}</if>
-            <if test="flowTo != null  and flowTo != ''"> and flow_to = #{flowTo}</if>
-            <if test="flowFromName != null  and flowFromName != ''"> and flow_from_name like concat('%', #{flowFromName}, '%')</if>
-            <if test="flowToName != null  and flowToName != ''"> and flow_to_name like concat('%', #{flowToName}, '%')</if>
-            <if test="userCode != null  and userCode != ''"> and user_code = #{userCode}</if>
-            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="flowStatus != null "> and t.flow_status = #{flowStatus}</if>
+            <if test="flowFrom != null  and flowFrom != ''"> and t.flow_from = #{flowFrom}</if>
+            <if test="flowTo != null  and flowTo != ''"> and t.flow_to = #{flowTo}</if>
+            <if test="flowFromName != null  and flowFromName != ''"> and t.flow_from_name like concat('%', #{flowFromName}, '%')</if>
+            <if test="flowToName != null  and flowToName != ''"> and t.flow_to_name like concat('%', #{flowToName}, '%')</if>
+            <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
+            <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>
             <if test="flowableId != null "> and flowable_id = #{flowableId}</if>
-            <if test="message != null  and message != ''"> and message = #{message}</if>
-            <if test="conditionValue != null  and conditionValue != ''"> and condition_value = #{conditionValue}</if>
+            <if test="message != null  and message != ''"> and t.message = #{message}</if>
+            <if test="conditionValue != null  and conditionValue != ''"> and t.condition_value = #{conditionValue}</if>
         </where>
     </select>
 
     <select id="selectById" parameterType="Long" resultMap="FlowRecordResult">
         <include refid="selectVo"/>
         where id = #{id}
+    </select>
+
+    <select id="queryByNewesFlowIds" resultMap="FlowRecordResult">
+        <include refid="selectVo"/>
+        left join flow_record r on t.flowable_id in
+        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        and t.flowable_id = r.flowable_id
+        and t.create_time &lt; r.create_time
+        where r.create_time is null
+    </select>
+
+    <select id="queryByFlowableId" resultMap="FlowRecordResult">
+        <include refid="selectVo"/>
+        where t.flowable_id in
+        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
     </select>
 
     <insert id="insert" parameterType="FlowRecord">

@@ -1,10 +1,10 @@
 package com.hh.flow.service.impl;
 
+import com.hh.flow.domain.FlowLine;
+import com.hh.flow.mapper.FlowLineMapper;
+import com.hh.flow.service.IFlowLineService;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import org.springframework.stereotype.Service;
-import com.hh.flow.mapper.FlowLineMapper;
-import com.hh.flow.domain.FlowLine;
-import com.hh.flow.service.IFlowLineService;
 
 import javax.annotation.Resource;
 
@@ -15,8 +15,7 @@ import javax.annotation.Resource;
  * @date 2023-03-29
  */
 @Service
-public class FlowLineServiceImpl extends BaseServiceImpl<FlowLine> implements IFlowLineService
-{
+public class FlowLineServiceImpl extends BaseServiceImpl<FlowLine> implements IFlowLineService {
     @Resource
     private FlowLineMapper flowLineMapper;
 

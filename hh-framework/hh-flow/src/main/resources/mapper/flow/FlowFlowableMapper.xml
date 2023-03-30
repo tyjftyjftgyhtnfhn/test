@@ -21,25 +21,35 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select id, business_id, flow_code, flow_name, flow_version, user_code, user_name, info_id, create_by, create_time, update_by, update_time, del_flag from flow_flowable
+        select t.id, t.business_id, t.flow_code, t.flow_name, t.flow_version, t.user_code, t.user_name, t.info_id, t.create_by, t.create_time,
+               t.update_by, t.update_time, t.del_flag from flow_flowable t
     </sql>
 
     <select id="selectList" parameterType="FlowFlowable" resultMap="FlowFlowableResult">
         <include refid="selectVo"/>
         <where>
-            <if test="businessId != null  and businessId != ''"> and business_id = #{businessId}</if>
-            <if test="flowCode != null  and flowCode != ''"> and flow_code = #{flowCode}</if>
-            <if test="flowName != null  and flowName != ''"> and flow_name like concat('%', #{flowName}, '%')</if>
-            <if test="flowVersion != null  and flowVersion != ''"> and flow_version = #{flowVersion}</if>
-            <if test="userCode != null  and userCode != ''"> and user_code = #{userCode}</if>
-            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
-            <if test="infoId != null "> and info_id = #{infoId}</if>
+            <if test="businessId != null  and businessId != ''"> and t.business_id = #{businessId}</if>
+            <if test="flowCode != null  and flowCode != ''"> and t.flow_code = #{flowCode}</if>
+            <if test="flowName != null  and flowName != ''"> and t.flow_name like concat('%', #{flowName}, '%')</if>
+            <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
+            <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
+            <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>
+            <if test="infoId != null "> and t.info_id = #{infoId}</if>
         </where>
     </select>
 
     <select id="selectById" parameterType="Long" resultMap="FlowFlowableResult">
         <include refid="selectVo"/>
         where id = #{id}
+    </select>
+
+    <select id="queryByidWithUpdateLock" resultMap="FlowFlowableResult">
+        <include refid="selectVo"/>
+        where t.info_id in
+        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        for update
     </select>
 
     <insert id="insert" parameterType="FlowFlowable">

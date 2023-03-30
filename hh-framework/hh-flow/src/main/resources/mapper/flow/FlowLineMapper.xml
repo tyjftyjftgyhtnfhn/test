@@ -21,19 +21,34 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select id, info_id, point_id, now_point_code, user_code, user_name, next_point_code, condition_value, create_by, create_time, update_by, update_time, del_flag from flow_line
+        select t.id, t.info_id, t.point_id, t.now_point_code, t.user_code, t.user_name, t.next_point_code, t.condition_value, t.create_by, t.create_time,
+               t.update_by, t.update_time, t.del_flag from flow_line t
     </sql>
 
     <select id="selectList" parameterType="FlowLine" resultMap="FlowLineResult">
         <include refid="selectVo"/>
         <where>
-            <if test="infoId != null "> and info_id = #{infoId}</if>
-            <if test="pointId != null "> and point_id = #{pointId}</if>
-            <if test="nowPointCode != null  and nowPointCode != ''"> and now_point_code = #{nowPointCode}</if>
-            <if test="userCode != null  and userCode != ''"> and user_code = #{userCode}</if>
-            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
-            <if test="nextPointCode != null  and nextPointCode != ''"> and next_point_code = #{nextPointCode}</if>
-            <if test="conditionValue != null  and conditionValue != ''"> and condition_value = #{conditionValue}</if>
+            <if test="infoId != null">
+                and t.info_id = #{infoId}
+            </if>
+            <if test="pointId != null">
+                and t.point_id = #{pointId}
+            </if>
+            <if test="nowPointCode != null">
+                and t.now_point_code = #{nowPointCode}
+            </if>
+            <if test="userCode != null and userCode != ''">
+                and t.user_code = #{userCode}
+            </if>
+            <if test="userName != null and userName != ''">
+                and t.user_name like concat('%',#{userName}, '%')
+            </if>
+            <if test="nextPointCode != null and nextPointCode != ''">
+                and t.next_point_code = #{nextPointCode}
+            </if>
+            <if test="conditionValue != null and conditionValue != ''">
+                and t.condition_value = #{conditionValue}
+            </if>
         </where>
     </select>
 

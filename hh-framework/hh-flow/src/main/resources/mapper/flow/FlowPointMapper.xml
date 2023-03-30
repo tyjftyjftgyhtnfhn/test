@@ -5,7 +5,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 <mapper namespace="com.hh.flow.mapper.FlowPointMapper">
 
     <resultMap type="FlowPoint" id="FlowPointResult">
-        <result property="ID"    column="ID"    />
+        <result property="id"    column="id"    />
         <result property="pointType"    column="point_type"    />
         <result property="infoId"    column="info_id"    />
         <result property="pointName"    column="point_name"    />
@@ -19,29 +19,61 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select ID, point_type, info_id, point_name, point_code, version, create_by, create_time, update_by, update_time, del_flag from flow_point
+        select t.id, t.point_type, t.info_id, t.point_name, t.point_code, t.version, t.create_by, t.create_time, t.update_by, t.update_time, t.del_flag from flow_point t
     </sql>
 
     <select id="selectList" parameterType="FlowPoint" resultMap="FlowPointResult">
         <include refid="selectVo"/>
         <where>
-            <if test="pointType != null "> and point_type = #{pointType}</if>
-            <if test="infoId != null "> and info_id = #{infoId}</if>
-            <if test="pointName != null  and pointName != ''"> and point_name like concat('%', #{pointName}, '%')</if>
-            <if test="pointCode != null  and pointCode != ''"> and point_code = #{pointCode}</if>
-            <if test="version != null  and version != ''"> and version = #{version}</if>
+            <if test="pointType != null">
+                and t.point_type = #{pointType}
+            </if>
+            <if test="infoId != null">
+                and t.info_id = #{infoId}
+            </if>
+            <if test="pointName != null and pointName != ''">
+                and t.point_name like concat('%',#{pointName}, '%')
+            </if>
+            <if test="pointCode != null and pointCode != ''">
+                and t.point_code = #{pointCode}
+            </if>
+            <if test="version != null and version != ''">
+                and t.version = #{version}
+            </if>
         </where>
     </select>
 
     <select id="selectById" parameterType="Long" resultMap="FlowPointResult">
         <include refid="selectVo"/>
-        where ID = #{ID}
+        where id = #{id}
+    </select>
+
+    <select id="queryNewVersionFlowPointByFlowCode" resultMap="FlowPointResult" parameterType="java.lang.String">
+        select a.id,
+               a.info_id,
+               a.point_name,
+               a.point_code,
+               a.update_time,
+               a.point_type,
+               b.version from flow_point a INNER JOIN
+        flow_info b on b.flow_code = #{value} and a.info_id = b.id and b.is_publish = 1
+    </select>
+
+    <select id="queryFlowPointByFlowCodeAndVersion" resultMap="FlowPointResult" parameterType="java.util.Map">
+        select a.id,
+               a.info_id,
+               a.point_name,
+               a.point_code,
+               a.update_time,
+               a.point_type,
+               b.version from flow_point a INNER JOIN
+        flow_info b on b.flow_code = #{flowCode} and a.info_id = b.id and b.version = #{version}
     </select>
 
     <insert id="insert" parameterType="FlowPoint">
         insert into flow_point
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="ID != null">ID,</if>
+            <if test="id != null">id,</if>
             <if test="pointType != null">point_type,</if>
             <if test="infoId != null">info_id,</if>
             <if test="pointName != null and pointName != ''">point_name,</if>
@@ -54,7 +86,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="delFlag != null">del_flag,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="ID != null">#{ID},</if>
+            <if test="id != null">#{id},</if>
             <if test="pointType != null">#{pointType},</if>
             <if test="infoId != null">#{infoId},</if>
             <if test="pointName != null and pointName != ''">#{pointName},</if>
@@ -82,17 +114,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
-        where ID = #{ID}
+        where id = #{id}
     </update>
 
     <delete id="deleteById" parameterType="Long">
-        delete from flow_point where ID = #{ID}
+        delete from flow_point where id = #{id}
     </delete>
 
     <delete id="deleteByIds" parameterType="Long">
-        delete from flow_point where ID in
-        <foreach item="ID" collection="list" open="(" separator="," close=")">
-            #{ID}
+        delete from flow_point where id in
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
         </foreach>
     </delete>
 </mapper>

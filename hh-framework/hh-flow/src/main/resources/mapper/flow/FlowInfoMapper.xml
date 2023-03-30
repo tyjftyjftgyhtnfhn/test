@@ -19,23 +19,31 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select id, flow_code, flow_name, version, is_delete, is_publish, create_by, create_time, update_by, update_time, del_flag from flow_info
+        select t.id, t.flow_code, t.flow_name, t.version, t.is_delete, t.is_publish, t.create_by, t.create_time, t.update_by, t.update_time, t.del_flag from flow_info t
     </sql>
 
     <select id="selectList" parameterType="FlowInfo" resultMap="FlowInfoResult">
         <include refid="selectVo"/>
         <where>
-            <if test="flowCode != null  and flowCode != ''"> and flow_code = #{flowCode}</if>
-            <if test="flowName != null  and flowName != ''"> and flow_name like concat('%', #{flowName}, '%')</if>
-            <if test="version != null  and version != ''"> and version = #{version}</if>
-            <if test="isDelete != null "> and is_delete = #{isDelete}</if>
-            <if test="isPublish != null "> and is_publish = #{isPublish}</if>
+            <if test="flowCode != null  and flowCode != ''"> and t.flow_code = #{flowCode}</if>
+            <if test="flowName != null  and flowName != ''"> and t.flow_name like concat('%', #{flowName}, '%')</if>
+            <if test="version != null  and version != ''"> and t.version = #{version}</if>
+            <if test="isDelete != null "> and t.is_delete = #{isDelete}</if>
+            <if test="isPublish != null "> and t.is_publish = #{isPublish}</if>
         </where>
     </select>
 
     <select id="selectById" parameterType="Long" resultMap="FlowInfoResult">
         <include refid="selectVo"/>
         where id = #{id}
+    </select>
+
+    <select id="queryByCodeList" resultMap="FlowInfoResult" parameterType="java.util.List">
+        <include refid="selectVo"/>
+        where t.flow_code in
+        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
     </select>
 
     <insert id="insert" parameterType="FlowInfo">
@@ -83,6 +91,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
         where id = #{id}
+    </update>
+
+    <update id="closeFlowByCodeList"  parameterType="java.util.List">
+        update flow_info set is_publish = 0
+        where flow_code in
+        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
     </update>
 
     <delete id="deleteById" parameterType="Long">

@@ -1,24 +1,18 @@
 package com.hh.flow.controller;
 
-import java.util.List;
-import javax.servlet.http.HttpServletResponse;
-import javax.annotation.Resource;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import com.hh.log.annotaion.Log;
-import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.R;
-import com.hh.log.enums.BusinessType;
 import com.hh.flow.domain.FlowInfo;
 import com.hh.flow.service.IFlowInfoService;
+import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatis.domain.R;
 import com.hh.mybatis.domain.TableDataInfo;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.util.List;
 
 /**
  * 流程Controller
@@ -28,14 +22,12 @@ import com.hh.mybatis.domain.TableDataInfo;
  */
 @RestController
 @RequestMapping("/flow/info")
-public class FlowInfoController extends BaseController<FlowInfo>
-{
+public class FlowInfoController extends BaseController<FlowInfo> {
     @Resource
     private IFlowInfoService flowInfoService;
 
     @Override
-    public IFlowInfoService getBaseService()
-    {
+    public IFlowInfoService getBaseService() {
         return flowInfoService;
     }
 
@@ -44,8 +36,7 @@ public class FlowInfoController extends BaseController<FlowInfo>
      */
     @PreAuthorize("@ss.hasPermi('flow:info:list')")
     @GetMapping("/list")
-    public TableDataInfo<FlowInfo> list(FlowInfo flowInfo)
-    {
+    public TableDataInfo<FlowInfo> list(FlowInfo flowInfo) {
         return basePage(flowInfo);
     }
 
@@ -53,10 +44,9 @@ public class FlowInfoController extends BaseController<FlowInfo>
      * 导出流程列表
      */
     @PreAuthorize("@ss.hasPermi('flow:info:export')")
-    @Log(title = "流程", businessType = BusinessType.EXPORT)
+    @Log(title = "流程" , businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, FlowInfo flowInfo)
-    {
+    public void export(HttpServletResponse response, FlowInfo flowInfo) {
         baseExport(response, flowInfo, "流程数据");
     }
 
@@ -65,8 +55,7 @@ public class FlowInfoController extends BaseController<FlowInfo>
      */
     @PreAuthorize("@ss.hasPermi('flow:info:query')")
     @GetMapping(value = "/{id}")
-    public R<FlowInfo> getInfo(@PathVariable("id") Long id)
-    {
+    public R<FlowInfo> getInfo(@PathVariable("id") Long id) {
         return getBaseInfo(id);
     }
 
@@ -74,10 +63,9 @@ public class FlowInfoController extends BaseController<FlowInfo>
      * 新增流程
      */
     @PreAuthorize("@ss.hasPermi('flow:info:add')")
-    @Log(title = "流程", businessType = BusinessType.INSERT)
+    @Log(title = "流程" , businessType = BusinessType.INSERT)
     @PostMapping
-    public R add(@RequestBody FlowInfo flowInfo)
-    {
+    public R add(@RequestBody FlowInfo flowInfo) {
         return baseAdd(flowInfo);
     }
 
@@ -85,10 +73,9 @@ public class FlowInfoController extends BaseController<FlowInfo>
      * 修改流程
      */
     @PreAuthorize("@ss.hasPermi('flow:info:edit')")
-    @Log(title = "流程", businessType = BusinessType.UPDATE)
+    @Log(title = "流程" , businessType = BusinessType.UPDATE)
     @PutMapping
-    public R edit(@RequestBody FlowInfo flowInfo)
-    {
+    public R edit(@RequestBody FlowInfo flowInfo) {
         return baseEit(flowInfo);
     }
 
@@ -96,10 +83,9 @@ public class FlowInfoController extends BaseController<FlowInfo>
      * 删除流程
      */
     @PreAuthorize("@ss.hasPermi('flow:info:remove')")
-    @Log(title = "流程", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public R remove(@PathVariable List<Long> ids)
-    {
+    @Log(title = "流程" , businessType = BusinessType.DELETE)
+    @DeleteMapping("/{ids}")
+    public R remove(@PathVariable List<Long> ids) {
         return baserRemove(ids);
     }
 }

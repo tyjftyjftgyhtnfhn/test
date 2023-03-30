@@ -17,6 +17,7 @@ import javax.annotation.Resource;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * BaseService层处理
@@ -166,15 +167,48 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     }
 
     /**
+     *
+     * 批量更新删除 此方法防止用deleteByIds时候，in中id集合超长
+     * @param ids
+     */
+    @Override
+    public void batchDelete(final Collection<? extends Serializable> ids)
+    {
+        if (CollUtil.isEmpty(ids)) {
+            return;
+        }
+        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false))
+        {
+            BaseMapper mapper = session.getMapper(currentMapperClass());
+            int batch = 0;
+            for (Serializable record : ids) {
+                mapper.deleteById(record);
+                batch++;
+                if (batch == 800) {
+                    session.commit();
+                    session.clearCache();
+                    batch = 0;
+                }
+            }
+            session.commit();
+        }
+    }
+
+    /**
      * 新增填充
      * @param entity
      */
     private void insertFill(T entity) {
-        entity.setId(IdUtils.snowflakeId());
+        if (Objects.isNull(entity.getId()))
+        {
+            entity.setId(IdUtils.snowflakeId());
+        }
         if (StringUtils.isEmpty(entity.getCreateBy())) {
             entity.setCreateBy(SecurityUtils.getUsernameNe());
         }
-        entity.setCreateTime(DateUtils.getNowDate());
+        if (Objects.isNull(entity.getCreateTime())) {
+            entity.setCreateTime(DateUtils.getNowDate());
+        }
     }
 
     /**
@@ -185,7 +219,9 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
         if (StringUtils.isEmpty(entity.getCreateBy())) {
             entity.setUpdateBy(SecurityUtils.getUsernameNe());
         }
-        entity.setUpdateTime(DateUtils.getNowDate());
+        if (Objects.isNull(entity.getUpdateTime())) {
+            entity.setUpdateTime(DateUtils.getNowDate());
+        }
     }
 
     public static <T extends BaseEntity, M extends BaseMapper<T>> Class<M> getMapperTarget(M mapper) {

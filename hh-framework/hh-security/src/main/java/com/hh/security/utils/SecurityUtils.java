@@ -1,14 +1,19 @@
 package com.hh.security.utils;
 
+import com.hh.common.constant.HttpStatus;
+import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.http.HttpUtils;
+import com.hh.system.api.LoginUser;
+import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.domain.SysUser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import com.hh.common.constant.HttpStatus;
-import com.hh.system.api.LoginUser;
-import com.hh.common.exception.ServiceException;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 安全服务工具类
@@ -88,7 +93,19 @@ public class SecurityUtils
     {
         try
         {
-            return (LoginUser) getAuthentication().getPrincipal();
+            // return (LoginUser) getAuthentication().getPrincipal();
+            LoginUser loginUser = new LoginUser();
+            SysUser sysUser = new SysUser();
+            sysUser.setUserName("zhangshan");
+            sysUser.setNickName("张三");
+            loginUser.setUser(sysUser);
+            List<SysRole> roles = new ArrayList<>();
+            SysRole role = new SysRole();
+            roles.add(role);
+            role.setRoleKey("xianren");
+            sysUser.setRoles(roles);
+            return loginUser;
+
         }
         catch (Exception e)
         {
