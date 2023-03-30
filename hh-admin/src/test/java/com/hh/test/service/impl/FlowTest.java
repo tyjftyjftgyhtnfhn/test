@@ -3,7 +3,7 @@ package com.hh.test.service.impl;
 
 import com.hh.common.utils.http.HttpUtils;
 import com.hh.flow.enums.FlowCodeEnum;
-import com.hh.flow.facade.WorkflowManagerService;
+import com.hh.flow.facade.FlowManagerService;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,7 +19,7 @@ public class FlowTest {
     private static final Logger log = LoggerFactory.getLogger(HttpUtils.class);
 
     @Resource
-    private WorkflowManagerService WorkflowManagerService;
+    private FlowManagerService WorkflowManagerService;
 
     @Test
     public void registerFlowConfig() throws Exception {
@@ -36,7 +36,6 @@ public class FlowTest {
 
     @Test
     public void jumpFlow() throws Exception {
-        // WorkflowManagerService.jumpFlow(1641370211741470720L, "不通过");
-        WorkflowManagerService.rollBack(1641370211741470720L);
+        WorkflowManagerService.jumpFlow(1641509255062360064L, "通过");
     }
 }

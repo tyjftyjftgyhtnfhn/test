@@ -2,8 +2,8 @@
 <!--
 	flowCode:流程编码
 	<start>:开始结点，每个流程必须有一个开始结点
-	pointCode:结点编码
-	<jump>:跳转条件,userCode是角色编码(非必填),conditionValue是跳转条件的值(非必填),<jump></jump>直接的是跳转到哪个结点(pointCode)
+	nodeCode:结点编码
+	<jump>:跳转条件,roleCode是角色编码(非必填),conditionValue是跳转条件的值(非必填),<jump></jump>直接的是跳转到哪个结点(nodeCode)
 
 -->
 <流程配置>
@@ -11,34 +11,34 @@
 		<start>
 			<jump>1</jump>
 		</start>
-		<项目申报 			pointCode="1" 	>
+		<项目申报 			nodeCode="1" 	>
 			<jump conditionValue="通过" >2</jump>
 		</项目申报>
-		<项目分发 			pointCode="2" 	>
+		<项目分发 			nodeCode="2" 	>
 			<jump conditionValue="通过" >3</jump>
 		</项目分发>
-		<预评审 			pointCode="3" 	>
+		<预评审 			nodeCode="3" 	>
 			<jump conditionValue="通过" >4</jump>
 			<jump conditionValue="不通过" >1</jump>
 		</预评审>
-		<会议安排 		pointCode="4" 	>
+		<会议安排 		nodeCode="4" 	>
 			<jump conditionValue="通过" >5</jump>
 		</会议安排>
-		<正式评审    pointCode="5" 	>
+		<正式评审    nodeCode="5" 	>
 			<jump conditionValue="通过" >6</jump>
 			<jump conditionValue="不通过" >9</jump>
 		</正式评审>
-		<收口申报 		pointCode="6" 	>
+		<收口申报 		nodeCode="6" 	>
 			<jump conditionValue="通过" >7</jump>
 		</收口申报>
-		<收口审核 		pointCode="7" 	>
+		<收口审核 		nodeCode="7" 	>
 			<jump conditionValue="不通过" >6</jump>
 			<jump conditionValue="通过" >8</jump>
 		</收口审核>
-		<审定申报 		pointCode="8" 	>
+		<审定申报 		nodeCode="8" 	>
 			<jump conditionValue="通过" >9</jump>
 		</审定申报>
-		<评审结束 			pointCode="9" 	></评审结束>
+		<评审结束 			nodeCode="9" 	></评审结束>
 	</工程评审流程>
 
 </流程配置>

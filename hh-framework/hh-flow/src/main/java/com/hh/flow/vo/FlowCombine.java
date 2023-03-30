@@ -1,9 +1,9 @@
 package com.hh.flow.vo;
 
 
-import com.hh.flow.domain.FlowInfo;
-import com.hh.flow.domain.FlowLine;
-import com.hh.flow.domain.FlowPoint;
+import com.hh.flow.domain.FlowDefinition;
+import com.hh.flow.domain.FlowSkip;
+import com.hh.flow.domain.FlowNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,42 +16,42 @@ import java.util.List;
  */
 public class FlowCombine {
     /**
-     * 所有的流程
+     * 所有的流程定义
      */
-    private List<FlowInfo> allFlow = new ArrayList<>();
+    private List<FlowDefinition> allDefinitions = new ArrayList<>();
 
     /**
      * 所有的流程结点
      */
-    private List<FlowPoint> allPoint = new ArrayList<>();
+    private List<FlowNode> allNodes = new ArrayList<>();
 
     /**
-     * 所有的流程连线
+     * 所有的流程结点跳转关联
      */
-    private List<FlowLine> allLine = new ArrayList<>();
+    private List<FlowSkip> allSkips = new ArrayList<>();
 
-    public List<FlowInfo> getAllFlow() {
-        return allFlow;
+    public List<FlowDefinition> getAllDefinitions() {
+        return allDefinitions;
     }
 
-    public void setAllFlow(List<FlowInfo> allFlow) {
-        this.allFlow = allFlow;
+    public void setAllDefinitions(List<FlowDefinition> allDefinitions) {
+        this.allDefinitions = allDefinitions;
     }
 
-    public List<FlowPoint> getAllPoint() {
-        return allPoint;
+    public List<FlowNode> getAllNodes() {
+        return allNodes;
     }
 
-    public void setAllPoint(List<FlowPoint> allPoint) {
-        this.allPoint = allPoint;
+    public void setAllNodes(List<FlowNode> allFlowNode) {
+        this.allNodes = allFlowNode;
     }
 
-    public List<FlowLine> getAllLine() {
-        return allLine;
+    public List<FlowSkip> getAllSkips() {
+        return allSkips;
     }
 
-    public void setAllLine(List<FlowLine> allLine) {
-        this.allLine = allLine;
+    public void setAllSkips(List<FlowSkip> allSkips) {
+        this.allSkips = allSkips;
     }
 
 }
