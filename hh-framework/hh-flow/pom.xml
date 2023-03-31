@@ -22,14 +22,11 @@
         </dependency>
 
         <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-operatelog</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.dom4j</groupId>
             <artifactId>dom4j</artifactId>
             <version>2.1.1</version>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>

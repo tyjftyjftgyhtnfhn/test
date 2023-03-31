@@ -102,7 +102,7 @@ public class FlowConfigUtil {
             for (Element el : lstElement)
             {
                 FlowNode flowNode = initNodeAndCondition(el, id, version);
-                if (FlowConstant.START_NODE_CODE.equals(flowNode.getNodeCode())) {
+                if (NodeTypeEnum.start.getValue().equals(flowNode.getNodeCode())) {
                     startNum++;
                     AssertUtil.isFalse(startNum > 1, "[" + el.getName() + "]" + FlowConstant.MUL_START_NODE);
                 }

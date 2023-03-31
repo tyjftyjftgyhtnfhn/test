@@ -16,14 +16,14 @@ import java.util.concurrent.TimeUnit;
 public class BannerApplicationRunner implements ApplicationRunner {
 
     @Override
-    public void run(ApplicationArguments args) throws Exception {
+    public void run(ApplicationArguments args) {
         ThreadUtil.execute(() -> {
             ThreadUtil.sleep(2, TimeUnit.SECONDS); // 延迟 1 秒，保证输出到结尾
-            System.out.println("(♥◠‿◠)ﾉﾞ  启动成功   ლ(´ڡ`ლ)ﾞ");
-            System.out.println("----------------------------------------------------");
-            System.out.println("   接口文档地址：http://localhost:81/dev-api/doc.html");
+            System.out.println("\n(♥◠‿◠)ﾉﾞ  启动成功   ლ(´ڡ`ლ)ﾞ");
+            System.out.println("----------------------------------------------------------\n\t");
+            System.out.println("    接口文档地址：http://localhost:81/dev-api/doc.html");
 
-            System.out.println("----------------------------------------------------");
+            System.out.println("\n----------------------------------------------------------\n\t");
         });
     }
 

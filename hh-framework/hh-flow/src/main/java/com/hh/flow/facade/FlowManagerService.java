@@ -2,6 +2,7 @@ package com.hh.flow.facade;
 
 
 import com.hh.flow.domain.FlowInstance;
+import com.hh.flow.domain.FlowUser;
 import com.hh.flow.enums.FlowCodeEnum;
 
 import java.io.InputStream;
@@ -28,7 +29,7 @@ public interface FlowManagerService {
      * @param businessId 业务id
      * @return 流程当前状态
      */
-    public FlowInstance startFlow(FlowCodeEnum codeEnum, String businessId);
+    public FlowInstance startFlow(FlowCodeEnum codeEnum, String businessId, FlowUser flowUser);
 
     /**
      * 开启一个新的流程,设置流程版本号。
@@ -38,7 +39,7 @@ public interface FlowManagerService {
      * @param version    流程版本
      * @return 流程当前状态
      */
-    public FlowInstance startFlow(FlowCodeEnum codeEnum, String businessId, String version);
+    public FlowInstance startFlow(FlowCodeEnum codeEnum, String businessId, String version, FlowUser flowUser);
 
     /**
      * 开启多个新的流程,默认使用发布的那个流程
@@ -47,7 +48,7 @@ public interface FlowManagerService {
      * @param businessIds 业务id集合
      * @return 流程当前状态
      */
-    public List<FlowInstance> startFlow(FlowCodeEnum codeEnum, List<String> businessIds);
+    public List<FlowInstance> startFlow(FlowCodeEnum codeEnum, List<String> businessIds, FlowUser flowUser);
 
     /**
      * 开启多个新的流程,设置流程版本号。
@@ -57,7 +58,8 @@ public interface FlowManagerService {
      * @param version     流程版本
      * @return 流程当前状态
      */
-    public List<FlowInstance> startFlow(FlowCodeEnum codeEnum, List<String> businessIds, String version);
+    public List<FlowInstance> startFlow(FlowCodeEnum codeEnum, List<String> businessIds, String version
+            , FlowUser flowUser);
 
 
     /**
@@ -67,7 +69,7 @@ public interface FlowManagerService {
      * @param conditionValue 跳转条件
      * @return 流程流转后状态
      */
-    public FlowInstance skipFlow(Long definitionId, String conditionValue) throws Exception;
+    public FlowInstance skipFlow(Long definitionId, String conditionValue, FlowUser flowUser) throws Exception;
 
     /**
      * 流程流转,根据conditionValue跳转到指定结点 【附带跳转信息】
@@ -76,7 +78,7 @@ public interface FlowManagerService {
      * @param conditionValue 跳转条件
      * @return 流程流转后状态
      */
-    public FlowInstance skipFlow(Long definitionId, String conditionValue, String message) throws Exception;
+    public FlowInstance skipFlow(Long definitionId, String conditionValue, String message, FlowUser flowUser) throws Exception;
 
 
     /**
@@ -86,7 +88,7 @@ public interface FlowManagerService {
      *
      * @return 流程流转后状态
      */
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue) throws Exception;
+    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, FlowUser flowUser) throws Exception;
 
     /**
      * 批量流程跳转 【附带跳转信息】
@@ -95,6 +97,6 @@ public interface FlowManagerService {
      *
      * @return 流程流转后状态
      */
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message) throws Exception;
+    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message, FlowUser flowUser) throws Exception;
 
 }

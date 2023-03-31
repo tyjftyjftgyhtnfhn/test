@@ -6,26 +6,6 @@ package com.hh.flow.constant;
  * @date: 2023/3/30 14:05
  */
 public class FlowConstant {
-    /**
-     * 流程开始结点编码: start
-     **/
-    public static final String START_NODE_CODE = "start";
-
-    /**
-     * 流程开始结点名称: 开始
-     **/
-    public static final String START_NODE_NAME = "开启流程";
-
-    /**
-     * 流程结束结点编码: end
-     **/
-    public static final String END_NODE_CODE = "end";
-
-    /**
-     * 流程结束结点名称: 结束
-     **/
-    public static final String END_NODE_NAME = "结束流程";
-
 
     //******************************以下为异常常量****************************************
 
@@ -75,5 +55,7 @@ public class FlowConstant {
     public static final String NOT_NODE_DATA = "流程结点数据缺失!";
 
     public static final String NOT_FOUNT_HIS = "实例历史记录缺失!";
+
+    public static final String MSG_OVER_LENGTH = "意见长度过长!";
 
 }
