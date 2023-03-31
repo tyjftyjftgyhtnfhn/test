@@ -232,6 +232,12 @@
                 <version>${hh.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-banner</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
             <!-- 定时任务-->
             <dependency>
                 <groupId>com.hh</groupId>

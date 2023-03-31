@@ -9,7 +9,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="flowCode"    column="flow_code"    />
         <result property="flowName"    column="flow_name"    />
         <result property="version"    column="version"    />
-        <result property="isDelete"    column="is_delete"    />
         <result property="isPublish"    column="is_publish"    />
         <result property="createBy"    column="create_by"    />
         <result property="createTime"    column="create_time"    />
@@ -19,7 +18,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select t.id, t.flow_code, t.flow_name, t.version, t.is_delete, t.is_publish, t.create_by, t.create_time,
+        select t.id, t.flow_code, t.flow_name, t.version, t.is_publish, t.create_by, t.create_time,
                t.update_by, t.update_time, t.del_flag from flow_definition t
     </sql>
 
@@ -29,7 +28,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowCode != null  and flowCode != ''"> and t.flow_code = #{flowCode}</if>
             <if test="flowName != null  and flowName != ''"> and t.flow_name like concat('%', #{flowName}, '%')</if>
             <if test="version != null  and version != ''"> and t.version = #{version}</if>
-            <if test="isDelete != null "> and t.is_delete = #{isDelete}</if>
             <if test="isPublish != null "> and t.is_publish = #{isPublish}</if>
         </where>
     </select>
@@ -54,7 +52,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowCode != null and flowCode != ''">flow_code,</if>
             <if test="flowName != null and flowName != ''">flow_name,</if>
             <if test="version != null and version != ''">version,</if>
-            <if test="isDelete != null">is_delete,</if>
             <if test="isPublish != null">is_publish,</if>
             <if test="createBy != null">create_by,</if>
             <if test="createTime != null">create_time,</if>
@@ -67,7 +64,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowCode != null and flowCode != ''">#{flowCode},</if>
             <if test="flowName != null and flowName != ''">#{flowName},</if>
             <if test="version != null and version != ''">#{version},</if>
-            <if test="isDelete != null">#{isDelete},</if>
             <if test="isPublish != null">#{isPublish},</if>
             <if test="createBy != null">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
@@ -83,7 +79,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowCode != null and flowCode != ''">flow_code = #{flowCode},</if>
             <if test="flowName != null and flowName != ''">flow_name = #{flowName},</if>
             <if test="version != null and version != ''">version = #{version},</if>
-            <if test="isDelete != null">is_delete = #{isDelete},</if>
             <if test="isPublish != null">is_publish = #{isPublish},</if>
             <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>

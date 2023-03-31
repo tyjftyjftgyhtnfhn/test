@@ -1,44 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-	flowCode:流程编码
-	<start>:开始结点，每个流程必须有一个开始结点
+	flowCode:流程编码d
+	<start>:开始结点，每个流程必须有一个开始结点,必须有skip，不需要nodeCode
+	<end>:结束结点，每个流程必须有一个结束结点,不需要有skip，必须有nodeCode
+	<between>:中间结点
 	nodeCode:结点编码
-	<jump>:跳转条件,roleCode是角色编码(非必填),conditionValue是跳转条件的值(非必填),<jump></jump>直接的是跳转到哪个结点(nodeCode)
+	<skip>:跳转条件,roleCode是角色编码(非必填),conditionValue是跳转条件的值(非必填),<skip></skip>直接的是跳转到哪个结点(nodeCode)
 
 -->
-<流程配置>
-	<工程评审流程 flowCode = 'projectFlow' version="4.0">
-		<start>
-			<jump>1</jump>
+<flowConfig>
+	<projectFlow flowName = "工程评审流程" version="5.0">
+		<start nodeName="开启流程">
+			<skip>1</skip>
 		</start>
-		<项目申报 			nodeCode="1" 	>
-			<jump conditionValue="通过" >2</jump>
-		</项目申报>
-		<项目分发 			nodeCode="2" 	>
-			<jump conditionValue="通过" >3</jump>
-		</项目分发>
-		<预评审 			nodeCode="3" 	>
-			<jump conditionValue="通过" >4</jump>
-			<jump conditionValue="不通过" >1</jump>
-		</预评审>
-		<会议安排 		nodeCode="4" 	>
-			<jump conditionValue="通过" >5</jump>
-		</会议安排>
-		<正式评审    nodeCode="5" 	>
-			<jump conditionValue="通过" >6</jump>
-			<jump conditionValue="不通过" >9</jump>
-		</正式评审>
-		<收口申报 		nodeCode="6" 	>
-			<jump conditionValue="通过" >7</jump>
-		</收口申报>
-		<收口审核 		nodeCode="7" 	>
-			<jump conditionValue="不通过" >6</jump>
-			<jump conditionValue="通过" >8</jump>
-		</收口审核>
-		<审定申报 		nodeCode="8" 	>
-			<jump conditionValue="通过" >9</jump>
-		</审定申报>
-		<评审结束 			nodeCode="9" 	></评审结束>
-	</工程评审流程>
+		<between  nodeCode="1" nodeName="项目申报" >
+			<skip conditionValue="审批通过" >2</skip>
+		</between>
+		<between  nodeCode="2" nodeName="项目分发" >
+			<skip conditionValue="审批通过" >3</skip>
+		</between>
+		<between  nodeCode="3" nodeName="预评审" >
+			<skip conditionValue="审批通过" >4</skip>
+			<skip conditionValue="驳回" >1</skip>
+		</between>
+		<between  nodeCode="4" nodeName="会议安排" >
+			<skip conditionValue="审批通过" >5</skip>
+		</between>
+		<between  nodeCode="5" nodeName="正式评审" >
+			<skip conditionValue="审批通过" >6</skip>
+			<skip conditionValue="驳回" >9</skip>
+		</between>
+		<between  nodeCode="6" nodeName="收口申报" >
+			<skip conditionValue="审批通过" >7</skip>
+		</between>
+		<between  nodeCode="7" nodeName="收口审核" >
+			<skip conditionValue="驳回" >6</skip>
+			<skip conditionValue="审批通过" >8</skip>
+		</between>
+		<between  nodeCode="8" nodeName="审定申报" >
+			<skip conditionValue="审批通过" >9</skip>
+		</between>
+		<end  nodeCode="9" nodeName="评审完成" ></end>
+	</projectFlow>
 
-</流程配置>
+</flowConfig>

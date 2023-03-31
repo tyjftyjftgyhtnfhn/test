@@ -7,8 +7,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="FlowInstance" id="FlowInstanceResult">
         <result property="id"    column="id"    />
         <result property="businessId"    column="business_id"    />
-        <result property="flowCode"    column="flow_code"    />
-        <result property="flowName"    column="flow_name"    />
+        <result property="nodeCode"    column="node_code"    />
+        <result property="nodeName"    column="node_name"    />
+        <result property="flowStatus"    column="flow_status"    />
         <result property="flowVersion"    column="flow_version"    />
         <result property="userCode"    column="user_code"    />
         <result property="userName"    column="user_name"    />
@@ -21,7 +22,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select t.id, t.business_id, t.flow_code, t.flow_name, t.flow_version, t.user_code, t.user_name, t.definition_id, t.create_by, t.create_time,
+        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.user_name, t.definition_id, t.create_by, t.create_time,
                t.update_by, t.update_time, t.del_flag from flow_instance t
     </sql>
 
@@ -29,8 +30,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectVo"/>
         <where>
             <if test="businessId != null  and businessId != ''"> and t.business_id = #{businessId}</if>
-            <if test="flowCode != null  and flowCode != ''"> and t.flow_code = #{flowCode}</if>
-            <if test="flowName != null  and flowName != ''"> and t.flow_name like concat('%', #{flowName}, '%')</if>
+            <if test="nodeCode != null  and nodeCode != ''"> and t.node_code = #{nodeCode}</if>
+            <if test="nodeName != null  and nodeName != ''"> and t.node_name like concat('%', #{nodeName}, '%')</if>
+            <if test="flowStatus != null"> and t.flow_status = #{flowStatus}</if>
             <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
             <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
             <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>
@@ -57,8 +59,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">id,</if>
             <if test="businessId != null and businessId != ''">business_id,</if>
-            <if test="flowCode != null and flowCode != ''">flow_code,</if>
-            <if test="flowName != null and flowName != ''">flow_name,</if>
+            <if test="nodeCode != null and nodeCode != ''">node_code,</if>
+            <if test="nodeName != null and nodeName != ''">node_name,</if>
+            <if test="flowStatus != null">flow_status,</if>
             <if test="flowVersion != null and flowVersion != ''">flow_version,</if>
             <if test="userCode != null and userCode != ''">user_code,</if>
             <if test="userName != null and userName != ''">user_name,</if>
@@ -72,8 +75,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="businessId != null and businessId != ''">#{businessId},</if>
-            <if test="flowCode != null and flowCode != ''">#{flowCode},</if>
-            <if test="flowName != null and flowName != ''">#{flowName},</if>
+            <if test="nodeCode != null and nodeCode != ''">#{nodeCode},</if>
+            <if test="nodeName != null and nodeName != ''">#{nodeName},</if>
+            <if test="flowStatus != null">#{flowStatus},</if>
             <if test="flowVersion != null and flowVersion != ''">#{flowVersion},</if>
             <if test="userCode != null and userCode != ''">#{userCode},</if>
             <if test="userName != null and userName != ''">#{userName},</if>
@@ -90,8 +94,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update flow_instance
         <trim prefix="SET" suffixOverrides=",">
             <if test="businessId != null and businessId != ''">business_id = #{businessId},</if>
-            <if test="flowCode != null and flowCode != ''">flow_code = #{flowCode},</if>
-            <if test="flowName != null and flowName != ''">flow_name = #{flowName},</if>
+            <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
+            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
+            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
             <if test="flowVersion != null and flowVersion != ''">flow_version = #{flowVersion},</if>
             <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
             <if test="userName != null and userName != ''">user_name = #{userName},</if>

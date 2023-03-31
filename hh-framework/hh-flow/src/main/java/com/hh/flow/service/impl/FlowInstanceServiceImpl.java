@@ -1,6 +1,6 @@
 package com.hh.flow.service.impl;
 
-import com.hh.common.utils.CommonAssert;
+import com.hh.common.utils.AssertUtil;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.mapper.FlowInstanceMapper;
@@ -29,9 +29,9 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
 
     @Override
     public List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds) {
-        CommonAssert.isFalse(definitionIds == null || definitionIds.size() == 0, FlowConstant.NOT_FOUNT_FLOW);
+        AssertUtil.isFalse(definitionIds == null || definitionIds.size() == 0, FlowConstant.NOT_FOUNT_FLOW);
         for (int i = 0; i < definitionIds.size(); i++) {
-            CommonAssert.notNull(definitionIds.get(i), "流程定义id不能为空!");
+            AssertUtil.notNull(definitionIds.get(i), "流程定义id不能为空!");
         }
         return instanceMapper.queryByidWithUpdateLock(definitionIds);
     }

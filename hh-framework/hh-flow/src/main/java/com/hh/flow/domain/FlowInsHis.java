@@ -12,28 +12,28 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class FlowInstanceHis extends BaseEntity {
+public class FlowInsHis extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
      * 开始结点编码
      */
-    private String flowFrom;
+    private String nodeFrom;
+
+    /**
+     * 开始结点名称
+     */
+    private String nodeFromName;
 
     /**
      * 目标结点编码
      */
-    private String flowTo;
+    private String nodeTo;
 
     /**
-     * 开始流程名称
+     * 结束结点名称
      */
-    private String flowFromName;
-
-    /**
-     * 结束流程名称
-     */
-    private String flowToName;
+    private String nodeToName;
 
     /**
      * 账号编码(只记录该流程审核时用的账户)

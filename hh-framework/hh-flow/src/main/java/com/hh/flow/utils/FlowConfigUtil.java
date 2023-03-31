@@ -1,17 +1,19 @@
 package com.hh.flow.utils;
 
 import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.CommonAssert;
+import com.hh.common.utils.AssertUtil;
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowSkip;
 import com.hh.flow.domain.FlowNode;
+import com.hh.flow.enums.NodeTypeEnum;
 import com.hh.flow.vo.FlowCombine;
 import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Document;
 import org.dom4j.Element;
 import org.dom4j.io.SAXReader;
+import org.springframework.util.CollectionUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -77,20 +79,20 @@ public class FlowConfigUtil {
         for (Element e : flowElements) {
             FlowDefinition model = new FlowDefinition();
             flowDefinitions.add(model);
-            String key = e.getName();
+            String flowCode = e.getName();
             String version = e.attributeValue("version");
-            String flowCode = e.attributeValue("flowCode");
-            CommonAssert.notBlank(flowCode, "【" + key + "】流程flowCode为空!");
-            CommonAssert.notBlank(version, "【" + key + "】流程version为空!");
+            String flowName = e.attributeValue("flowName");
+            AssertUtil.notBlank(flowCode, "【" + flowName + "】流程flowCode为空!");
+            AssertUtil.notBlank(version, "【" + flowName + "】流程version为空!");
             Long id = IdUtils.snowflakeId();
             //发布
             model.setIsPublish(1);
-            model.setFlowName(key);
+            model.setFlowName(flowName);
             model.setFlowCode(flowCode);
             model.setVersion(version);
             model.setUpdateTime(new Date());
             model.setId(id);
-            CommonAssert.isFalse(flowCodeSet.contains(flowCode), "[" + flowCode + "]" + FlowConstant.SAME_FLOW_CODE);
+            AssertUtil.isFalse(flowCodeSet.contains(flowCode), "[" + flowCode + "]" + FlowConstant.SAME_FLOW_CODE);
             flowCodeSet.add(flowCode);
             List<Element> lstElement = e.elements();
             //每一个流程的开始结点个数
@@ -102,15 +104,15 @@ public class FlowConfigUtil {
                 FlowNode flowNode = initNodeAndCondition(el, id, version);
                 if (FlowConstant.START_NODE_CODE.equals(flowNode.getNodeCode())) {
                     startNum++;
-                    CommonAssert.isFalse(startNum > 1, "[" + el.getName() + "]" + FlowConstant.MUL_START_NODE);
+                    AssertUtil.isFalse(startNum > 1, "[" + el.getName() + "]" + FlowConstant.MUL_START_NODE);
                 }
                 //保证不存在重复的PointCode
-                CommonAssert.isFalse(nodeCodeSet.contains(flowNode.getNodeCode()), "【" + e.getName() + "】" + FlowConstant.SAME_NODE_CODE);
+                AssertUtil.isFalse(nodeCodeSet.contains(flowNode.getNodeCode()), "【" + e.getName() + "】" + FlowConstant.SAME_NODE_CODE);
                 nodeCodeSet.add(flowNode.getNodeCode());
                 allNodes.add(flowNode);
                 allSkips.addAll(flowNode.getLineList());
             }
-            CommonAssert.isFalse(startNum == 0, "[" + key + "]" + FlowConstant.LOST_START_NODE);
+            AssertUtil.isFalse(startNum == 0, "[" + flowName + "]" + FlowConstant.LOST_START_NODE);
             //校验所有目标结点是否都存在
             validaIsExistDestPoint(allSkips, nodeCodeSet);
         }
@@ -126,7 +128,7 @@ public class FlowConfigUtil {
     private static void validaIsExistDestPoint(List<FlowSkip> allSkips, Set<String> nodeCodeSet) {
         for (int i = 0; i < allSkips.size(); i++) {
             String nextNodeCode = allSkips.get(i).getNextNodeCode();
-            CommonAssert.isFalse(!nodeCodeSet.contains(nextNodeCode), "【" + nextNodeCode + "】" + FlowConstant.NULL_NODE_CODE);
+            AssertUtil.isFalse(!nodeCodeSet.contains(nextNodeCode), "【" + nextNodeCode + "】" + FlowConstant.NULL_NODE_CODE);
         }
     }
 
@@ -144,23 +146,28 @@ public class FlowConfigUtil {
         FlowNode nodes = new FlowNode();
         List<FlowSkip> skips = nodes.getLineList();
         nodes.setId(IdUtils.snowflakeId());
-        nodes.setNodeName(e.getName());
+        String nodeName = e.attributeValue("nodeName");
+        nodes.setNodeName(nodeName);
         //默认中间结点
-        nodes.setNodeType(1);
         String nodeCode = e.attributeValue("nodeCode");
         //开始结点
-        if ("start".equals(e.getName())) {
-            nodes.setNodeType(0);
-            CommonAssert.isFalse(StringUtils.isNotBlank(nodeCode), "开始结点<start>的nodeCode不生效,不要设置nodeCode!");
-            CommonAssert.isFalse(conditionElement.size() == 0 || conditionElement == null, "开始结点必须有<jump>子结点");
-            //开始结点的pointCode默认为start
-            nodeCode = FlowConstant.START_NODE_CODE;
-        } else {//过程结点
-            nodes.setNodeType(1);
+        if (NodeTypeEnum.start.getValue().equals(e.getName())) {
+            AssertUtil.isFalse(StringUtils.isNotBlank(nodeCode), "开始结点<start>的nodeCode不生效,不要设置nodeCode!");
+            AssertUtil.isFalse(CollectionUtils.isEmpty(conditionElement), "开始结点必须有<skip>子结点");
+            //开始结点的nodeCode默认为start
+            nodeCode = NodeTypeEnum.start.getValue();
+            nodes.setNodeType(NodeTypeEnum.start.getKey());
+        } else if (NodeTypeEnum.end.getValue().equals(e.getName())) {
+            // 结束结点
+            AssertUtil.isFalse(!CollectionUtils.isEmpty(conditionElement), "结束结点不需要有<skip>子结点");
+            //结束结点的nodeCode默认为end
+            nodes.setNodeType(NodeTypeEnum.end.getKey());
+        } else {
+            nodes.setNodeType(NodeTypeEnum.between.getKey());
         }
         nodes.setVersion(version);
         nodes.setNodeCode(nodeCode);
-        CommonAssert.notBlank(nodeCode, "[" + e.getName() + "]" + FlowConstant.LOST_NODE_CODE);
+        AssertUtil.notBlank(nodeCode, "[" + nodeName + "]" + FlowConstant.LOST_NODE_CODE);
 
         nodes.setDefinitionId(definitionId);
         nodes.setUpdateTime(new Date());
@@ -173,7 +180,7 @@ public class FlowConfigUtil {
         for (int i = 0; i < conditionElement.size(); i++) {
             Element condition = conditionElement.get(i);
             FlowSkip skip = new FlowSkip();
-            if ("jump".equals(condition.getName())) {
+            if ("skip".equals(condition.getName())) {
                 skip.setId(IdUtils.snowflakeId());
                 //流程id
                 skip.setDefinitionId(definitionId);
@@ -183,18 +190,18 @@ public class FlowConfigUtil {
                 skip.setNowNodeCode(nodeCode);
                 //目标结点
                 String target = condition.getText();
-                CommonAssert.notBlank(target, "【" + e.getName() + "】" + FlowConstant.LOST_DEST_NODE);
-                CommonAssert.isFalse(targetSet.contains(target), "[" + e.getName() + "]" + FlowConstant.SAME_DEST_NODE);
+                AssertUtil.notBlank(target, "【" + nodeName + "】" + FlowConstant.LOST_DEST_NODE);
+                AssertUtil.isFalse(targetSet.contains(target), "[" + nodeName + "]" + FlowConstant.SAME_DEST_NODE);
                 targetSet.add(target);
                 skip.setNextNodeCode(target);
                 String roleCode = condition.attributeValue("roleCode");
                 String value = condition.attributeValue("conditionValue");
-                CommonAssert.isFalse("start".equals(e.getName()) && (StringUtils.isNotBlank(roleCode) || StringUtils.isNotBlank(value)), FlowConstant.MEANINGLESS_CONDITION);
+                AssertUtil.isFalse("start".equals(e.getName()) && (StringUtils.isNotBlank(roleCode) || StringUtils.isNotBlank(value)), FlowConstant.MEANINGLESS_CONDITION);
                 //角色约束
                 skip.setRoleCode(roleCode);
                 //条件约束
                 skip.setConditionValue(value);
-                CommonAssert.isFalse(conditionSet.contains(value), "[" + e.getName() + "]" + FlowConstant.SAME_CONDITION_VALUE);
+                AssertUtil.isFalse(conditionSet.contains(value), "[" + nodeName + "]" + FlowConstant.SAME_CONDITION_VALUE);
                 conditionSet.add(value);
                 skips.add(skip);
             } else {

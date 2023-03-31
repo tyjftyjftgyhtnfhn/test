@@ -14,28 +14,37 @@ public class FlowConstant {
     /**
      * 流程开始结点名称: 开始
      **/
-    public static final String START_NODE_NAME = "开始";
+    public static final String START_NODE_NAME = "开启流程";
+
+    /**
+     * 流程结束结点编码: end
+     **/
+    public static final String END_NODE_CODE = "end";
+
+    /**
+     * 流程结束结点名称: 结束
+     **/
+    public static final String END_NODE_NAME = "结束流程";
 
 
     //******************************以下为异常常量****************************************
 
-    public static final String FLOW_CREATE_ERROR = ",流程创建失败!";
 
-    public static final String SAME_CONDITION_VALUE = "同一条件无法指向多个结点" + FLOW_CREATE_ERROR;
+    public static final String SAME_CONDITION_VALUE = "无法指向多个结点!";
 
-    public static final String SAME_DEST_NODE = "同一起点下多个跳转指向同一个目标结点" + FLOW_CREATE_ERROR;
+    public static final String SAME_DEST_NODE = "同一起点下多个跳转指向同一个目标结点!";
 
-    public static final String SAME_FLOW_CODE = "相同流程的编码的不能重复," + FLOW_CREATE_ERROR;
+    public static final String SAME_FLOW_CODE = "相同流程的编码的不能重复,!";
 
-    public static final String MUL_START_NODE = "开始结点超过1个" + FLOW_CREATE_ERROR;
+    public static final String MUL_START_NODE = "开始结点超过1个!";
 
     public static final String ALREADY_EXIST = "流程已经存在,请通过创建新版本的流程对该流程进行更新!";
 
-    public static final String LOST_START_NODE = "流程缺少开始结点" + FLOW_CREATE_ERROR;
+    public static final String LOST_START_NODE = "流程缺少开始结点!";
 
-    public static final String LOST_NODE_CODE = "流程编码缺失" + FLOW_CREATE_ERROR;
+    public static final String LOST_NODE_CODE = "结点编码缺失";
 
-    public static final String SAME_NODE_CODE = "同一流程中结点编码重复" + FLOW_CREATE_ERROR;
+    public static final String SAME_NODE_CODE = "同一流程中结点编码重复!";
 
     public static final String MUL_DEST_NODE = "当前结点有多个可跳转的结点,无法获知应该跳转到哪个结点!";
 
@@ -43,17 +52,27 @@ public class FlowConstant {
 
     public static final String NULL_DEST_NODE = "无法跳转到结点,请检查跳转条件和当前角色是否匹配!";
 
-    public static final String MEANINGLESS_CONDITION = "开始结点的jump的跳转条件和角色控制不需要设置!";
+    public static final String MEANINGLESS_CONDITION = "开始结点不需要设置跳转条件和角色!";
 
-    public static final String MUL_BUSINESS_ID = "当前业务id已经创建过流程" + FLOW_CREATE_ERROR;
+    public static final String MUL_BUSINESS_ID = "当前业务id已经创建过流程!";
 
-    public static final String LOST_DEST_NODE = "目标结点为空" + FLOW_CREATE_ERROR;
+    public static final String LOST_DEST_NODE = "目标结点为空!";
 
-    public static final String NULL_NODE_CODE = "目标结点不存在" + FLOW_CREATE_ERROR;
+    public static final String NULL_NODE_CODE = "目标结点不存在!";
 
-    public static final String NULL_BUSINESS_ID = "业务id为空" + FLOW_CREATE_ERROR;
+    public static final String NULL_BUSINESS_ID = "业务id为空!";
+
+    public static final String NULL_FLOW_CODE = "流程编码缺失!";
+
+    public static final String NULL_FLOW_VERSION = "流程版本不能为空!";
 
     public static final String NOT_FOUNT_FLOW = "流程获取失败!";
+
+    public static final String NOT_ROLE_PERMISSIONS = "当前账号无角色权限!";
+
+    public static final String NOT_DEFINITION_ID = "流程定义id不能为空!";
+
+    public static final String NOT_NODE_DATA = "流程结点数据缺失!";
 
     public static final String NOT_FOUNT_HIS = "实例历史记录缺失!";
 

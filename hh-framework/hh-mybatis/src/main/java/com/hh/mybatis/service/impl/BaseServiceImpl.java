@@ -216,7 +216,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @param entity
      */
     private void updateFill(T entity) {
-        if (StringUtils.isEmpty(entity.getCreateBy())) {
+        if (StringUtils.isEmpty(entity.getUpdateBy())) {
             entity.setUpdateBy(SecurityUtils.getUsernameNe());
         }
         if (Objects.isNull(entity.getUpdateTime())) {

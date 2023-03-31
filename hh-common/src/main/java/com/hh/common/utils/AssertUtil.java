@@ -10,7 +10,11 @@ import java.util.Collection;
  * @description: Assert类
  * @date: 2023/3/30 14:05
  */
-public class CommonAssert {
+public class AssertUtil {
+    private AssertUtil (){
+
+    }
+
     public static void notNull(Object obj, String errorMsg) {
         if (obj == null) {
             throw new ServiceException(errorMsg);

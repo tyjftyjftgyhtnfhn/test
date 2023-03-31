@@ -16,10 +16,5 @@ public class HhApplication
     {
         // System.setProperty("spring.devtools.restart.enabled", "false");
         SpringApplication.run(HhApplication.class, args);
-        System.out.println("(♥◠‿◠)ﾉﾞ  启动成功   ლ(´ڡ`ლ)ﾞ");
-        System.out.println("----------------------------------------------------");
-        System.out.println("   接口文档地址：http://localhost/dev-api/doc.html");
-
-        System.out.println("----------------------------------------------------");
     }
 }

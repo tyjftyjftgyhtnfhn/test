@@ -61,6 +61,11 @@
             <groupId>com.hh</groupId>
             <artifactId>hh-flow</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-banner</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

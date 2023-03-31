@@ -30,5 +30,6 @@
         <module>hh-thread</module>
         <module>hh-dict</module>
         <module>hh-flow</module>
+        <module>hh-banner</module>
     </modules>
 </project>

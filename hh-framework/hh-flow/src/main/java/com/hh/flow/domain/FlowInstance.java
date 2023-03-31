@@ -21,14 +21,19 @@ public class FlowInstance extends BaseEntity {
     private String businessId;
 
     /**
-     * 流程状态编码
+     * 结点编码
      */
-    private String flowCode;
+    private String nodeCode;
 
     /**
-     * 流程名称编码
+     * 结点编码
      */
-    private String flowName;
+    private String nodeName;
+
+    /**
+     * 流程状态
+     */
+    private Integer flowStatus;
 
     /**
      * 流程版本

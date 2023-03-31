@@ -1,6 +1,6 @@
 package com.hh.flow.service;
 
-import com.hh.flow.domain.FlowInstanceHis;
+import com.hh.flow.domain.FlowInsHis;
 import com.hh.mybatis.service.IBaseService;
 
 import java.util.List;
@@ -11,7 +11,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowInstanceHisService extends IBaseService<FlowInstanceHis> {
+public interface IFlowInsHisService extends IBaseService<FlowInsHis> {
     /**
      * 根据instanceIds查询出流程相关的记录(根据时间逆序)
      *
@@ -19,7 +19,7 @@ public interface IFlowInstanceHisService extends IBaseService<FlowInstanceHis> {
      * @return
      */
     @Deprecated
-    List<FlowInstanceHis> queryByNewInstanceId(List<Long> instanceIds);
+    List<FlowInsHis> queryByNewInstanceId(List<Long> instanceIds);
 
     /**
      * 根据instanceIds查询出流程相关的记录(根据时间逆序)
@@ -27,5 +27,5 @@ public interface IFlowInstanceHisService extends IBaseService<FlowInstanceHis> {
      * @param instanceIds
      * @return
      */
-    List<FlowInstanceHis> queryByInstanceId(List<Long> instanceIds);
+    List<FlowInsHis> queryByInstanceId(List<Long> instanceIds);
 }

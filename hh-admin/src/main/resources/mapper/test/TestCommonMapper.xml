@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.hh.test.mapper.TestCommonMapper">
 
     <resultMap type="TestCommon" id="TestCommonResult">
@@ -26,30 +26,30 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select id, create_by, create_time, update_by, update_time, del_flag, title, level, send_doc_no, send_doc_unit, publish_time, deadline, label, content, money, views, newfileId, imageId from test_common
+        select t.id, t.create_by, t.create_time, t.update_by, t.update_time, t.del_flag, t.title, t.level, t.send_doc_no, t.send_doc_unit, t.publish_time, t.deadline, t.label, t.content, t.money, t.views, t.newfileId, t.imageId from test_common t
     </sql>
 
     <select id="selectList" parameterType="TestCommon" resultMap="TestCommonResult">
         <include refid="selectVo"/>
         <where>
-            <if test="title != null  and title != ''"> and title = #{title}</if>
-            <if test="level != null "> and level = #{level}</if>
-            <if test="sendDocNo != null  and sendDocNo != ''"> and send_doc_no = #{sendDocNo}</if>
-            <if test="sendDocUnit != null  and sendDocUnit != ''"> and send_doc_unit like concat('%', #{sendDocUnit}, '%')</if>
-            <if test="publishTime != null "> and publish_time = #{publishTime}</if>
-            <if test="params.beginDeadline != null and params.beginDeadline != '' and params.endDeadline != null and params.endDeadline != ''"> and deadline between #{params.beginDeadline} and #{params.endDeadline}</if>
-            <if test="label != null  and label != ''"> and label = #{label}</if>
-            <if test="content != null  and content != ''"> and content = #{content}</if>
-            <if test="money != null "> and money &gt; #{money}</if>
-            <if test="views != null "> and views = #{views}</if>
-            <if test="newfileId != null  and newfileId != ''"> and newfileId = #{newfileId}</if>
-            <if test="imageId != null  and imageId != ''"> and imageId = #{imageId}</if>
+            <if test="title != null  and title != ''"> and t.title = #{title}</if>
+            <if test="level != null "> and t.level = #{level}</if>
+            <if test="sendDocNo != null  and sendDocNo != ''"> and t.send_doc_no = #{sendDocNo}</if>
+            <if test="sendDocUnit != null  and sendDocUnit != ''"> and t.send_doc_unit like concat('%', #{sendDocUnit}, '%')</if>
+            <if test="publishTime != null "> and t.publish_time = #{publishTime}</if>
+            <if test="params.beginDeadline != null and params.beginDeadline != '' and params.endDeadline != null and params.endDeadline != ''"> and t.deadline between #{params.beginDeadline} and #{params.endDeadline}</if>
+            <if test="label != null  and label != ''"> and t.label = #{label}</if>
+            <if test="content != null  and content != ''"> and t.content = #{content}</if>
+            <if test="money != null "> and t.money &gt; #{money}</if>
+            <if test="views != null "> and t.views = #{views}</if>
+            <if test="newfileId != null  and newfileId != ''"> and t.newfileId = #{newfileId}</if>
+            <if test="imageId != null  and imageId != ''"> and t.imageId = #{imageId}</if>
         </where>
     </select>
 
     <select id="selectById" parameterType="Long" resultMap="TestCommonResult">
         <include refid="selectVo"/>
-        where id = #{id}
+        where t.id = #{id}
     </select>
 
     <insert id="insert" parameterType="TestCommon">
@@ -73,7 +73,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="views != null">views,</if>
             <if test="newfileId != null">newfileId,</if>
             <if test="imageId != null">imageId,</if>
-         </trim>
+        </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="createBy != null">#{createBy},</if>
@@ -93,7 +93,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="views != null">#{views},</if>
             <if test="newfileId != null">#{newfileId},</if>
             <if test="imageId != null">#{imageId},</if>
-         </trim>
+        </trim>
     </insert>
 
     <update id="update" parameterType="TestCommon">

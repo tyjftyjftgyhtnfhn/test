@@ -31,7 +31,7 @@ public class FlowNode extends BaseEntity {
      */
     private String nodeName;
     /**
-     * 流程结点编码   每个流程的pointCode是唯一的,即flowId+pointCode唯一,在数据库层面做了控制
+     * 流程结点编码   每个流程的nodeCode是唯一的,即definitionId+nodeCode唯一,在数据库层面做了控制
      */
     private String nodeCode;
     /**
@@ -44,11 +44,9 @@ public class FlowNode extends BaseEntity {
      */
     private String delFlag;
 
-    /**.................................以下都是联表查询的字段............................................*/
-
     /**
-     * 右该结点延伸出去的跳转线
+     * 跳转条件
      */
-    List<FlowSkip> lineList = new ArrayList<FlowSkip>();//跳转条件
+    List<FlowSkip> lineList = new ArrayList<>();
 
 }
