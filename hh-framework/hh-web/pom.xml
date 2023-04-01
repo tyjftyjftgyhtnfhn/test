@@ -34,12 +34,8 @@
 
         <dependency>
             <groupId>com.hh</groupId>
-            <artifactId>hh-mybatis</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
             <artifactId>hh-excel</artifactId>
         </dependency>
+
     </dependencies>
 </project>

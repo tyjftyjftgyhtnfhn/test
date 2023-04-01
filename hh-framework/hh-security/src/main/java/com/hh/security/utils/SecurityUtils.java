@@ -61,7 +61,7 @@ public class SecurityUtils
         }
         catch (Exception e)
         {
-            log.error("获取用户账户异常");
+            log.warn("获取用户账户异常");
             return null;
         }
     }

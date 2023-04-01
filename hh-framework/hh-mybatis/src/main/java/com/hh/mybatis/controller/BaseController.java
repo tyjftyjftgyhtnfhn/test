@@ -5,13 +5,11 @@ import com.github.pagehelper.PageInfo;
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.sql.SqlUtil;
-import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.mybatis.domain.PageDomain;
 import com.hh.mybatis.domain.R;
 import com.hh.mybatis.domain.TableDataInfo;
@@ -23,7 +21,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
 
-import javax.servlet.http.HttpServletResponse;
 import java.beans.PropertyEditorSupport;
 import java.util.Date;
 import java.util.List;
@@ -63,19 +60,6 @@ public class BaseController<T extends BaseEntity>
             String msg = MessageUtils.message("controller.list");
             logger.error(msg, e);
             return R.fail(ExceptionUtil.handleMsg(msg, e));
-        }
-    }
-
-    public void baseExport(HttpServletResponse response, T entity, String sheetName)
-    {
-        try {
-            List<T> list = getBaseService().selectList(entity);
-            ExcelUtil<T> util = new ExcelUtil<T>((Class<T>) entity.getClass());
-            util.exportExcel(response, list, sheetName);
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.export");
-            logger.error(msg, e);
-            throw new ServiceException(ExceptionUtil.handleMsg(msg, e));
         }
     }
 

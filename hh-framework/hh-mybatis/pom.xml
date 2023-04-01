@@ -18,8 +18,9 @@
     <dependencies>
         <dependency>
             <groupId>com.hh</groupId>
-            <artifactId>hh-security</artifactId>
+            <artifactId>hh-common</artifactId>
         </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

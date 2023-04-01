@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <groupId>com.hh</groupId>
-        <artifactId>hh</artifactId>
+        <artifactId>hh-modules</artifactId>
         <version>1.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -32,6 +32,11 @@
         <dependency>
             <groupId>com.hh</groupId>
             <artifactId>hh-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-mybatis</artifactId>
         </dependency>
     </dependencies>
 

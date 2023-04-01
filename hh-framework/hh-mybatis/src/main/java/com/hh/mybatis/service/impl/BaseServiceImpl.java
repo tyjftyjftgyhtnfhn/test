@@ -2,12 +2,9 @@ package com.hh.mybatis.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.common.utils.DateUtils;
-import com.hh.common.utils.StringUtils;
-import com.hh.common.utils.uuid.IdUtils;
+import com.hh.mybatis.handler.DataFillHandler;
 import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.mybatis.service.IBaseService;
-import com.hh.security.utils.SecurityUtils;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
@@ -17,7 +14,6 @@ import javax.annotation.Resource;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * BaseService层处理
@@ -29,6 +25,9 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
 {
     @Resource
     private SqlSessionFactory sqlSessionFactory;
+
+    @Resource
+    private DataFillHandler dataFillHandler;
 
     protected abstract BaseMapper<T> getBaseMapper();
 
@@ -68,7 +67,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     @Override
     public int insert(T entity)
     {
-        insertFill(entity);
+        dataFillHandler.insertFill(entity);
         return getBaseMapper().insert(entity);
     }
 
@@ -81,7 +80,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     @Override
     public int update(T entity)
     {
-        updateFill(entity);
+        dataFillHandler.updateFill(entity);
         return getBaseMapper().update(entity);
     }
 
@@ -124,7 +123,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
             BaseMapper mapper = session.getMapper(currentMapperClass());
             int batch = 0;
             for (T record : list) {
-                insertFill(record);
+                dataFillHandler.insertFill(record);
                 mapper.insert(record);
                 batch++;
                 if (batch == 800) {
@@ -153,7 +152,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
             BaseMapper mapper = session.getMapper(currentMapperClass());
             int batch = 0;
             for (T record : list) {
-                updateFill(record);
+                dataFillHandler.updateFill(record);
                 mapper.update(record);
                 batch++;
                 if (batch == 800) {
@@ -191,36 +190,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
                 }
             }
             session.commit();
-        }
-    }
-
-    /**
-     * 新增填充
-     * @param entity
-     */
-    private void insertFill(T entity) {
-        if (Objects.isNull(entity.getId()))
-        {
-            entity.setId(IdUtils.snowflakeId());
-        }
-        if (StringUtils.isEmpty(entity.getCreateBy())) {
-            entity.setCreateBy(SecurityUtils.getUsernameNe());
-        }
-        if (Objects.isNull(entity.getCreateTime())) {
-            entity.setCreateTime(DateUtils.getNowDate());
-        }
-    }
-
-    /**
-     * 设置更新常用参数
-     * @param entity
-     */
-    private void updateFill(T entity) {
-        if (StringUtils.isEmpty(entity.getUpdateBy())) {
-            entity.setUpdateBy(SecurityUtils.getUsernameNe());
-        }
-        if (Objects.isNull(entity.getUpdateTime())) {
-            entity.setUpdateTime(DateUtils.getNowDate());
         }
     }
 

@@ -17,9 +17,7 @@
         <module>hh-common</module>
         <module>hh-dependencies</module>
         <module>hh-framework</module>
-        <module>hh-generator</module>
-        <module>hh-quartz</module>
-        <module>hh-system</module>
+        <module>hh-modules</module>
     </modules>
 
     <properties>

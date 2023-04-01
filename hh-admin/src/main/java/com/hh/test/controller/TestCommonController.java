@@ -1,24 +1,22 @@
 package com.hh.test.controller;
 
-import java.util.List;
-import javax.servlet.http.HttpServletResponse;
-import javax.annotation.Resource;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.hh.common.exception.ServiceException;
+import com.hh.common.utils.ExceptionUtil;
+import com.hh.common.utils.MessageUtils;
+import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.controller.BaseController;
 import com.hh.mybatis.domain.R;
-import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.test.domain.TestCommon;
 import com.hh.test.service.ITestCommonService;
-import com.hh.mybatis.domain.TableDataInfo;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.util.List;
 
 /**
  * 常规演示Controller
@@ -57,7 +55,15 @@ public class TestCommonController extends BaseController<TestCommon>
     @PostMapping("/export")
     public void export(HttpServletResponse response, TestCommon testCommon)
     {
-        baseExport(response, testCommon, "常规演示数据");
+        try {
+            List<TestCommon> list = getBaseService().selectList(testCommon);
+            ExcelUtil<TestCommon> util = new ExcelUtil<>(TestCommon.class);
+            util.exportExcel(response, list, "常规演示数据");
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.export");
+            logger.error(msg, e);
+            throw new ServiceException(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**
