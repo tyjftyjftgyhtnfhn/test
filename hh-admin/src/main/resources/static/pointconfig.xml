@@ -9,38 +9,23 @@
 
 -->
 <flowConfig>
-	<projectFlow flowName = "工程评审流程" version="5.0">
-		<start nodeName="开启流程">
+	<leaveFlow flowName = "请假流程" version="1.0">
+		<start nodeName="待审批">
 			<skip>1</skip>
 		</start>
-		<between  nodeCode="1" nodeName="项目申报" >
+		<between  nodeCode="1" nodeName="组长审批" >
 			<skip conditionValue="审批通过" >2</skip>
+			<skip conditionValue="驳回" >1</skip>
 		</between>
-		<between  nodeCode="2" nodeName="项目分发" >
+		<between  nodeCode="2" nodeName="部门经理审批" >
 			<skip conditionValue="审批通过" >3</skip>
+			<skip conditionValue="驳回" >1</skip>
 		</between>
-		<between  nodeCode="3" nodeName="预评审" >
+		<between  nodeCode="3" nodeName="hr审批" >
 			<skip conditionValue="审批通过" >4</skip>
 			<skip conditionValue="驳回" >1</skip>
 		</between>
-		<between  nodeCode="4" nodeName="会议安排" >
-			<skip conditionValue="审批通过" >5</skip>
-		</between>
-		<between  nodeCode="5" nodeName="正式评审" >
-			<skip conditionValue="审批通过" >6</skip>
-			<skip conditionValue="驳回" >9</skip>
-		</between>
-		<between  nodeCode="6" nodeName="收口申报" >
-			<skip conditionValue="审批通过" >7</skip>
-		</between>
-		<between  nodeCode="7" nodeName="收口审核" >
-			<skip conditionValue="驳回" >6</skip>
-			<skip conditionValue="审批通过" >8</skip>
-		</between>
-		<between  nodeCode="8" nodeName="审定申报" >
-			<skip conditionValue="审批通过" >9</skip>
-		</between>
-		<end  nodeCode="9" nodeName="评审完成" ></end>
-	</projectFlow>
+		<end  nodeCode="4" nodeName="审批完成" ></end>
+	</leaveFlow>
 
 </flowConfig>

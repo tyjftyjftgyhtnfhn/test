@@ -6,10 +6,7 @@ package com.hh.flow.enums;
  * @date: 2023/3/30 15:24
  */
 public enum FlowCodeEnum {
-    testflow("testflow" , "月度任务流程"),
-    projectFlow("projectFlow" , "工程评审流程"),
-    testflow3("testflow" , "年度计划流程");
-
+    leaveFlow("leaveFlow" , "请假流程");
 
     private String value;
     private String text;

@@ -42,7 +42,7 @@ public class FlowTest {
 
     @Test
     public void startNewWorkflow() {
-        flowManagerService.startFlow(FlowCodeEnum.projectFlow, "1", getUser());
+        flowManagerService.startFlow(FlowCodeEnum.leaveFlow, "1", getUser());
     }
 
     @Test
