@@ -140,6 +140,13 @@
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
+              size="mini"
+              type="text"
+              icon="el-icon-view"
+              @click="handleDetail(scope.row)"
+              v-hasPermi="['${moduleName}:${businessName}:detail']"
+          >详情</el-button>
+          <el-button
             size="mini"
             type="text"
             icon="el-icon-edit"
@@ -165,8 +172,8 @@
     </el-table>
 
     <!-- 添加或修改${functionName}对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
 #foreach($column in $columns)
 #set($field=$column.javaField)
 #if($column.insert && !$column.pk)
@@ -180,7 +187,8 @@
 #set($dictType=$column.dictType)
 #if("" != $treeParentCode && $column.javaField == $treeParentCode)
         <el-form-item label="${comment}" prop="${treeParentCode}">
-          <treeselect v-model="form.${treeParentCode}" :options="${businessName}Options" :normalizer="normalizer" placeholder="请选择${comment}" />
+          <treeselect v-model="form.${treeParentCode}" :options="${businessName}Options" :normalizer="normalizer" placeholder="请选择${comment}"
+                      :disabled="disabled"/>
         </el-form-item>
 #elseif($column.htmlType == "input")
         <el-form-item label="${comment}" prop="${field}">
@@ -275,8 +283,9 @@
 #end
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel" v-if="!disabled">取 消</el-button>
+        <el-button @click="cancel" v-if="disabled">关 闭</el-button>
       </div>
     </el-dialog>
   </div>
@@ -309,6 +318,8 @@ export default {
       title: "",
       // 是否显示弹出层
       open: false,
+      // 是否禁用表单
+      disabled: false,
       // 是否展开，默认全部展开
       isExpandAll: true,
       // 重新渲染表格状态
@@ -438,6 +449,7 @@ export default {
         this.form.${treeParentCode} = 0;
       }
       this.open = true;
+      this.disabled = false;
       this.title = "添加${functionName}";
     },
     /** 展开/折叠操作 */
@@ -446,6 +458,25 @@ export default {
       this.isExpandAll = !this.isExpandAll;
       this.$nextTick(() => {
         this.refreshTable = true;
+      });
+    },
+    /** 详情按钮操作 */
+    handleDetail(row) {
+      this.reset();
+      this.getTreeselect();
+      if (row != null) {
+        this.form.${treeParentCode} = row.${treeCode};
+      }
+      get${BusinessName}(row.${pkColumn.javaField}).then(response => {
+        this.form = response.data;
+          #foreach ($column in $columns)
+              #if($column.htmlType == "checkbox")
+                this.form.$column.javaField = this.form.${column.javaField}.split(",");
+              #end
+          #end
+        this.open = true;
+        this.disabled = true;
+        this.title = "详情${functionName}";
       });
     },
     /** 修改按钮操作 */
@@ -463,6 +494,7 @@ export default {
 #end
 #end
         this.open = true;
+        this.disabled = false;
         this.title = "修改${functionName}";
       });
     },

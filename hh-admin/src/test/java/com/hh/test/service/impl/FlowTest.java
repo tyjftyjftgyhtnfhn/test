@@ -41,14 +41,15 @@ public class FlowTest {
 
 
     @Test
-    public void startNewWorkflow() {
+    public void startFlow() {
         flowManagerService.startFlow(FlowCodeEnum.leaveFlow, "1", getUser());
     }
 
     @Test
-    public void jumpFlow() throws Exception {
-        // flowManagerService.skipFlow(1641692115014651904L, "驳回");
-        flowManagerService.skipFlow(1641758748760477696L, "审批通过", getUser());
+    public void skipFlow() throws Exception {
+        // flowManagerService.skipFlow(1642241652926058496L, "驳回", getUser());
+        // flowManagerService.skipFlow(1642241652926058496L, null, getUser());
+        flowManagerService.skipFlow(1642244621763481600L, "审批通过", getUser());
         // flowManagerService.skipFlow(1641692115014651904L, "审批通过");
         // flowManagerService.skipFlow(1641692115014651904L, "审批通过");
         // flowManagerService.skipFlow(1641692115014651904L, "审批通过");

@@ -26,7 +26,7 @@
         />
       </el-form-item>
       <el-form-item>
-	    <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
+        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -70,6 +70,13 @@
           <el-button
             size="mini"
             type="text"
+            icon="el-icon-view"
+            @click="handleDetail(scope.row)"
+            v-hasPermi="['test:tree:detail']"
+          >详情</el-button>
+          <el-button
+            size="mini"
+            type="text"
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['test:tree:edit']"
@@ -93,10 +100,11 @@
     </el-table>
 
     <!-- 添加或修改测试树对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
         <el-form-item label="父id" prop="parentId">
-          <treeselect v-model="form.parentId" :options="treeOptions" :normalizer="normalizer" placeholder="请选择父id" />
+          <treeselect v-model="form.parentId" :options="treeOptions" :normalizer="normalizer" placeholder="请选择父id"
+                      :disabled="disabled"/>
         </el-form-item>
         <el-form-item label="值" prop="treeName">
           <el-input v-model="form.treeName" placeholder="请输入值" />
@@ -106,8 +114,9 @@
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel" v-if="!disabled">取 消</el-button>
+        <el-button @click="cancel" v-if="disabled">关 闭</el-button>
       </div>
     </el-dialog>
   </div>
@@ -137,6 +146,8 @@ export default {
       title: "",
       // 是否显示弹出层
       open: false,
+      // 是否禁用表单
+      disabled: false,
       // 是否展开，默认全部展开
       isExpandAll: true,
       // 重新渲染表格状态
@@ -177,7 +188,7 @@ export default {
         children: node.children
       };
     },
-	/** 查询测试树下拉树结构 */
+    /** 查询测试树下拉树结构 */
     getTreeselect() {
       listTree().then(response => {
         this.treeOptions = [];
@@ -225,6 +236,7 @@ export default {
         this.form.parentId = 0;
       }
       this.open = true;
+      this.disabled = false;
       this.title = "添加测试树";
     },
     /** 展开/折叠操作 */
@@ -233,6 +245,20 @@ export default {
       this.isExpandAll = !this.isExpandAll;
       this.$nextTick(() => {
         this.refreshTable = true;
+      });
+    },
+    /** 详情按钮操作 */
+    handleDetail(row) {
+      this.reset();
+      this.getTreeselect();
+      if (row != null) {
+        this.form.parentId = row.id;
+      }
+      getTree(row.id).then(response => {
+        this.form = response.data;
+        this.open = true;
+        this.disabled = true;
+        this.title = "详情测试树";
       });
     },
     /** 修改按钮操作 */
@@ -245,6 +271,7 @@ export default {
       getTree(row.id).then(response => {
         this.form = response.data;
         this.open = true;
+        this.disabled = false;
         this.title = "修改测试树";
       });
     },

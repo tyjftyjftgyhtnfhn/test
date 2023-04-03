@@ -135,6 +135,13 @@
           <el-button
             size="mini"
             type="text"
+            icon="el-icon-view"
+            @click="handleDetail(scope.row)"
+            v-hasPermi="['test:leave:detail']"
+          >详情</el-button>
+          <el-button
+            size="mini"
+            type="text"
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['test:leave:edit']"
@@ -159,8 +166,8 @@
     />
 
     <!-- 添加或修改OA 请假申请对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
         <el-form-item label="请假类型" prop="type">
           <el-select v-model="form.type" placeholder="请选择请假类型">
             <el-option
@@ -176,18 +183,18 @@
         </el-form-item>
         <el-form-item label="开始时间" prop="startTime">
           <el-date-picker clearable
-            v-model="form.startTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择开始时间">
+                          v-model="form.startTime"
+                          type="date"
+                          value-format="yyyy-MM-dd"
+                          placeholder="请选择开始时间">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="结束时间" prop="endTime">
           <el-date-picker clearable
-            v-model="form.endTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择结束时间">
+                          v-model="form.endTime"
+                          type="date"
+                          value-format="yyyy-MM-dd"
+                          placeholder="请选择结束时间">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="请假天数" prop="day">
@@ -195,8 +202,9 @@
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel" v-if="!disabled">取 消</el-button>
+        <el-button @click="cancel" v-if="disabled">关 闭</el-button>
       </div>
     </el-dialog>
   </div>
@@ -218,6 +226,8 @@ export default {
       single: true,
       // 非多个禁用
       multiple: true,
+      // 是否禁用表单
+      disabled: false,
       // 显示搜索条件
       showSearch: true,
       // 总条数
@@ -325,7 +335,19 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
+      this.disabled = false;
       this.title = "添加OA 请假申请";
+    },
+    /** 详情按钮操作 */
+    handleDetail(row) {
+      this.reset();
+      const id = row.id || this.ids
+      getLeave(id).then(response => {
+        this.form = response.data;
+        this.open = true;
+        this.disabled = true;
+        this.title = "修改OA 请假申请";
+      });
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
@@ -334,6 +356,7 @@ export default {
       getLeave(id).then(response => {
         this.form = response.data;
         this.open = true;
+        this.disabled = false;
         this.title = "修改OA 请假申请";
       });
     },

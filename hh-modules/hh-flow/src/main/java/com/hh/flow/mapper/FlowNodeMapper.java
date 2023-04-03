@@ -13,7 +13,7 @@ import java.util.List;
  * @date 2023-03-29
  */
 public interface FlowNodeMapper extends BaseMapper<FlowNode> {
-    List<FlowNode> queryNewVersionFlowPointByFlowCode(String flowCode);
+    List<FlowNode> queryNewVersionFlowNodeByFlowCode(String flowCode);
 
-    List<FlowNode> queryFlowPointByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);
+    List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);
 }

@@ -27,12 +27,12 @@ public class FlowNodeServiceImpl extends BaseServiceImpl<FlowNode> implements IF
     }
 
     @Override
-    public List<FlowNode> queryNewVersionFlowPointByFlowCode(@NotBlank String flowCode) {
-        return nodeMapper.queryNewVersionFlowPointByFlowCode(flowCode);
+    public List<FlowNode> queryNewVersionFlowNodeByFlowCode(@NotBlank String flowCode) {
+        return nodeMapper.queryNewVersionFlowNodeByFlowCode(flowCode);
     }
 
     @Override
-    public List<FlowNode> queryFlowPointByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version) {
-        return nodeMapper.queryFlowPointByFlowCodeAndVersion(flowCode, version);
+    public List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version) {
+        return nodeMapper.queryFlowNodeByFlowCodeAndVersion(flowCode, version);
     }
 }

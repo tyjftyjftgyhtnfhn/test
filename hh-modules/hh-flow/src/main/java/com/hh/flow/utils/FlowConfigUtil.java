@@ -102,11 +102,11 @@ public class FlowConfigUtil {
             for (Element el : lstElement)
             {
                 FlowNode flowNode = initNodeAndCondition(el, id, version);
-                if (NodeTypeEnum.start.getValue().equals(flowNode.getNodeCode())) {
+                if (NodeTypeEnum.start.getKey().equals(flowNode.getNodeType())) {
                     startNum++;
                     AssertUtil.isFalse(startNum > 1, "[" + el.getName() + "]" + FlowConstant.MUL_START_NODE);
                 }
-                //保证不存在重复的PointCode
+                //保证不存在重复的nodeCode
                 AssertUtil.isFalse(nodeCodeSet.contains(flowNode.getNodeCode()), "【" + e.getName() + "】" + FlowConstant.SAME_NODE_CODE);
                 nodeCodeSet.add(flowNode.getNodeCode());
                 allNodes.add(flowNode);
@@ -114,7 +114,7 @@ public class FlowConfigUtil {
             }
             AssertUtil.isFalse(startNum == 0, "[" + flowName + "]" + FlowConstant.LOST_START_NODE);
             //校验所有目标结点是否都存在
-            validaIsExistDestPoint(allSkips, nodeCodeSet);
+            validaIsExistDestNode(allSkips, nodeCodeSet);
         }
         return combine;
     }
@@ -125,7 +125,7 @@ public class FlowConfigUtil {
      * @param allSkips
      * @param nodeCodeSet
      */
-    private static void validaIsExistDestPoint(List<FlowSkip> allSkips, Set<String> nodeCodeSet) {
+    private static void validaIsExistDestNode(List<FlowSkip> allSkips, Set<String> nodeCodeSet) {
         for (int i = 0; i < allSkips.size(); i++) {
             String nextNodeCode = allSkips.get(i).getNextNodeCode();
             AssertUtil.isFalse(!nodeCodeSet.contains(nextNodeCode), "【" + nextNodeCode + "】" + FlowConstant.NULL_NODE_CODE);
@@ -148,23 +148,11 @@ public class FlowConfigUtil {
         nodes.setId(IdUtils.snowflakeId());
         String nodeName = e.attributeValue("nodeName");
         nodes.setNodeName(nodeName);
-        //默认中间结点
         String nodeCode = e.attributeValue("nodeCode");
-        //开始结点
-        if (NodeTypeEnum.start.getValue().equals(e.getName())) {
-            AssertUtil.isFalse(StringUtils.isNotBlank(nodeCode), "开始结点<start>的nodeCode不生效,不要设置nodeCode!");
-            AssertUtil.isFalse(CollectionUtils.isEmpty(conditionElement), "开始结点必须有<skip>子结点");
-            //开始结点的nodeCode默认为start
-            nodeCode = NodeTypeEnum.start.getValue();
-            nodes.setNodeType(NodeTypeEnum.start.getKey());
-        } else if (NodeTypeEnum.end.getValue().equals(e.getName())) {
-            // 结束结点
-            AssertUtil.isFalse(!CollectionUtils.isEmpty(conditionElement), "结束结点不需要有<skip>子结点");
-            //结束结点的nodeCode默认为end
-            nodes.setNodeType(NodeTypeEnum.end.getKey());
-        } else {
-            nodes.setNodeType(NodeTypeEnum.between.getKey());
+        if (!NodeTypeEnum.end.getValue().equals(e.getName())) {
+            AssertUtil.isFalse(CollectionUtils.isEmpty(conditionElement), "开始和中间结点必须有<skip>子结点");
         }
+        nodes.setNodeType(NodeTypeEnum.getKeyByValue(e.getName()));
         nodes.setVersion(version);
         nodes.setNodeCode(nodeCode);
         AssertUtil.notBlank(nodeCode, "[" + nodeName + "]" + FlowConstant.LOST_NODE_CODE);

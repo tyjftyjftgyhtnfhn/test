@@ -35,19 +35,22 @@
       </el-form-item>
       <el-form-item label="发布时间" prop="publishTime">
         <el-date-picker clearable
-          v-model="queryParams.publishTime"
-          type="date"
-          value-format="yyyy-MM-dd"
-          placeholder="请选择发布时间">
+                        v-model="queryParams.publishTime"
+                        type="date"
+                        value-format="yyyy-MM-dd"
+                        placeholder="请选择发布时间">
         </el-date-picker>
       </el-form-item>
-      <el-form-item label="截至日期" prop="deadline">
-        <el-date-picker clearable
-          v-model="queryParams.deadline"
-          type="date"
+      <el-form-item label="截至日期">
+        <el-date-picker
+          v-model="daterangeDeadline"
+          style="width: 240px"
           value-format="yyyy-MM-dd"
-          placeholder="请选择截至日期">
-        </el-date-picker>
+          type="daterange"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+        ></el-date-picker>
       </el-form-item>
       <el-form-item label="金额" prop="money">
         <el-input
@@ -149,6 +152,13 @@
           <el-button
             size="mini"
             type="text"
+            icon="el-icon-view"
+            @click="handleDetail(scope.row)"
+            v-hasPermi="['test:common:detail']"
+          >详情</el-button>
+          <el-button
+            size="mini"
+            type="text"
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['test:common:edit']"
@@ -173,8 +183,8 @@
     />
 
     <!-- 添加或修改常规演示对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
         <el-form-item label="删除标志" prop="delFlag">
           <el-input v-model="form.delFlag" placeholder="请输入删除标志" />
         </el-form-item>
@@ -192,18 +202,18 @@
         </el-form-item>
         <el-form-item label="发布时间" prop="publishTime">
           <el-date-picker clearable
-            v-model="form.publishTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择发布时间">
+                          v-model="form.publishTime"
+                          type="date"
+                          value-format="yyyy-MM-dd"
+                          placeholder="请选择发布时间">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="截至日期" prop="deadline">
           <el-date-picker clearable
-            v-model="form.deadline"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择截至日期">
+                          v-model="form.deadline"
+                          type="date"
+                          value-format="yyyy-MM-dd"
+                          placeholder="请选择截至日期">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="标签" prop="label">
@@ -226,8 +236,9 @@
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel" v-if="!disabled">取 消</el-button>
+        <el-button @click="cancel" v-if="disabled">关 闭</el-button>
       </div>
     </el-dialog>
   </div>
@@ -248,6 +259,8 @@ export default {
       single: true,
       // 非多个禁用
       multiple: true,
+      // 是否禁用表单
+      disabled: false,
       // 显示搜索条件
       showSearch: true,
       // 总条数
@@ -258,6 +271,8 @@ export default {
       title: "",
       // 是否显示弹出层
       open: false,
+      // 图片时间范围
+      daterangeDeadline: [],
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -289,6 +304,11 @@ export default {
     /** 查询常规演示列表 */
     getList() {
       this.loading = true;
+      this.queryParams.params = {};
+      if (null != this.daterangeDeadline && '' != this.daterangeDeadline) {
+        this.queryParams.params["beginDeadline"] = this.daterangeDeadline[0];
+        this.queryParams.params["endDeadline"] = this.daterangeDeadline[1];
+      }
       listCommon(this.queryParams).then(response => {
         this.commonList = response.rows;
         this.total = response.total;
@@ -331,6 +351,7 @@ export default {
     },
     /** 重置按钮操作 */
     resetQuery() {
+      this.daterangeDeadline = [];
       this.resetForm("queryForm");
       this.handleQuery();
     },
@@ -344,7 +365,19 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
+      this.disabled = false;
       this.title = "添加常规演示";
+    },
+    /** 详情按钮操作 */
+    handleDetail(row) {
+      this.reset();
+      const id = row.id || this.ids
+      getCommon(id).then(response => {
+        this.form = response.data;
+        this.open = true;
+        this.disabled = true;
+        this.title = "修改常规演示";
+      });
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
@@ -353,6 +386,7 @@ export default {
       getCommon(id).then(response => {
         this.form = response.data;
         this.open = true;
+        this.disabled = false;
         this.title = "修改常规演示";
       });
     },

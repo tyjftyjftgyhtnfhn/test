@@ -19,7 +19,7 @@ public interface IFlowNodeService extends IBaseService<FlowNode> {
      * @param flowCode
      * @return
      */
-    List<FlowNode> queryNewVersionFlowPointByFlowCode(@NotBlank String flowCode);
+    List<FlowNode> queryNewVersionFlowNodeByFlowCode(@NotBlank String flowCode);
 
     /**
      * 根据流程编码+版本号确定唯一的流程结点集合
@@ -28,5 +28,5 @@ public interface IFlowNodeService extends IBaseService<FlowNode> {
      * @param version
      * @return
      */
-    List<FlowNode> queryFlowPointByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);
+    List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);
 }
