@@ -9,6 +9,7 @@ import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.IpUtils;
+import com.hh.common.utils.sign.RsaUtils;
 import com.hh.redis.cache.RedisCache;
 import com.hh.security.security.context.AuthenticationContextHolder;
 import com.hh.security.web.service.TokenService;
@@ -17,6 +18,7 @@ import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysUser;
 import com.hh.thread.manager.AsyncManager;
 import com.hh.thread.manager.factory.AsyncFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -31,6 +33,7 @@ import javax.annotation.Resource;
  * @author hh
  */
 @Component
+@Slf4j
 public class SysLoginService
 {
     @Resource
@@ -67,7 +70,8 @@ public class SysLoginService
         Authentication authentication = null;
         try
         {
-            UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(username, password);
+            UsernamePasswordAuthenticationToken authenticationToken =
+                    new UsernamePasswordAuthenticationToken(username, RsaUtils.decryptByPrivateKey(password));
             AuthenticationContextHolder.setContext(authenticationToken);
             // 该方法会去调用UserDetailsServiceImpl.loadUserByUsername
             authentication = authenticationManager.authenticate(authenticationToken);
@@ -132,6 +136,12 @@ public class SysLoginService
      */
     public void loginPreCheck(String username, String password)
     {
+        try {
+            password = RsaUtils.decryptByPrivateKey(password);
+        } catch (Exception e) {
+            log.error("密码解密失败！");
+            throw new UserLoginException();
+        }
         // 用户名或密码为空 错误
         if (StringUtils.isEmpty(username) || StringUtils.isEmpty(password))
         {
