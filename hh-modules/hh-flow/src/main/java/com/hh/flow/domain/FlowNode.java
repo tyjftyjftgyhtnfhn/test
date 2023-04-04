@@ -47,6 +47,6 @@ public class FlowNode extends BaseEntity {
     /**
      * 跳转条件
      */
-    List<FlowSkip> lineList = new ArrayList<>();
+    List<FlowSkip> skipList = new ArrayList<>();
 
 }

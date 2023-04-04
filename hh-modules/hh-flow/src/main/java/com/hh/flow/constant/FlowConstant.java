@@ -10,7 +10,7 @@ public class FlowConstant {
     //******************************以下为异常常量****************************************
 
 
-    public static final String SAME_CONDITION_VALUE = "无法指向多个结点!";
+    public static final String SAME_CONDITION_VALUE = "同一个结点不能有相同的跳转条件!";
 
     public static final String SAME_DEST_NODE = "同一起点下多个跳转指向同一个目标结点!";
 

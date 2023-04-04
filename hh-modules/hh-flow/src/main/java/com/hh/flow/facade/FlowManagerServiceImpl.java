@@ -5,7 +5,6 @@ import com.hh.common.utils.AssertUtil;
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.*;
-import com.hh.flow.enums.FlowCodeEnum;
 import com.hh.flow.enums.NodeTypeEnum;
 import com.hh.flow.service.*;
 import com.hh.flow.utils.FlowConfigUtil;
@@ -15,7 +14,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.io.InputStream;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -44,27 +42,27 @@ public class FlowManagerServiceImpl implements FlowManagerService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void deployFlow(InputStream is) throws Exception {
-        FlowCombine combine = FlowConfigUtil.registerConfig(is);
-        // 所有的流程
-        List<FlowDefinition> allDefinitions = combine.getAllDefinitions();
+    public void deployFlow() throws Exception {
+        FlowCombine combine = FlowConfigUtil.registerConfig();
+        // 流程定义
+        FlowDefinition definition = combine.getAllDefinition();
         // 所有的流程结点
         List<FlowNode> allNodes = combine.getAllNodes();
         // 所有的流程连线
         List<FlowSkip> allSkips = combine.getAllSkips();
         // 根据不同策略进行新增或者更新
-        updateFlow(allDefinitions, allNodes, allSkips);
+        updateFlow(definition, allNodes, allSkips);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public FlowInstance startFlow(FlowCodeEnum codeEnum, String businessId
-            , FlowUser flowUser) {
+    public FlowInstance startFlow(String businessId
+            , FlowParams flowUser) {
 
-        AssertUtil.notNull(codeEnum, FlowConstant.NULL_FLOW_CODE);
+        AssertUtil.notNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
         AssertUtil.notBlank(businessId, FlowConstant.NULL_BUSINESS_ID);
         // 根据流程编码获取开启的唯一流程的流程结点集合
-        List<FlowNode> nodes = nodeService.queryNewVersionFlowNodeByFlowCode(codeEnum.getValue());
+        List<FlowNode> nodes = nodeService.queryNewVersionFlowNodeByFlowCode(flowUser.getFlowCode());
         // 获取开始结点
         FlowNode startNode = getFirstNode(nodes);
         return startFlow(startNode, Arrays.asList(businessId), flowUser).get(0);
@@ -72,12 +70,12 @@ public class FlowManagerServiceImpl implements FlowManagerService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public List<FlowInstance> startFlow(FlowCodeEnum codeEnum, List<String> businessIds
-            , FlowUser flowUser) {
-        AssertUtil.notNull(codeEnum, FlowConstant.NULL_FLOW_CODE);
+    public List<FlowInstance> startFlow(List<String> businessIds
+            , FlowParams flowUser) {
+        AssertUtil.notNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
         AssertUtil.isFalse(businessIds == null || businessIds.size() == 0, FlowConstant.NULL_BUSINESS_ID);
         // 根据流程编码获取开启的唯一流程的流程结点集合
-        List<FlowNode> nodes = nodeService.queryNewVersionFlowNodeByFlowCode(codeEnum.getValue());
+        List<FlowNode> nodes = nodeService.queryNewVersionFlowNodeByFlowCode(flowUser.getFlowCode());
         // 获取开始结点
         FlowNode startNode = getFirstNode(nodes);
         return startFlow(startNode, businessIds, flowUser);
@@ -85,13 +83,13 @@ public class FlowManagerServiceImpl implements FlowManagerService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public FlowInstance startFlow(FlowCodeEnum codeEnum, String businessId, String version
-            , FlowUser flowUser) {
-        AssertUtil.notNull(codeEnum, FlowConstant.NULL_FLOW_CODE);
+    public FlowInstance startFlow(String businessId, String version
+            , FlowParams flowUser) {
+        AssertUtil.notNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
         AssertUtil.notBlank(businessId, FlowConstant.NULL_BUSINESS_ID);
         AssertUtil.notBlank(version, FlowConstant.NULL_FLOW_VERSION);
         // 根据流程编码+版本号确定唯一的流程结点集合
-        List<FlowNode> nodes = nodeService.queryFlowNodeByFlowCodeAndVersion(codeEnum.getValue(), version);
+        List<FlowNode> nodes = nodeService.queryFlowNodeByFlowCodeAndVersion(flowUser.getFlowCode(), version);
         // 获取开始结点
         FlowNode startNode = getFirstNode(nodes);
         return startFlow(startNode, Arrays.asList(businessId), flowUser).get(0);
@@ -99,13 +97,13 @@ public class FlowManagerServiceImpl implements FlowManagerService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public List<FlowInstance> startFlow(FlowCodeEnum codeEnum, List<String> businessIds, String version
-            , FlowUser flowUser) {
-        AssertUtil.notNull(codeEnum, FlowConstant.NULL_FLOW_CODE);
+    public List<FlowInstance> startFlow(List<String> businessIds, String version
+            , FlowParams flowUser) {
+        AssertUtil.notNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
         AssertUtil.isFalse(businessIds == null || businessIds.size() == 0, FlowConstant.NULL_BUSINESS_ID);
         AssertUtil.notBlank(version, FlowConstant.NULL_FLOW_VERSION);
         // 根据流程编码+版本号确定唯一的流程结点集合
-        List<FlowNode> nodes = nodeService.queryFlowNodeByFlowCodeAndVersion(codeEnum.getValue(), version);
+        List<FlowNode> nodes = nodeService.queryFlowNodeByFlowCodeAndVersion(flowUser.getFlowCode(), version);
         // 获取开始结点
         FlowNode startNode = getFirstNode(nodes);
         return startFlow(startNode, businessIds, flowUser);
@@ -113,26 +111,26 @@ public class FlowManagerServiceImpl implements FlowManagerService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public FlowInstance skipFlow(Long definitionId, String conditionValue, FlowUser flowUser) {
+    public FlowInstance skipFlow(Long definitionId, String conditionValue, FlowParams flowUser) {
         return skipFlow(Arrays.asList(definitionId), conditionValue, null, flowUser).get(0);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, FlowUser flowUser) {
+    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, FlowParams flowUser) {
         return skipFlow(definitionIds, conditionValue, null, flowUser);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public FlowInstance skipFlow(Long definitionId, String conditionValue, String message, FlowUser flowUser) {
+    public FlowInstance skipFlow(Long definitionId, String conditionValue, String message, FlowParams flowUser) {
         return skipFlow(Arrays.asList(definitionId), conditionValue, message, flowUser).get(0);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message
-            , FlowUser flowUser) {
+            , FlowParams flowUser) {
         AssertUtil.isFalse(message != null && message.length() > 500, FlowConstant.MSG_OVER_LENGTH);
         // 获取当前流程
         List<FlowInstance> instances = instanceService.queryByidWithUpdateLock(definitionIds);
@@ -161,29 +159,24 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     /**
      * 每次只做新增操作,保证新增的flowCode+version是唯一的
      *
-     * @param allDefinitions
+     * @param definition
      * @param allNodes
      * @param allSkips
      */
-    private void updateFlow(List<FlowDefinition> allDefinitions, List<FlowNode> allNodes, List<FlowSkip> allSkips) {
-        List<String> flowCodeList = allDefinitions.stream().map(t -> t.getFlowCode()).collect(Collectors.toList());
+    private void updateFlow(FlowDefinition definition, List<FlowNode> allNodes, List<FlowSkip> allSkips) {
+        List<String> flowCodeList = Arrays.asList(definition.getFlowCode());
         List<FlowDefinition> flowDefinitions = definitionService.queryByCodeList(flowCodeList);
-        for (int i = 0; i < allDefinitions.size(); i++) {
-            FlowDefinition newDefinition = allDefinitions.get(i);
-            for (int j = 0; j < flowDefinitions.size(); j++) {
-                FlowDefinition beforeDefinition = flowDefinitions.get(j);
-                if (newDefinition.getFlowCode().equals(beforeDefinition.getFlowCode()) && newDefinition.getVersion().equals(beforeDefinition.getVersion())) {
-                    throw new ServiceException(newDefinition.getFlowCode() + "(" + newDefinition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
-                }
+        for (int j = 0; j < flowDefinitions.size(); j++) {
+            FlowDefinition beforeDefinition = flowDefinitions.get(j);
+            if (definition.getFlowCode().equals(beforeDefinition.getFlowCode()) && definition.getVersion().equals(beforeDefinition.getVersion())) {
+                throw new ServiceException(definition.getFlowCode() + "(" + definition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
             }
         }
-        if (flowCodeList.size() > 0) {
-            // 把之前的流程全部关闭,为开启新的流程做准备
-            definitionService.closeFlowByCodeList(flowCodeList);
-            definitionService.batchInsert(allDefinitions);
-            nodeService.batchInsert(allNodes);
-            skipService.batchInsert(allSkips);
-        }
+        // 把之前的流程全部关闭,为开启新的流程做准备
+        definitionService.closeFlowByCodeList(flowCodeList);
+        definitionService.insert(definition);
+        nodeService.batchInsert(allNodes);
+        skipService.batchInsert(allSkips);
     }
 
     /**
@@ -193,7 +186,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      * @param ids
      * @return
      */
-    private List<FlowInstance> startFlow(FlowNode startNode, List<String> ids , FlowUser flowUser) {
+    private List<FlowInstance> startFlow(FlowNode startNode, List<String> ids , FlowParams flowUser) {
         List<FlowInstance> instances = new ArrayList<>();
         List<FlowInsHis> insHisList = new ArrayList<>();
         for (int i = 0; i < ids.size(); i++) {
@@ -232,7 +225,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      * @return
      */
     private FlowInsHis setSkipInsHis(String conditionValue, String message, FlowInstance instance
-            , FlowNode nextNode, FlowUser flowUser) {
+            , FlowNode nextNode, FlowParams flowUser) {
         // TODO min 后续抽取用户角色
         FlowInsHis insHis = new FlowInsHis();
         insHis.setId(IdUtils.snowflakeId());
@@ -256,7 +249,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      * @return
      */
     private FlowInstance setStartInstance(FlowNode startNode, String businessId
-            , FlowUser flowUser) {
+            , FlowParams flowUser) {
         // TODO min 后续抽取用户角色
         FlowInstance instance = new FlowInstance();
         Date now = new Date();
@@ -283,7 +276,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      * @return
      */
     private FlowInsHis setStartInsHis(FlowNode startNode, FlowInstance instance
-            , FlowUser flowUser) {
+            , FlowParams flowUser) {
         // TODO min 后续抽取用户角色
         FlowInsHis insHis = new FlowInsHis();
         insHis.setId(IdUtils.snowflakeId());
@@ -317,7 +310,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      * @return
      */
     private FlowSkip checkAuthAndCondition(FlowInstance instance, List<FlowSkip> skips, String conditionValue
-            , FlowUser flowUser) {
+            , FlowParams flowUser) {
         if (skips == null || skips.size() == 0) {
             return null;
         }
@@ -372,7 +365,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      * @return
      */
     private FlowNode getNextNode(FlowInstance instance, String conditionValue
-            , FlowUser flowUser) {
+            , FlowParams flowUser) {
         AssertUtil.notNull(instance.getDefinitionId(), FlowConstant.NOT_DEFINITION_ID);
         AssertUtil.notBlank(instance.getNodeCode(), FlowConstant.LOST_NODE_CODE);
         FlowSkip skipCondition = new FlowSkip();

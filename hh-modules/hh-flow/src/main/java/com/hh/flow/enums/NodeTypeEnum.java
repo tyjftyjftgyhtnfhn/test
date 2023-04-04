@@ -41,7 +41,7 @@ public enum NodeTypeEnum {
 		return null;
 	}
 
-	public static String getValueByKey(String key)
+	public static String getValueByKey(Integer key)
 	{
 		for (NodeTypeEnum item : NodeTypeEnum.values())
 		{

@@ -2,10 +2,8 @@ package com.hh.flow.facade;
 
 
 import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.domain.FlowUser;
-import com.hh.flow.enums.FlowCodeEnum;
+import com.hh.flow.domain.FlowParams;
 
-import java.io.InputStream;
 import java.util.List;
 
 /**
@@ -22,7 +20,7 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程流转后状态
      */
-    public FlowInstance skipFlow(Long definitionId, String conditionValue, FlowUser flowUser) throws Exception;
+    public FlowInstance skipFlow(Long definitionId, String conditionValue, FlowParams flowUser) throws Exception;
 
     /**
      * 流程流转,根据conditionValue跳转到指定结点 【附带跳转信息】
@@ -33,7 +31,7 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程流转后状态
      */
-    public FlowInstance skipFlow(Long definitionId, String conditionValue, String message, FlowUser flowUser) throws Exception;
+    public FlowInstance skipFlow(Long definitionId, String conditionValue, String message, FlowParams flowUser) throws Exception;
 
 
     /**
@@ -45,25 +43,23 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程流转后状态
      */
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, FlowUser flowUser) throws Exception;
+    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, FlowParams flowUser) throws Exception;
 
 
     /**
      * 部署流程时使用
-     * @param is
      * @throws Exception
      */
-    public void deployFlow(InputStream is) throws Exception;
+    public void deployFlow() throws Exception;
 
     /**
      * 开启一个新的流程,默认使用codeEnum的最新发布流程。
      *
-     * @param codeEnum   流程名
      * @param businessId 业务id
      * @param flowUser 用户信息
      * @return 流程当前状态
      */
-    public FlowInstance startFlow(FlowCodeEnum codeEnum, String businessId, FlowUser flowUser);
+    public FlowInstance startFlow(String businessId, FlowParams flowUser);
 
     /**
      * 开启一个新的流程,设置流程版本号。
@@ -74,7 +70,7 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程当前状态
      */
-    public FlowInstance startFlow(FlowCodeEnum codeEnum, String businessId, String version, FlowUser flowUser);
+    public FlowInstance startFlow(String businessId, String version, FlowParams flowUser);
 
     /**
      * 开启多个新的流程,默认使用发布的那个流程
@@ -84,7 +80,7 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程当前状态
      */
-    public List<FlowInstance> startFlow(FlowCodeEnum codeEnum, List<String> businessIds, FlowUser flowUser);
+    public List<FlowInstance> startFlow(List<String> businessIds, FlowParams flowUser);
 
     /**
      * 开启多个新的流程,设置流程版本号。
@@ -95,8 +91,8 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程当前状态
      */
-    public List<FlowInstance> startFlow(FlowCodeEnum codeEnum, List<String> businessIds, String version
-            , FlowUser flowUser);
+    public List<FlowInstance> startFlow(List<String> businessIds, String version
+            , FlowParams flowUser);
 
 
     /**
@@ -117,6 +113,6 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程流转后状态
      */
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message, FlowUser flowUser) throws Exception;
+    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message, FlowParams flowUser) throws Exception;
 
 }

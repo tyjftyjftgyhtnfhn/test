@@ -26,8 +26,8 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     }
 
     @Override
-    public List<FlowDefinition> queryByCodeList(List<String> allFlow) {
-        return definitionMapper.queryByCodeList(allFlow);
+    public List<FlowDefinition> queryByCodeList(List<String> flowCodeList) {
+        return definitionMapper.queryByCodeList(flowCodeList);
     }
 
     @Override

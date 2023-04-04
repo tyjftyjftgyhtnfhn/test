@@ -4,6 +4,8 @@ import com.hh.common.core.domain.BaseEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.util.List;
+
 /**
  * 流程定义对象 flow_definition
  *
@@ -39,5 +41,7 @@ public class FlowDefinition extends BaseEntity {
      * 删除标志（0代表存在 2代表删除）
      */
     private String delFlag;
+
+    private List<FlowNode> nodeList;
 
 }
