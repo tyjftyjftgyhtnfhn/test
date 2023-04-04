@@ -95,6 +95,11 @@
       v-loading="loading"
       :data="${businessName}List"
       row-key="${treeCode}"
+      :row-style="iRowStyle"
+      :cell-style="iCellStyle"
+      :header-row-style="iHeaderRowStyle"
+      :header-cell-style="iHeaderCellStyle"
+      stripe max-height="560"
       :default-expand-all="isExpandAll"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
     >
@@ -120,7 +125,7 @@
         </template>
       </el-table-column>
 #elseif($column.list && "" != $column.dictType)
-      <el-table-column label="${comment}" align="center" prop="${javaField}">
+      <el-table-column label="${comment}" align="center" prop="${javaField}" :show-overflow-tooltip="true">
         <template slot-scope="scope">
 #if($column.htmlType == "checkbox")
           <dict-tag :options="dict.type.${column.dictType}" :value="scope.row.${javaField} ? scope.row.${javaField}.split(',') : []"/>
@@ -131,39 +136,35 @@
       </el-table-column>
 #elseif($column.list && "" != $javaField)
 #if(${foreach.index} == 1)
-      <el-table-column label="${comment}" prop="${javaField}" />
+      <el-table-column label="${comment}" prop="${javaField}"  :show-overflow-tooltip="true"/>
 #else
-      <el-table-column label="${comment}" align="center" prop="${javaField}" />
+      <el-table-column label="${comment}" align="center" prop="${javaField}"  :show-overflow-tooltip="true"/>
 #end
 #end
 #end
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
               size="mini"
               type="text"
-              icon="el-icon-view"
               @click="handleDetail(scope.row)"
               v-hasPermi="['${moduleName}:${businessName}:detail']"
           >详情</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['${moduleName}:${businessName}:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-plus"
             @click="handleAdd(scope.row)"
             v-hasPermi="['${moduleName}:${businessName}:add']"
           >新增</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['${moduleName}:${businessName}:remove']"
           >删除</el-button>
@@ -531,6 +532,18 @@ export default {
         this.getList();
         this.#[[$modal]]#.msgSuccess("删除成功");
       }).catch(() => {});
+    },
+    iRowStyle:function ({row, rowIndex}) {
+      return 'height:35px';
+    },
+    iHeaderRowStyle:function ({row, rowIndex}) {
+      return 'height:35px';
+    },
+    iCellStyle:function ({row, column, rowIndex, columnIndex}) {
+      return 'padding:0px'
+    },
+    iHeaderCellStyle:function ({row, column, rowIndex, columnIndex}) {
+      return 'padding:0px'
     }
   }
 };

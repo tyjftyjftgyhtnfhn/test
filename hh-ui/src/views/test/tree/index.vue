@@ -59,39 +59,36 @@
       v-loading="loading"
       :data="treeList"
       row-key="id"
+      stripe max-height="560"
       :default-expand-all="isExpandAll"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
     >
-      <el-table-column label="父id" prop="parentId" />
-      <el-table-column label="值" align="center" prop="treeName" />
-      <el-table-column label="版本" align="center" prop="version" />
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="父id" prop="parentId"  :show-overflow-tooltip="true"/>
+      <el-table-column label="值" align="center" prop="treeName"  :show-overflow-tooltip="true"/>
+      <el-table-column label="版本" align="center" prop="version"  :show-overflow-tooltip="true"/>
+      <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-view"
             @click="handleDetail(scope.row)"
             v-hasPermi="['test:tree:detail']"
           >详情</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['test:tree:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-plus"
             @click="handleAdd(scope.row)"
             v-hasPermi="['test:tree:add']"
           >新增</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['test:tree:remove']"
           >删除</el-button>

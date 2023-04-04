@@ -100,10 +100,14 @@
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="leaveList" @selection-change="handleSelectionChange">
-      <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="主键" align="center" prop="id" />
-      <el-table-column label="请假类型" align="center" prop="type">
+    <el-table v-loading="loading" :data="leaveList"
+              :row-style="iRowStyle"
+              :cell-style="iCellStyle"
+              :header-row-style="iHeaderRowStyle"
+              :header-cell-style="iHeaderCellStyle"
+              stripe border max-height="560" @selection-change="handleSelectionChange">
+      <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="请假类型" align="center" prop="type" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_type" :value="scope.row.type"/>
         </template>
@@ -118,38 +122,35 @@
           <span>{{ parseTime(scope.row.endTime, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="请假天数" align="center" prop="day" />
-      <el-table-column label="流程状态" align="center" prop="flowStatus">
+      <el-table-column label="请假天数" align="center" prop="day" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_status" :value="scope.row.flowStatus"/>
         </template>
       </el-table-column>
-      <el-table-column label="创建者" align="center" prop="createBy" />
+      <el-table-column label="创建者" align="center" prop="createBy" :show-overflow-tooltip="true"/>
       <el-table-column label="创建时间" align="center" prop="createTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-view"
             @click="handleDetail(scope.row)"
             v-hasPermi="['test:leave:detail']"
           >详情</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['test:leave:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['test:leave:remove']"
           >删除</el-button>
@@ -395,6 +396,18 @@ export default {
       this.download('test/leave/export', {
         ...this.queryParams
       }, `leave_${new Date().getTime()}.xlsx`)
+    },
+    iRowStyle() {
+      return 'height:35px';
+    },
+    iHeaderRowStyle() {
+      return 'height:35px';
+    },
+    iCellStyle() {
+      return 'padding:0px'
+    },
+    iHeaderCellStyle() {
+      return 'padding:0px'
     }
   }
 };

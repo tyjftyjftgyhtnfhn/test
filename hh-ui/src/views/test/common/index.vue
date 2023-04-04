@@ -120,13 +120,19 @@
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="commonList" @selection-change="handleSelectionChange">
-      <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="主键id" align="center" prop="id" />
-      <el-table-column label="标题" align="center" prop="title" />
-      <el-table-column label="级别" align="center" prop="level" />
-      <el-table-column label="发文字号" align="center" prop="sendDocNo" />
-      <el-table-column label="发文单位" align="center" prop="sendDocUnit" />
+    <el-table v-loading="loading" :data="commonList"
+              :row-style="iRowStyle"
+              :cell-style="iCellStyle"
+              :header-row-style="iHeaderRowStyle"
+              :header-cell-style="iHeaderCellStyle"
+              stripe max-height="560"
+              @selection-change="handleSelectionChange">
+      <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="主键id" align="center" prop="id" :show-overflow-tooltip="true"/>
+      <el-table-column label="标题" align="center" prop="title" :show-overflow-tooltip="true" />
+      <el-table-column label="级别" align="center" prop="level" :show-overflow-tooltip="true" />
+      <el-table-column label="发文字号" align="center" prop="sendDocNo" :show-overflow-tooltip="true" />
+      <el-table-column label="发文单位" align="center" prop="sendDocUnit" :show-overflow-tooltip="true" />
       <el-table-column label="发布时间" align="center" prop="publishTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.publishTime, '{y}-{m}-{d}') }}</span>
@@ -137,36 +143,33 @@
           <span>{{ parseTime(scope.row.deadline, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="标签" align="center" prop="label" />
-      <el-table-column label="文章内容" align="center" prop="content" />
-      <el-table-column label="金额" align="center" prop="money" />
-      <el-table-column label="阅读次数" align="center" prop="views" />
-      <el-table-column label="附件" align="center" prop="newfileId" />
+      <el-table-column label="标签" align="center" prop="label"  :show-overflow-tooltip="true"/>
+      <el-table-column label="文章内容" align="center" prop="content"  :show-overflow-tooltip="true"/>
+      <el-table-column label="金额" align="center" prop="money"  :show-overflow-tooltip="true"/>
+      <el-table-column label="阅读次数" align="center" prop="views"  :show-overflow-tooltip="true"/>
+      <el-table-column label="附件" align="center" prop="newfileId"  :show-overflow-tooltip="true"/>
       <el-table-column label="图片" align="center" prop="imageId" width="100">
         <template slot-scope="scope">
           <image-preview :src="scope.row.imageId" :width="50" :height="50"/>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-view"
             @click="handleDetail(scope.row)"
             v-hasPermi="['test:common:detail']"
           >详情</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['test:common:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['test:common:remove']"
           >删除</el-button>
@@ -183,20 +186,31 @@
     />
 
     <!-- 添加或修改常规演示对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
-        <el-form-item label="删除标志" prop="delFlag">
-          <el-input v-model="form.delFlag" placeholder="请输入删除标志" />
-        </el-form-item>
-        <el-form-item label="标题" prop="title">
-          <el-input v-model="form.title" placeholder="请输入标题" />
-        </el-form-item>
-        <el-form-item label="级别" prop="level">
-          <el-input v-model="form.level" placeholder="请输入级别" />
-        </el-form-item>
-        <el-form-item label="发文字号" prop="sendDocNo">
-          <el-input v-model="form.sendDocNo" placeholder="请输入发文字号" />
-        </el-form-item>
+    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="删除标志:" prop="delFlag">
+              <el-input v-model="form.delFlag" placeholder="请输入删除标志" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="标题:" prop="title">
+              <el-input v-model="form.title" placeholder="请输入标题" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-col :span="12">
+          <el-form-item label="级别" prop="level">
+            <el-input v-model="form.level" placeholder="请输入级别" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="发文字号" prop="sendDocNo">
+            <el-input v-model="form.sendDocNo" placeholder="请输入发文字号" />
+          </el-form-item>
+        </el-col>
         <el-form-item label="发文单位" prop="sendDocUnit">
           <el-input v-model="form.sendDocUnit" placeholder="请输入发文单位" />
         </el-form-item>
@@ -425,6 +439,18 @@ export default {
       this.download('test/common/export', {
         ...this.queryParams
       }, `common_${new Date().getTime()}.xlsx`)
+    },
+    iRowStyle() {
+      return 'height:35px';
+    },
+    iHeaderRowStyle() {
+      return 'height:35px';
+    },
+    iCellStyle() {
+      return 'padding:0px'
+    },
+    iHeaderCellStyle() {
+      return 'padding:0px'
     }
   }
 };
