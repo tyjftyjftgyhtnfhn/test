@@ -59,7 +59,10 @@
       v-loading="loading"
       :data="treeList"
       row-key="id"
-      stripe max-height="560"
+      stripe border max-height="560"
+      :row-style="{ height:'0px' }"
+      :cell-style="{ padding:'0px' }"
+      :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
       :default-expand-all="isExpandAll"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
     >

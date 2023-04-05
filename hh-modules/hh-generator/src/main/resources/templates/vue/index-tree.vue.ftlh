@@ -1,17 +1,17 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
-#foreach($column in $columns)
-#if($column.query)
-#set($dictType=$column.dictType)
-#set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
-#set($parentheseIndex=$column.columnComment.indexOf("（"))
-#if($parentheseIndex != -1)
-#set($comment=$column.columnComment.substring(0, $parentheseIndex))
-#else
-#set($comment=$column.columnComment)
-#end
-#if($column.htmlType == "input")
+<#list columns as column>
+    <#if column.query>
+        <#assign dictType = column.dictType>
+        <#assign AttrName= column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
+        <#assign parentheseIndex = column.columnComment?indexOf("（")>
+        <#if parentheseIndex != -1>
+            <#assign comment = column.columnComment?substring(0, parentheseIndex)>
+        <#else>
+            <#assign comment = column.columnComment>
+        </#if>
+        <#if column.htmlType == "input">
       <el-form-item label="${comment}" prop="${column.javaField}">
         <el-input
           v-model="queryParams.${column.javaField}"
@@ -20,7 +20,7 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-#elseif(($column.htmlType == "select" || $column.htmlType == "radio") && "" != $dictType)
+        <#elseIf (column.htmlType == "select" || column.htmlType == "radio") && "" != dictType>
       <el-form-item label="${comment}" prop="${column.javaField}">
         <el-select v-model="queryParams.${column.javaField}" placeholder="请选择${comment}" clearable>
           <el-option
@@ -31,13 +31,13 @@
           />
         </el-select>
       </el-form-item>
-#elseif(($column.htmlType == "select" || $column.htmlType == "radio") && $dictType)
+        <#elseIf (column.htmlType == "select" || column.htmlType == "radio") && dictType>
       <el-form-item label="${comment}" prop="${column.javaField}">
         <el-select v-model="queryParams.${column.javaField}" placeholder="请选择${comment}" clearable>
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-#elseif($column.htmlType == "datetime" && $column.queryType != "BETWEEN")
+        <#elseIf column.htmlType == "datetime" && column.queryType != "BETWEEN">
       <el-form-item label="${comment}" prop="${column.javaField}">
         <el-date-picker clearable
           v-model="queryParams.${column.javaField}"
@@ -46,7 +46,7 @@
           placeholder="选择${comment}">
         </el-date-picker>
       </el-form-item>
-#elseif($column.htmlType == "datetime" && $column.queryType == "BETWEEN")
+        <#elseIf column.htmlType == "datetime" && column.queryType == "BETWEEN">
       <el-form-item label="${comment}">
         <el-date-picker
           v-model="daterange${AttrName}"
@@ -58,9 +58,9 @@
           end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
-#end
-#end
-#end
+        </#if>
+    </#if>
+</#list>
       <el-form-item>
 	    <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -95,53 +95,52 @@
       v-loading="loading"
       :data="${businessName}List"
       row-key="${treeCode}"
-      :row-style="iRowStyle"
-      :cell-style="iCellStyle"
-      :header-row-style="iHeaderRowStyle"
-      :header-cell-style="iHeaderCellStyle"
-      stripe max-height="560"
+      :row-style="{ height:'0px' }"
+      :cell-style="{ padding:'0px' }"
+      :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
+      stripe border max-height="560"
       :default-expand-all="isExpandAll"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
     >
-#foreach($column in $columns)
-#set($javaField=$column.javaField)
-#set($parentheseIndex=$column.columnComment.indexOf("（"))
-#if($parentheseIndex != -1)
-#set($comment=$column.columnComment.substring(0, $parentheseIndex))
-#else
-#set($comment=$column.columnComment)
-#end
-#if($column.pk)
-#elseif($column.list && $column.htmlType == "datetime")
+<#list columns as column>
+    <#assign javaField = column.javaField>
+    <#assign parentheseIndex = column.columnComment?indexOf("（")>
+    <#if parentheseIndex != -1>
+        <#assign comment = column.columnComment?substring(0, parentheseIndex)>
+    <#else>
+        <#assign comment = column.columnComment>
+    </#if>
+    <#if column.pk>
+    <#elseIf column.list && column.htmlType == "datetime">
       <el-table-column label="${comment}" align="center" prop="${javaField}" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.${javaField}, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-#elseif($column.list && $column.htmlType == "imageUpload")
+    <#elseIf column.list && column.htmlType == "imageUpload">
       <el-table-column label="${comment}" align="center" prop="${javaField}" width="100">
         <template slot-scope="scope">
           <image-preview :src="scope.row.${javaField}" :width="50" :height="50"/>
         </template>
       </el-table-column>
-#elseif($column.list && "" != $column.dictType)
+    <#elseIf column.list && "" != column.dictType>
       <el-table-column label="${comment}" align="center" prop="${javaField}" :show-overflow-tooltip="true">
         <template slot-scope="scope">
-#if($column.htmlType == "checkbox")
+        <#if column.htmlType == "checkbox">
           <dict-tag :options="dict.type.${column.dictType}" :value="scope.row.${javaField} ? scope.row.${javaField}.split(',') : []"/>
-#else
+        <#else>
           <dict-tag :options="dict.type.${column.dictType}" :value="scope.row.${javaField}"/>
-#end
+        </#if>
         </template>
       </el-table-column>
-#elseif($column.list && "" != $javaField)
-#if(${foreach.index} == 1)
+    <#elseIf column.list && "" != javaField>
+        <#if column_index == 1>
       <el-table-column label="${comment}" prop="${javaField}"  :show-overflow-tooltip="true"/>
-#else
+        <#else>
       <el-table-column label="${comment}" align="center" prop="${javaField}"  :show-overflow-tooltip="true"/>
-#end
-#end
-#end
+        </#if>
+    </#if>
+</#list>
       <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -173,62 +172,62 @@
     </el-table>
 
     <!-- 添加或修改${functionName}对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
-#foreach($column in $columns)
-#set($field=$column.javaField)
-#if($column.insert && !$column.pk)
-#if(($column.usableColumn) || (!$column.superColumn))
-#set($parentheseIndex=$column.columnComment.indexOf("（"))
-#if($parentheseIndex != -1)
-#set($comment=$column.columnComment.substring(0, $parentheseIndex))
-#else
-#set($comment=$column.columnComment)
-#end
-#set($dictType=$column.dictType)
-#if("" != $treeParentCode && $column.javaField == $treeParentCode)
+<#list columns as column>
+    <#assign field = column.javaField>
+    <#if column.insert && !column.pk>
+        <#if column.usableColumn || !column.superColumn>
+            <#assign parentheseIndex = column.columnComment?indexOf("（")>
+            <#if parentheseIndex != -1>
+                <#assign comment = column.columnComment?substring(0, parentheseIndex)>
+            <#else>
+                <#assign comment = column.columnComment>
+            </#if>
+            <#assign dictType = column.dictType>
+            <#if "" != treeParentCode && column.javaField == treeParentCode>
         <el-form-item label="${comment}" prop="${treeParentCode}">
           <treeselect v-model="form.${treeParentCode}" :options="${businessName}Options" :normalizer="normalizer" placeholder="请选择${comment}"
                       :disabled="disabled"/>
         </el-form-item>
-#elseif($column.htmlType == "input")
+            <#elseIf column.htmlType == "input">
         <el-form-item label="${comment}" prop="${field}">
           <el-input v-model="form.${field}" placeholder="请输入${comment}" />
         </el-form-item>
-#elseif($column.htmlType == "imageUpload")
+            <#elseIf column.htmlType == "imageUpload">
         <el-form-item label="${comment}" prop="${field}">
           <image-upload v-model="form.${field}"/>
         </el-form-item>
-#elseif($column.htmlType == "fileUpload")
+            <#elseIf column.htmlType == "fileUpload">
         <el-form-item label="${comment}" prop="${field}">
           <file-upload v-model="form.${field}"/>
         </el-form-item>
-#elseif($column.htmlType == "editor")
+            <#elseIf column.htmlType == "editor">
         <el-form-item label="${comment}">
           <editor v-model="form.${field}" :min-height="192"/>
         </el-form-item>
-#elseif($column.htmlType == "select" && "" != $dictType)
+            <#elseIf column.htmlType == "select" && "" != dictType>
         <el-form-item label="${comment}" prop="${field}">
           <el-select v-model="form.${field}" placeholder="请选择${comment}">
             <el-option
               v-for="dict in dict.type.${dictType}"
               :key="dict.value"
               :label="dict.label"
-#if($column.javaType == "Integer" || $column.javaType == "Long")
+                <#if column.javaType == "Integer" || column.javaType == "Long">
               :value="parseInt(dict.value)"
-#else
+                <#else>
               :value="dict.value"
-#end
+                </#if>
             ></el-option>
           </el-select>
         </el-form-item>
-#elseif($column.htmlType == "select" && $dictType)
+            <#elseIf column.htmlType == "select" && dictType>
         <el-form-item label="${comment}" prop="${field}">
           <el-select v-model="form.${field}" placeholder="请选择${comment}">
             <el-option label="请选择字典生成" value="" />
           </el-select>
         </el-form-item>
-#elseif($column.htmlType == "checkbox" && "" != $dictType)
+            <#elseIf column.htmlType == "checkbox" && "" != dictType>
         <el-form-item label="${comment}" prop="${field}">
           <el-checkbox-group v-model="form.${field}">
             <el-checkbox
@@ -239,33 +238,33 @@
             </el-checkbox>
           </el-checkbox-group>
         </el-form-item>
-#elseif($column.htmlType == "checkbox" && $dictType)
+            <#elseIf column.htmlType == "checkbox" && dictType>
         <el-form-item label="${comment}" prop="${field}">
           <el-checkbox-group v-model="form.${field}">
             <el-checkbox>请选择字典生成</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
-#elseif($column.htmlType == "radio" && "" != $dictType)
+            <#elseIf column.htmlType == "radio" && "" != dictType>
         <el-form-item label="${comment}" prop="${field}">
           <el-radio-group v-model="form.${field}">
             <el-radio
               v-for="dict in dict.type.${dictType}"
               :key="dict.value"
-#if($column.javaType == "Integer" || $column.javaType == "Long")
+                <#if column.javaType == "Integer" || column.javaType == "Long">
               :label="parseInt(dict.value)"
-#else
+                <#else>
               :label="dict.value"
-#end
+                </#if>
             >{{dict.label}}</el-radio>
           </el-radio-group>
         </el-form-item>
-#elseif($column.htmlType == "radio" && $dictType)
+            <#elseIf column.htmlType == "radio" && dictType>
         <el-form-item label="${comment}" prop="${field}">
           <el-radio-group v-model="form.${field}">
             <el-radio label="1">请选择字典生成</el-radio>
           </el-radio-group>
         </el-form-item>
-#elseif($column.htmlType == "datetime")
+            <#elseIf column.htmlType == "datetime">
         <el-form-item label="${comment}" prop="${field}">
           <el-date-picker clearable
             v-model="form.${field}"
@@ -274,14 +273,14 @@
             placeholder="选择${comment}">
           </el-date-picker>
         </el-form-item>
-#elseif($column.htmlType == "textarea")
+            <#elseIf column.htmlType == "textarea">
         <el-form-item label="${comment}" prop="${field}">
           <el-input v-model="form.${field}" type="textarea" placeholder="请输入内容" />
         </el-form-item>
-#end
-#end
-#end
-#end
+            </#if>
+        </#if>
+    </#if>
+</#list>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
@@ -299,9 +298,9 @@ import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 
 export default {
   name: "${BusinessName}",
-#if(${dicts} != '')
+<#if dicts != ''>
   dicts: [${dicts}],
-#end
+</#if>
   components: {
     Treeselect
   },
@@ -325,38 +324,38 @@ export default {
       isExpandAll: true,
       // 重新渲染表格状态
       refreshTable: true,
-#foreach ($column in $columns)
-#if($column.htmlType == "datetime" && $column.queryType == "BETWEEN")
-#set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
+<#list columns as column>
+    <#if column.htmlType == "datetime" && column.queryType == "BETWEEN">
+        <#assign AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
       // $comment时间范围
       daterange${AttrName}: [],
-#end
-#end
+    </#if>
+</#list>
       // 查询参数
       queryParams: {
-#foreach ($column in $columns)
-#if($column.query)
-        $column.javaField: null#if($foreach.count != $columns.size()),#end
-#end
-#end
+<#list columns as column>
+    <#if column.query>
+        ${column.javaField}: null<#if foreach.count != columns?size>,</#if>
+    </#if>
+</#list>
       },
       // 表单参数
       form: {},
       // 表单校验
       rules: {
-#foreach ($column in $columns)
-#if($column.required)
-#set($parentheseIndex=$column.columnComment.indexOf("（"))
-#if($parentheseIndex != -1)
-#set($comment=$column.columnComment.substring(0, $parentheseIndex))
-#else
-#set($comment=$column.columnComment)
-#end
-        $column.javaField: [
-          { required: true, message: "$comment不能为空", trigger: #if($column.htmlType == "select" || $column.htmlType == "radio")"change"#else"blur"#end }
-        ]#if($foreach.count != $columns.size()),#end
-#end
-#end
+<#list columns as column>
+    <#if column.required>
+        <#assign parentheseIndex = column.columnComment?indexOf("（")>
+        <#if parentheseIndex != -1>
+            <#assign comment = column.columnComment?substring(0, parentheseIndex)>
+        <#else>
+            <#assign comment = column.columnComment>
+        </#if>
+        ${column.javaField}: [
+          { required: true, message: "${comment}不能为空", trigger: <#if column.htmlType == "select" || column.htmlType == "radio">"change"<#else>"blur"</#if> }
+        ]<#if foreach.count != columns?size>,</#if>
+    </#if>
+</#list>
       }
     };
   },
@@ -367,21 +366,21 @@ export default {
     /** 查询${functionName}列表 */
     getList() {
       this.loading = true;
-#foreach ($column in $columns)
-#if($column.htmlType == "datetime" && $column.queryType == "BETWEEN")
+<#list  columns as column>
+    <#if column.htmlType == "datetime" && column.queryType == "BETWEEN">
       this.queryParams.params = {};
-#break
-#end
-#end
-#foreach ($column in $columns)
-#if($column.htmlType == "datetime" && $column.queryType == "BETWEEN")
-#set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
+        <#break>
+    </#if>
+</#list>
+<#list columns as column>
+    <#if column.htmlType == "datetime" && column.queryType == "BETWEEN">
+        <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
       if (null != this.daterange${AttrName} && '' != this.daterange${AttrName}) {
         this.queryParams.params["begin${AttrName}"] = this.daterange${AttrName}[0];
         this.queryParams.params["end${AttrName}"] = this.daterange${AttrName}[1];
       }
-#end
-#end
+    </#if>
+</#list>
       list${BusinessName}(this.queryParams).then(response => {
         this.${businessName}List = this.handleTree(response.data, "${treeCode}", "${treeParentCode}");
         this.loading = false;
@@ -415,13 +414,13 @@ export default {
     // 表单重置
     reset() {
       this.form = {
-#foreach ($column in $columns)
-#if($column.htmlType == "checkbox")
-        $column.javaField: []#if($foreach.count != $columns.size()),#end
-#else
-        $column.javaField: null#if($foreach.count != $columns.size()),#end
-#end
-#end
+<#list columns as column>
+    <#if column.htmlType == "checkbox">
+        ${column.javaField}: []<#if column_index != columns?size()>,</#if>
+    <#else>
+        ${column.javaField}: null<#if column_index != columns?size()>,</#if>
+    </#if>
+</#list>
       };
       this.resetForm("form");
     },
@@ -431,12 +430,12 @@ export default {
     },
     /** 重置按钮操作 */
     resetQuery() {
-#foreach ($column in $columns)
-#if($column.htmlType == "datetime" && $column.queryType == "BETWEEN")
-#set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
+<#list columns as column>
+    <#if column.htmlType == "datetime" && column.queryType == "BETWEEN">
+        <#assign AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
       this.daterange${AttrName} = [];
-#end
-#end
+    </#if>
+</#list>
       this.resetForm("queryForm");
       this.handleQuery();
     },
@@ -470,11 +469,11 @@ export default {
       }
       get${BusinessName}(row.${pkColumn.javaField}).then(response => {
         this.form = response.data;
-          #foreach ($column in $columns)
-              #if($column.htmlType == "checkbox")
-                this.form.$column.javaField = this.form.${column.javaField}.split(",");
-              #end
-          #end
+          <#list columns as column>
+              <#if column.htmlType == "checkbox">
+                this.form.${column.javaField} = this.form.${column.javaField}.split(",");
+              </#if>
+          </#list>
         this.open = true;
         this.disabled = true;
         this.title = "详情${functionName}";
@@ -489,11 +488,11 @@ export default {
       }
       get${BusinessName}(row.${pkColumn.javaField}).then(response => {
         this.form = response.data;
-#foreach ($column in $columns)
-#if($column.htmlType == "checkbox")
-        this.form.$column.javaField = this.form.${column.javaField}.split(",");
-#end
-#end
+<#list columns as column>
+    <#if column.htmlType == "checkbox">
+        this.form.${column.javaField} = this.form.${column.javaField}.split(",");
+    </#if>
+</#list>
         this.open = true;
         this.disabled = false;
         this.title = "修改${functionName}";
@@ -501,22 +500,22 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.#[[$]]#refs["form"].validate(valid => {
+      this.$refs["form"].validate(valid => {
         if (valid) {
-#foreach ($column in $columns)
-#if($column.htmlType == "checkbox")
-          this.form.$column.javaField = this.form.${column.javaField}.join(",");
-#end
-#end
+<#list columns as column>
+    <#if column.htmlType == "checkbox">
+          this.form.${column.javaField} = this.form.${column.javaField}.join(",");
+    </#if>
+</#list>
           if (this.form.${pkColumn.javaField} != null) {
             update${BusinessName}(this.form).then(response => {
-              this.#[[$modal]]#.msgSuccess("修改成功");
+              this.$modal.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
             add${BusinessName}(this.form).then(response => {
-              this.#[[$modal]]#.msgSuccess("新增成功");
+              this.$modal.msgSuccess("新增成功");
               this.open = false;
               this.getList();
             });
@@ -526,25 +525,13 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      this.#[[$modal]]#.confirm('是否确认删除${functionName}编号为"' + row.${pkColumn.javaField} + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除${functionName}编号为"' + row.${pkColumn.javaField} + '"的数据项？').then(function() {
         return del${BusinessName}(row.${pkColumn.javaField});
       }).then(() => {
         this.getList();
-        this.#[[$modal]]#.msgSuccess("删除成功");
+        this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
     },
-    iRowStyle:function ({row, rowIndex}) {
-      return 'height:35px';
-    },
-    iHeaderRowStyle:function ({row, rowIndex}) {
-      return 'height:35px';
-    },
-    iCellStyle:function ({row, column, rowIndex, columnIndex}) {
-      return 'padding:0px'
-    },
-    iHeaderCellStyle:function ({row, column, rowIndex, columnIndex}) {
-      return 'padding:0px'
-    }
   }
 };
 </script>

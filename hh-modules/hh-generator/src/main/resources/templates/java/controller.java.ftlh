@@ -19,10 +19,10 @@ import com.hh.mybatis.domain.R;
 import com.hh.log.enums.BusinessType;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
-#if($table.crud || $table.sub)
+<#if table.crud || table.sub>
 import com.hh.mybatis.domain.TableDataInfo;
-#elseif($table.tree)
-#end
+<#elseif table.tree>
+</#if>
 
 /**
  * ${functionName}Controller
@@ -48,17 +48,17 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
      */
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:list')")
     @GetMapping("/list")
-#if($table.crud || $table.sub)
+<#if table.crud || table.sub>
     public TableDataInfo<${ClassName}> list(${ClassName} ${className})
     {
         return basePage(${className});
     }
-#elseif($table.tree)
+<#elseif table.tree>
     public R<List<${ClassName}>> list(${ClassName} ${className})
     {
         return baseList(${className});
     }
-#end
+</#if>
 
     /**
      * 导出${functionName}列表

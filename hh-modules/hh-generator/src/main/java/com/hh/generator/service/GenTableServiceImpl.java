@@ -3,33 +3,30 @@ package com.hh.generator.service;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.hh.common.constant.Constants;
-import com.hh.generator.constant.GenConstants;
 import com.hh.common.core.text.CharsetKit;
 import com.hh.common.exception.ServiceException;
-import com.hh.security.utils.SecurityUtils;
 import com.hh.common.utils.StringUtils;
+import com.hh.generator.constant.GenConstants;
 import com.hh.generator.domain.GenTable;
 import com.hh.generator.domain.GenTableColumn;
 import com.hh.generator.mapper.GenTableColumnMapper;
 import com.hh.generator.mapper.GenTableMapper;
+import com.hh.generator.util.FreemarkerUtils;
 import com.hh.generator.util.GenUtils;
-import com.hh.generator.util.VelocityInitializer;
-import com.hh.generator.util.VelocityUtils;
+import com.hh.security.utils.SecurityUtils;
+import freemarker.template.Configuration;
+import freemarker.template.TemplateException;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
-import org.apache.velocity.Template;
-import org.apache.velocity.VelocityContext;
-import org.apache.velocity.app.Velocity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.annotation.Resource;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
-import java.io.StringWriter;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -53,6 +50,9 @@ public class GenTableServiceImpl implements IGenTableService
 
     @Resource
     private GenTableColumnMapper genTableColumnMapper;
+
+    @Resource
+    private Configuration freemaker;
 
     /**
      * 查询业务信息
@@ -202,19 +202,20 @@ public class GenTableServiceImpl implements IGenTableService
         setSubTable(table);
         // 设置主键列信息
         setPkColumn(table);
-        VelocityInitializer.initVelocity();
-
-        VelocityContext context = VelocityUtils.prepareContext(table);
+        // 获取表数据
+        Map<String, Object> contextMap = FreemarkerUtils.prepareContext(table);
 
         // 获取模板列表
-        List<String> templates = VelocityUtils.getTemplateList(table.getTplCategory());
+        List<String> templates = FreemarkerUtils.getTemplateList(table.getTplCategory());
         for (String template : templates)
         {
-            // 渲染模板
-            StringWriter sw = new StringWriter();
-            Template tpl = Velocity.getTemplate(template, Constants.UTF8);
-            tpl.merge(context, sw);
-            dataMap.put(template, sw.toString());
+            try {
+                // 模板文件的Template和表数据进行渲染，返回新生成文件的字符串
+                String content = FreemarkerUtils.getContentString(freemaker, contextMap, template);
+                dataMap.put(template, content);
+            } catch (IOException | TemplateException e) {
+                log.error("渲染模板失败，表名：{}, 模板文件：{}",  table.getTableName(),template , e);
+            }
         }
         return dataMap;
     }
@@ -249,29 +250,26 @@ public class GenTableServiceImpl implements IGenTableService
         setSubTable(table);
         // 设置主键列信息
         setPkColumn(table);
-
-        VelocityInitializer.initVelocity();
-
-        VelocityContext context = VelocityUtils.prepareContext(table);
+        // 获取表数据
+        Map<String, Object> contextMap = FreemarkerUtils.prepareContext(table);
 
         // 获取模板列表
-        List<String> templates = VelocityUtils.getTemplateList(table.getTplCategory());
+        List<String> templates = FreemarkerUtils.getTemplateList(table.getTplCategory());
         for (String template : templates)
         {
-            if (!StringUtils.containsAny(template, "sql.vm", "api.js.vm", "index.vue.vm", "index-tree.vue.vm"))
+            if (!StringUtils.containsAny(template, "sql.ftlh", "api.js.ftlh", "index.vue.ftlh"
+                    , "dialog.vue.ftlh", "index-tree.vue.ftlh"))
             {
-                // 渲染模板
-                StringWriter sw = new StringWriter();
-                Template tpl = Velocity.getTemplate(template, Constants.UTF8);
-                tpl.merge(context, sw);
                 try
                 {
+                    // 模板文件的Template和表数据进行渲染，返回新生成文件的字符串
+                    String content = FreemarkerUtils.getContentString(freemaker, contextMap, template);
                     String path = getGenPath(table, template);
-                    FileUtils.writeStringToFile(new File(path), sw.toString(), CharsetKit.UTF_8);
+                    FileUtils.writeStringToFile(new File(path), content, CharsetKit.UTF_8);
                 }
-                catch (IOException e)
+                catch (IOException | TemplateException e)
                 {
-                    throw new ServiceException("渲染模板失败，表名：" + table.getTableName());
+                    log.error("渲染模板失败，表名：{}, 模板文件：{}",  table.getTableName(), template , e);
                 }
             }
         }
@@ -363,30 +361,25 @@ public class GenTableServiceImpl implements IGenTableService
         // 设置主键列信息
         setPkColumn(table);
 
-        VelocityInitializer.initVelocity();
-
-        VelocityContext context = VelocityUtils.prepareContext(table);
+        Map<String, Object> contextMap = FreemarkerUtils.prepareContext(table);
 
         // 获取模板列表
-        List<String> templates = VelocityUtils.getTemplateList(table.getTplCategory());
+        List<String> templates = FreemarkerUtils.getTemplateList(table.getTplCategory());
         for (String template : templates)
         {
-            // 渲染模板
-            StringWriter sw = new StringWriter();
-            Template tpl = Velocity.getTemplate(template, Constants.UTF8);
-            tpl.merge(context, sw);
             try
             {
+                // 模板文件的Template和表数据进行渲染，返回新生成文件的字符串
+                String content = FreemarkerUtils.getContentString(freemaker, contextMap, template);
                 // 添加到zip
-                zip.putNextEntry(new ZipEntry(VelocityUtils.getFileName(template, table)));
-                IOUtils.write(sw.toString(), zip, Constants.UTF8);
-                IOUtils.closeQuietly(sw);
+                zip.putNextEntry(new ZipEntry(FreemarkerUtils.getFileName(template, table)));
+                IOUtils.write(content, zip, Constants.UTF8);
                 zip.flush();
                 zip.closeEntry();
             }
-            catch (IOException e)
+            catch (IOException | TemplateException e)
             {
-                log.error("渲染模板失败，表名：" + table.getTableName(), e);
+                log.error("渲染模板失败，表名：{}, 模板文件：{}",  table.getTableName(), template , e);
             }
         }
     }
@@ -515,8 +508,8 @@ public class GenTableServiceImpl implements IGenTableService
         String genPath = table.getGenPath();
         if (StringUtils.equals(genPath, "/"))
         {
-            return System.getProperty("user.dir") + File.separator + "src" + File.separator + VelocityUtils.getFileName(template, table);
+            return System.getProperty("user.dir") + File.separator + "src" + File.separator + FreemarkerUtils.getFileName(template, table);
         }
-        return genPath + File.separator + VelocityUtils.getFileName(template, table);
+        return genPath + File.separator + FreemarkerUtils.getFileName(template, table);
     }
 }

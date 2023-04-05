@@ -1,15 +1,15 @@
 package ${packageName}.service.impl;
 
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-#foreach ($column in $columns)
-#if($column.javaField == 'createTime' || $column.javaField == 'updateTime')
-#break
-#end
-#end
+<#list columns as column>
+    <#if column.javaField == 'createTime' || column.javaField == 'updateTime'>
+        <#break>
+    </#if>
+</#list>
 import org.springframework.stereotype.Service;
-#if($table.sub)
+<#if table.sub>
 import ${packageName}.domain.${subClassName};
-#end
+</#if>
 import ${packageName}.mapper.${ClassName}Mapper;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;

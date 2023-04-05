@@ -27,6 +27,7 @@ public class GenUtils
         genTable.setBusinessName(getBusinessName(genTable.getTableName()));
         genTable.setFunctionName(replaceText(genTable.getTableComment()));
         genTable.setFunctionAuthor(GenConfig.getAuthor());
+        genTable.setTwoColumn(GenConfig.getTwoColumn());
         genTable.setCreateBy(operName);
     }
 
@@ -255,4 +256,5 @@ public class GenUtils
             return 0;
         }
     }
+
 }

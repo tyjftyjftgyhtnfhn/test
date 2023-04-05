@@ -1,18 +1,19 @@
 package com.hh.test.domain;
 
-import java.math.BigDecimal;
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import com.hh.common.core.domain.BaseEntity;
+
+import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  * 常规演示对象 test_common
  *
  * @author hh
- * @date 2023-03-29
+ * @date 2023-04-05
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -45,8 +46,8 @@ public class TestCommon extends BaseEntity
     private Date publishTime;
 
     /** 截至日期 */
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "截至日期", width = 30, dateFormat = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "截至日期", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     private Date deadline;
 
     /** 标签 */

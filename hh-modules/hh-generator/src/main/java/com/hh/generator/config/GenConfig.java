@@ -27,6 +27,9 @@ public class GenConfig
     /** 表前缀(类名不会包含表前缀) */
     public static String tablePrefix;
 
+    /** 是否显示两列 */
+    public static String twoColumn;
+
     public static String getAuthor()
     {
         return author;
@@ -69,5 +72,14 @@ public class GenConfig
     public void setTablePrefix(String tablePrefix)
     {
         GenConfig.tablePrefix = tablePrefix;
+    }
+
+    public static String getTwoColumn() {
+        return twoColumn;
+    }
+
+    @Value("${twoColumn}")
+    public void setTwoColumn(String twoColumn) {
+        GenConfig.twoColumn = twoColumn;
     }
 }

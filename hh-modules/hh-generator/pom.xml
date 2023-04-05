@@ -17,10 +17,10 @@
 
     <dependencies>
 
-        <!--velocity代码生成使用模板 -->
+        <!-- freemaker -->
         <dependency>
-            <groupId>org.apache.velocity</groupId>
-            <artifactId>velocity-engine-core</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-freemarker</artifactId>
         </dependency>
 
         <!-- collections工具类 -->

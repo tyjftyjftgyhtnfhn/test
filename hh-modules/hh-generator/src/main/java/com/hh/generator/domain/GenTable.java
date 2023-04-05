@@ -65,6 +65,10 @@ public class GenTable extends BaseEntity
     /** 生成代码方式（0zip压缩包 1自定义路径） */
     private String genType;
 
+    /** 是否显示两列 */
+    @NotBlank(message = "是否显示两列不能为空")
+    private String twoColumn;
+
     /** 生成路径（不填默认项目路径） */
     private String genPath;
 
@@ -224,6 +228,14 @@ public class GenTable extends BaseEntity
     public void setGenType(String genType)
     {
         this.genType = genType;
+    }
+
+    public String getTwoColumn() {
+        return twoColumn;
+    }
+
+    public void setTwoColumn(String twoColumn) {
+        this.twoColumn = twoColumn;
     }
 
     public String getGenPath()

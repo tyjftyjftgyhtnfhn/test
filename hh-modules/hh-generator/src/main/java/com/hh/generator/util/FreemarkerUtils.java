@@ -1,24 +1,26 @@
 package com.hh.generator.util;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import org.apache.velocity.VelocityContext;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
-import com.hh.generator.constant.GenConstants;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.StringUtils;
+import com.hh.generator.constant.GenConstants;
 import com.hh.generator.domain.GenTable;
 import com.hh.generator.domain.GenTableColumn;
+import freemarker.template.Configuration;
+import freemarker.template.Template;
+import freemarker.template.TemplateException;
+import org.springframework.ui.freemarker.FreeMarkerTemplateUtils;
+
+import java.io.IOException;
+import java.util.*;
 
 /**
  * 模板处理工具类
  *
  * @author hh
  */
-public class VelocityUtils
+public class FreemarkerUtils
 {
     /** 项目空间路径 */
     private static final String PROJECT_PATH = "main/java";
@@ -34,7 +36,7 @@ public class VelocityUtils
      *
      * @return 模板列表
      */
-    public static VelocityContext prepareContext(GenTable genTable)
+    public static Map<String, Object> prepareContext(GenTable genTable)
     {
         String moduleName = genTable.getModuleName();
         String businessName = genTable.getBusinessName();
@@ -42,46 +44,46 @@ public class VelocityUtils
         String tplCategory = genTable.getTplCategory();
         String functionName = genTable.getFunctionName();
 
-        VelocityContext velocityContext = new VelocityContext();
-        velocityContext.put("tplCategory", genTable.getTplCategory());
-        velocityContext.put("tableName", genTable.getTableName());
-        velocityContext.put("functionName", StringUtils.isNotEmpty(functionName) ? functionName : "【请填写功能名称】");
-        velocityContext.put("ClassName", genTable.getClassName());
-        velocityContext.put("className", StringUtils.uncapitalize(genTable.getClassName()));
-        velocityContext.put("moduleName", genTable.getModuleName());
-        velocityContext.put("BusinessName", StringUtils.capitalize(genTable.getBusinessName()));
-        velocityContext.put("businessName", genTable.getBusinessName());
-        velocityContext.put("basePackage", getPackagePrefix(packageName));
-        velocityContext.put("packageName", packageName);
-        velocityContext.put("author", genTable.getFunctionAuthor());
-        velocityContext.put("datetime", DateUtils.getDate());
-        velocityContext.put("pkColumn", genTable.getPkColumn());
-        velocityContext.put("importList", getImportList(genTable));
-        velocityContext.put("permissionPrefix", getPermissionPrefix(moduleName, businessName));
-        velocityContext.put("columns", genTable.getColumns());
-        velocityContext.put("table", genTable);
-        velocityContext.put("dicts", getDicts(genTable));
-        setMenuVelocityContext(velocityContext, genTable);
+        Map<String, Object> contextMap = new HashMap<>();
+        contextMap.put("tplCategory", genTable.getTplCategory());
+        contextMap.put("tableName", genTable.getTableName());
+        contextMap.put("functionName", StringUtils.isNotEmpty(functionName) ? functionName : "【请填写功能名称】");
+        contextMap.put("ClassName", genTable.getClassName());
+        contextMap.put("className", StringUtils.uncapitalize(genTable.getClassName()));
+        contextMap.put("moduleName", genTable.getModuleName());
+        contextMap.put("BusinessName", StringUtils.capitalize(genTable.getBusinessName()));
+        contextMap.put("businessName", genTable.getBusinessName());
+        contextMap.put("basePackage", getPackagePrefix(packageName));
+        contextMap.put("packageName", packageName);
+        contextMap.put("author", genTable.getFunctionAuthor());
+        contextMap.put("datetime", DateUtils.getDate());
+        contextMap.put("pkColumn", genTable.getPkColumn());
+        contextMap.put("importList", getImportList(genTable));
+        contextMap.put("permissionPrefix", getPermissionPrefix(moduleName, businessName));
+        contextMap.put("columns", genTable.getColumns());
+        contextMap.put("table", genTable);
+        contextMap.put("dicts", getDicts(genTable));
+        setMenuVelocityContext(contextMap, genTable);
         if (GenConstants.TPL_TREE.equals(tplCategory))
         {
-            setTreeVelocityContext(velocityContext, genTable);
+            setTreeVelocityContext(contextMap, genTable);
         }
         if (GenConstants.TPL_SUB.equals(tplCategory))
         {
-            setSubVelocityContext(velocityContext, genTable);
+            setSubVelocityContext(contextMap, genTable);
         }
-        return velocityContext;
+        return contextMap;
     }
 
-    public static void setMenuVelocityContext(VelocityContext context, GenTable genTable)
+    public static void setMenuVelocityContext(Map<String, Object> contextMap, GenTable genTable)
     {
         String options = genTable.getOptions();
         JSONObject paramsObj = JSON.parseObject(options);
         String parentMenuId = getParentMenuId(paramsObj);
-        context.put("parentMenuId", parentMenuId);
+        contextMap.put("parentMenuId", parentMenuId);
     }
 
-    public static void setTreeVelocityContext(VelocityContext context, GenTable genTable)
+    public static void setTreeVelocityContext(Map<String, Object> contextMap, GenTable genTable)
     {
         String options = genTable.getOptions();
         JSONObject paramsObj = JSON.parseObject(options);
@@ -89,21 +91,21 @@ public class VelocityUtils
         String treeParentCode = getTreeParentCode(paramsObj);
         String treeName = getTreeName(paramsObj);
 
-        context.put("treeCode", treeCode);
-        context.put("treeParentCode", treeParentCode);
-        context.put("treeName", treeName);
-        context.put("expandColumn", getExpandColumn(genTable));
+        contextMap.put("treeCode", treeCode);
+        contextMap.put("treeParentCode", treeParentCode);
+        contextMap.put("treeName", treeName);
+        contextMap.put("expandColumn", getExpandColumn(genTable));
         if (paramsObj.containsKey(GenConstants.TREE_PARENT_CODE))
         {
-            context.put("tree_parent_code", paramsObj.getString(GenConstants.TREE_PARENT_CODE));
+            contextMap.put("tree_parent_code", paramsObj.getString(GenConstants.TREE_PARENT_CODE));
         }
         if (paramsObj.containsKey(GenConstants.TREE_NAME))
         {
-            context.put("tree_name", paramsObj.getString(GenConstants.TREE_NAME));
+            contextMap.put("tree_name", paramsObj.getString(GenConstants.TREE_NAME));
         }
     }
 
-    public static void setSubVelocityContext(VelocityContext context, GenTable genTable)
+    public static void setSubVelocityContext(Map<String, Object> contextMap, GenTable genTable)
     {
         GenTable subTable = genTable.getSubTable();
         String subTableName = genTable.getSubTableName();
@@ -111,14 +113,14 @@ public class VelocityUtils
         String subClassName = genTable.getSubTable().getClassName();
         String subTableFkClassName = StringUtils.convertToCamelCase(subTableFkName);
 
-        context.put("subTable", subTable);
-        context.put("subTableName", subTableName);
-        context.put("subTableFkName", subTableFkName);
-        context.put("subTableFkClassName", subTableFkClassName);
-        context.put("subTableFkclassName", StringUtils.uncapitalize(subTableFkClassName));
-        context.put("subClassName", subClassName);
-        context.put("subclassName", StringUtils.uncapitalize(subClassName));
-        context.put("subImportList", getImportList(genTable.getSubTable()));
+        contextMap.put("subTable", subTable);
+        contextMap.put("subTableName", subTableName);
+        contextMap.put("subTableFkName", subTableFkName);
+        contextMap.put("subTableFkClassName", subTableFkClassName);
+        contextMap.put("subTableFkclassName", StringUtils.uncapitalize(subTableFkClassName));
+        contextMap.put("subClassName", subClassName);
+        contextMap.put("subclassName", StringUtils.uncapitalize(subClassName));
+        contextMap.put("subImportList", getImportList(genTable.getSubTable()));
     }
 
     /**
@@ -129,26 +131,29 @@ public class VelocityUtils
     public static List<String> getTemplateList(String tplCategory)
     {
         List<String> templates = new ArrayList<String>();
-        templates.add("vm/java/domain.java.vm");
-        templates.add("vm/java/mapper.java.vm");
-        templates.add("vm/java/service.java.vm");
-        templates.add("vm/java/serviceImpl.java.vm");
-        templates.add("vm/java/controller.java.vm");
-        templates.add("vm/xml/mapper.xml.vm");
-        templates.add("vm/sql/sql.vm");
-        templates.add("vm/js/api.js.vm");
+        templates.add("templates/java/domain.java.ftlh");
+        templates.add("templates/java/mapper.java.ftlh");
+        templates.add("templates/java/service.java.ftlh");
+        templates.add("templates/java/serviceImpl.java.ftlh");
+        templates.add("templates/java/controller.java.ftlh");
+        templates.add("templates/xml/mapper.xml.ftlh");
+        templates.add("templates/sql/sql.ftlh");
+        templates.add("templates/js/api.js.ftlh");
         if (GenConstants.TPL_CRUD.equals(tplCategory))
         {
-            templates.add("vm/vue/index.vue.vm");
+            templates.add("templates/vue/index.vue.ftlh");
+            templates.add("templates/vue/dialog.vue.ftlh");
         }
         else if (GenConstants.TPL_TREE.equals(tplCategory))
         {
-            templates.add("vm/vue/index-tree.vue.vm");
+            templates.add("templates/vue/index-tree.vue.ftlh");
+            templates.add("templates/vue/dialog.vue.ftlh");
         }
         else if (GenConstants.TPL_SUB.equals(tplCategory))
         {
-            templates.add("vm/vue/index.vue.vm");
-            templates.add("vm/java/sub-domain.java.vm");
+            templates.add("templates/vue/index.vue.ftlh");
+            templates.add("templates/vue/dialog.vue.ftlh");
+            templates.add("templates/java/sub-domain.java.ftlh");
         }
         return templates;
     }
@@ -173,47 +178,51 @@ public class VelocityUtils
         String mybatisPath = MYBATIS_PATH + "/" + moduleName;
         String vuePath = "vue";
 
-        if (template.contains("domain.java.vm"))
+        if (template.contains("domain.java.ftlh"))
         {
             fileName = StringUtils.format("{}/domain/{}.java", javaPath, className);
         }
-        if (template.contains("sub-domain.java.vm") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
+        if (template.contains("sub-domain.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
         {
             fileName = StringUtils.format("{}/domain/{}.java", javaPath, genTable.getSubTable().getClassName());
         }
-        else if (template.contains("mapper.java.vm"))
+        else if (template.contains("mapper.java.ftlh"))
         {
             fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, className);
         }
-        else if (template.contains("service.java.vm"))
+        else if (template.contains("service.java.ftlh"))
         {
             fileName = StringUtils.format("{}/service/I{}Service.java", javaPath, className);
         }
-        else if (template.contains("serviceImpl.java.vm"))
+        else if (template.contains("serviceImpl.java.ftlh"))
         {
             fileName = StringUtils.format("{}/service/impl/{}ServiceImpl.java", javaPath, className);
         }
-        else if (template.contains("controller.java.vm"))
+        else if (template.contains("controller.java.ftlh"))
         {
             fileName = StringUtils.format("{}/controller/{}Controller.java", javaPath, className);
         }
-        else if (template.contains("mapper.xml.vm"))
+        else if (template.contains("mapper.xml.ftlh"))
         {
             fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, className);
         }
-        else if (template.contains("sql.vm"))
+        else if (template.contains("sql.ftlh"))
         {
             fileName = businessName + "Menu.sql";
         }
-        else if (template.contains("api.js.vm"))
+        else if (template.contains("api.js.ftlh"))
         {
             fileName = StringUtils.format("{}/api/{}/{}.js", vuePath, moduleName, businessName);
         }
-        else if (template.contains("index.vue.vm"))
+        else if (template.contains("index.vue.ftlh"))
         {
             fileName = StringUtils.format("{}/views/{}/{}/index.vue", vuePath, moduleName, businessName);
         }
-        else if (template.contains("index-tree.vue.vm"))
+        else if (template.contains("dialog.vue.ftlh"))
+        {
+            fileName = StringUtils.format("{}/views/{}/{}/dialog.vue", vuePath, moduleName, businessName);
+        }
+        else if (template.contains("index-tree.vue.ftlh"))
         {
             fileName = StringUtils.format("{}/views/{}/{}/index.vue", vuePath, moduleName, businessName);
         }
@@ -398,5 +407,21 @@ public class VelocityUtils
             }
         }
         return num;
+    }
+
+    /**
+     * 模板文件的Template和表数据进行渲染，返回新生成文件的字符串
+     * @param contextMap
+     * @param template
+     * @param freemaker
+     * @return
+     * @throws IOException
+     * @throws TemplateException
+     */
+    public static String getContentString(Configuration freemaker, Map<String, Object> contextMap, String template) throws IOException, TemplateException {
+        // 获取根据模板文件路径获取Template
+        Template templete = freemaker.getTemplate(template);
+        // 渲染模板
+        return FreeMarkerTemplateUtils.processTemplateIntoString(templete, contextMap);
     }
 }

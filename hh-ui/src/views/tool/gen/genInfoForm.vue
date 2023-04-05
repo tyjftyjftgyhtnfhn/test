@@ -60,6 +60,20 @@
       </el-col>
 
       <el-col :span="12">
+        <el-form-item prop="twoColumn">
+          <span slot="label">是否显示两列</span>
+          <el-select v-model="info.twoColumn" placeholder="请选择是否显示两列" clearable size="small">
+            <el-option
+              v-for="dict in dict.type.sys_yes_no"
+              :key="dict.value"
+              :label="dict.label"
+              :value="dict.value"
+            />
+          </el-select>
+        </el-form-item>
+      </el-col>
+
+      <el-col :span="12">
         <el-form-item>
           <span slot="label">
             上级菜单
@@ -251,6 +265,9 @@ export default {
         ],
         functionName: [
           { required: true, message: "请输入生成功能名", trigger: "blur" }
+        ],
+        twoColumn: [
+          { required: true, message: "请输入是否显示两列", trigger: "blur" }
         ],
       }
     };

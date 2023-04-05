@@ -101,12 +101,12 @@
     </el-row>
 
     <el-table v-loading="loading" :data="leaveList"
-              :row-style="iRowStyle"
-              :cell-style="iCellStyle"
-              :header-row-style="iHeaderRowStyle"
-              :header-cell-style="iHeaderCellStyle"
+              :row-style="{ height:'0px' }"
+              :cell-style="{ padding:'0px' }"
+              :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="主键" align="center" prop="id" />
       <el-table-column label="请假类型" align="center" prop="type" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_type" :value="scope.row.type"/>
@@ -139,13 +139,13 @@
           <el-button
             size="mini"
             type="text"
-            @click="handleDetail(scope.row)"
+            @click="handleDetail(scope.row.id)"
             v-hasPermi="['test:leave:detail']"
           >详情</el-button>
           <el-button
             size="mini"
             type="text"
-            @click="handleUpdate(scope.row)"
+            @click="handleUpdate(scope.row.id)"
             v-hasPermi="['test:leave:edit']"
           >修改</el-button>
           <el-button
@@ -165,58 +165,20 @@
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
-
-    <!-- 添加或修改OA 请假申请对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
-        <el-form-item label="请假类型" prop="type">
-          <el-select v-model="form.type" placeholder="请选择请假类型">
-            <el-option
-              v-for="dict in dict.type.leave_type"
-              :key="dict.value"
-              :label="dict.label"
-              :value="parseInt(dict.value)"
-            ></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="请假原因" prop="reason">
-          <el-input v-model="form.reason" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
-        <el-form-item label="开始时间" prop="startTime">
-          <el-date-picker clearable
-                          v-model="form.startTime"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="请选择开始时间">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="结束时间" prop="endTime">
-          <el-date-picker clearable
-                          v-model="form.endTime"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="请选择结束时间">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="请假天数" prop="day">
-          <el-input v-model="form.day" placeholder="请输入请假天数" />
-        </el-form-item>
-      </el-form>
-      <div slot="footer" class="dialog-footer">
-        <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel" v-if="!disabled">取 消</el-button>
-        <el-button @click="cancel" v-if="disabled">关 闭</el-button>
-      </div>
-    </el-dialog>
+    <Dialog ref="dialog" @refresh="getList"></Dialog>
   </div>
 </template>
 
 <script>
-import { listLeave, getLeave, delLeave, addLeave, updateLeave } from "@/api/test/leave";
+import { listLeave, delLeave } from "@/api/test/leave";
+import Dialog from "@/views/test/leave/dialog";
 
 export default {
   name: "Leave",
   dicts: ['leave_status', 'leave_type'],
+  components: {
+    Dialog
+  },
   data() {
     return {
       // 遮罩层
@@ -227,19 +189,13 @@ export default {
       single: true,
       // 非多个禁用
       multiple: true,
-      // 是否禁用表单
-      disabled: false,
       // 显示搜索条件
       showSearch: true,
       // 总条数
       total: 0,
       // OA 请假申请表格数据
       leaveList: [],
-      // 弹出层标题
-      title: "",
-      // 是否显示弹出层
-      open: false,
-      // 请假天数时间范围
+      // 删除标志时间范围
       daterangeCreateTime: [],
       // 查询参数
       queryParams: {
@@ -251,26 +207,6 @@ export default {
         createBy: null,
         createTime: null,
       },
-      // 表单参数
-      form: {},
-      // 表单校验
-      rules: {
-        type: [
-          { required: true, message: "请假类型不能为空", trigger: "change" }
-        ],
-        reason: [
-          { required: true, message: "请假原因不能为空", trigger: "blur" }
-        ],
-        startTime: [
-          { required: true, message: "开始时间不能为空", trigger: "blur" }
-        ],
-        endTime: [
-          { required: true, message: "结束时间不能为空", trigger: "blur" }
-        ],
-        day: [
-          { required: true, message: "请假天数不能为空", trigger: "blur" }
-        ],
-      }
     };
   },
   created() {
@@ -291,30 +227,6 @@ export default {
         this.loading = false;
       });
     },
-    // 取消按钮
-    cancel() {
-      this.open = false;
-      this.reset();
-    },
-    // 表单重置
-    reset() {
-      this.form = {
-        id: null,
-        type: null,
-        reason: null,
-        startTime: null,
-        endTime: null,
-        day: null,
-        instanceId: null,
-        flowStatus: null,
-        createBy: null,
-        createTime: null,
-        updateBy: null,
-        updateTime: null,
-        delFlag: null
-      };
-      this.resetForm("form");
-    },
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.pageNum = 1;
@@ -334,52 +246,15 @@ export default {
     },
     /** 新增按钮操作 */
     handleAdd() {
-      this.reset();
-      this.open = true;
-      this.disabled = false;
-      this.title = "添加OA 请假申请";
+      this.$refs.dialog.show();
     },
     /** 详情按钮操作 */
-    handleDetail(row) {
-      this.reset();
-      const id = row.id || this.ids
-      getLeave(id).then(response => {
-        this.form = response.data;
-        this.open = true;
-        this.disabled = true;
-        this.title = "修改OA 请假申请";
-      });
+    handleDetail(id) {
+      this.$refs.dialog.show(id, true);
     },
     /** 修改按钮操作 */
-    handleUpdate(row) {
-      this.reset();
-      const id = row.id || this.ids
-      getLeave(id).then(response => {
-        this.form = response.data;
-        this.open = true;
-        this.disabled = false;
-        this.title = "修改OA 请假申请";
-      });
-    },
-    /** 提交按钮 */
-    submitForm() {
-      this.$refs["form"].validate(valid => {
-        if (valid) {
-          if (this.form.id != null) {
-            updateLeave(this.form).then(response => {
-              this.$modal.msgSuccess("修改成功");
-              this.open = false;
-              this.getList();
-            });
-          } else {
-            addLeave(this.form).then(response => {
-              this.$modal.msgSuccess("新增成功");
-              this.open = false;
-              this.getList();
-            });
-          }
-        }
-      });
+    handleUpdate(id) {
+      this.$refs.dialog.show(id);
     },
     /** 删除按钮操作 */
     handleDelete(row) {
@@ -397,18 +272,6 @@ export default {
         ...this.queryParams
       }, `leave_${new Date().getTime()}.xlsx`)
     },
-    iRowStyle() {
-      return 'height:35px';
-    },
-    iHeaderRowStyle() {
-      return 'height:35px';
-    },
-    iCellStyle() {
-      return 'padding:0px'
-    },
-    iHeaderCellStyle() {
-      return 'padding:0px'
-    }
   }
 };
 </script>

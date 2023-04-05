@@ -121,18 +121,16 @@
     </el-row>
 
     <el-table v-loading="loading" :data="commonList"
-              :row-style="iRowStyle"
-              :cell-style="iCellStyle"
-              :header-row-style="iHeaderRowStyle"
-              :header-cell-style="iHeaderCellStyle"
-              stripe max-height="560"
-              @selection-change="handleSelectionChange">
+              :row-style="{ height:'0px' }"
+              :cell-style="{ padding:'0px' }"
+              :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
+              stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="主键id" align="center" prop="id" :show-overflow-tooltip="true"/>
-      <el-table-column label="标题" align="center" prop="title" :show-overflow-tooltip="true" />
-      <el-table-column label="级别" align="center" prop="level" :show-overflow-tooltip="true" />
-      <el-table-column label="发文字号" align="center" prop="sendDocNo" :show-overflow-tooltip="true" />
-      <el-table-column label="发文单位" align="center" prop="sendDocUnit" :show-overflow-tooltip="true" />
+      <el-table-column label="主键id" align="center" prop="id" />
+      <el-table-column label="标题" align="center" prop="title" :show-overflow-tooltip="true"/>
+      <el-table-column label="级别" align="center" prop="level" :show-overflow-tooltip="true"/>
+      <el-table-column label="发文字号" align="center" prop="sendDocNo" :show-overflow-tooltip="true"/>
+      <el-table-column label="发文单位" align="center" prop="sendDocUnit" :show-overflow-tooltip="true"/>
       <el-table-column label="发布时间" align="center" prop="publishTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.publishTime, '{y}-{m}-{d}') }}</span>
@@ -143,11 +141,11 @@
           <span>{{ parseTime(scope.row.deadline, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="标签" align="center" prop="label"  :show-overflow-tooltip="true"/>
-      <el-table-column label="文章内容" align="center" prop="content"  :show-overflow-tooltip="true"/>
-      <el-table-column label="金额" align="center" prop="money"  :show-overflow-tooltip="true"/>
-      <el-table-column label="阅读次数" align="center" prop="views"  :show-overflow-tooltip="true"/>
-      <el-table-column label="附件" align="center" prop="newfileId"  :show-overflow-tooltip="true"/>
+      <el-table-column label="标签" align="center" prop="label" :show-overflow-tooltip="true"/>
+      <el-table-column label="文章内容" align="center" prop="content" :show-overflow-tooltip="true"/>
+      <el-table-column label="金额" align="center" prop="money" :show-overflow-tooltip="true"/>
+      <el-table-column label="阅读次数" align="center" prop="views" :show-overflow-tooltip="true"/>
+      <el-table-column label="附件" align="center" prop="newfileId" :show-overflow-tooltip="true"/>
       <el-table-column label="图片" align="center" prop="imageId" width="100">
         <template slot-scope="scope">
           <image-preview :src="scope.row.imageId" :width="50" :height="50"/>
@@ -158,13 +156,13 @@
           <el-button
             size="mini"
             type="text"
-            @click="handleDetail(scope.row)"
+            @click="handleDetail(scope.row.id)"
             v-hasPermi="['test:common:detail']"
           >详情</el-button>
           <el-button
             size="mini"
             type="text"
-            @click="handleUpdate(scope.row)"
+            @click="handleUpdate(scope.row.id)"
             v-hasPermi="['test:common:edit']"
           >修改</el-button>
           <el-button
@@ -184,85 +182,19 @@
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
-
-    <!-- 添加或修改常规演示对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="删除标志:" prop="delFlag">
-              <el-input v-model="form.delFlag" placeholder="请输入删除标志" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="标题:" prop="title">
-              <el-input v-model="form.title" placeholder="请输入标题" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-col :span="12">
-          <el-form-item label="级别" prop="level">
-            <el-input v-model="form.level" placeholder="请输入级别" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="发文字号" prop="sendDocNo">
-            <el-input v-model="form.sendDocNo" placeholder="请输入发文字号" />
-          </el-form-item>
-        </el-col>
-        <el-form-item label="发文单位" prop="sendDocUnit">
-          <el-input v-model="form.sendDocUnit" placeholder="请输入发文单位" />
-        </el-form-item>
-        <el-form-item label="发布时间" prop="publishTime">
-          <el-date-picker clearable
-                          v-model="form.publishTime"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="请选择发布时间">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="截至日期" prop="deadline">
-          <el-date-picker clearable
-                          v-model="form.deadline"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="请选择截至日期">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="标签" prop="label">
-          <el-input v-model="form.label" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
-        <el-form-item label="文章内容">
-          <editor v-model="form.content" :min-height="192"/>
-        </el-form-item>
-        <el-form-item label="金额" prop="money">
-          <el-input v-model="form.money" placeholder="请输入金额" />
-        </el-form-item>
-        <el-form-item label="阅读次数" prop="views">
-          <el-input v-model="form.views" placeholder="请输入阅读次数" />
-        </el-form-item>
-        <el-form-item label="附件" prop="newfileId">
-          <file-upload v-model="form.newfileId"/>
-        </el-form-item>
-        <el-form-item label="图片" prop="imageId">
-          <image-upload v-model="form.imageId"/>
-        </el-form-item>
-      </el-form>
-      <div slot="footer" class="dialog-footer">
-        <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel" v-if="!disabled">取 消</el-button>
-        <el-button @click="cancel" v-if="disabled">关 闭</el-button>
-      </div>
-    </el-dialog>
+    <Dialog ref="dialog" @refresh="getList"></Dialog>
   </div>
 </template>
 
 <script>
-import { listCommon, getCommon, delCommon, addCommon, updateCommon } from "@/api/test/common";
+import { listCommon, delCommon } from "@/api/test/common";
+import Dialog from "@/views/test/common/dialog";
 
 export default {
   name: "Common",
+  components: {
+    Dialog
+  },
   data() {
     return {
       // 遮罩层
@@ -273,18 +205,12 @@ export default {
       single: true,
       // 非多个禁用
       multiple: true,
-      // 是否禁用表单
-      disabled: false,
       // 显示搜索条件
       showSearch: true,
       // 总条数
       total: 0,
       // 常规演示表格数据
       commonList: [],
-      // 弹出层标题
-      title: "",
-      // 是否显示弹出层
-      open: false,
       // 图片时间范围
       daterangeDeadline: [],
       // 查询参数
@@ -304,11 +230,6 @@ export default {
         newfileId: null,
         imageId: null
       },
-      // 表单参数
-      form: {},
-      // 表单校验
-      rules: {
-      }
     };
   },
   created() {
@@ -329,35 +250,6 @@ export default {
         this.loading = false;
       });
     },
-    // 取消按钮
-    cancel() {
-      this.open = false;
-      this.reset();
-    },
-    // 表单重置
-    reset() {
-      this.form = {
-        id: null,
-        createBy: null,
-        createTime: null,
-        updateBy: null,
-        updateTime: null,
-        delFlag: null,
-        title: null,
-        level: null,
-        sendDocNo: null,
-        sendDocUnit: null,
-        publishTime: null,
-        deadline: null,
-        label: null,
-        content: null,
-        money: null,
-        views: null,
-        newfileId: null,
-        imageId: null
-      };
-      this.resetForm("form");
-    },
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.pageNum = 1;
@@ -377,52 +269,15 @@ export default {
     },
     /** 新增按钮操作 */
     handleAdd() {
-      this.reset();
-      this.open = true;
-      this.disabled = false;
-      this.title = "添加常规演示";
+      this.$refs.dialog.show();
     },
     /** 详情按钮操作 */
-    handleDetail(row) {
-      this.reset();
-      const id = row.id || this.ids
-      getCommon(id).then(response => {
-        this.form = response.data;
-        this.open = true;
-        this.disabled = true;
-        this.title = "修改常规演示";
-      });
+    handleDetail(id) {
+      this.$refs.dialog.show(id, true);
     },
     /** 修改按钮操作 */
-    handleUpdate(row) {
-      this.reset();
-      const id = row.id || this.ids
-      getCommon(id).then(response => {
-        this.form = response.data;
-        this.open = true;
-        this.disabled = false;
-        this.title = "修改常规演示";
-      });
-    },
-    /** 提交按钮 */
-    submitForm() {
-      this.$refs["form"].validate(valid => {
-        if (valid) {
-          if (this.form.id != null) {
-            updateCommon(this.form).then(response => {
-              this.$modal.msgSuccess("修改成功");
-              this.open = false;
-              this.getList();
-            });
-          } else {
-            addCommon(this.form).then(response => {
-              this.$modal.msgSuccess("新增成功");
-              this.open = false;
-              this.getList();
-            });
-          }
-        }
-      });
+    handleUpdate(id) {
+      this.$refs.dialog.show(id);
     },
     /** 删除按钮操作 */
     handleDelete(row) {
@@ -440,18 +295,6 @@ export default {
         ...this.queryParams
       }, `common_${new Date().getTime()}.xlsx`)
     },
-    iRowStyle() {
-      return 'height:35px';
-    },
-    iHeaderRowStyle() {
-      return 'height:35px';
-    },
-    iCellStyle() {
-      return 'padding:0px'
-    },
-    iHeaderCellStyle() {
-      return 'padding:0px'
-    }
   }
 };
 </script>
