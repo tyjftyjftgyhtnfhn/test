@@ -179,8 +179,8 @@ import { get${BusinessName}, add${BusinessName}, update${BusinessName} } from "@
 
 export default {
   name: "Dialog",
-<#if dicts != ''>
-  dicts: [${dicts}],
+<#if dicts?? && dicts?size gt 0>
+  dicts: [<#list dicts as dict>'${dict}'<#if dict_index + 1 != dicts?size>,</#if></#list>],
 </#if>
   data() {
     return {
@@ -212,7 +212,7 @@ export default {
         </#if>
         ${column.javaField}: [
           { required: true, message: "${comment}不能为空", trigger: <#if column.htmlType == "select" ||  column.htmlType == "radio">"change"<#else>"blur"</#if> }
-        ]<#if column_index !=  columns?size>,</#if>
+        ]<#if column_index + 1 !=  columns?size>,</#if>
     </#if>
 </#list>
       }
@@ -255,9 +255,9 @@ export default {
       this.form = {
 <#list  columns as column>
     <#if column.htmlType == "checkbox">
-        ${column.javaField}: []<#if column_index != columns?size>,</#if>
+        ${column.javaField}: []<#if column_index + 1 != columns?size>,</#if>
     <#else>
-        ${column.javaField}: null<#if column_index != columns?size>,</#if>
+        ${column.javaField}: null<#if column_index + 1 != columns?size>,</#if>
     </#if>
 </#list>
       };

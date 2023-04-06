@@ -64,6 +64,12 @@ public class SysLoginService
     {
         // 验证码校验
         validateCaptcha(username, code, uuid);
+        try {
+            password = RsaUtils.decryptByPrivateKey(password);
+        } catch (Exception e) {
+            log.error("密码解密失败！");
+            throw new UserLoginException();
+        }
         // 登录前置校验
         loginPreCheck(username, password);
         // 用户验证
@@ -71,7 +77,7 @@ public class SysLoginService
         try
         {
             UsernamePasswordAuthenticationToken authenticationToken =
-                    new UsernamePasswordAuthenticationToken(username, RsaUtils.decryptByPrivateKey(password));
+                    new UsernamePasswordAuthenticationToken(username, password);
             AuthenticationContextHolder.setContext(authenticationToken);
             // 该方法会去调用UserDetailsServiceImpl.loadUserByUsername
             authentication = authenticationManager.authenticate(authenticationToken);
@@ -136,12 +142,6 @@ public class SysLoginService
      */
     public void loginPreCheck(String username, String password)
     {
-        try {
-            password = RsaUtils.decryptByPrivateKey(password);
-        } catch (Exception e) {
-            log.error("密码解密失败！");
-            throw new UserLoginException();
-        }
         // 用户名或密码为空 错误
         if (StringUtils.isEmpty(username) || StringUtils.isEmpty(password))
         {

@@ -59,10 +59,10 @@
       v-loading="loading"
       :data="treeList"
       row-key="id"
-      stripe border max-height="560"
       :row-style="{ height:'0px' }"
       :cell-style="{ padding:'0px' }"
       :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
+      stripe border max-height="560"
       :default-expand-all="isExpandAll"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
     >
@@ -100,7 +100,7 @@
     </el-table>
 
     <!-- 添加或修改测试树对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
         <el-form-item label="父id" prop="parentId">
           <treeselect v-model="form.parentId" :options="treeOptions" :normalizer="normalizer" placeholder="请选择父id"
@@ -303,7 +303,7 @@ export default {
         this.getList();
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
-    }
+    },
   }
 };
 </script>

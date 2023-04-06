@@ -127,7 +127,7 @@
     <#else>
         <#assign comment = column.columnComment>
     </#if>
-    <#if column.pk>
+    <#if column.list && column.pk>
       <el-table-column label="${comment}" align="center" prop="${javaField}" />
     <#elseIf column.list && column.htmlType == "datetime">
       <el-table-column label="${comment}" align="center" prop="${javaField}" width="180">
@@ -196,8 +196,8 @@ import Dialog from "@/views/${moduleName}/${businessName}/dialog";
 
 export default {
   name: "${BusinessName}",
-<#if dicts != ''>
-  dicts: [${dicts}],
+<#if dicts?? && dicts?size gt 0>
+  dicts: [<#list dicts as dict>'${dict}'<#if dict_index + 1 != dicts?size>,</#if></#list>],
 </#if>
   components: {
     Dialog
@@ -221,7 +221,7 @@ export default {
 <#list columns as column>
     <#if column.htmlType == "datetime" && column.queryType == "BETWEEN">
     <#assign AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
-      // $comment时间范围
+      // ${comment}时间范围
       daterange${AttrName}: [],
     </#if>
 </#list>
@@ -231,7 +231,7 @@ export default {
         pageSize: 10,
 <#list  columns as column>
     <#if column.query>
-        ${column.javaField}: null<#if column_index !=  columns?size>,</#if>
+        ${column.javaField}: null<#if column_index + 1 !=  columns?size>,</#if>
     </#if>
 </#list>
       }
@@ -313,7 +313,7 @@ export default {
     handleExport() {
       this.download('${moduleName}/${businessName}/export', {
         ...this.queryParams
-      }, `${businessName}_${.now?long}.xlsx`)
+      }, `${functionName}_${r"${new Date().getTime()}"}.xlsx`)
     },
   }
 };

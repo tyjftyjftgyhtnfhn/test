@@ -7,7 +7,7 @@ import com.hh.test.domain.TestCommon;
  * 常规演示Mapper接口
  *
  * @author hh
- * @date 2023-03-29
+ * @date 2023-04-06
  */
 public interface TestCommonMapper extends BaseMapper<TestCommon>
 {

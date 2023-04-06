@@ -40,21 +40,21 @@ public class ${ClassName} extends ${Entity}
                 <#else>
                     <#assign comment = column.columnComment>
                 </#if>
-            </#if>
-            <#if parentheseIndex != -1>
+                <#if parentheseIndex != -1>
     @Excel(name = "${comment}", readConverterExp = "${column.readConverterExp()}")
-            <#elseif column.columnType == 'date'>
+                <#elseif column.columnType == 'date'>
     @JsonFormat(pattern = "yyyy-MM-dd")
     @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd")
-            <#elseif column.columnType == 'datetime'>
-@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-@Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
-            <#else>
+                <#elseif column.columnType == 'datetime'>
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
+                <#else>
     @Excel(name = "${comment}")
+                </#if>
             </#if>
-        </#if>
     private ${column.javaType} ${column.javaField};
 
+        </#if>
     </#if>
 </#list>
 <#if table.sub>

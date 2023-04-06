@@ -20,18 +20,18 @@
         </el-form-item>
         <el-form-item label="发布时间" prop="publishTime">
           <el-date-picker clearable
-                          v-model="form.publishTime"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="请选择发布时间">
+            v-model="form.publishTime"
+            type="date"
+            value-format="yyyy-MM-dd"
+            placeholder="请选择发布时间">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="截至日期" prop="deadline">
           <el-date-picker clearable
-                          v-model="form.deadline"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="请选择截至日期">
+            v-model="form.deadline"
+            type="date"
+            value-format="yyyy-MM-dd"
+            placeholder="请选择截至日期">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="标签" prop="label">

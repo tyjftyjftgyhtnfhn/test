@@ -126,7 +126,6 @@
               :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="主键id" align="center" prop="id" />
       <el-table-column label="标题" align="center" prop="title" :show-overflow-tooltip="true"/>
       <el-table-column label="级别" align="center" prop="level" :show-overflow-tooltip="true"/>
       <el-table-column label="发文字号" align="center" prop="sendDocNo" :show-overflow-tooltip="true"/>
@@ -229,7 +228,7 @@ export default {
         views: null,
         newfileId: null,
         imageId: null
-      },
+      }
     };
   },
   created() {
@@ -293,7 +292,7 @@ export default {
     handleExport() {
       this.download('test/common/export', {
         ...this.queryParams
-      }, `common_${new Date().getTime()}.xlsx`)
+      }, `常规演示_${new Date().getTime()}.xlsx`)
     },
   }
 };

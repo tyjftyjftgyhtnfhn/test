@@ -1,18 +1,17 @@
 package com.hh.test.domain;
 
+import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-
-import java.util.Date;
+import com.hh.common.core.domain.BaseEntity;
 
 /**
  * OA 请假申请对象 test_leave
  *
  * @author hh
- * @date 2023-04-02
+ * @date 2023-04-06
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -28,13 +27,13 @@ public class TestLeave extends BaseEntity
     private String reason;
 
     /** 开始时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "开始时间", width = 30, dateFormat = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "开始时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     private Date startTime;
 
     /** 结束时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "结束时间", width = 30, dateFormat = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "结束时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     private Date endTime;
 
     /** 请假天数 */

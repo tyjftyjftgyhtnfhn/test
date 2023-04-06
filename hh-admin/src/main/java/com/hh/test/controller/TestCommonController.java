@@ -1,28 +1,35 @@
 package com.hh.test.controller;
 
+import java.util.List;
+import javax.servlet.http.HttpServletResponse;
+import javax.annotation.Resource;
+
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
-import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.controller.BaseController;
 import com.hh.mybatis.domain.R;
-import com.hh.mybatis.domain.TableDataInfo;
+import com.hh.log.enums.BusinessType;
 import com.hh.test.domain.TestCommon;
 import com.hh.test.service.ITestCommonService;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
-
-import javax.annotation.Resource;
-import javax.servlet.http.HttpServletResponse;
-import java.util.List;
+import com.hh.mybatis.domain.TableDataInfo;
 
 /**
  * 常规演示Controller
  *
  * @author hh
- * @date 2023-03-29
+ * @date 2023-04-06
  */
 @RestController
 @RequestMapping("/test/common")
@@ -56,7 +63,7 @@ public class TestCommonController extends BaseController<TestCommon>
     public void export(HttpServletResponse response, TestCommon testCommon)
     {
         try {
-            List<TestCommon> list = getBaseService().selectList(testCommon);
+            List<TestCommon> list = testCommonService.selectList(testCommon);
             ExcelUtil<TestCommon> util = new ExcelUtil<>(TestCommon.class);
             util.exportExcel(response, list, "常规演示数据");
         } catch (Exception e) {
@@ -103,7 +110,7 @@ public class TestCommonController extends BaseController<TestCommon>
      */
     @PreAuthorize("@ss.hasPermi('test:common:remove')")
     @Log(title = "常规演示", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
+    @DeleteMapping("/{ids}")
     public R remove(@PathVariable List<Long> ids)
     {
         return baserRemove(ids);

@@ -110,7 +110,7 @@
     <#else>
         <#assign comment = column.columnComment>
     </#if>
-    <#if column.pk>
+    <#if column.list && column.pk>
     <#elseIf column.list && column.htmlType == "datetime">
       <el-table-column label="${comment}" align="center" prop="${javaField}" width="180">
         <template slot-scope="scope">
@@ -298,8 +298,8 @@ import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 
 export default {
   name: "${BusinessName}",
-<#if dicts != ''>
-  dicts: [${dicts}],
+<#if dicts?? && dicts?size gt 0>
+  dicts: [<#list dicts as dict>'${dict}'<#if dict_index + 1 != dicts?size>,</#if></#list>],
 </#if>
   components: {
     Treeselect
@@ -327,7 +327,7 @@ export default {
 <#list columns as column>
     <#if column.htmlType == "datetime" && column.queryType == "BETWEEN">
         <#assign AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
-      // $comment时间范围
+      // ${comment}时间范围
       daterange${AttrName}: [],
     </#if>
 </#list>
@@ -416,9 +416,9 @@ export default {
       this.form = {
 <#list columns as column>
     <#if column.htmlType == "checkbox">
-        ${column.javaField}: []<#if column_index != columns?size()>,</#if>
+        ${column.javaField}: []<#if column_index + 1 != columns?size>,</#if>
     <#else>
-        ${column.javaField}: null<#if column_index != columns?size()>,</#if>
+        ${column.javaField}: null<#if column_index + 1 != columns?size>,</#if>
     </#if>
 </#list>
       };

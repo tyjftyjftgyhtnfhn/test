@@ -1,19 +1,18 @@
 package com.hh.test.domain;
 
+import java.math.BigDecimal;
+import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-
-import java.math.BigDecimal;
-import java.util.Date;
+import com.hh.common.core.domain.BaseEntity;
 
 /**
  * 常规演示对象 test_common
  *
  * @author hh
- * @date 2023-04-05
+ * @date 2023-04-06
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

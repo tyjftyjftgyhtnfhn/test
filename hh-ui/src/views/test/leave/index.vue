@@ -106,7 +106,6 @@
               :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="主键" align="center" prop="id" />
       <el-table-column label="请假类型" align="center" prop="type" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_type" :value="scope.row.type"/>
@@ -175,7 +174,7 @@ import Dialog from "@/views/test/leave/dialog";
 
 export default {
   name: "Leave",
-  dicts: ['leave_status', 'leave_type'],
+  dicts: ['leave_type','leave_status'],
   components: {
     Dialog
   },
@@ -206,7 +205,7 @@ export default {
         flowStatus: null,
         createBy: null,
         createTime: null,
-      },
+      }
     };
   },
   created() {
@@ -270,7 +269,7 @@ export default {
     handleExport() {
       this.download('test/leave/export', {
         ...this.queryParams
-      }, `leave_${new Date().getTime()}.xlsx`)
+      }, `OA 请假申请_${new Date().getTime()}.xlsx`)
     },
   }
 };

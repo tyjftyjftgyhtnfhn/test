@@ -3,6 +3,10 @@ package ${packageName}.controller;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 import javax.annotation.Resource;
+
+import com.hh.common.exception.ServiceException;
+import com.hh.common.utils.ExceptionUtil;
+import com.hh.common.utils.MessageUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -68,9 +72,15 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PostMapping("/export")
     public void export(HttpServletResponse response, ${ClassName} ${className})
     {
-        List<${ClassName}> list = ${className}Service.selectList(${className});
-        ExcelUtil<${ClassName}> util = new ExcelUtil<>(${ClassName}.class);
-        util.exportExcel(response, list, "${functionName}数据");
+        try {
+            List<${ClassName}> list = ${className}Service.selectList(${className});
+            ExcelUtil<${ClassName}> util = new ExcelUtil<>(${ClassName}.class);
+            util.exportExcel(response, list, "${functionName}数据");
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.export");
+            logger.error(msg, e);
+            throw new ServiceException(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**

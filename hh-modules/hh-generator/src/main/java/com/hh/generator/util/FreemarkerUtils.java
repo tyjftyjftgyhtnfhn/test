@@ -147,7 +147,6 @@ public class FreemarkerUtils
         else if (GenConstants.TPL_TREE.equals(tplCategory))
         {
             templates.add("templates/vue/index-tree.vue.ftlh");
-            templates.add("templates/vue/dialog.vue.ftlh");
         }
         else if (GenConstants.TPL_SUB.equals(tplCategory))
         {
@@ -277,7 +276,7 @@ public class FreemarkerUtils
      * @param genTable 业务表对象
      * @return 返回字典组
      */
-    public static String getDicts(GenTable genTable)
+    public static Set<String> getDicts(GenTable genTable)
     {
         List<GenTableColumn> columns = genTable.getColumns();
         Set<String> dicts = new HashSet<String>();
@@ -287,7 +286,7 @@ public class FreemarkerUtils
             List<GenTableColumn> subColumns = genTable.getSubTable().getColumns();
             addDicts(dicts, subColumns);
         }
-        return StringUtils.join(dicts, ", ");
+        return dicts;
     }
 
     /**
@@ -304,7 +303,7 @@ public class FreemarkerUtils
                     column.getHtmlType(),
                     new String[] { GenConstants.HTML_SELECT, GenConstants.HTML_RADIO, GenConstants.HTML_CHECKBOX }))
             {
-                dicts.add("'" + column.getDictType() + "'");
+                dicts.add(column.getDictType());
             }
         }
     }
