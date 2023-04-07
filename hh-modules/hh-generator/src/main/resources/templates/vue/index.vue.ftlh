@@ -1,3 +1,4 @@
+<#import "/templates/macro/util.ftlh" as util>
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
@@ -39,24 +40,11 @@
       </el-form-item>
         <#elseIf column.htmlType == "datetime" && column.queryType != "BETWEEN">
       <el-form-item label="${comment}" prop="${column.javaField}">
-        <el-date-picker clearable
-          v-model="queryParams.${column.javaField}"
-          type="date"
-          value-format="yyyy-MM-dd"
-          placeholder="请选择${comment}">
-        </el-date-picker>
+        <@util.date "queryParams" column.columnType comment column.javaField/>
       </el-form-item>
         <#elseIf column.htmlType == "datetime" && column.queryType == "BETWEEN">
       <el-form-item label="${comment}">
-        <el-date-picker
-          v-model="daterange${AttrName}"
-          style="width: 240px"
-          value-format="yyyy-MM-dd"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-        ></el-date-picker>
+        <@util.dateRange AttrName column.columnType/>
       </el-form-item>
         </#if>
     </#if>
@@ -130,11 +118,7 @@
     <#if column.list && column.pk>
       <el-table-column label="${comment}" align="center" prop="${javaField}" />
     <#elseIf column.list && column.htmlType == "datetime">
-      <el-table-column label="${comment}" align="center" prop="${javaField}" width="180">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.${javaField}, '{y}-{m}-{d}') }}</span>
-        </template>
-      </el-table-column>
+      <@util.dateColumn column.columnType comment javaField/>
     <#elseIf column.list && column.htmlType == "imageUpload">
       <el-table-column label="${comment}" align="center" prop="${javaField}" width="100">
         <template slot-scope="scope">

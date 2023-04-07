@@ -3,7 +3,10 @@ package ${packageName}.domain;
 <#list subImportList as import>
 import ${import};
 </#list>
+import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * ${subTable.functionName}对象 ${subTableName}
@@ -11,6 +14,8 @@ import com.hh.excel.poi.annotation.Excel;
  * @author ${author}
  * @date ${datetime}
  */
+@Data
+@EqualsAndHashCode(callSuper = true)
 public class ${subClassName} extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -38,36 +43,4 @@ public class ${subClassName} extends BaseEntity
 
     </#if>
 </#list>
-<#list subTable.columns as column>
-    <#if !table.isSuperColumn(column.javaField)>
-        <#if column.javaField.length() gt 2 && column.javaField?substring(1,2).matches("[A-Z]")>
-            <#assign AttrName = column.javaField>
-        <#else>
-            <#assign AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
-        </#if>
-    public void set${AttrName}(${column.javaType} ${column.javaField})
-    {
-        this.${column.javaField} = ${column.javaField};
-    }
-
-    public ${column.javaType} get${AttrName}()
-    {
-        return ${column.javaField};
-    }
-    </#if>
-</#list>
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-<#list  subTable.columns as column>
-    <#if column.javaField.length() gt 2 && column.javaField?substring(1,2).matches("[A-Z]")>
-        <#assign AttrName = column.javaField>
-    <#else>
-        <#assign AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
-    </#if>
-            .append("${column.javaField}", get${AttrName}())
-</#list>
-            .toString();
-    }
 }

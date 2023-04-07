@@ -1,8 +1,14 @@
+<#import "/templates/macro/util.ftlh" as util>
+<#import "/templates/function/validated.ftlh" as validated>
 <template>
   <div class="app-container">
     <!-- 添加或修改${functionName}对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
+    <el-dialog :title="title" :visible.sync="open" width="<#if table.twoColumn == 'Y'>800px<#else>500px</#if>" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
+<#-- 定义一个便利次数的变量  -->
+<#if table.twoColumn == 'Y'>
+    <#assign  formNum = 0>
+</#if>
 <#list columns as column>
     <#assign field = column.javaField>
     <#if column.insert && ! column.pk>
@@ -14,97 +20,123 @@
                 <#assign comment = column.columnComment>
             </#if>
             <#assign dictType = column.dictType>
-            <#if column.htmlType == "input">
-        <el-form-item label="${comment}" prop="${field}">
-          <el-input v-model="form.${field}" placeholder="请输入${comment}" />
-        </el-form-item>
-            <#elseIf column.htmlType == "imageUpload">
-        <el-form-item label="${comment}" prop="${field}">
-          <image-upload v-model="form.${field}"/>
-        </el-form-item>
-            <#elseIf column.htmlType == "fileUpload">
-        <el-form-item label="${comment}" prop="${field}">
-          <file-upload v-model="form.${field}" :deleteShow="!disabled"/>
-        </el-form-item>
-            <#elseIf column.htmlType == "editor">
-        <el-form-item label="${comment}">
-          <editor v-model="form.${field}" :min-height="192"  :readOnly="disabled"/>
-        </el-form-item>
-            <#elseIf column.htmlType == "select" && "" != dictType>
-        <el-form-item label="${comment}" prop="${field}">
-          <el-select v-model="form.${field}" placeholder="请选择${comment}">
-            <el-option
-              v-for="dict in dict.type.${dictType}"
-              :key="dict.value"
-              :label="dict.label"
-                <#if column.javaType == "Integer" || column.javaType == "Long">
-              :value="parseInt(dict.value)"
+            <#if table.twoColumn == 'Y'>
+              <#if formNum % 2 == 0>
+                <#if validated.wrap(column.htmlType)>
+        <el-row>
+          <el-col :span="24">
+                  <#assign  formNum = formNum + 1>
                 <#else>
-              :value="dict.value"
+        <el-row>
+          <el-col :span="12">
                 </#if>
-            ></el-option>
-          </el-select>
-        </el-form-item>
-            <#elseIf column.htmlType == "select" && dictType>
-        <el-form-item label="${comment}" prop="${field}">
-          <el-select v-model="form.${field}" placeholder="请选择${comment}">
-            <el-option label="请选择字典生成" value="" />
-          </el-select>
-        </el-form-item>
-            <#elseIf column.htmlType == "checkbox" && "" != dictType>
-        <el-form-item label="${comment}" prop="${field}">
-          <el-checkbox-group v-model="form.${field}">
-            <el-checkbox
-              v-for="dict in dict.type.${dictType}"
-              :key="dict.value"
-              :label="dict.value">
-              {{dict.label}}
-            </el-checkbox>
-          </el-checkbox-group>
-        </el-form-item>
-            <#elseIf column.htmlType == "checkbox" &&  dictType>
-        <el-form-item label="${comment}" prop="${field}">
-          <el-checkbox-group v-model="form.${field}">
-            <el-checkbox>请选择字典生成</el-checkbox>
-          </el-checkbox-group>
-        </el-form-item>
-            <#elseIf column.htmlType == "radio" && "" != dictType>
-        <el-form-item label="${comment}" prop="${field}">
-          <el-radio-group v-model="form.${field}">
-            <el-radio
-              v-for="dict in dict.type.${dictType}"
-              :key="dict.value"
-                <#if column.javaType == "Integer" || column.javaType == "Long">
-              :label="parseInt(dict.value)"
+              <#else>
+                <#if validated.wrap(column.htmlType)>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
                 <#else>
-              :label="dict.value"
+          </el-col>
+          <el-col :span="12">
                 </#if>
-            >{{dict.label}}</el-radio>
-          </el-radio-group>
-        </el-form-item>
-            <#elseIf column.htmlType == "radio" && dictType>
-        <el-form-item label="${comment}" prop="${field}">
-          <el-radio-group v-model="form.${field}">
-            <el-radio label="1">请选择字典生成</el-radio>
-          </el-radio-group>
-        </el-form-item>
-            <#elseIf column.htmlType == "datetime">
-        <el-form-item label="${comment}" prop="${field}">
-          <el-date-picker clearable
-            v-model="form.${field}"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择${comment}">
-          </el-date-picker>
-        </el-form-item>
-            <#elseIf column.htmlType == "textarea">
-        <el-form-item label="${comment}" prop="${field}">
-          <el-input v-model="form.${field}" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
+              </#if>
+              <#assign  formNum = formNum + 1>
             </#if>
+            <#if column.htmlType == "input">
+            <el-form-item label="${comment}" prop="${field}">
+              <el-input v-model="form.${field}" placeholder="请输入${comment}" />
+            </el-form-item>
+            <#elseIf column.htmlType == "imageUpload">
+            <el-form-item label="${comment}" prop="${field}">
+              <image-upload v-model="form.${field}"/>
+            </el-form-item>
+            <#elseIf column.htmlType == "fileUpload">
+            <el-form-item label="${comment}" prop="${field}">
+              <file-upload v-model="form.${field}" :deleteShow="!disabled"/>
+            </el-form-item>
+            <#elseIf column.htmlType == "editor">
+            <el-form-item label="${comment}">
+              <editor v-model="form.${field}" :min-height="192"  :readOnly="disabled"/>
+            </el-form-item>
+            <#elseIf column.htmlType == "select" && "" != dictType>
+            <el-form-item label="${comment}" prop="${field}">
+              <el-select v-model="form.${field}" placeholder="请选择${comment}">
+                <el-option
+                  v-for="dict in dict.type.${dictType}"
+                  :key="dict.value"
+                  :label="dict.label"
+                    <#if column.javaType == "Integer" || column.javaType == "Long">
+                  :value="parseInt(dict.value)"
+                    <#else>
+                  :value="dict.value"
+                    </#if>
+                ></el-option>
+              </el-select>
+            </el-form-item>
+            <#elseIf column.htmlType == "select" && dictType>
+            <el-form-item label="${comment}" prop="${field}">
+              <el-select v-model="form.${field}" placeholder="请选择${comment}">
+                <el-option label="请选择字典生成" value="" />
+              </el-select>
+            </el-form-item>
+            <#elseIf column.htmlType == "checkbox" && "" != dictType>
+            <el-form-item label="${comment}" prop="${field}">
+              <el-checkbox-group v-model="form.${field}">
+                <el-checkbox
+                  v-for="dict in dict.type.${dictType}"
+                  :key="dict.value"
+                  :label="dict.value">
+                  {{dict.label}}
+                </el-checkbox>
+              </el-checkbox-group>
+            </el-form-item>
+            <#elseIf column.htmlType == "checkbox" &&  dictType>
+            <el-form-item label="${comment}" prop="${field}">
+              <el-checkbox-group v-model="form.${field}">
+                <el-checkbox>请选择字典生成</el-checkbox>
+              </el-checkbox-group>
+            </el-form-item>
+            <#elseIf column.htmlType == "radio" && "" != dictType>
+            <el-form-item label="${comment}" prop="${field}">
+              <el-radio-group v-model="form.${field}">
+                <el-radio
+                  v-for="dict in dict.type.${dictType}"
+                  :key="dict.value"
+                    <#if column.javaType == "Integer" || column.javaType == "Long">
+                  :label="parseInt(dict.value)"
+                    <#else>
+                  :label="dict.value"
+                    </#if>
+                >{{dict.label}}</el-radio>
+              </el-radio-group>
+            </el-form-item>
+            <#elseIf column.htmlType == "radio" && dictType>
+            <el-form-item label="${comment}" prop="${field}">
+              <el-radio-group v-model="form.${field}">
+                <el-radio label="1">请选择字典生成</el-radio>
+              </el-radio-group>
+            </el-form-item>
+            <#elseIf column.htmlType == "datetime">
+            <el-form-item label="${comment}" prop="${field}">
+              <@util.date "form" column.columnType comment field/>
+            </el-form-item>
+            <#elseIf column.htmlType == "textarea">
+            <el-form-item label="${comment}" prop="${field}">
+              <el-input v-model="form.${field}" type="textarea" placeholder="请输入内容" />
+            </el-form-item>
+            </#if>
+        <#if table.twoColumn == 'Y' && formNum % 2 == 0>
+          </el-col>
+        </el-row>
         </#if>
+		</#if>
     </#if>
 </#list>
+<#if table.twoColumn == 'Y' && formNum % 2 == 1 >
+          </el-col>
+        </el-row>
+</#if>
 <#if table.sub>
         <el-divider content-position="center">${subTable.functionName}信息</el-divider>
         <el-row :gutter="10" class="mb8">
@@ -128,7 +160,7 @@
         </#if>
         <#if column.pk || javaField == subTableFkclassName>
         <#elseIf column.list && column.htmlType == "input">
-          <el-table-column label="${comment}" prop="${javaField}" width="150">
+          <el-table-column label="${comment}" prop="${javaField}">
             <template slot-scope="scope">
               <el-input v-model="scope.row.${javaField}" placeholder="请输入${comment}" />
             </template>
@@ -282,13 +314,13 @@ export default {
             update${BusinessName}(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
-              this.getList();
+              this.$emit('refresh');
             });
           } else {
             add${BusinessName}(this.form).then(response => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
-              this.getList();
+              this.$emit('refresh');
             });
           }
         }

@@ -1,3 +1,5 @@
+<#import "/templates/macro/util.ftlh" as util>
+<#import "/templates/function/validated.ftlh" as validated>
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
@@ -39,24 +41,11 @@
       </el-form-item>
         <#elseIf column.htmlType == "datetime" && column.queryType != "BETWEEN">
       <el-form-item label="${comment}" prop="${column.javaField}">
-        <el-date-picker clearable
-          v-model="queryParams.${column.javaField}"
-          type="date"
-          value-format="yyyy-MM-dd"
-          placeholder="选择${comment}">
-        </el-date-picker>
+        <@util.date "queryParams" column.columnType comment column.javaField/>
       </el-form-item>
         <#elseIf column.htmlType == "datetime" && column.queryType == "BETWEEN">
       <el-form-item label="${comment}">
-        <el-date-picker
-          v-model="daterange${AttrName}"
-          style="width: 240px"
-          value-format="yyyy-MM-dd"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-        ></el-date-picker>
+        <@util.dateRange AttrName column.columnType/>
       </el-form-item>
         </#if>
     </#if>
@@ -112,11 +101,7 @@
     </#if>
     <#if column.list && column.pk>
     <#elseIf column.list && column.htmlType == "datetime">
-      <el-table-column label="${comment}" align="center" prop="${javaField}" width="180">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.${javaField}, '{y}-{m}-{d}') }}</span>
-        </template>
-      </el-table-column>
+      <@util.dateColumn column.columnType comment javaField/>
     <#elseIf column.list && column.htmlType == "imageUpload">
       <el-table-column label="${comment}" align="center" prop="${javaField}" width="100">
         <template slot-scope="scope">
@@ -172,8 +157,12 @@
     </el-table>
 
     <!-- 添加或修改${functionName}对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
+    <el-dialog :title="title" :visible.sync="open" width="<#if table.twoColumn == 'Y'>800px<#else>500px</#if>" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
+<#-- 定义一个便利次数的变量  -->
+<#if table.twoColumn == 'Y'>
+    <#assign  formNum = 0>
+</#if>
 <#list columns as column>
     <#assign field = column.javaField>
     <#if column.insert && !column.pk>
@@ -185,6 +174,29 @@
                 <#assign comment = column.columnComment>
             </#if>
             <#assign dictType = column.dictType>
+            <#if table.twoColumn == 'Y'>
+              <#if formNum % 2 == 0>
+                <#if validated.wrap(column.htmlType)>
+        <el-row>
+          <el-col :span="24">
+                  <#assign  formNum = formNum + 1>
+                <#else>
+        <el-row>
+          <el-col :span="12">
+                </#if>
+              <#else>
+                <#if validated.wrap(column.htmlType)>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+                <#else>
+          </el-col>
+          <el-col :span="12">
+                </#if>
+              </#if>
+              <#assign  formNum = formNum + 1>
+            </#if>			
             <#if "" != treeParentCode && column.javaField == treeParentCode>
         <el-form-item label="${comment}" prop="${treeParentCode}">
           <treeselect v-model="form.${treeParentCode}" :options="${businessName}Options" :normalizer="normalizer" placeholder="请选择${comment}"
@@ -266,21 +278,24 @@
         </el-form-item>
             <#elseIf column.htmlType == "datetime">
         <el-form-item label="${comment}" prop="${field}">
-          <el-date-picker clearable
-            v-model="form.${field}"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="选择${comment}">
-          </el-date-picker>
+          <@util.date "form" column.columnType comment field/>
         </el-form-item>
             <#elseIf column.htmlType == "textarea">
         <el-form-item label="${comment}" prop="${field}">
           <el-input v-model="form.${field}" type="textarea" placeholder="请输入内容" />
         </el-form-item>
             </#if>
+        <#if table.twoColumn == 'Y' && formNum % 2 == 0>
+          </el-col>
+        </el-row>
+        </#if>			
         </#if>
     </#if>
 </#list>
+<#if table.twoColumn == 'Y' && formNum % 2 == 1 >
+          </el-col>
+        </el-row>
+</#if>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>

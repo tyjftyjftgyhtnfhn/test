@@ -11,7 +11,7 @@ import com.hh.common.core.domain.BaseEntity;
  * OA 请假申请对象 test_leave
  *
  * @author hh
- * @date 2023-04-06
+ * @date 2023-04-07
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

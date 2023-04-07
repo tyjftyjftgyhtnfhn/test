@@ -101,17 +101,27 @@
 
     <!-- 添加或修改测试树对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
-        <el-form-item label="父id" prop="parentId">
-          <treeselect v-model="form.parentId" :options="treeOptions" :normalizer="normalizer" placeholder="请选择父id"
-                      :disabled="disabled"/>
-        </el-form-item>
-        <el-form-item label="值" prop="treeName">
-          <el-input v-model="form.treeName" placeholder="请输入值" />
-        </el-form-item>
-        <el-form-item label="版本" prop="version">
-          <el-input v-model="form.version" placeholder="请输入版本" />
-        </el-form-item>
+      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="父id" prop="parentId">
+              <treeselect v-model="form.parentId" :options="treeOptions" :normalizer="normalizer" placeholder="请选择父id"
+                          :disabled="disabled"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="值" prop="treeName">
+              <el-input v-model="form.treeName" placeholder="请输入值" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="版本" prop="version">
+              <el-input v-model="form.version" placeholder="请输入版本" />
+            </el-form-item>
+          </el-col>
+        </el-row>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>

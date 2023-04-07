@@ -28,7 +28,7 @@ import com.hh.test.service.ITestTreeService;
  * 测试树Controller
  *
  * @author hh
- * @date 2023-04-06
+ * @date 2023-04-07
  */
 @RestController
 @RequestMapping("/test/tree")
@@ -109,7 +109,7 @@ public class TestTreeController extends BaseController<TestTree>
      */
     @PreAuthorize("@ss.hasPermi('test:tree:remove')")
     @Log(title = "测试树", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{ids}")
+	@DeleteMapping("/{ids}")
     public R remove(@PathVariable List<Long> ids)
     {
         return baserRemove(ids);

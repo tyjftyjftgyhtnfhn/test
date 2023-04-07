@@ -1,8 +1,8 @@
 <template>
   <div class="app-container">
     <!-- 添加或修改常规演示对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
+    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
         <el-form-item label="删除标志" prop="delFlag">
           <el-input v-model="form.delFlag" placeholder="请输入删除标志" />
         </el-form-item>
@@ -19,19 +19,21 @@
           <el-input v-model="form.sendDocUnit" placeholder="请输入发文单位" />
         </el-form-item>
         <el-form-item label="发布时间" prop="publishTime">
-          <el-date-picker clearable
+          <el-date-picker
+            clearable size="small"
             v-model="form.publishTime"
             type="date"
             value-format="yyyy-MM-dd"
-            placeholder="请选择发布时间">
+            placeholder="选择发布时间">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="截至日期" prop="deadline">
-          <el-date-picker clearable
+          <el-date-picker
+            clearable size="small"
             v-model="form.deadline"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择截至日期">
+            type="datetime"
+            value-format="yyyy-MM-dd HH:mm:ss"
+            placeholder="选择截至日期">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="标签" prop="label">
@@ -138,13 +140,13 @@ export default {
             updateCommon(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
-              this.getList();
+              this.$emit('refresh');
             });
           } else {
             addCommon(this.form).then(response => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
-              this.getList();
+              this.$emit('refresh');
             });
           }
         }

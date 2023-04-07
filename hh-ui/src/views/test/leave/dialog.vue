@@ -17,20 +17,22 @@
           <el-input v-model="form.reason" type="textarea" placeholder="请输入内容" />
         </el-form-item>
         <el-form-item label="开始时间" prop="startTime">
-          <el-date-picker clearable
-            v-model="form.startTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择开始时间">
-          </el-date-picker>
+        <el-date-picker clearable size="small"
+                        v-model="form.startTime"
+                        type="datetime"
+                        format="yyyy-MM-dd HH:mm:ss"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        placeholder="选择开始时间">
+        </el-date-picker>
         </el-form-item>
         <el-form-item label="结束时间" prop="endTime">
-          <el-date-picker clearable
-            v-model="form.endTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择结束时间">
-          </el-date-picker>
+        <el-date-picker clearable size="small"
+                        v-model="form.endTime"
+                        type="datetime"
+                        format="yyyy-MM-dd HH:mm:ss"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        placeholder="选择结束时间">
+        </el-date-picker>
         </el-form-item>
         <el-form-item label="请假天数" prop="day">
           <el-input v-model="form.day" placeholder="请输入请假天数" />
@@ -131,14 +133,14 @@ export default {
           if (this.form.id != null) {
             updateLeave(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
+              this.$emit('refresh');
               this.open = false;
-              this.getList();
             });
           } else {
             addLeave(this.form).then(response => {
               this.$modal.msgSuccess("新增成功");
+              this.$emit('refresh');
               this.open = false;
-              this.getList();
             });
           }
         }

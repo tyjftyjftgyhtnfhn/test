@@ -73,7 +73,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="views != null">views,</if>
             <if test="newfileId != null">newfileId,</if>
             <if test="imageId != null">imageId,</if>
-        </trim>
+         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="createBy != null">#{createBy},</if>
@@ -93,7 +93,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="views != null">#{views},</if>
             <if test="newfileId != null">#{newfileId},</if>
             <if test="imageId != null">#{imageId},</if>
-        </trim>
+         </trim>
     </insert>
 
     <update id="update" parameterType="TestCommon">

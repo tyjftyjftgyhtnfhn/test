@@ -29,7 +29,7 @@ import com.hh.mybatis.domain.TableDataInfo;
  * 常规演示Controller
  *
  * @author hh
- * @date 2023-04-06
+ * @date 2023-04-07
  */
 @RestController
 @RequestMapping("/test/common")
@@ -110,7 +110,7 @@ public class TestCommonController extends BaseController<TestCommon>
      */
     @PreAuthorize("@ss.hasPermi('test:common:remove')")
     @Log(title = "常规演示", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{ids}")
+	@DeleteMapping("/{ids}")
     public R remove(@PathVariable List<Long> ids)
     {
         return baserRemove(ids);

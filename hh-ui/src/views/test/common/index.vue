@@ -34,22 +34,22 @@
         />
       </el-form-item>
       <el-form-item label="发布时间" prop="publishTime">
-        <el-date-picker clearable
+        <el-date-picker clearable size="small"
                         v-model="queryParams.publishTime"
                         type="date"
-                        value-format="yyyy-MM-dd"
-                        placeholder="请选择发布时间">
+                        format="yyyy-MM-dd"
+                        placeholder="选择发布时间">
         </el-date-picker>
       </el-form-item>
       <el-form-item label="截至日期">
         <el-date-picker
-          v-model="daterangeDeadline"
-          style="width: 240px"
-          value-format="yyyy-MM-dd"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+                v-model="daterangeDeadline"
+                size="small"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                type="datetimerange"
+                range-separator="-"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
       <el-form-item label="金额" prop="money">
@@ -130,16 +130,16 @@
       <el-table-column label="级别" align="center" prop="level" :show-overflow-tooltip="true"/>
       <el-table-column label="发文字号" align="center" prop="sendDocNo" :show-overflow-tooltip="true"/>
       <el-table-column label="发文单位" align="center" prop="sendDocUnit" :show-overflow-tooltip="true"/>
-      <el-table-column label="发布时间" align="center" prop="publishTime" width="180">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.publishTime, '{y}-{m}-{d}') }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column label="截至日期" align="center" prop="deadline" width="180">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.deadline, '{y}-{m}-{d}') }}</span>
-        </template>
-      </el-table-column>
+        <el-table-column label="发布时间" align="center" prop="publishTime" width="100" :show-overflow-tooltip="true">
+            <template slot-scope="scope">
+                <span>{{ parseTime(scope.row.publishTime, '{y}-{m}-{d}') }}</span>
+            </template>
+        </el-table-column>
+        <el-table-column label="截至日期" align="center" prop="deadline" width="160" :show-overflow-tooltip="true">
+            <template slot-scope="scope">
+                <span>{{ parseTime(scope.row.deadline) }}</span>
+            </template>
+        </el-table-column>
       <el-table-column label="标签" align="center" prop="label" :show-overflow-tooltip="true"/>
       <el-table-column label="文章内容" align="center" prop="content" :show-overflow-tooltip="true"/>
       <el-table-column label="金额" align="center" prop="money" :show-overflow-tooltip="true"/>
@@ -153,10 +153,10 @@
       <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
-            size="mini"
-            type="text"
-            @click="handleDetail(scope.row.id)"
-            v-hasPermi="['test:common:detail']"
+              size="mini"
+              type="text"
+              @click="handleDetail(scope.row.id)"
+              v-hasPermi="['test:common:detail']"
           >详情</el-button>
           <el-button
             size="mini"

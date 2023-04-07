@@ -29,7 +29,7 @@ import com.hh.mybatis.domain.TableDataInfo;
  * OA 请假申请Controller
  *
  * @author hh
- * @date 2023-04-06
+ * @date 2023-04-07
  */
 @RestController
 @RequestMapping("/test/leave")
@@ -110,7 +110,7 @@ public class TestLeaveController extends BaseController<TestLeave>
      */
     @PreAuthorize("@ss.hasPermi('test:leave:remove')")
     @Log(title = "OA 请假申请", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{ids}")
+	@DeleteMapping("/{ids}")
     public R remove(@PathVariable List<Long> ids)
     {
         return baserRemove(ids);

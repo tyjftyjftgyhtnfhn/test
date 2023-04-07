@@ -39,13 +39,13 @@
       </el-form-item>
       <el-form-item label="创建时间">
         <el-date-picker
-          v-model="daterangeCreateTime"
-          style="width: 240px"
-          value-format="yyyy-MM-dd"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+                v-model="daterangeCreateTime"
+                size="small"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                type="datetimerange"
+                range-separator="-"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
       <el-form-item>
@@ -111,16 +111,16 @@
           <dict-tag :options="dict.type.leave_type" :value="scope.row.type"/>
         </template>
       </el-table-column>
-      <el-table-column label="开始时间" align="center" prop="startTime" width="180">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.startTime, '{y}-{m}-{d}') }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column label="结束时间" align="center" prop="endTime" width="180">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.endTime, '{y}-{m}-{d}') }}</span>
-        </template>
-      </el-table-column>
+        <el-table-column label="开始时间" align="center" prop="startTime" width="160" :show-overflow-tooltip="true">
+            <template slot-scope="scope">
+                <span>{{ parseTime(scope.row.startTime) }}</span>
+            </template>
+        </el-table-column>
+        <el-table-column label="结束时间" align="center" prop="endTime" width="160" :show-overflow-tooltip="true">
+            <template slot-scope="scope">
+                <span>{{ parseTime(scope.row.endTime) }}</span>
+            </template>
+        </el-table-column>
       <el-table-column label="请假天数" align="center" prop="day" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
@@ -128,18 +128,18 @@
         </template>
       </el-table-column>
       <el-table-column label="创建者" align="center" prop="createBy" :show-overflow-tooltip="true"/>
-      <el-table-column label="创建时间" align="center" prop="createTime" width="180">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
-        </template>
-      </el-table-column>
+        <el-table-column label="创建时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
+            <template slot-scope="scope">
+                <span>{{ parseTime(scope.row.createTime) }}</span>
+            </template>
+        </el-table-column>
       <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
-            size="mini"
-            type="text"
-            @click="handleDetail(scope.row.id)"
-            v-hasPermi="['test:leave:detail']"
+              size="mini"
+              type="text"
+              @click="handleDetail(scope.row.id)"
+              v-hasPermi="['test:leave:detail']"
           >详情</el-button>
           <el-button
             size="mini"
@@ -209,6 +209,7 @@ export default {
     };
   },
   created() {
+    console.log(121)
     this.getList();
   },
   methods: {

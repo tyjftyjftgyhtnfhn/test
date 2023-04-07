@@ -7,7 +7,7 @@
           <el-select v-model="info.tplCategory" @change="tplSelectChange">
             <el-option label="单表（增删改查）" value="crud" />
             <el-option label="树表（增删改查）" value="tree" />
-<!--            <el-option label="主子表（增删改查）" value="sub" />-->
+            <el-option label="主子表（增删改查）" value="sub" />
           </el-select>
         </el-form-item>
       </el-col>
@@ -63,12 +63,8 @@
         <el-form-item prop="twoColumn">
           <span slot="label">是否显示两列</span>
           <el-select v-model="info.twoColumn" placeholder="请选择是否显示两列" clearable size="small">
-            <el-option
-              v-for="dict in dict.type.sys_yes_no"
-              :key="dict.value"
-              :label="dict.label"
-              :value="dict.value"
-            />
+            <el-option label="是" value="Y" />
+            <el-option label="否" value="N" />
           </el-select>
         </el-form-item>
       </el-col>
