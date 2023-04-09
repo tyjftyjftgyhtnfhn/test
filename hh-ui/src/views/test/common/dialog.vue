@@ -18,12 +18,12 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="级别" prop="level">
-              <el-input-number
-                v-model="form.level"
-                placeholder="请输入级别"
-                controls-position="right"
-                :min="0"
-              />
+                <el-input-number
+                        v-model="form.level"
+                        placeholder="请输入级别"
+                        controls-position="right"
+                        :min="0"
+/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -41,11 +41,11 @@
           <el-col :span="12">
             <el-form-item label="发布时间" prop="publishTime">
               <el-date-picker
-                clearable size="small"
-                v-model="form.publishTime"
-                type="date"
-                value-format="yyyy-MM-dd"
-                placeholder="选择发布时间">
+                 clearable size="small"
+                 v-model="form.publishTime"
+                 type="date"
+                 value-format="yyyy-MM-dd"
+                 placeholder="选择发布时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -54,11 +54,11 @@
           <el-col :span="12">
             <el-form-item label="截至日期" prop="deadline">
               <el-date-picker
-                clearable size="small"
-                v-model="form.deadline"
-                type="datetime"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                placeholder="选择截至日期">
+                 clearable size="small"
+                 v-model="form.deadline"
+                 type="datetime"
+                 value-format="yyyy-MM-dd HH:mm:ss"
+                 placeholder="选择截至日期">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -80,22 +80,22 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="金额" prop="money">
-              <el-input-number
-                v-model="form.money"
-                placeholder="请输入金额"
-                controls-position="right"
-                :min="0"
-              />
+                <el-input-number
+                        v-model="form.money"
+                        placeholder="请输入金额"
+                        controls-position="right"
+                        :min="0"
+/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="阅读次数" prop="views">
-              <el-input-number
-                v-model="form.views"
-                placeholder="请输入阅读次数"
-                controls-position="right"
-                :min="0"
-              />
+                <el-input-number
+                        v-model="form.views"
+                        placeholder="请输入阅读次数"
+                        controls-position="right"
+                        :min="0"
+/>
             </el-form-item>
           </el-col>
         </el-row>

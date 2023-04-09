@@ -6,12 +6,12 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="律师所名称" prop="lawFirmName">
-              <el-input v-model="form.lawFirmName" placeholder="请输入律师所名称" />
+              <el-input v-model="form.lawFirmName" placeholder="请输入律师所名称" maxlength="30" show-word-limit/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="地址" prop="address">
-              <el-input v-model="form.address" placeholder="请输入地址" />
+              <el-input v-model="form.address" placeholder="请输入地址" maxlength="255" show-word-limit/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -38,11 +38,11 @@
           <el-col :span="12">
             <el-form-item label="发布时间" prop="publishTime">
               <el-date-picker
-                clearable size="small"
-                v-model="form.publishTime"
-                type="datetime"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                placeholder="选择发布时间">
+                 clearable size="small"
+                 v-model="form.publishTime"
+                 type="datetime"
+                 value-format="yyyy-MM-dd HH:mm:ss"
+                 placeholder="选择发布时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -61,17 +61,17 @@
           <el-table-column label="序号" align="center" prop="index" width="50"/>
           <el-table-column label="律师名称" prop="lawyerName">
             <template slot-scope="scope">
-              <el-input v-model="scope.row.lawyerName" placeholder="请输入律师名称" />
+              <el-input v-model="scope.row.lawyerName" placeholder="请输入律师名称"/>
             </template>
           </el-table-column>
           <el-table-column label="联系电话" prop="phone">
             <template slot-scope="scope">
-              <el-input v-model="scope.row.phone" placeholder="请输入联系电话" />
+              <el-input v-model="scope.row.phone" placeholder="请输入联系电话"/>
             </template>
           </el-table-column>
           <el-table-column label="简介" prop="briefIntroduction">
             <template slot-scope="scope">
-              <el-input v-model="scope.row.briefIntroduction" placeholder="请输入简介" />
+              <el-input v-model="scope.row.briefIntroduction" placeholder="请输入简介"/>
             </template>
           </el-table-column>
         </el-table>
@@ -118,7 +118,7 @@ export default {
       if (id) {
         await getMater(id).then(response => {
           this.form = response.data;
-          this.testSubList = response.data.testSubList;
+              this.testSubList = response.data.testSubList;
         });
       }
       this.open = true
@@ -174,7 +174,7 @@ export default {
         }
       });
     },
-    /** 子序号 */
+	/** 子序号 */
     rowTestSubIndex({ row, rowIndex }) {
       row.index = rowIndex + 1;
     },

@@ -1,42 +1,42 @@
 <template>
   <div class="app-container">
     <!-- 添加或修改OA 请假申请对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px"  :disabled="disabled">
-        <el-form-item label="请假类型" prop="type">
-          <el-select v-model="form.type" placeholder="请选择请假类型">
-            <el-option
-              v-for="dict in dict.type.leave_type"
-              :key="dict.value"
-              :label="dict.label"
-              :value="parseInt(dict.value)"
-            ></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="请假原因" prop="reason">
-          <el-input v-model="form.reason" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
-        <el-form-item label="开始时间" prop="startTime">
-        <el-date-picker clearable size="small"
-                        v-model="form.startTime"
-                        type="datetime"
-                        format="yyyy-MM-dd HH:mm:ss"
-                        value-format="yyyy-MM-dd HH:mm:ss"
-                        placeholder="选择开始时间">
-        </el-date-picker>
-        </el-form-item>
-        <el-form-item label="结束时间" prop="endTime">
-        <el-date-picker clearable size="small"
-                        v-model="form.endTime"
-                        type="datetime"
-                        format="yyyy-MM-dd HH:mm:ss"
-                        value-format="yyyy-MM-dd HH:mm:ss"
-                        placeholder="选择结束时间">
-        </el-date-picker>
-        </el-form-item>
-        <el-form-item label="请假天数" prop="day">
-          <el-input v-model="form.day" placeholder="请输入请假天数" />
-        </el-form-item>
+    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
+            <el-form-item label="请假类型" prop="type">
+              <el-select v-model="form.type" placeholder="请选择请假类型">
+                <el-option
+                  v-for="dict in dict.type.leave_type"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="parseInt(dict.value)"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="请假原因" prop="reason">
+              <el-input v-model="form.reason" type="textarea" placeholder="请输入内容" maxlength="200" show-word-limit/>
+            </el-form-item>
+            <el-form-item label="开始时间" prop="startTime">
+              <el-date-picker
+                 clearable size="small"
+                 v-model="form.startTime"
+                 type="datetime"
+                 value-format="yyyy-MM-dd HH:mm:ss"
+                 placeholder="选择开始时间">
+              </el-date-picker>
+            </el-form-item>
+            <el-form-item label="结束时间" prop="endTime">
+              <el-date-picker
+                 clearable size="small"
+                 v-model="form.endTime"
+                 type="datetime"
+                 value-format="yyyy-MM-dd HH:mm:ss"
+                 placeholder="选择结束时间">
+              </el-date-picker>
+            </el-form-item>
+            <el-form-item label="请假天数" prop="day">
+              <el-input v-model="form.day" placeholder="请输入请假天数" />
+            </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
@@ -133,14 +133,14 @@ export default {
           if (this.form.id != null) {
             updateLeave(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
-              this.$emit('refresh');
               this.open = false;
+              this.$emit('refresh');
             });
           } else {
             addLeave(this.form).then(response => {
               this.$modal.msgSuccess("新增成功");
-              this.$emit('refresh');
               this.open = false;
+              this.$emit('refresh');
             });
           }
         }

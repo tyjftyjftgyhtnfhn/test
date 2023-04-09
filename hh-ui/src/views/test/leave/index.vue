@@ -39,13 +39,13 @@
       </el-form-item>
       <el-form-item label="创建时间">
         <el-date-picker
-                v-model="daterangeCreateTime"
-                size="small"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                type="datetimerange"
-                range-separator="-"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
+           v-model="daterangeCreateTime"
+           size="small"
+           value-format="yyyy-MM-dd HH:mm:ss"
+           type="datetimerange"
+           range-separator="-"
+           start-placeholder="开始日期"
+           end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
       <el-form-item>
@@ -133,7 +133,7 @@
                 <span>{{ parseTime(scope.row.createTime) }}</span>
             </template>
         </el-table-column>
-      <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
               size="mini"
@@ -209,7 +209,6 @@ export default {
     };
   },
   created() {
-    console.log(121)
     this.getList();
   },
   methods: {

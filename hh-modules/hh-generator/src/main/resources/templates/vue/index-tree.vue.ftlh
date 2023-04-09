@@ -2,7 +2,7 @@
 <#import "/templates/function/validated.ftlh" as validated>
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryForm" size="mini" :inline="true" v-show="showSearch" label-width="100px">
 <#list columns as column>
     <#if column.query>
         <#assign dictType = column.dictType>
@@ -196,7 +196,7 @@
                 </#if>
               </#if>
               <#assign  formNum = formNum + 1>
-            </#if>			
+            </#if>
             <#if "" != treeParentCode && column.javaField == treeParentCode>
         <el-form-item label="${comment}" prop="${treeParentCode}">
           <treeselect v-model="form.${treeParentCode}" :options="${businessName}Options" :normalizer="normalizer" placeholder="请选择${comment}"
@@ -288,7 +288,7 @@
         <#if table.twoColumn == 'Y' && formNum % 2 == 0>
           </el-col>
         </el-row>
-        </#if>			
+        </#if>
         </#if>
     </#if>
 </#list>

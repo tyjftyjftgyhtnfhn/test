@@ -3,13 +3,14 @@ package com.hh.test.domain;
 import com.hh.excel.poi.annotation.Excel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import javax.validation.constraints.*;
 import com.hh.common.core.domain.TreeEntity;
 
 /**
  * 测试树对象 test_tree
  *
  * @author hh
- * @date 2023-04-07
+ * @date 2023-04-09
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -19,6 +20,7 @@ public class TestTree extends TreeEntity
 
     /** 值 */
     @Excel(name = "值")
+    @Size(max = 255, message = "值长度不能超过255")
     private String treeName;
 
     /** 版本 */

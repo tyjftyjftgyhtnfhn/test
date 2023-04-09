@@ -26,7 +26,7 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
+	    <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -72,10 +72,10 @@
       <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
-            size="mini"
-            type="text"
-            @click="handleDetail(scope.row)"
-            v-hasPermi="['test:tree:detail']"
+              size="mini"
+              type="text"
+              @click="handleDetail(scope.row)"
+              v-hasPermi="['test:tree:detail']"
           >详情</el-button>
           <el-button
             size="mini"
@@ -104,22 +104,22 @@
       <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
         <el-row>
           <el-col :span="12">
-            <el-form-item label="父id" prop="parentId">
-              <treeselect v-model="form.parentId" :options="treeOptions" :normalizer="normalizer" placeholder="请选择父id"
-                          :disabled="disabled"/>
-            </el-form-item>
+        <el-form-item label="父id" prop="parentId">
+          <treeselect v-model="form.parentId" :options="treeOptions" :normalizer="normalizer" placeholder="请选择父id"
+                      :disabled="disabled"/>
+        </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="值" prop="treeName">
-              <el-input v-model="form.treeName" placeholder="请输入值" />
-            </el-form-item>
+        <el-form-item label="值" prop="treeName">
+          <el-input v-model="form.treeName" placeholder="请输入值" />
+        </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="版本" prop="version">
-              <el-input v-model="form.version" placeholder="请输入版本" />
-            </el-form-item>
+        <el-form-item label="版本" prop="version">
+          <el-input v-model="form.version" placeholder="请输入版本" />
+        </el-form-item>
           </el-col>
         </el-row>
       </el-form>
@@ -198,7 +198,7 @@ export default {
         children: node.children
       };
     },
-    /** 查询测试树下拉树结构 */
+	/** 查询测试树下拉树结构 */
     getTreeselect() {
       listTree().then(response => {
         this.treeOptions = [];

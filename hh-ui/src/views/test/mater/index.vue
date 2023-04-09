@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryForm" size="mini" :inline="true" v-show="showSearch" label-width="100px">
       <el-form-item label="律师所名称" prop="lawFirmName">
         <el-input
           v-model="queryParams.lawFirmName"
@@ -29,13 +29,13 @@
       </el-form-item>
       <el-form-item label="发布时间">
         <el-date-picker
-                v-model="daterangePublishTime"
-                size="small"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                type="datetimerange"
-                range-separator="-"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
+           v-model="daterangePublishTime"
+           size="small"
+           value-format="yyyy-MM-dd HH:mm:ss"
+           type="datetimerange"
+           range-separator="-"
+           start-placeholder="开始日期"
+           end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
       <el-form-item>
@@ -119,7 +119,7 @@
                 <span>{{ parseTime(scope.row.createTime) }}</span>
             </template>
         </el-table-column>
-      <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
               size="mini"

@@ -1,18 +1,10 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="px">
       <el-form-item label="标题" prop="title">
         <el-input
           v-model="queryParams.title"
           placeholder="请输入标题"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="级别" prop="level">
-        <el-input
-          v-model="queryParams.level"
-          placeholder="请输入级别"
           clearable
           @keyup.enter.native="handleQuery"
         />
@@ -34,36 +26,37 @@
         />
       </el-form-item>
       <el-form-item label="发布时间" prop="publishTime">
-        <el-date-picker clearable size="small"
-                        v-model="queryParams.publishTime"
-                        type="date"
-                        format="yyyy-MM-dd"
-                        placeholder="选择发布时间">
-        </el-date-picker>
+              <el-date-picker
+                 clearable size="small"
+                 v-model="queryParams.publishTime"
+                 type="date"
+                 value-format="yyyy-MM-dd"
+                 placeholder="选择发布时间">
+              </el-date-picker>
       </el-form-item>
       <el-form-item label="截至日期">
         <el-date-picker
-                v-model="daterangeDeadline"
-                size="small"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                type="datetimerange"
-                range-separator="-"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
+           v-model="daterangeDeadline"
+           size="small"
+           value-format="yyyy-MM-dd HH:mm:ss"
+           type="datetimerange"
+           range-separator="-"
+           start-placeholder="开始日期"
+           end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
-      <el-form-item label="金额" prop="money">
+      <el-form-item label="附件" prop="newfileId">
         <el-input
-          v-model="queryParams.money"
-          placeholder="请输入金额"
+          v-model="queryParams.newfileId"
+          placeholder="请输入附件"
           clearable
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="阅读次数" prop="views">
+      <el-form-item label="图片" prop="imageId">
         <el-input
-          v-model="queryParams.views"
-          placeholder="请输入阅读次数"
+          v-model="queryParams.imageId"
+          placeholder="请输入图片"
           clearable
           @keyup.enter.native="handleQuery"
         />
@@ -145,12 +138,8 @@
       <el-table-column label="金额" align="center" prop="money" :show-overflow-tooltip="true"/>
       <el-table-column label="阅读次数" align="center" prop="views" :show-overflow-tooltip="true"/>
       <el-table-column label="附件" align="center" prop="newfileId" :show-overflow-tooltip="true"/>
-      <el-table-column label="图片" align="center" prop="imageId" width="100">
-        <template slot-scope="scope">
-          <image-preview :src="scope.row.imageId" :width="50" :height="50"/>
-        </template>
-      </el-table-column>
-      <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
+      <el-table-column label="图片" align="center" prop="imageId" :show-overflow-tooltip="true"/>
+      <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
               size="mini"
