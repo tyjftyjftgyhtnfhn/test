@@ -69,6 +69,10 @@ public class GenTable extends BaseEntity
     @NotBlank(message = "是否显示两列不能为空")
     private String twoColumn;
 
+    /** 是否是否生成swagger */
+    @NotBlank(message = "是否是否生成swagger")
+    private String swaggerEnable;
+
     /** 生成路径（不填默认项目路径） */
     private String genPath;
 
@@ -236,6 +240,14 @@ public class GenTable extends BaseEntity
 
     public void setTwoColumn(String twoColumn) {
         this.twoColumn = twoColumn;
+    }
+
+    public String getSwaggerEnable() {
+        return swaggerEnable;
+    }
+
+    public void setSwaggerEnable(String swaggerEnable) {
+        this.swaggerEnable = swaggerEnable;
     }
 
     public String getGenPath()

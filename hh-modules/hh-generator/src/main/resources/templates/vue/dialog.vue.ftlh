@@ -45,7 +45,9 @@
             </#if>
             <#if column.htmlType == "input">
             <el-form-item label="${comment}" prop="${field}">
-              <el-input v-model="form.${field}" placeholder="请输入${comment}" />
+                <#assign lengthTemplate = "com.hh.generator.methodmodel.LengthTemplate"?new()>
+                <#assign length = lengthTemplate(column.columnType)>
+              <el-input v-model="form.${field}" placeholder="请输入${comment}" <#if length?? && length?trim != "">maxlength="${length}" show-word-limit</#if>/>
             </el-form-item>
             <#elseIf column.htmlType == "imageUpload">
             <el-form-item label="${comment}" prop="${field}">
@@ -123,7 +125,25 @@
             </el-form-item>
             <#elseIf column.htmlType == "textarea">
             <el-form-item label="${comment}" prop="${field}">
-              <el-input v-model="form.${field}" type="textarea" placeholder="请输入内容" />
+                <#assign lengthTemplate = "com.hh.generator.methodmodel.LengthTemplate"?new()>
+                <#assign length = lengthTemplate(column.columnType)>
+              <el-input v-model="form.${field}" type="textarea" placeholder="请输入内容" <#if length?? && length?trim != "">maxlength="${length}" show-word-limit</#if>/>
+            </el-form-item>
+            <#elseIf column.htmlType == "inputNumber">
+            <el-form-item label="${comment}" prop="${field}">
+                <#--<#assign numberTemplate = "com.hh.generator.methodmodel.NumberTemplate"?new()>
+                <#assign map = numberTemplate(column.columnType)>-->
+                <el-input-number
+                        v-model="form.${field}"
+                        placeholder="请输入${comment}"
+                        controls-position="right"
+                        :min="0"
+                        <#--<#if map?? && (map?size>0)>
+                        :max="${map["first"]}"
+                            <#if map["isFloat"] == "true">
+                        :precision="${map["second"]}"
+                            </#if>
+                        </#if>-->/>
             </el-form-item>
             </#if>
         <#if table.twoColumn == 'Y' && formNum % 2 == 0>
@@ -162,7 +182,7 @@
         <#elseIf column.list && column.htmlType == "input">
           <el-table-column label="${comment}" prop="${javaField}">
             <template slot-scope="scope">
-              <el-input v-model="scope.row.${javaField}" placeholder="请输入${comment}" />
+              <el-input v-model="scope.row.${javaField}" placeholder="请输入${comment}"/>
             </template>
           </el-table-column>
         <#elseIf column.list && column.htmlType == "datetime">

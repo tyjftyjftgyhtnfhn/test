@@ -30,6 +30,9 @@ public class GenConfig
     /** 是否显示两列 */
     public static String twoColumn;
 
+    /** 是否是否生成swagger */
+    public static String swaggerEnable;
+
     public static String getAuthor()
     {
         return author;
@@ -81,5 +84,14 @@ public class GenConfig
     @Value("${twoColumn}")
     public void setTwoColumn(String twoColumn) {
         GenConfig.twoColumn = twoColumn;
+    }
+
+    public static String getSwaggerEnable() {
+        return swaggerEnable;
+    }
+
+    @Value("${swaggerEnable}")
+    public void setSwaggerEnable(String swaggerEnable) {
+        GenConfig.swaggerEnable = swaggerEnable;
     }
 }

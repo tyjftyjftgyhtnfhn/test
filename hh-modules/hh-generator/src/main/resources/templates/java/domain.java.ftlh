@@ -4,8 +4,13 @@ package ${packageName}.domain;
 import ${import};
 </#list>
 import com.hh.excel.poi.annotation.Excel;
+<#if table.swaggerEnable == 'Y'>
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+</#if>
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import javax.validation.constraints.*;
 <#if table.crud || table.sub>
 import com.hh.common.core.domain.BaseEntity;
 <#elseif table.tree>
@@ -25,6 +30,9 @@ import com.hh.common.core.domain.TreeEntity;
 </#if>
 @Data
 @EqualsAndHashCode(callSuper = true)
+<#if table.swaggerEnable == 'Y'>
+@ApiModel("${functionName}对象")
+</#if>
 public class ${ClassName} extends ${Entity}
 {
     private static final long serialVersionUID = 1L;
@@ -40,16 +48,50 @@ public class ${ClassName} extends ${Entity}
                 <#else>
                     <#assign comment = column.columnComment>
                 </#if>
+                <#if column.isRequired() && table.swaggerEnable == 'Y'>
+    @ApiModelProperty(value = "${column.columnComment}", required = true)
+                <#elseif table.swaggerEnable == 'Y'>
+    @ApiModelProperty(value = "${column.columnComment}")
+                </#if>
+                <#if column.isRequired()>
+                    <#if column.javaType == 'String'>
+    @NotBlank(message = "${column.columnComment}不能为空")
+                    <#else>
+    @NotNull(message = "${column.columnComment}不能为空")
+                    </#if>
+                </#if>
                 <#if parentheseIndex != -1>
     @Excel(name = "${comment}", readConverterExp = "${column.readConverterExp()}")
                 <#elseif column.columnType == 'date'>
-    @JsonFormat(pattern = "yyyy-MM-dd")
     @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd")
                 <#elseif column.columnType == 'datetime'>
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
                 <#else>
     @Excel(name = "${comment}")
+                </#if>
+                <#if column.columnType == 'date'>
+    @JsonFormat(pattern = "yyyy-MM-dd")
+                <#elseif column.columnType == 'datetime'>
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+                </#if>
+                <#assign lengthTemplate = "com.hh.generator.methodmodel.LengthTemplate"?new()>
+                <#assign length = lengthTemplate(column.columnType)>
+                <#if column.javaType == 'String'>
+                    <#if length?? && length?trim != "">
+    @Size(max = ${length}, message = "${column.columnComment}长度不能超过${length}")
+                    </#if>
+                <#--<#assign numberTemplate = "com.hh.generator.methodmodel.NumberTemplate"?new()>
+                <#elseif column.javaType == 'BigDecimal'>
+                    <#assign map = numberTemplate(column.columnType)>
+                    <#if map?? && (map?size>0)>
+    @DecimalMin(value="0", message = "${column.columnComment}最小值不能大于${map["first"]}")
+    @DecimalMax(value="${map["first"]}", message = "${column.columnComment}最大值不能超过${map["first"]}")
+                    </#if>
+                <#elseif column.javaType == 'Integer' || column.javaType == 'Long'>
+                    <#assign map = numberTemplate(column.columnType)>
+                    <#if map?? && (map?size>0)>
+    @Range(Max="${map["first"]}", message = "${column.columnComment}的范围是0-${map["first"]}")
+                    </#if>-->
                 </#if>
             </#if>
     private ${column.javaType} ${column.javaField};

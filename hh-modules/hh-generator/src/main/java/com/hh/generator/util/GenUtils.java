@@ -28,6 +28,7 @@ public class GenUtils
         genTable.setFunctionName(replaceText(genTable.getTableComment()));
         genTable.setFunctionAuthor(GenConfig.getAuthor());
         genTable.setTwoColumn(GenConfig.getTwoColumn());
+        genTable.setSwaggerEnable(GenConfig.getSwaggerEnable());
         genTable.setCreateBy(operName);
     }
 
@@ -60,7 +61,7 @@ public class GenUtils
         }
         else if (arraysContains(GenConstants.COLUMNTYPE_NUMBER, dataType))
         {
-            column.setHtmlType(GenConstants.HTML_INPUT);
+            column.setHtmlType(GenConstants.HTML_INPUTNUMBER);
 
             // 如果是浮点型 统一用BigDecimal
             String[] str = StringUtils.split(StringUtils.substringBetween(column.getColumnType(), "(", ")"), ",");
@@ -80,8 +81,11 @@ public class GenUtils
             }
         }
 
-        // 插入字段（默认所有字段都需要插入）
-        column.setIsInsert(GenConstants.REQUIRE);
+        // 插入字段
+        if (!arraysContains(GenConstants.COLUMNNAME_NOT_EDIT, columnName) && !column.isPk())
+        {
+            column.setIsInsert(GenConstants.REQUIRE);
+        }
 
         // 编辑字段
         if (!arraysContains(GenConstants.COLUMNNAME_NOT_EDIT, columnName) && !column.isPk())

@@ -1,5 +1,5 @@
 <template>
-  <el-form ref="genInfoForm" :model="info" :rules="rules" label-width="150px">
+  <el-form ref="genInfoForm" :model="info" :rules="rules" label-width="200px">
     <el-row>
       <el-col :span="12">
         <el-form-item prop="tplCategory">
@@ -65,6 +65,16 @@
           <el-select v-model="info.twoColumn" placeholder="请选择是否显示两列" clearable size="small">
             <el-option label="是" value="Y" />
             <el-option label="否" value="N" />
+          </el-select>
+        </el-form-item>
+      </el-col>
+
+      <el-col :span="12">
+        <el-form-item prop="swaggerEnable">
+          <span slot="label">是否是否生成swagger</span>
+          <el-select v-model="info.swaggerEnable" placeholder="请选择是否是否生成swagger" clearable size="small">
+            <el-option label="否" value="N" />
+            <el-option label="是" value="Y" />
           </el-select>
         </el-form-item>
       </el-col>
@@ -264,6 +274,9 @@ export default {
         ],
         twoColumn: [
           { required: true, message: "请输入是否显示两列", trigger: "blur" }
+        ],
+        swaggerEnable: [
+          { required: true, message: "请输入是否是否生成swagger", trigger: "blur" }
         ],
       }
     };

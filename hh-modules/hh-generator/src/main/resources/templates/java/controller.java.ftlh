@@ -8,6 +8,7 @@ import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -27,6 +28,10 @@ import ${packageName}.service.I${ClassName}Service;
 import com.hh.mybatis.domain.TableDataInfo;
 <#elseif table.tree>
 </#if>
+<#if table.swaggerEnable == 'Y'>
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+</#if>
 
 /**
  * ${functionName}Controller
@@ -34,6 +39,10 @@ import com.hh.mybatis.domain.TableDataInfo;
  * @author ${author}
  * @date ${datetime}
  */
+<#if table.swaggerEnable == 'Y'>
+@Api(value = "${functionName}控制器", tags = {"${functionName}管理"})
+</#if>
+@Validated
 @RestController
 @RequestMapping("/${moduleName}/${businessName}")
 public class ${ClassName}Controller extends BaseController<${ClassName}>
@@ -50,6 +59,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     /**
      * 分页查询${functionName}列表
      */
+<#if table.swaggerEnable == 'Y'>
+    @ApiOperation("分页查询${functionName}列表")
+</#if>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:list')")
     @GetMapping("/list")
 <#if table.crud || table.sub>
@@ -67,6 +79,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     /**
      * 导出${functionName}列表
      */
+<#if table.swaggerEnable == 'Y'>
+    @ApiOperation("导出${functionName}列表")
+</#if>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:export')")
     @Log(title = "${functionName}", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
@@ -86,6 +101,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     /**
      * 获取${functionName}详细信息
      */
+<#if table.swaggerEnable == 'Y'>
+    @ApiOperation("获取${functionName}详细信息")
+</#if>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:query')")
     @GetMapping(value = "/{${pkColumn.javaField}}")
     public R<${ClassName}> getInfo(@PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField})
@@ -96,6 +114,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     /**
      * 新增${functionName}
      */
+<#if table.swaggerEnable == 'Y'>
+    @ApiOperation("新增${functionName}")
+</#if>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:add')")
     @Log(title = "${functionName}", businessType = BusinessType.INSERT)
     @PostMapping
@@ -107,6 +128,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     /**
      * 修改${functionName}
      */
+<#if table.swaggerEnable == 'Y'>
+    @ApiOperation("修改${functionName}")
+</#if>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:edit')")
     @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @PutMapping
@@ -118,6 +142,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     /**
      * 删除${functionName}
      */
+<#if table.swaggerEnable == 'Y'>
+    @ApiOperation("删除${functionName}")
+</#if>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:remove')")
     @Log(title = "${functionName}", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{${pkColumn.javaField}s}")

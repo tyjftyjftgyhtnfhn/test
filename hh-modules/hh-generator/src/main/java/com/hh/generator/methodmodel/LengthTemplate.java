@@ -1,12 +1,16 @@
 package com.hh.generator.methodmodel;
 
+import cn.hutool.core.map.MapUtil;
 import com.hh.common.utils.StringUtils;
 import com.hh.generator.constant.GenConstants;
 import com.hh.generator.util.GenUtils;
 import freemarker.template.TemplateMethodModelEx;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections.MapUtils;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @description:  获取长度
@@ -24,17 +28,9 @@ public class LengthTemplate implements TemplateMethodModelEx
 	{
 		String columnType = args.get(0).toString();
 		String dataType = GenUtils.getDbType(columnType);
-		if (GenUtils.arraysContains(GenConstants.COLUMNTYPE_STR, dataType) || GenUtils.arraysContains(GenConstants.COLUMNTYPE_TEXT, dataType))
-		{
+		if (GenUtils.arraysContains(GenConstants.COLUMNTYPE_STR, dataType)) {
 			Integer columnLength = GenUtils.getColumnLength(columnType);
 			return String.valueOf(columnLength);
-		} else if (GenUtils.arraysContains(GenConstants.COLUMNTYPE_NUMBER, dataType))
-		{
-			String[] str = StringUtils.split(StringUtils.substringBetween(columnType, "(", ")"), ",");
-			if (str != null && str.length == 2 && Integer.parseInt(str[1]) > 0)
-			{
-				return String.valueOf(str.length);
-			}
 		}
 		return null;
 	}
