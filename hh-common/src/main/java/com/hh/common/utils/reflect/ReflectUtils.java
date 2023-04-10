@@ -1,7 +1,5 @@
 package com.hh.common.utils.reflect;
 
-import com.hh.common.core.domain.BaseEntity;
-import com.hh.common.core.mapper.BaseMapper;
 import com.hh.common.core.text.Convert;
 import com.hh.common.utils.DateUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -11,7 +9,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.aop.framework.AdvisedSupport;
 import org.springframework.aop.framework.AopProxy;
-import org.springframework.aop.framework.AopProxyUtils;
 import org.springframework.aop.support.AopUtils;
 
 import java.lang.reflect.*;
@@ -431,15 +428,6 @@ public class ReflectUtils
             throw new RuntimeException("获取 目标对象");
         }
         return getTarget(proxy);
-    }
-
-    public static <T extends BaseEntity, M extends BaseMapper<T>> Class<M> getMapperTarget(M mapper) {
-        Class<M> mapperClass = null;
-        Class<?>[] classes = AopProxyUtils.proxiedUserInterfaces(mapper);
-        if (classes.length > 0) {
-            mapperClass = (Class<M>) classes[0];
-        }
-        return mapperClass;
     }
 
     private static Object getCglibProxyTargetObject(Object proxy) throws Exception {

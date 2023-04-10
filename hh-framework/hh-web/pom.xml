@@ -16,20 +16,26 @@
     </description>
 
     <dependencies>
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-common</artifactId>
-        </dependency>
-
-        <!-- SpringBoot Web容器 -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
+<!--        &lt;!&ndash; SpringBoot Web容器 &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-web</artifactId>-->
+<!--        </dependency>-->
 
         <dependency>
             <groupId>com.hh</groupId>
             <artifactId>hh-redis</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-operatelog</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-excel</artifactId>
+        </dependency>
+
     </dependencies>
 </project>

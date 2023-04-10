@@ -9,7 +9,6 @@
     <version>1.0.0</version>
     <packaging>pom</packaging>
 
-    <name>hh</name>
     <description>管理系统</description>
 
     <modules>
@@ -17,9 +16,7 @@
         <module>hh-common</module>
         <module>hh-dependencies</module>
         <module>hh-framework</module>
-        <module>hh-generator</module>
-        <module>hh-quartz</module>
-        <module>hh-system</module>
+        <module>hh-modules</module>
     </modules>
 
     <properties>

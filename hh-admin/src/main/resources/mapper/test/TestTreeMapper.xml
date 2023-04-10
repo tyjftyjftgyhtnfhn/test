@@ -17,21 +17,21 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select id, parent_id, tree_name, version, create_time, create_by, update_time, update_by, del_flag from test_tree
+        select t.id, t.parent_id, t.tree_name, t.version, t.create_time, t.create_by, t.update_time, t.update_by, t.del_flag from test_tree t
     </sql>
 
     <select id="selectList" parameterType="TestTree" resultMap="TestTreeResult">
         <include refid="selectVo"/>
         <where>
-            <if test="parentId != null "> and parent_id = #{parentId}</if>
-            <if test="treeName != null  and treeName != ''"> and tree_name like concat('%', #{treeName}, '%')</if>
-            <if test="version != null "> and version = #{version}</if>
+            <if test="parentId != null "> and t.parent_id = #{parentId}</if>
+            <if test="treeName != null  and treeName != ''"> and t.tree_name like concat('%', #{treeName}, '%')</if>
+            <if test="version != null "> and t.version = #{version}</if>
         </where>
     </select>
 
     <select id="selectById" parameterType="Long" resultMap="TestTreeResult">
         <include refid="selectVo"/>
-        where id = #{id}
+        where t.id = #{id}
     </select>
 
     <insert id="insert" parameterType="TestTree">
