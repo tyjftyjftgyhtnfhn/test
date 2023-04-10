@@ -2,21 +2,21 @@ package com.hh.security.web.service;
 
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
-import com.hh.system.api.LoginUser;
 import com.hh.common.utils.ServletUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.AddressUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.redis.cache.RedisCache;
+import com.hh.system.api.LoginUser;
 import eu.bitwalker.useragentutils.UserAgent;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
-import javax.annotation.Resource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
@@ -181,7 +181,7 @@ public class TokenService
     /**
      * 从令牌中获取数据声明
      *
-     * @param token 令牌
+     * @param token 令牌login
      * @return 数据声明
      */
     private Claims parseToken(String token)
