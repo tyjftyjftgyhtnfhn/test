@@ -5,7 +5,9 @@
   "author": "hh",
   "license": "MIT",
   "scripts": {
-    "dev": "vue-cli-service serve",
+    "local": "vue-cli-service serve --mode local",
+    "dev": "vue-cli-service serve --mode dev",
+    "build:dev": "vue-cli-service build --mode dev",
     "build:prod": "vue-cli-service build",
     "build:stage": "vue-cli-service build --mode staging",
     "preview": "node build/index.js --preview",

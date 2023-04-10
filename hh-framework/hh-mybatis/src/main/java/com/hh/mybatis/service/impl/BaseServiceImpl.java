@@ -1,10 +1,11 @@
 package com.hh.mybatis.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.core.domain.BaseEntity;
+import com.hh.common.utils.spring.SpringUtils;
+import com.hh.mybatis.handler.DataFillHandler;
 import com.hh.mybatis.mapper.BaseMapper;
-import com.hh.common.utils.DateUtils;
-import com.hh.common.utils.uuid.IdUtils;
 import com.hh.mybatis.service.IBaseService;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
@@ -22,16 +23,25 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseService<T>
-{
+public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseService<T> {
     @Resource
     private SqlSessionFactory sqlSessionFactory;
+
+    public static <T extends BaseEntity, M extends BaseMapper<T>> Class<M> getMapperTarget(M mapper) {
+        Class<M> mapperClass = null;
+        Class<?>[] classes = AopProxyUtils.proxiedUserInterfaces(mapper);
+        if (classes.length > 0) {
+            mapperClass = (Class<M>) classes[0];
+        }
+        return mapperClass;
+    }
 
     protected abstract BaseMapper<T> getBaseMapper();
 
     private Class<BaseMapper<T>> currentMapperClass() {
         return getMapperTarget(getBaseMapper());
     }
+
     /**
      * 根据id查询
      *
@@ -39,8 +49,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @return 实体
      */
     @Override
-    public T selectById(Serializable id)
-    {
+    public T selectById(Serializable id) {
         return getBaseMapper().selectById(id);
     }
 
@@ -51,8 +60,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @return 集合
      */
     @Override
-    public List<T> selectList(T entity)
-    {
+    public List<T> selectList(T entity) {
         return getBaseMapper().selectList(entity);
     }
 
@@ -63,9 +71,11 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @return 结果
      */
     @Override
-    public int insert(T entity)
-    {
-        insertFill(entity);
+    public int insert(T entity) {
+        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
+        if (ObjectUtil.isNotNull(dataFillHandler)) {
+            dataFillHandler.insertFill(entity);
+        }
         return getBaseMapper().insert(entity);
     }
 
@@ -76,9 +86,11 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @return 结果
      */
     @Override
-    public int update(T entity)
-    {
-        updateFill(entity);
+    public int update(T entity) {
+        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
+        if (ObjectUtil.isNotNull(dataFillHandler)) {
+            dataFillHandler.updateFill(entity);
+        }
         return getBaseMapper().update(entity);
     }
 
@@ -89,8 +101,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @return 结果
      */
     @Override
-    public int deleteById(Serializable id)
-    {
+    public int deleteById(Serializable id) {
         return getBaseMapper().deleteById(id);
     }
 
@@ -101,27 +112,28 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @return 结果
      */
     @Override
-    public int deleteByIds(Collection<? extends Serializable> ids)
-    {
+    public int deleteByIds(Collection<? extends Serializable> ids) {
         return getBaseMapper().deleteByIds(ids);
     }
 
     /**
      * 批量新增
+     *
      * @param list
      */
     @Override
-    public void batchInsert(final List<T> list)
-    {
+    public void batchInsert(final List<T> list) {
         if (CollUtil.isEmpty(list)) {
             return;
         }
-        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false))
-        {
+        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false)) {
+            DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
             BaseMapper mapper = session.getMapper(currentMapperClass());
             int batch = 0;
             for (T record : list) {
-                insertFill(record);
+                if (ObjectUtil.isNotNull(dataFillHandler)) {
+                    dataFillHandler.insertFill(record);
+                }
                 mapper.insert(record);
                 batch++;
                 if (batch == 800) {
@@ -137,20 +149,22 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     /**
      * TODO min 批量更新性能提升不大，待跟进处理
      * 批量更新
+     *
      * @param list
      */
     @Override
-    public void batchUpdate(final List<T> list)
-    {
+    public void batchUpdate(final List<T> list) {
         if (CollUtil.isEmpty(list)) {
             return;
         }
-        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false))
-        {
+        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false)) {
+            DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
             BaseMapper mapper = session.getMapper(currentMapperClass());
             int batch = 0;
             for (T record : list) {
-                updateFill(record);
+                if (ObjectUtil.isNotNull(dataFillHandler)) {
+                    dataFillHandler.updateFill(record);
+                }
                 mapper.update(record);
                 batch++;
                 if (batch == 800) {
@@ -164,31 +178,28 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     }
 
     /**
-     * 新增填充
-     * @param entity
+     * 批量更新删除 此方法防止用deleteByIds时候，in中id集合超长
+     *
+     * @param ids
      */
-    private void insertFill(T entity) {
-        entity.setId(IdUtils.snowflakeId());
-        // TODO min 等拆分完成，再决定怎么处理
-        // entity.setCreateBy(SecurityUtils.getUsernameNe());
-        entity.setCreateTime(DateUtils.getNowDate());
-    }
-
-    /**
-     * 设置更新常用参数
-     * @param entity
-     */
-    private void updateFill(T entity) {
-        // entity.setUpdateBy(SecurityUtils.getUsernameNe());
-        entity.setUpdateTime(DateUtils.getNowDate());
-    }
-
-    public static <T extends BaseEntity, M extends BaseMapper<T>> Class<M> getMapperTarget(M mapper) {
-        Class<M> mapperClass = null;
-        Class<?>[] classes = AopProxyUtils.proxiedUserInterfaces(mapper);
-        if (classes.length > 0) {
-            mapperClass = (Class<M>) classes[0];
+    @Override
+    public void batchDelete(final Collection<? extends Serializable> ids) {
+        if (CollUtil.isEmpty(ids)) {
+            return;
         }
-        return mapperClass;
+        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false)) {
+            BaseMapper mapper = session.getMapper(currentMapperClass());
+            int batch = 0;
+            for (Serializable record : ids) {
+                mapper.deleteById(record);
+                batch++;
+                if (batch == 800) {
+                    session.commit();
+                    session.clearCache();
+                    batch = 0;
+                }
+            }
+            session.commit();
+        }
     }
 }

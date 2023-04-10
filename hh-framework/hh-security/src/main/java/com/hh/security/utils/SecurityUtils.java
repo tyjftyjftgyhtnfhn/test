@@ -1,21 +1,25 @@
 package com.hh.security.utils;
 
-import lombok.extern.slf4j.Slf4j;
+import com.hh.common.constant.HttpStatus;
+import com.hh.common.exception.ServiceException;
+import com.hh.common.utils.http.HttpUtils;
+import com.hh.system.api.LoginUser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import com.hh.common.constant.HttpStatus;
-import com.hh.system.api.LoginUser;
-import com.hh.common.exception.ServiceException;
 
 /**
  * 安全服务工具类
  *
  * @author hh
  */
-@Slf4j
 public class SecurityUtils
 {
+
+    private static final Logger log = LoggerFactory.getLogger(HttpUtils.class);
+
     /**
      * 用户ID
      **/
@@ -57,7 +61,7 @@ public class SecurityUtils
         }
         catch (Exception e)
         {
-            log.error("获取用户账户异常");
+            log.warn("获取用户账户异常");
             return null;
         }
     }

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hh.flow.mapper.FlowSkipMapper">
+
+    <resultMap type="FlowSkip" id="FlowLineResult">
+        <result property="id"    column="id"    />
+        <result property="definitionId"    column="definition_id"    />
+        <result property="nodeId"    column="node_id"    />
+        <result property="nowNodeCode"    column="now_node_code"    />
+        <result property="roleCode"    column="role_code"    />
+        <result property="roleName"    column="role_name"    />
+        <result property="nextNodeCode"    column="next_node_code"    />
+        <result property="conditionValue"    column="condition_value"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectVo">
+        select t.id, t.definition_id, t.node_id, t.now_node_code, t.role_code, t.role_name, t.next_node_code, t.condition_value, t.create_by, t.create_time,
+               t.update_by, t.update_time, t.del_flag from flow_skip t
+    </sql>
+
+    <select id="selectList" parameterType="FlowSkip" resultMap="FlowLineResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="definitionId != null">
+                and t.definition_id = #{definitionId}
+            </if>
+            <if test="nodeId != null">
+                and t.node_id = #{nodeId}
+            </if>
+            <if test="nowNodeCode != null">
+                and t.now_node_code = #{nowNodeCode}
+            </if>
+            <if test="roleCode != null and roleCode != ''">
+                and t.role_code = #{roleCode}
+            </if>
+            <if test="roleName != null and roleName != ''">
+                and t.role_name like concat('%',#{roleName}, '%')
+            </if>
+            <if test="nextNodeCode != null and nextNodeCode != ''">
+                and t.next_node_code = #{nextNodeCode}
+            </if>
+            <if test="conditionValue != null and conditionValue != ''">
+                and t.condition_value = #{conditionValue}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectById" parameterType="Long" resultMap="FlowLineResult">
+        <include refid="selectVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="FlowSkip">
+        insert into flow_skip
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="definitionId != null">definition_id,</if>
+            <if test="nodeId != null">node_id,</if>
+            <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code,</if>
+            <if test="roleCode != null">role_code,</if>
+            <if test="roleName != null">role_name,</if>
+            <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code,</if>
+            <if test="conditionValue != null">condition_value,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="definitionId != null">#{definitionId},</if>
+            <if test="nodeId != null">#{nodeId},</if>
+            <if test="nowNodeCode != null and nowNodeCode != ''">#{nowNodeCode},</if>
+            <if test="roleCode != null">#{roleCode},</if>
+            <if test="roleName != null">#{roleName},</if>
+            <if test="nextNodeCode != null and nextNodeCode != ''">#{nextNodeCode},</if>
+            <if test="conditionValue != null">#{conditionValue},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="update" parameterType="FlowSkip">
+        update flow_skip
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="definitionId != null">definition_id = #{definitionId},</if>
+            <if test="nodeId != null">node_id = #{nodeId},</if>
+            <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code = #{nowNodeCode},</if>
+            <if test="roleCode != null">role_code = #{roleCode},</if>
+            <if test="roleName != null">role_name = #{roleName},</if>
+            <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code = #{nextNodeCode},</if>
+            <if test="conditionValue != null">condition_value = #{conditionValue},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        delete from flow_skip where id = #{id}
+    </delete>
+
+    <delete id="deleteByIds" parameterType="Long">
+        delete from flow_skip where id in
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

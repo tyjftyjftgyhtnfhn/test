@@ -16,12 +16,6 @@
     </description>
 
     <dependencies>
-        <!-- 通用工具-->
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-common</artifactId>
-        </dependency>
-
         <!-- 日志记录-->
         <dependency>
             <groupId>com.hh</groupId>

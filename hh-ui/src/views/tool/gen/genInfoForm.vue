@@ -1,5 +1,5 @@
 <template>
-  <el-form ref="genInfoForm" :model="info" :rules="rules" label-width="150px">
+  <el-form ref="genInfoForm" :model="info" :rules="rules" label-width="200px">
     <el-row>
       <el-col :span="12">
         <el-form-item prop="tplCategory">
@@ -7,7 +7,7 @@
           <el-select v-model="info.tplCategory" @change="tplSelectChange">
             <el-option label="单表（增删改查）" value="crud" />
             <el-option label="树表（增删改查）" value="tree" />
-<!--            <el-option label="主子表（增删改查）" value="sub" />-->
+            <el-option label="主子表（增删改查）" value="sub" />
           </el-select>
         </el-form-item>
       </el-col>
@@ -56,6 +56,26 @@
             </el-tooltip>
           </span>
           <el-input v-model="info.functionName" />
+        </el-form-item>
+      </el-col>
+
+      <el-col :span="12">
+        <el-form-item prop="twoColumn">
+          <span slot="label">是否显示两列</span>
+          <el-select v-model="info.twoColumn" placeholder="请选择是否显示两列" clearable size="small">
+            <el-option label="是" value="Y" />
+            <el-option label="否" value="N" />
+          </el-select>
+        </el-form-item>
+      </el-col>
+
+      <el-col :span="12">
+        <el-form-item prop="swaggerEnable">
+          <span slot="label">是否是否生成swagger</span>
+          <el-select v-model="info.swaggerEnable" placeholder="请选择是否是否生成swagger" clearable size="small">
+            <el-option label="否" value="N" />
+            <el-option label="是" value="Y" />
+          </el-select>
         </el-form-item>
       </el-col>
 
@@ -251,6 +271,12 @@ export default {
         ],
         functionName: [
           { required: true, message: "请输入生成功能名", trigger: "blur" }
+        ],
+        twoColumn: [
+          { required: true, message: "请输入是否显示两列", trigger: "blur" }
+        ],
+        swaggerEnable: [
+          { required: true, message: "请输入是否是否生成swagger", trigger: "blur" }
         ],
       }
     };

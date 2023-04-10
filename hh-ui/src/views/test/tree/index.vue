@@ -59,32 +59,39 @@
       v-loading="loading"
       :data="treeList"
       row-key="id"
+      :row-style="{ height:'0px' }"
+      :cell-style="{ padding:'0px' }"
+      :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
+      stripe border max-height="560"
       :default-expand-all="isExpandAll"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
     >
-      <el-table-column label="父id" prop="parentId" />
-      <el-table-column label="值" align="center" prop="treeName" />
-      <el-table-column label="版本" align="center" prop="version" />
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="父id" prop="parentId"  :show-overflow-tooltip="true"/>
+      <el-table-column label="值" align="center" prop="treeName"  :show-overflow-tooltip="true"/>
+      <el-table-column label="版本" align="center" prop="version"  :show-overflow-tooltip="true"/>
+      <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
         <template slot-scope="scope">
+          <el-button
+              size="mini"
+              type="text"
+              @click="handleDetail(scope.row)"
+              v-hasPermi="['test:tree:detail']"
+          >详情</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['test:tree:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-plus"
             @click="handleAdd(scope.row)"
             v-hasPermi="['test:tree:add']"
           >新增</el-button>
           <el-button
             size="mini"
             type="text"
-            icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['test:tree:remove']"
           >删除</el-button>
@@ -93,21 +100,33 @@
     </el-table>
 
     <!-- 添加或修改测试树对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
+        <el-row>
+          <el-col :span="12">
         <el-form-item label="父id" prop="parentId">
-          <treeselect v-model="form.parentId" :options="treeOptions" :normalizer="normalizer" placeholder="请选择父id" />
+          <treeselect v-model="form.parentId" :options="treeOptions" :normalizer="normalizer" placeholder="请选择父id"
+                      :disabled="disabled"/>
         </el-form-item>
+          </el-col>
+          <el-col :span="12">
         <el-form-item label="值" prop="treeName">
           <el-input v-model="form.treeName" placeholder="请输入值" />
         </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
         <el-form-item label="版本" prop="version">
           <el-input v-model="form.version" placeholder="请输入版本" />
         </el-form-item>
+          </el-col>
+        </el-row>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel" v-if="!disabled">取 消</el-button>
+        <el-button @click="cancel" v-if="disabled">关 闭</el-button>
       </div>
     </el-dialog>
   </div>
@@ -137,6 +156,8 @@ export default {
       title: "",
       // 是否显示弹出层
       open: false,
+      // 是否禁用表单
+      disabled: false,
       // 是否展开，默认全部展开
       isExpandAll: true,
       // 重新渲染表格状态
@@ -225,6 +246,7 @@ export default {
         this.form.parentId = 0;
       }
       this.open = true;
+      this.disabled = false;
       this.title = "添加测试树";
     },
     /** 展开/折叠操作 */
@@ -233,6 +255,20 @@ export default {
       this.isExpandAll = !this.isExpandAll;
       this.$nextTick(() => {
         this.refreshTable = true;
+      });
+    },
+    /** 详情按钮操作 */
+    handleDetail(row) {
+      this.reset();
+      this.getTreeselect();
+      if (row != null) {
+        this.form.parentId = row.id;
+      }
+      getTree(row.id).then(response => {
+        this.form = response.data;
+        this.open = true;
+        this.disabled = true;
+        this.title = "详情测试树";
       });
     },
     /** 修改按钮操作 */
@@ -245,6 +281,7 @@ export default {
       getTree(row.id).then(response => {
         this.form = response.data;
         this.open = true;
+        this.disabled = false;
         this.title = "修改测试树";
       });
     },
@@ -276,7 +313,7 @@ export default {
         this.getList();
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
-    }
+    },
   }
 };
 </script>

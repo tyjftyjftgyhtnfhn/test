@@ -74,4 +74,10 @@ public interface IBaseService<T extends BaseEntity>
      */
     void batchUpdate(List<T> list);
 
+    /**
+     * TODO min 批量更新性能提升不大，待跟进处理
+     * 批量更新
+     * @param ids
+     */
+    void batchDelete(Collection<? extends Serializable> ids);
 }
