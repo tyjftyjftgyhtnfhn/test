@@ -33,6 +33,9 @@ public class GenConfig
     /** 是否是否生成swagger */
     public static String swaggerEnable;
 
+    /** 是否导出 */
+    public static String exportEnable;
+
     public static String getAuthor()
     {
         return author;
@@ -93,5 +96,14 @@ public class GenConfig
     @Value("${swaggerEnable}")
     public void setSwaggerEnable(String swaggerEnable) {
         GenConfig.swaggerEnable = swaggerEnable;
+    }
+
+    public static String getExportEnable() {
+        return exportEnable;
+    }
+
+    @Value("${exportEnable}")
+    public void setExportEnable(String exportEnable) {
+        GenConfig.exportEnable = exportEnable;
     }
 }

@@ -293,12 +293,14 @@ export default {
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
     },
+<#if table.exportEnable == 'Y'>
     /** 导出按钮操作 */
     handleExport() {
       this.download('${moduleName}/${businessName}/export', {
         ...this.queryParams
       }, `${functionName}_${r"${new Date().getTime()}"}.xlsx`)
     },
+</#if>
     /** 列表字段排序 */
     changeSort(custom) {
       this.queryParams['orderByColumn'] = custom.prop;
