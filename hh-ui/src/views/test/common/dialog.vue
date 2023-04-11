@@ -2,7 +2,7 @@
   <div class="app-container">
     <!-- 添加或修改常规演示对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
+      <el-form ref="form" :model="form" :rules="rules" label-width="110px"  :disabled="disabled">
         <el-row>
           <el-col :span="12">
             <el-form-item label="删除标志" prop="delFlag">

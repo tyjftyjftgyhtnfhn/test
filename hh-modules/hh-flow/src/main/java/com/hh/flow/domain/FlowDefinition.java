@@ -1,8 +1,9 @@
 package com.hh.flow.domain;
 
-import com.hh.common.core.domain.BaseEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import javax.validation.constraints.*;
+import com.hh.common.core.domain.BaseEntity;
 
 import java.util.List;
 
@@ -17,29 +18,25 @@ import java.util.List;
 public class FlowDefinition extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 流程编码
-     */
+    /** 流程编码 */
+    @NotBlank(message = "流程编码不能为空")
+    @Size(max = 40, message = "流程编码长度不能超过40")
     private String flowCode;
 
-    /**
-     * 流程名称
-     */
+    /** 流程名称 */
+    @Size(max = 100, message = "流程名称长度不能超过100")
     private String flowName;
 
-    /**
-     * 流程版本
-     */
+    /** 流程版本 */
+    @NotBlank(message = "流程版本不能为空")
+    @Size(max = 20, message = "流程版本长度不能超过20")
     private String version;
 
-    /**
-     * 是否开启流程(0未开启,1开启)
-     */
+    /** 是否发布（0未开启 1开启） */
+    @NotNull(message = "是否发布（0未发布 1已发布 9失效）不能为空")
     private Integer isPublish;
 
-    /**
-     * 删除标志（0代表存在 2代表删除）
-     */
+    /** 删除标志（0代表存在 2代表删除） */
     private String delFlag;
 
     private List<FlowNode> nodeList;
