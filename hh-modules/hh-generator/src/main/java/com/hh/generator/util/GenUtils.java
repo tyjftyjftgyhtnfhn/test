@@ -29,6 +29,7 @@ public class GenUtils
         genTable.setFunctionAuthor(GenConfig.getAuthor());
         genTable.setTwoColumn(GenConfig.getTwoColumn());
         genTable.setSwaggerEnable(GenConfig.getSwaggerEnable());
+        genTable.setExportEnable(GenConfig.getExportEnable());
         genTable.setCreateBy(operName);
     }
 

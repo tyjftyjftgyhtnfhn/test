@@ -105,6 +105,7 @@
               :row-style="{ height:'0px' }"
               :cell-style="{ padding:'0px' }"
               :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
+              @sort-change="changeSort"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
 <#list columns as column>
@@ -116,7 +117,6 @@
         <#assign comment = column.columnComment>
     </#if>
     <#if column.list && column.pk>
-      <el-table-column label="${comment}" align="center" prop="${javaField}" />
     <#elseIf column.list && column.htmlType == "datetime">
       <@util.dateColumn column.columnType comment javaField/>
     <#elseIf column.list && column.htmlType == "imageUpload">
@@ -126,7 +126,7 @@
         </template>
       </el-table-column>
     <#elseIf column.list && "" != column.dictType>
-      <el-table-column label="${comment}" align="center" prop="${javaField}" :show-overflow-tooltip="true">
+      <el-table-column label="${comment}" align="center" prop="${javaField}" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
         <#if column.htmlType == "checkbox">
           <dict-tag :options="dict.type.${column.dictType}" :value="scope.row.${javaField} ? scope.row.${javaField}.split(',') : []"/>
@@ -136,7 +136,7 @@
         </template>
       </el-table-column>
     <#elseIf column.list && "" != javaField>
-      <el-table-column label="${comment}" align="center" prop="${javaField}" :show-overflow-tooltip="true"/>
+      <el-table-column label="${comment}" align="center" prop="${javaField}" sortable="custom" :show-overflow-tooltip="true"/>
     </#if>
 </#list>
       <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
@@ -293,11 +293,25 @@ export default {
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
     },
+<#if table.exportEnable == 'Y'>
     /** 导出按钮操作 */
     handleExport() {
       this.download('${moduleName}/${businessName}/export', {
         ...this.queryParams
       }, `${functionName}_${r"${new Date().getTime()}"}.xlsx`)
+    },
+</#if>
+    /** 列表字段排序 */
+    changeSort(custom) {
+      this.queryParams['orderByColumn'] = custom.prop;
+      if ('ascending' == custom.order) {
+          this.queryParams['isAsc'] = 'asc';
+      } else if ('descending' == custom.order) {
+          this.queryParams['isAsc'] = 'desc';
+      }
+      this.getList();
+      this.queryParams['orderByColumn'] = null
+      this.queryParams['isAsc'] = null
     },
   }
 };

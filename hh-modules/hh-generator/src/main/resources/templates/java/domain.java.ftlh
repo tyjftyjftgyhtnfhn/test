@@ -3,7 +3,9 @@ package ${packageName}.domain;
 <#list  importList as import>
 import ${import};
 </#list>
+<#if table.exportEnable == 'Y'>
 import com.hh.excel.poi.annotation.Excel;
+</#if>
 <#if table.swaggerEnable == 'Y'>
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -60,14 +62,16 @@ public class ${ClassName} extends ${Entity}
     @NotNull(message = "${column.columnComment}不能为空")
                     </#if>
                 </#if>
-                <#if parentheseIndex != -1>
+                <#if  table.exportEnable == 'Y'>
+                    <#if parentheseIndex != -1>
     @Excel(name = "${comment}", readConverterExp = "${column.readConverterExp()}")
-                <#elseif column.columnType == 'date'>
+                    <#elseif column.columnType == 'date'>
     @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd")
-                <#elseif column.columnType == 'datetime'>
+                    <#elseif column.columnType == 'datetime'>
     @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
-                <#else>
+                    <#else>
     @Excel(name = "${comment}")
+                    </#if>
                 </#if>
                 <#if column.columnType == 'date'>
     @JsonFormat(pattern = "yyyy-MM-dd")

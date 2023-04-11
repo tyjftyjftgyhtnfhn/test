@@ -30,6 +30,7 @@ public class TestCommon extends BaseEntity
     /** 标题 */
     @ApiModelProperty(value = "标题")
     @Excel(name = "标题")
+    @NotBlank(message = "业务id不能为空")
     @Size(max = 64, message = "标题长度不能超过64")
     private String title;
 

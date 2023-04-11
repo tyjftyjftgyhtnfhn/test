@@ -73,6 +73,10 @@ public class GenTable extends BaseEntity
     @NotBlank(message = "是否是否生成swagger")
     private String swaggerEnable;
 
+    /** 是否导出 */
+    @NotBlank(message = "是否导出")
+    private String exportEnable;
+
     /** 生成路径（不填默认项目路径） */
     private String genPath;
 
@@ -248,6 +252,14 @@ public class GenTable extends BaseEntity
 
     public void setSwaggerEnable(String swaggerEnable) {
         this.swaggerEnable = swaggerEnable;
+    }
+
+    public String getExportEnable() {
+        return exportEnable;
+    }
+
+    public void setExportEnable(String exportEnable) {
+        this.exportEnable = exportEnable;
     }
 
     public String getGenPath()
