@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryForm" size="mini" :inline="true" v-show="showSearch" label-width="100px">
       <el-form-item label="请假类型" prop="type">
         <el-select v-model="queryParams.type" placeholder="请选择请假类型" clearable>
           <el-option
@@ -39,13 +39,13 @@
       </el-form-item>
       <el-form-item label="创建时间">
         <el-date-picker
-           v-model="daterangeCreateTime"
-           size="small"
-           value-format="yyyy-MM-dd HH:mm:ss"
-           type="datetimerange"
-           range-separator="-"
-           start-placeholder="开始日期"
-           end-placeholder="结束日期"
+          v-model="daterangeCreateTime"
+          size="small"
+          value-format="yyyy-MM-dd HH:mm:ss"
+          type="datetimerange"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
       <el-form-item>
@@ -104,42 +104,43 @@
               :row-style="{ height:'0px' }"
               :cell-style="{ padding:'0px' }"
               :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
+              @sort-change="changeSort"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="请假类型" align="center" prop="type" :show-overflow-tooltip="true">
+      <el-table-column label="请假类型" align="center" prop="type" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_type" :value="scope.row.type"/>
         </template>
       </el-table-column>
-        <el-table-column label="开始时间" align="center" prop="startTime" width="160" :show-overflow-tooltip="true">
-            <template slot-scope="scope">
-                <span>{{ parseTime(scope.row.startTime) }}</span>
-            </template>
-        </el-table-column>
-        <el-table-column label="结束时间" align="center" prop="endTime" width="160" :show-overflow-tooltip="true">
-            <template slot-scope="scope">
-                <span>{{ parseTime(scope.row.endTime) }}</span>
-            </template>
-        </el-table-column>
-      <el-table-column label="请假天数" align="center" prop="day" :show-overflow-tooltip="true"/>
-      <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
+      <el-table-column label="开始时间" align="center" prop="startTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <span>{{ parseTime(scope.row.startTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="结束时间" align="center" prop="endTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <span>{{ parseTime(scope.row.endTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="请假天数" align="center" prop="day" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程状态" align="center" prop="flowStatus" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_status" :value="scope.row.flowStatus"/>
         </template>
       </el-table-column>
-      <el-table-column label="创建者" align="center" prop="createBy" :show-overflow-tooltip="true"/>
-        <el-table-column label="创建时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
-            <template slot-scope="scope">
-                <span>{{ parseTime(scope.row.createTime) }}</span>
-            </template>
-        </el-table-column>
+      <el-table-column label="创建者" align="center" prop="createBy" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="创建时间" align="center" prop="createTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <span>{{ parseTime(scope.row.createTime) }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
-              size="mini"
-              type="text"
-              @click="handleDetail(scope.row.id)"
-              v-hasPermi="['test:leave:detail']"
+            size="mini"
+            type="text"
+            @click="handleDetail(scope.row.id)"
+            v-hasPermi="['test:leave:detail']"
           >详情</el-button>
           <el-button
             size="mini"
@@ -270,6 +271,18 @@ export default {
       this.download('test/leave/export', {
         ...this.queryParams
       }, `OA 请假申请_${new Date().getTime()}.xlsx`)
+    },
+    /** 列表字段排序 */
+    changeSort(custom) {
+      this.queryParams['orderByColumn'] = custom.prop;
+      if ('ascending' == custom.order) {
+        this.queryParams['isAsc'] = 'asc';
+      } else if ('descending' == custom.order) {
+        this.queryParams['isAsc'] = 'desc';
+      }
+      this.getList();
+      this.queryParams['orderByColumn'] = null
+      this.queryParams['isAsc'] = null
     },
   }
 };

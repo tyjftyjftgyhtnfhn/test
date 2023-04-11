@@ -158,7 +158,7 @@
 
     <!-- 添加或修改${functionName}对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="<#if table.twoColumn == 'Y'>800px<#else>500px</#if>" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
+      <el-form ref="form" :model="form" :rules="rules" label-width="110px"  :disabled="disabled">
 <#-- 定义一个便利次数的变量  -->
 <#if table.twoColumn == 'Y'>
     <#assign  formNum = 0>

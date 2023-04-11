@@ -29,13 +29,13 @@
       </el-form-item>
       <el-form-item label="发布时间">
         <el-date-picker
-           v-model="daterangePublishTime"
-           size="small"
-           value-format="yyyy-MM-dd HH:mm:ss"
-           type="datetimerange"
-           range-separator="-"
-           start-placeholder="开始日期"
-           end-placeholder="结束日期"
+          v-model="daterangePublishTime"
+          size="small"
+          value-format="yyyy-MM-dd HH:mm:ss"
+          type="datetimerange"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
       <el-form-item>
@@ -94,38 +94,39 @@
               :row-style="{ height:'0px' }"
               :cell-style="{ padding:'0px' }"
               :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
+              @sort-change="changeSort"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="律师所名称" align="center" prop="lawFirmName" :show-overflow-tooltip="true"/>
-      <el-table-column label="地址" align="center" prop="address" :show-overflow-tooltip="true"/>
+      <el-table-column label="律师所名称" align="center" prop="lawFirmName" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="地址" align="center" prop="address" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="logo图片id" align="center" prop="fileId" width="100">
         <template slot-scope="scope">
           <image-preview :src="scope.row.fileId" :width="50" :height="50"/>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="state" :show-overflow-tooltip="true">
+      <el-table-column label="状态" align="center" prop="state" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_status" :value="scope.row.state"/>
         </template>
       </el-table-column>
-        <el-table-column label="发布时间" align="center" prop="publishTime" width="160" :show-overflow-tooltip="true">
-            <template slot-scope="scope">
-                <span>{{ parseTime(scope.row.publishTime) }}</span>
-            </template>
-        </el-table-column>
-      <el-table-column label="创建者" align="center" prop="createBy" :show-overflow-tooltip="true"/>
-        <el-table-column label="创建时间/提交时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
-            <template slot-scope="scope">
-                <span>{{ parseTime(scope.row.createTime) }}</span>
-            </template>
-        </el-table-column>
+      <el-table-column label="发布时间" align="center" prop="publishTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <span>{{ parseTime(scope.row.publishTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="创建者" align="center" prop="createBy" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="创建时间/提交时间" align="center" prop="createTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <span>{{ parseTime(scope.row.createTime) }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
-              size="mini"
-              type="text"
-              @click="handleDetail(scope.row.id)"
-              v-hasPermi="['test:mater:detail']"
+            size="mini"
+            type="text"
+            @click="handleDetail(scope.row.id)"
+            v-hasPermi="['test:mater:detail']"
           >详情</el-button>
           <el-button
             size="mini"
@@ -256,6 +257,16 @@ export default {
       this.download('test/mater/export', {
         ...this.queryParams
       }, `主子演示_${new Date().getTime()}.xlsx`)
+    },
+    /** 列表字段排序 */
+    changeSort(custom) {
+      this.queryParams['orderByColumn'] = custom.prop;
+      if ('ascending' == custom.order) {
+        this.queryParams['isAsc'] = 'asc';
+      } else if ('descending' == custom.order) {
+        this.queryParams['isAsc'] = 'desc';
+      }
+      this.getList();
     },
   }
 };

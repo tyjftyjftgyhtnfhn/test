@@ -12,4 +12,6 @@ gen:
   twoColumn: Y
   # 是否是否生成swagger
   swaggerEnable: N
+  # 是否导出
+  exportEnable: Y
 

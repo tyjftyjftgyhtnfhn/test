@@ -80,6 +80,16 @@
       </el-col>
 
       <el-col :span="12">
+        <el-form-item prop="exportEnable">
+          <span slot="label">是否导出</span>
+          <el-select v-model="info.exportEnable" placeholder="请选择是否导出" clearable size="small">
+            <el-option label="是" value="Y" />
+            <el-option label="否" value="N" />
+          </el-select>
+        </el-form-item>
+      </el-col>
+
+      <el-col :span="12">
         <el-form-item>
           <span slot="label">
             上级菜单
@@ -273,10 +283,13 @@ export default {
           { required: true, message: "请输入生成功能名", trigger: "blur" }
         ],
         twoColumn: [
-          { required: true, message: "请输入是否显示两列", trigger: "blur" }
+          { required: true, message: "请选择是否显示两列", trigger: "blur" }
         ],
         swaggerEnable: [
-          { required: true, message: "请输入是否是否生成swagger", trigger: "blur" }
+          { required: true, message: "请选择是否是否生成swagger", trigger: "blur" }
+        ],
+        exportEnable: [
+          { required: true, message: "请选择是否导出", trigger: "blur" }
         ],
       }
     };

@@ -1,12 +1,16 @@
 package ${packageName}.controller;
 
 import java.util.List;
+<#if table.exportEnable == 'Y'>
 import javax.servlet.http.HttpServletResponse;
+</#if>
 import javax.annotation.Resource;
 
+<#if table.exportEnable == 'Y'>
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
+</#if>
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +21,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+<#if table.exportEnable == 'Y'>
 import com.hh.excel.poi.utils.ExcelUtil;
+</#if>
 import com.hh.log.annotaion.Log;
 import com.hh.mybatis.controller.BaseController;
 import com.hh.mybatis.domain.R;
@@ -76,12 +82,13 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     }
 </#if>
 
+<#if table.exportEnable == 'Y'>
     /**
      * 导出${functionName}列表
      */
-<#if table.swaggerEnable == 'Y'>
+    <#if table.swaggerEnable == 'Y'>
     @ApiOperation("导出${functionName}列表")
-</#if>
+    </#if>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:export')")
     @Log(title = "${functionName}", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
@@ -97,6 +104,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
             throw new ServiceException(ExceptionUtil.handleMsg(msg, e));
         }
     }
+</#if>
 
     /**
      * 获取${functionName}详细信息
