@@ -224,7 +224,6 @@ public class FlowConfigUtil {
             AssertUtil.notBlank(target, "【" + nodeName + "】" + FlowConstant.LOST_DEST_NODE);
             AssertUtil.isFalse(targetSet.contains(target), "[" + nodeName + "]" + FlowConstant.SAME_DEST_NODE);
             targetSet.add(target);
-            String roleCode = skip.getRoleCode();
             String value = skip.getConditionValue();
             AssertUtil.isFalse(conditionSet.contains(value), "[" + nodeName + "]" + FlowConstant.SAME_CONDITION_VALUE);
             conditionSet.add(value);

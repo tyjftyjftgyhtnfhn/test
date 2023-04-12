@@ -161,6 +161,20 @@ export const dynamicRoutes = [
         meta: { title: '修改生成配置', activeMenu: '/tool/gen' }
       }
     ]
+  },
+  {
+    path: '/flow/flow-design',
+    component: Layout,
+    hidden: true,
+    permissions: ['flow:definition:design'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/flow/definition/design'),
+        name: 'Design',
+        meta: { title: '设计流程', activeMenu: '/flow/definition' }
+      }
+    ]
   }
 ]
 

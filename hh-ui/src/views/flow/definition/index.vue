@@ -64,16 +64,6 @@
           v-hasPermi="['flow:definition:remove']"
         >删除</el-button>
       </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="el-icon-download"
-          size="mini"
-          @click="handleExport"
-          v-hasPermi="['flow:definition:export']"
-        >导出</el-button>
-      </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
@@ -98,23 +88,25 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="200" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
             type="text"
-            @click="handleDetail(scope.row.id)"
-            v-hasPermi="['flow:definition:detail']"
-          >详情</el-button>
+            @click="handleDesign(scope.row.id)"
+            v-hasPermi="['flow:definition:design']"
+          >设计流程</el-button>
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.isPublish === 0"
             @click="handleUpdate(scope.row.id)"
             v-hasPermi="['flow:definition:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.isPublish === 0"
             @click="handleDelete(scope.row)"
             v-hasPermi="['flow:definition:remove']"
           >删除</el-button>
@@ -203,8 +195,8 @@ export default {
       this.$refs.dialog.show();
     },
     /** 详情按钮操作 */
-    handleDetail(id) {
-      this.$refs.dialog.show(id, true);
+    handleDesign(id) {
+      this.$tab.openPage("设计流程", '/flow/flow-design/index/' + id);
     },
     /** 修改按钮操作 */
     handleUpdate(id) {

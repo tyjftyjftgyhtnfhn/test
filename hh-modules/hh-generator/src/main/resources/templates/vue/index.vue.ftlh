@@ -88,6 +88,7 @@
           v-hasPermi="['${moduleName}:${businessName}:remove']"
         >删除</el-button>
       </el-col>
+        <#if table.exportEnable == 'Y'>
       <el-col :span="1.5">
         <el-button
           type="warning"
@@ -98,6 +99,7 @@
           v-hasPermi="['${moduleName}:${businessName}:export']"
         >导出</el-button>
       </el-col>
+        </#if>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 

@@ -128,4 +128,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
+
+    <delete id="deleteByDefinitionId" parameterType="Long">
+        delete from flow_node where definition_id = #{definitionId}
+    </delete>
 </mapper>
