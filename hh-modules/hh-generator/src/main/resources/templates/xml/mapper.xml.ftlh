@@ -64,9 +64,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where t.${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
 <#elseIf table.sub>
         select<#list columns as column> a.${column.columnName}<#if column_index + 1 !=  columns?size>,</#if></#list>,
-           <#list subTable.columns as column> b.${column.columnName} as sub_${column.columnName}<#if column_index + 1 != subTable.columns?size>,</#if></#list>
+              <#list subTable.columns as column> b.${column.columnName} as sub_${column.columnName}<#if column_index + 1 != subTable.columns?size>,</#if></#list>
         from ${tableName} a
-        left join ${subTableName} b on b.${subTableFkName} = a.${pkColumn.columnName}
+             left join ${subTableName} b on b.${subTableFkName} = a.${pkColumn.columnName}
         where a.${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
 </#if>
     </select>
@@ -111,7 +111,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <delete id="delete${subClassName}By${subTableFkClassName}s" parameterType="${pkColumn.javaType}">
         delete from ${subTableName} where ${subTableFkName} in
-        <foreach item="${subTableFkclassName}" collection="array" open="(" separator="," close=")">
+        <foreach item="${subTableFkclassName}" collection="list" open="(" separator="," close=")">
             ${r"#"}{${subTableFkclassName}}
         </foreach>
     </delete>
