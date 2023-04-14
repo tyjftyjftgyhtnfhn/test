@@ -105,6 +105,28 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     }
 
     /**
+     * 先校验后修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    @Override
+    public int save(T entity) {
+
+        checkSave(entity);
+        return insert(entity);
+    }
+
+    /**
+     * 新增前校验
+     * @param entity
+     */
+    protected void checkSave(T entity)
+    {
+
+    }
+
+    /**
      * 修改
      *
      * @param entity 实体
@@ -117,6 +139,24 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
             dataFillHandler.updateFill(entity);
         }
         return getBaseMapper().update(entity);
+    }
+
+    /**
+     * 先校验后修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    @Override
+    public int edit(T entity)
+    {
+        checkEdit(entity);
+        return update(entity);
+    }
+
+    public void checkEdit(T entity)
+    {
+
     }
 
     /**

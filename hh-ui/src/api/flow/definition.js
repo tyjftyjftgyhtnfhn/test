@@ -84,3 +84,11 @@ export function publish(id) {
     method: 'get'
   })
 }
+
+// 取消发布流程定义
+export function unPublish(id) {
+  return request({
+    url: '/flow/definition/unPublish/' + id,
+    method: 'get'
+  })
+}

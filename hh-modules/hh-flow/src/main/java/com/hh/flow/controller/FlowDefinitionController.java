@@ -114,6 +114,17 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
     }
 
     /**
+     * 取消发布流程定义
+     */
+    @PreAuthorize("@ss.hasPermi('flow:definition:publish')")
+    @Log(title = "流程定义", businessType = BusinessType.INSERT)
+    @GetMapping("/unPublish/{id}")
+    public R unPublish(@PathVariable("id") Long id)
+    {
+        return toR(definitionService.unPublish(id));
+    }
+
+    /**
      * 保存流程结点
      */
     @PreAuthorize("@ss.hasPermi('flow:definition:saveNode')")

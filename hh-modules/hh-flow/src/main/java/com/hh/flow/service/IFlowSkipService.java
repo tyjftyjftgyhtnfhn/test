@@ -21,4 +21,12 @@ public interface IFlowSkipService extends IBaseService<FlowSkip> {
      * @return 结果
      */
     int deleteByNodeId(Long nodeId);
+
+    /**
+     * 根据nodeIds删除
+     *
+     * @param nodeIds 需要删除的nodeIds
+     * @return 结果
+     */
+    int deleteByNodeIds(List<Long> nodeIds);
 }

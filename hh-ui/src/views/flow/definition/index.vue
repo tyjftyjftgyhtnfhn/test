@@ -92,6 +92,13 @@
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.isPublish === 1"
+            @click="handleUpPublish(scope.row.id)"
+            v-hasPermi="['flow:definition:upPublish']"
+          >取消发布</el-button>
+          <el-button
+            size="mini"
+            type="text"
             v-if="scope.row.isPublish === 0"
             @click="handleUpdate(scope.row.id)"
             v-hasPermi="['flow:definition:edit']"
@@ -119,7 +126,7 @@
 </template>
 
 <script>
-import {listDefinition, delDefinition, publish} from "@/api/flow/definition";
+import {listDefinition, delDefinition, publish, unPublish} from "@/api/flow/definition";
 import Dialog from "@/views/flow/definition/dialog";
 
 export default {
@@ -207,6 +214,16 @@ export default {
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("发布成功");
+      }).catch(() => {});
+    },
+
+    /** 取消发布按钮操作 */
+    handleUpPublish(id) {
+      this.$modal.confirm('是否确认取消发布流程定义编号为"' + id + '"的数据项？').then(function() {
+        return unPublish(id);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("取消成功");
       }).catch(() => {});
     },
 

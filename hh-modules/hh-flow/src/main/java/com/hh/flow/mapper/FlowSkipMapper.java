@@ -3,6 +3,8 @@ package com.hh.flow.mapper;
 import com.hh.flow.domain.FlowSkip;
 import com.hh.mybatis.mapper.BaseMapper;
 
+import java.util.List;
+
 /**
  * 结点跳转关联Mapper接口
  *
@@ -18,4 +20,12 @@ public interface FlowSkipMapper extends BaseMapper<FlowSkip> {
      * @return 结果
      */
     int deleteByNodeId(Long nodeId);
+
+    /**
+     * 根据nodeIds删除
+     *
+     * @param nodeIds 需要删除的nodeIds
+     * @return 结果
+     */
+    int deleteByNodeIds(List<Long> nodeIds);
 }

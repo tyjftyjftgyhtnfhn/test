@@ -54,6 +54,8 @@ public interface IBaseService<T extends BaseEntity>
      */
     int insert(T entity);
 
+    int save(T entity);
+
     /**
      * 修改
      *
@@ -61,6 +63,14 @@ public interface IBaseService<T extends BaseEntity>
      * @return 结果
      */
     int update(T entity);
+
+    /**
+     * 先校验后修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    int edit(T entity);
 
     /**
      * 根据id删除

@@ -4,6 +4,7 @@ import com.hh.common.core.domain.BaseEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.NotBlank;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +34,7 @@ public class FlowNode extends BaseEntity {
     /**
      * 流程结点编码   每个流程的nodeCode是唯一的,即definitionId+nodeCode唯一,在数据库层面做了控制
      */
+    @NotBlank(message = "流程结点编码不能为空")
     private String nodeCode;
 
     /**

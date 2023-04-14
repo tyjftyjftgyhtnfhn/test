@@ -110,4 +110,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <delete id="deleteByNodeId" parameterType="Long">
         delete from flow_skip where node_id = #{nodeId}
     </delete>
+
+    <delete id="deleteByNodeIds" parameterType="Long">
+        delete from flow_skip where node_id in
+        <foreach item="item" collection="list" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
 </mapper>

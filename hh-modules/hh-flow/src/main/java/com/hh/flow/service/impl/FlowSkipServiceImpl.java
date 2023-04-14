@@ -41,4 +41,16 @@ public class FlowSkipServiceImpl extends BaseServiceImpl<FlowSkip> implements IF
     public int deleteByNodeId(Long nodeId) {
         return flowSkipMapper.deleteByNodeId(nodeId);
     }
+
+    /**
+     * 根据nodeIds删除
+     *
+     * @param nodeIds 需要删除的nodeIds
+     * @return 结果
+     */
+    @Override
+    public int deleteByNodeIds(List<Long> nodeIds)
+    {
+        return flowSkipMapper.deleteByNodeIds(nodeIds);
+    }
 }

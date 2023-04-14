@@ -1,8 +1,11 @@
 package com.hh.flow.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.AssertUtil;
 import com.hh.common.utils.StringUtils;
+import com.hh.common.utils.spring.SpringUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
@@ -13,6 +16,7 @@ import com.hh.flow.mapper.FlowDefinitionMapper;
 import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;
+import com.hh.mybatis.handler.DataFillHandler;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -55,6 +59,18 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     }
 
     @Override
+    public void checkSave(FlowDefinition flowDefinition)
+    {
+        List<String> flowCodeList = Arrays.asList(flowDefinition.getFlowCode());
+        List<FlowDefinition> flowDefinitions = queryByCodeList(flowCodeList);
+        for (FlowDefinition beforeDefinition : flowDefinitions) {
+            if (flowDefinition.getFlowCode().equals(beforeDefinition.getFlowCode()) && flowDefinition.getVersion().equals(beforeDefinition.getVersion())) {
+                throw new ServiceException(flowDefinition.getFlowCode() + "(" + flowDefinition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
+            }
+        }
+    }
+
+    @Override
     public List<FlowNode> getNodeList(Long definitionId)
     {
         FlowNode flowNode = new FlowNode();
@@ -89,13 +105,58 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         List<Integer> nodeTypes = flowNodeList.stream().map(FlowNode::getNodeType).collect(Collectors.toList());
         AssertUtil.isFalse(nodeTypes.contains(NodeType.start.getKey())
                 && nodeTypes.contains(NodeType.end.getKey()), "必须有开始结点和结束结点");
-        FlowDefinition flowDefinition = selectById(definitionId);
-        nodeService.deleteByDefinitionId(definitionId);
+        FlowNode nodeQuery = new FlowNode();
+        nodeQuery.setDefinitionId(definitionId);
+        // 获取原始结点
+        List<FlowNode> flowNodesOrig = nodeService.selectList(nodeQuery);
+
+        Set<Long> origNodeIds = flowNodesOrig.stream().map(FlowNode::getId).collect(Collectors.toSet());
+        Set<Long> tarNodeIds = flowNodeList.stream().map(FlowNode::getId).collect(Collectors.toSet());
+
+        // 新增结点
+        List<FlowNode> nodesAdd = new ArrayList<>();
+        // 更新结点
+        List<FlowNode> nodesUpdate = new ArrayList<>();
         for (FlowNode flowNode : flowNodeList) {
+            if (ObjectUtil.isNull(flowNode.getId())) {
+                nodesAdd.add(flowNode);
+            } else if (origNodeIds.contains(flowNode.getId())) {
+                nodesUpdate.add(flowNode);
+            }
+        }
+
+        // 删除结点
+        List<Long> nodesDelete = new ArrayList<>();
+        for (Long origNodeId : origNodeIds) {
+            if (!tarNodeIds.contains(origNodeId))
+            {
+                nodesDelete.add(origNodeId);
+            }
+        }
+
+        //  执行新增
+        FlowDefinition flowDefinition = selectById(definitionId);
+        for (FlowNode flowNode : nodesAdd) {
             flowNode.setDefinitionId(definitionId);
             flowNode.setVersion(flowDefinition.getVersion());
         }
-        nodeService.batchInsert(flowNodeList);
+
+        if (CollUtil.isNotEmpty(nodesAdd)) {
+            nodeService.batchInsert(nodesAdd);
+        }
+
+        // 执行更新
+        if (CollUtil.isNotEmpty(nodesUpdate)) {
+
+            nodeService.batchUpdate(nodesUpdate);
+        }
+
+        // 执行删除
+        if (CollUtil.isNotEmpty(nodesDelete)) {
+            skipService.deleteByNodeIds(nodesDelete);
+            nodeService.batchDelete(nodesDelete);
+        }
+
     }
 
     /**
@@ -151,18 +212,21 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     {
         FlowDefinition definition = selectById(id);
         List<String> flowCodeList = Arrays.asList(definition.getFlowCode());
-        List<FlowDefinition> flowDefinitions = queryByCodeList(flowCodeList);
-        for (FlowDefinition beforeDefinition : flowDefinitions) {
-            if (definition.getFlowCode().equals(beforeDefinition.getFlowCode()) && definition.getVersion().equals(beforeDefinition.getVersion())) {
-                throw new ServiceException(definition.getFlowCode() + "(" + definition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
-            }
-        }
         // 把之前的流程定义改为已失效
         closeFlowByCodeList(flowCodeList);
 
         FlowDefinition flowDefinition = new FlowDefinition();
         flowDefinition.setId(id);
         flowDefinition.setIsPublish(PublishStatus.PUBLISHED.getKey());
+        return update(flowDefinition);
+    }
+
+    @Override
+    public int unPublish(Long id)
+    {
+        FlowDefinition flowDefinition = new FlowDefinition();
+        flowDefinition.setId(id);
+        flowDefinition.setIsPublish(PublishStatus.UNPUBLISHED.getKey());
         return update(flowDefinition);
     }
 }
