@@ -6,10 +6,10 @@ import javax.annotation.Resource;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.flow.domain.FlowNode;
+import com.hh.flow.domain.FlowSkip;
 import com.hh.flow.service.IFlowNodeService;
+import com.hh.flow.service.IFlowSkipService;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiModelProperty;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -34,15 +34,18 @@ import com.hh.mybatis.domain.TableDataInfo;
 public class FlowDefinitionController extends BaseController<FlowDefinition>
 {
     @Resource
-    private IFlowDefinitionService flowDefinitionService;
+    private IFlowDefinitionService definitionService;
 
     @Resource
     private IFlowNodeService nodeService;
 
+    @Resource
+    private IFlowSkipService skipService;
+
     @Override
     public IFlowDefinitionService getBaseService()
     {
-        return flowDefinitionService;
+        return definitionService;
     }
 
     /**
@@ -73,9 +76,19 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
     @GetMapping(value = "/getNodeList/{definitionId}")
     public R<List<FlowNode>> getNodeList(@PathVariable("definitionId") Long definitionId)
     {
-        FlowNode flowNode = new FlowNode();
-        flowNode.setDefinitionId(definitionId);
-        return R.ok(nodeService.selectList(flowNode));
+        return R.ok(definitionService.getNodeList(definitionId));
+    }
+
+    /**
+     * 获取流程定义详细信息
+     */
+    @PreAuthorize("@ss.hasPermi('flow:definition:query')")
+    @GetMapping(value = "/getSkipList/{nodeId}")
+    public R<List<FlowSkip>> getSkipList(@PathVariable("nodeId") Long nodeId)
+    {
+        FlowSkip skip = new FlowSkip();
+        skip.setNodeId(nodeId);
+        return R.ok(skipService.selectList(skip));
     }
 
     /**
@@ -90,6 +103,17 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
     }
 
     /**
+     * 发布流程定义
+     */
+    @PreAuthorize("@ss.hasPermi('flow:definition:publish')")
+    @Log(title = "流程定义", businessType = BusinessType.INSERT)
+    @GetMapping("/publish/{id}")
+    public R publish(@PathVariable("id") Long id)
+    {
+        return toR(definitionService.publish(id));
+    }
+
+    /**
      * 保存流程结点
      */
     @PreAuthorize("@ss.hasPermi('flow:definition:saveNode')")
@@ -98,7 +122,25 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
     public R saveNode(@RequestBody List<FlowNode> nodeList, Long definitionId)
     {
         try {
-            flowDefinitionService.saveNode(nodeList, definitionId);
+            definitionService.saveNode(nodeList, definitionId);
+            return R.ok();
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.save");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
+    }
+
+    /**
+     * 保存流程跳转
+     */
+    @PreAuthorize("@ss.hasPermi('flow:definition:saveNode')")
+    @Log(title = "流程定义", businessType = BusinessType.INSERT)
+    @PostMapping("/saveSkip")
+    public R saveSkip(@RequestBody List<FlowSkip> skipList, Long nodeId)
+    {
+        try {
+            definitionService.saveSkip(skipList, nodeId);
             return R.ok();
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.save");
@@ -126,6 +168,12 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
 	@DeleteMapping("/{ids}")
     public R remove(@PathVariable List<Long> ids)
     {
-        return baserRemove(ids);
+        try {
+            return toR(definitionService.remove(ids));
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.delete");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 }

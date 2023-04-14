@@ -34,6 +34,17 @@ public class FlowNode extends BaseEntity {
      * 流程结点编码   每个流程的nodeCode是唯一的,即definitionId+nodeCode唯一,在数据库层面做了控制
      */
     private String nodeCode;
+
+    /**
+     * 角色编码(该结点能被哪些角色审核)
+     */
+    private String roleCode;
+
+    /**
+     * 角色名称
+     */
+    private String roleName;
+
     /**
      * 版本
      */
@@ -43,6 +54,11 @@ public class FlowNode extends BaseEntity {
      * 删除标志（0代表存在 2代表删除）
      */
     private String delFlag;
+
+    /**
+     * 跳转规则描述
+     */
+    private String skipDescribe;
 
     /**
      * 跳转条件

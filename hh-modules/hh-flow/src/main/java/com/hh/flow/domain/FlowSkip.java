@@ -31,16 +31,6 @@ public class FlowSkip extends BaseEntity {
     private String nowNodeCode;
 
     /**
-     * 角色编码(该结点能被哪些角色审核)
-     */
-    private String roleCode;
-
-    /**
-     * 角色名称
-     */
-    private String roleName;
-
-    /**
      * 下一个流程结点的编码
      */
     private String nextNodeCode;

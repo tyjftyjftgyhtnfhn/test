@@ -42,28 +42,6 @@
           v-hasPermi="['flow:definition:add']"
         >新增</el-button>
       </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="el-icon-edit"
-          size="mini"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['flow:definition:edit']"
-        >修改</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="el-icon-delete"
-          size="mini"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['flow:definition:remove']"
-        >删除</el-button>
-      </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
@@ -93,9 +71,24 @@
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.isPublish !== 0"
+            @click="handleQueryDesign(scope.row.id)"
+            v-hasPermi="['flow:definition:queryDesign']"
+          >查看流程设计</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.isPublish === 0"
             @click="handleDesign(scope.row.id)"
             v-hasPermi="['flow:definition:design']"
-          >设计流程</el-button>
+          >流程设计</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.isPublish === 0"
+            @click="handlePublish(scope.row.id)"
+            v-hasPermi="['flow:definition:publish']"
+          >发布</el-button>
           <el-button
             size="mini"
             type="text"
@@ -126,7 +119,7 @@
 </template>
 
 <script>
-import { listDefinition, delDefinition } from "@/api/flow/definition";
+import {listDefinition, delDefinition, publish} from "@/api/flow/definition";
 import Dialog from "@/views/flow/definition/dialog";
 
 export default {
@@ -194,14 +187,34 @@ export default {
     handleAdd() {
       this.$refs.dialog.show();
     },
-    /** 详情按钮操作 */
-    handleDesign(id) {
-      this.$tab.openPage("设计流程", '/flow/flow-design/index/' + id);
+
+    /** 流程设计按钮操作 */
+    handleQueryDesign(id) {
+      const params = { disabled: true };
+      this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
     },
+
+    /** 流程设计按钮操作 */
+    handleDesign(id) {
+      const params = { disabled: false };
+      this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
+    },
+
+    /** 发布按钮操作 */
+    handlePublish(id) {
+      this.$modal.confirm('是否确认发布流程定义编号为"' + id + '"的数据项？').then(function() {
+        return publish(id);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("发布成功");
+      }).catch(() => {});
+    },
+
     /** 修改按钮操作 */
     handleUpdate(id) {
       this.$refs.dialog.show(id);
     },
+
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;

@@ -23,6 +23,14 @@ public interface BaseMapper<T extends BaseEntity>
     T selectById(Serializable id);
 
     /**
+     * 根据ids查询
+     *
+     * @param ids 主键
+     * @return 实体
+     */
+    List<T> selectByIds(Collection<? extends Serializable> ids);
+
+    /**
      * 查询列表
      *
      * @param entity 实体列表

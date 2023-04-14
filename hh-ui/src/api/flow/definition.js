@@ -43,7 +43,7 @@ export function delDefinition(id) {
   })
 }
 
-// 查询流程定义详细
+// 保存流程结点
 export function saveNode(data, definitionId) {
   return request({
     url: '/flow/definition/saveNode?definitionId=' + definitionId,
@@ -56,6 +56,31 @@ export function saveNode(data, definitionId) {
 export function getNodeList(definitionId) {
   return request({
     url: '/flow/definition/getNodeList/' + definitionId,
+    method: 'get'
+  })
+}
+
+// 查询流程跳转详细
+export function getSkipList(nodeId) {
+  return request({
+    url: '/flow/definition/getSkipList/' + nodeId,
+    method: 'get'
+  })
+}
+
+// 保存流程跳转
+export function saveSkip(data, nodeId) {
+  return request({
+    url: '/flow/definition/saveSkip?nodeId=' + nodeId,
+    method: 'post',
+    data: data
+  })
+}
+
+// 发布流程定义
+export function publish(id) {
+  return request({
+    url: '/flow/definition/publish/' + id,
     method: 'get'
   })
 }

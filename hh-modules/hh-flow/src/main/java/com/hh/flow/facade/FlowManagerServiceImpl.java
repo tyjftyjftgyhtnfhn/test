@@ -5,7 +5,7 @@ import com.hh.common.utils.AssertUtil;
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.*;
-import com.hh.flow.enums.NodeTypeEnum;
+import com.hh.flow.enums.NodeType;
 import com.hh.flow.service.*;
 import com.hh.flow.utils.FlowConfigUtil;
 import com.hh.flow.vo.FlowCombine;
@@ -59,8 +59,8 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     public FlowInstance startFlow(String businessId
             , FlowParams flowUser) {
 
-        AssertUtil.notNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
-        AssertUtil.notBlank(businessId, FlowConstant.NULL_BUSINESS_ID);
+        AssertUtil.isNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
+        AssertUtil.isBlank(businessId, FlowConstant.NULL_BUSINESS_ID);
         // 根据流程编码获取开启的唯一流程的流程结点集合
         List<FlowNode> nodes = nodeService.queryNewVersionFlowNodeByFlowCode(flowUser.getFlowCode());
         // 获取开始结点
@@ -72,8 +72,8 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     @Transactional(rollbackFor = Exception.class)
     public List<FlowInstance> startFlow(List<String> businessIds
             , FlowParams flowUser) {
-        AssertUtil.notNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
-        AssertUtil.isFalse(businessIds == null || businessIds.size() == 0, FlowConstant.NULL_BUSINESS_ID);
+        AssertUtil.isNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
+        AssertUtil.isTrue(businessIds == null || businessIds.size() == 0, FlowConstant.NULL_BUSINESS_ID);
         // 根据流程编码获取开启的唯一流程的流程结点集合
         List<FlowNode> nodes = nodeService.queryNewVersionFlowNodeByFlowCode(flowUser.getFlowCode());
         // 获取开始结点
@@ -85,9 +85,9 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     @Transactional(rollbackFor = Exception.class)
     public FlowInstance startFlow(String businessId, String version
             , FlowParams flowUser) {
-        AssertUtil.notNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
-        AssertUtil.notBlank(businessId, FlowConstant.NULL_BUSINESS_ID);
-        AssertUtil.notBlank(version, FlowConstant.NULL_FLOW_VERSION);
+        AssertUtil.isNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
+        AssertUtil.isBlank(businessId, FlowConstant.NULL_BUSINESS_ID);
+        AssertUtil.isBlank(version, FlowConstant.NULL_FLOW_VERSION);
         // 根据流程编码+版本号确定唯一的流程结点集合
         List<FlowNode> nodes = nodeService.queryFlowNodeByFlowCodeAndVersion(flowUser.getFlowCode(), version);
         // 获取开始结点
@@ -99,9 +99,9 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     @Transactional(rollbackFor = Exception.class)
     public List<FlowInstance> startFlow(List<String> businessIds, String version
             , FlowParams flowUser) {
-        AssertUtil.notNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
-        AssertUtil.isFalse(businessIds == null || businessIds.size() == 0, FlowConstant.NULL_BUSINESS_ID);
-        AssertUtil.notBlank(version, FlowConstant.NULL_FLOW_VERSION);
+        AssertUtil.isNull(flowUser.getFlowCode(), FlowConstant.NULL_FLOW_CODE);
+        AssertUtil.isTrue(businessIds == null || businessIds.size() == 0, FlowConstant.NULL_BUSINESS_ID);
+        AssertUtil.isBlank(version, FlowConstant.NULL_FLOW_VERSION);
         // 根据流程编码+版本号确定唯一的流程结点集合
         List<FlowNode> nodes = nodeService.queryFlowNodeByFlowCodeAndVersion(flowUser.getFlowCode(), version);
         // 获取开始结点
@@ -131,11 +131,11 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     @Transactional(rollbackFor = Exception.class)
     public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message
             , FlowParams flowUser) {
-        AssertUtil.isFalse(message != null && message.length() > 500, FlowConstant.MSG_OVER_LENGTH);
+        AssertUtil.isTrue(message != null && message.length() > 500, FlowConstant.MSG_OVER_LENGTH);
         // 获取当前流程
         List<FlowInstance> instances = instanceService.queryByidWithUpdateLock(definitionIds);
-        AssertUtil.isFalse(instances == null || instances.size() == 0, FlowConstant.NOT_FOUNT_INSTANCE);
-        AssertUtil.isFalse(instances.size() < definitionIds.size(), FlowConstant.LOST_FOUNT_FLOW);
+        AssertUtil.isTrue(instances == null || instances.size() == 0, FlowConstant.NOT_FOUNT_INSTANCE);
+        AssertUtil.isTrue(instances.size() < definitionIds.size(), FlowConstant.LOST_FOUNT_FLOW);
         // 校验这些流程的流程状态是否相同，只有相同的情况下，下面才好做统一处理
         checkSameStatus(instances);
         List<FlowInsHis> insHisList = new ArrayList<>();
@@ -191,7 +191,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         List<FlowInsHis> insHisList = new ArrayList<>();
         for (int i = 0; i < ids.size(); i++) {
             String businessId = ids.get(i);
-            AssertUtil.notBlank(businessId, FlowConstant.NULL_BUSINESS_ID);
+            AssertUtil.isBlank(businessId, FlowConstant.NULL_BUSINESS_ID);
             // 设置流程实例对象
             FlowInstance instance = setStartInstance(startNode, businessId, flowUser);
             // 设置流程实例历史记录对象
@@ -314,45 +314,27 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         if (skips == null || skips.size() == 0) {
             return null;
         }
+        // TODO min 后续抽取用户角色
+        List<FlowRole> roleList = flowUser.getRoles();
+        AssertUtil.isTrue(roleList == null || roleList.size() == 0, FlowConstant.NOT_ROLE_PERMISSIONS);
+        List<String> roleKeys = roleList.stream().map(FlowRole::getRoleKey).collect(Collectors.toList());
+        FlowNode flowNode = new FlowNode();
+        flowNode.setDefinitionId(instance.getDefinitionId());
+        flowNode.setNodeCode(instance.getNodeCode());
+        FlowNode node = nodeService.selectOne(flowNode);
+        AssertUtil.isFalse(roleKeys.contains(node.getRoleCode()), FlowConstant.NULL_ROLE_NODE);
+
         // 第一个结点不需要过滤
-        if (!NodeTypeEnum.start.getKey().equals(instance.getFlowStatus())) {
+        if (!NodeType.start.getKey().equals(instance.getFlowStatus())) {
             if (StringUtils.isBlank(conditionValue)) {
                 skips = skips.stream().filter(t -> StringUtils.isBlank(t.getConditionValue())).collect(Collectors.toList());
             } else {
                 skips = skips.stream().filter(t -> conditionValue.equals(t.getConditionValue())).collect(Collectors.toList());
             }
         }
-
-        // TODO min 后续抽取用户角色
-        List<FlowRole> roleList = flowUser.getRoles();
-        AssertUtil.isFalse(roleList == null || roleList.size() == 0, FlowConstant.NOT_ROLE_PERMISSIONS);
-        for (int i = skips.size() - 1; i >= 0; i--)
-        {
-        	int j = 0;
-        	for (; j < roleList.size(); j++)
-        	{
-        		if (StringUtils.isBlank(skips.get(i).getRoleCode()))
-        		{
-        			break;// 无需做角色过滤
-        		}
-        		else if (skips.get(i).getRoleCode().equals(roleList.get(j).getRoleKey()))
-        		{
-        			break;
-        		}
-        	}
-        	if (j == roleList.size())
-        	{// 未匹配到角色
-        		skips.remove(i);
-        	}
-        }
-        AssertUtil.isFalse(skips.size() > 1, FlowConstant.MUL_DEST_NODE);
-        AssertUtil.isFalse(skips.size() == 0, FlowConstant.NULL_DEST_NODE);
-        if (skips.size() == 0) {
-            return null;
-        } else {
-            // 第一个结点
-            return skips.get(0);
-        }
+        AssertUtil.isTrue(skips.size() == 0, FlowConstant.NULL_CONDITIONVALUE_NODE);
+        // 第一个结点
+        return skips.get(0);
     }
 
     /**
@@ -366,8 +348,8 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      */
     private FlowNode getNextNode(FlowInstance instance, String conditionValue
             , FlowParams flowUser) {
-        AssertUtil.notNull(instance.getDefinitionId(), FlowConstant.NOT_DEFINITION_ID);
-        AssertUtil.notBlank(instance.getNodeCode(), FlowConstant.LOST_NODE_CODE);
+        AssertUtil.isNull(instance.getDefinitionId(), FlowConstant.NOT_DEFINITION_ID);
+        AssertUtil.isBlank(instance.getNodeCode(), FlowConstant.LOST_NODE_CODE);
         FlowSkip skipCondition = new FlowSkip();
         skipCondition.setDefinitionId(instance.getDefinitionId());
         List<FlowSkip> skips = skipService.selectList(skipCondition);
@@ -387,13 +369,13 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         }
         List<FlowSkip> flowSkips = skipMap.get(instance.getNodeCode());
         FlowSkip nextSkip = checkAuthAndCondition(instance, flowSkips, conditionValue, flowUser);
-        AssertUtil.isFalse(nextSkip == null, FlowConstant.NULL_DEST_NODE);
+        AssertUtil.isTrue(nextSkip == null, FlowConstant.NULL_DEST_NODE);
         FlowNode query = new FlowNode();
         query.setDefinitionId(instance.getDefinitionId());
         query.setNodeCode(nextSkip.getNextNodeCode());
         List<FlowNode> nodes = nodeService.selectList(query);
-        AssertUtil.isFalse(nodes.size() == 0, FlowConstant.NOT_NODE_DATA);
-        AssertUtil.isFalse(nodes.size() > 1, "[" + nextSkip.getNextNodeCode() + "]" + FlowConstant.SAME_NODE_CODE);
+        AssertUtil.isTrue(nodes.size() == 0, FlowConstant.NOT_NODE_DATA);
+        AssertUtil.isTrue(nodes.size() > 1, "[" + nextSkip.getNextNodeCode() + "]" + FlowConstant.SAME_NODE_CODE);
         return nodes.get(0);
 
     }
@@ -406,7 +388,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      */
     private FlowNode getFirstNode(List<FlowNode> nodes) {
         for (int i = 0; i < nodes.size(); i++) {
-            if (NodeTypeEnum.start.getKey().equals(nodes.get(i).getNodeType())) {
+            if (NodeType.start.getKey().equals(nodes.get(i).getNodeType())) {
                 return nodes.get(i);
             }
         }

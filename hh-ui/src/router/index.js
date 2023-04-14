@@ -172,7 +172,7 @@ export const dynamicRoutes = [
         path: 'index/:id(\\d+)',
         component: () => import('@/views/flow/definition/design'),
         name: 'Design',
-        meta: { title: '设计流程', activeMenu: '/flow/definition' }
+        meta: { title: '流程设计', activeMenu: '/flow/definition' }
       }
     ]
   }

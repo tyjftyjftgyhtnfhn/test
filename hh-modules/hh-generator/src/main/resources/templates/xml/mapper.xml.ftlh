@@ -70,6 +70,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where a.${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
 </#if>
     </select>
+	
+    <select id="selectByIds" parameterType="${pkColumn.javaType}" resultMap="<#if table.sub>${ClassName}${subClassName}Result<#else>${ClassName}Result</#if>">
+<#if table.crud || table.tree>
+        <include refid="selectVo"/>
+        where t.${pkColumn.columnName} in
+        <foreach item="${pkColumn.javaField}" collection="list" open="(" separator="," close=")">
+            ${r"#"}{${pkColumn.javaField}}
+        </foreach>
+</#if>
+    </select>
 
     <insert id="insert" parameterType="${ClassName}">
         insert into ${tableName}

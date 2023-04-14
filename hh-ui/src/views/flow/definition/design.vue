@@ -1,7 +1,7 @@
 <template>
 <div class="app-container">
-  <el-form ref="form" :model="form" :rules="rules" label-width="110px">
-    <el-row :gutter="10" class="mb8">
+  <el-form ref="form" :model="form" :rules="rules" label-width="110px" :disabled="disabled">
+    <el-row :gutter="10" class="mb8" v-if="!disabled">
       <el-col :span="1.5">
         <el-button type="primary" icon="el-icon-plus" size="mini" @click="handleAddFlowNode">添加</el-button>
       </el-col>
@@ -10,14 +10,13 @@
       </el-col>
     </el-row>
     <el-table :data="nodeList" :row-class-name="rowFlowNodeIndex"
-              :row-style="{ height:'0px' }"
-              :cell-style="{ padding:'2px' }"
+              :row-style="{ height:'50px' }"
               :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
               stripe max-height="560"
               @selection-change="handleFlowNodeSelectionChange" ref="flowNode">
       <el-table-column type="selection" width="50" align="center" />
       <el-table-column label="序号" align="center" prop="index" width="50"/>
-      <el-table-column label="结点类型" prop="nodeType" width="150">
+      <el-table-column label="结点类型" prop="nodeType" width="130">
         <template slot-scope="scope">
           <el-select v-model="scope.row.nodeType" placeholder="请选择结点类型">
             <el-option
@@ -29,54 +28,69 @@
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column label="流程结点名称" prop="nodeName" width="200">
+      <el-table-column label="结点名称" prop="nodeName" width="150">
         <template slot-scope="scope">
-          <el-input v-model="scope.row.nodeName" placeholder="请输入流程结点名称"/>
+          <el-input v-model="scope.row.nodeName"/>
         </template>
       </el-table-column>
-      <el-table-column label="流程结点编码" prop="nodeCode" width="100">
+      <el-table-column label="结点编码" prop="nodeCode" width="100">
         <template slot-scope="scope">
-          <el-input v-model="scope.row.nodeCode" placeholder="请输入流程结点编码"/>
+          <el-input v-model="scope.row.nodeCode"/>
         </template>
       </el-table-column>
-      <el-table-column label="角色编码" prop="roleCode" width="200">
+      <el-table-column label="权限类型" prop="roleCode" width="150">
         <template slot-scope="scope">
-          <el-select v-model="scope.row.roleCode" placeholder="请选择角色编码">
+          <el-select v-model="scope.row.roleCode">
 
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column label="跳转规则" prop="skipRules" :show-overflow-tooltip="true" >
+      <el-table-column label="权限范围" prop="roleCode" width="200">
         <template slot-scope="scope">
-          <el-input v-model="scope.row.skipRules" :disabled="true" />
+          <el-select v-model="scope.row.roleCode">
+
+          </el-select>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="200" fixed="right" class-name="small-padding fixed-width">
+      <el-table-column label="跳转规则" prop="skipDescribe">
         <template slot-scope="scope">
-          <el-button
-            size="mini"
-            type="text"
-            v-hasPermi="['flow:definition:skip']"
-          >跳转规则配置</el-button>
+          <el-input v-model="scope.row.skipDescribe" :disabled="true" >
+            <template slot="append" v-if="scope.row.id && scope.row.nodeType !== 2">
+              <el-button
+                size="mini"
+                type="text"
+                icon="el-icon-setting"
+                @click="skipRules(scope.row.id)"
+                v-hasPermi="['flow:definition:skip']"
+              ></el-button>
+            </template>
+          </el-input>
         </template>
       </el-table-column>
     </el-table>
   </el-form>
   <div slot="footer" class="dialog-footer" style="text-align: center;margin-left:-100px;margin-top:10px;">
-    <el-button type="primary" @click="submitForm">提交</el-button>
+    <el-button type="primary" v-if="!disabled" @click="submitForm">提交</el-button>
   </div>
+  <SkipDialog ref="dialog" @refresh="getList"></SkipDialog>
 </div>
 </template>
 
 <script>
 
 import {getNodeList, saveNode} from "@/api/flow/definition";
+import SkipDialog from "@/views/flow/definition/skipDialog";
 
 export default {
   name: "Design",
   dicts: ['node_type'],
+  components: {
+    SkipDialog
+  },
   data() {
     return {
+      // 是否禁用表单
+      disabled: false,
       // 子表选中数据
       checkedFlowNode: [],
       // 流程结点表格数据
@@ -100,14 +114,21 @@ export default {
   },
   created() {
     this.definitionId = this.$route.params && this.$route.params.id;
+    if (this.$route.query.disabled == 'true') {
+      this.disabled = true
+    }
     if (this.definitionId) {
+      // 获取表详细信息
+      this.getList()
+    }
+  },
+  methods: {
+    getList() {
       // 获取表详细信息
       getNodeList(this.definitionId).then(res => {
         this.nodeList = res.data;
       });
-    }
-  },
-  methods: {
+    },
     /** 提交按钮 */
     submitForm() {
       this.$refs["form"].validate(valid => {
@@ -115,6 +136,7 @@ export default {
           this.form.nodeList = this.nodeList;
           saveNode(this.form.nodeList, this.definitionId).then(response => {
             this.$modal.msgSuccess("保存成功");
+            this.getList()
           });
         }
       });
@@ -147,6 +169,10 @@ export default {
     handleFlowNodeSelectionChange(selection) {
       this.checkedFlowNode = selection.map(item => item.index)
     },
+
+    skipRules(id) {
+      this.$refs.dialog.show(id);
+    }
   },
 }
 </script>

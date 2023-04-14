@@ -20,9 +20,9 @@ public interface FlowNodeMapper extends BaseMapper<FlowNode> {
     List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);
 
     /**
-     * 根据ids批量删除
+     * 根据definitionId删除
      *
-     * @param definitionId 需要删除的数据主键集合
+     * @param definitionId 需要删除的definitionId
      * @return 结果
      */
     int deleteByDefinitionId(Long definitionId);

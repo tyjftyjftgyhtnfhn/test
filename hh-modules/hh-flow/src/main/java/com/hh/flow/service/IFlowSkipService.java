@@ -2,6 +2,9 @@ package com.hh.flow.service;
 
 import com.hh.flow.domain.FlowSkip;
 import com.hh.mybatis.service.IBaseService;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  * 结点跳转关联Service接口
@@ -11,4 +14,11 @@ import com.hh.mybatis.service.IBaseService;
  */
 public interface IFlowSkipService extends IBaseService<FlowSkip> {
 
+    /**
+     * 根据nodeId删除
+     *
+     * @param nodeId 需要删除的nodeId
+     * @return 结果
+     */
+    int deleteByNodeId(Long nodeId);
 }

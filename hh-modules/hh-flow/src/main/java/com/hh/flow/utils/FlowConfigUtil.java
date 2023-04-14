@@ -6,7 +6,7 @@ import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
-import com.hh.flow.enums.NodeTypeEnum;
+import com.hh.flow.enums.NodeType;
 import com.hh.flow.vo.FlowCombine;
 import org.springframework.util.CollectionUtils;
 
@@ -48,8 +48,8 @@ public class FlowConfigUtil {
         List<FlowSkip> allSkips = combine.getAllSkips();
 
         String flowName = definition.getFlowName();
-        AssertUtil.notBlank(definition.getFlowCode(), "【" + flowName + "】流程flowCode为空!");
-        AssertUtil.notBlank(definition.getVersion(), "【" + flowName + "】流程version为空!");
+        AssertUtil.isBlank(definition.getFlowCode(), "【" + flowName + "】流程flowCode为空!");
+        AssertUtil.isBlank(definition.getVersion(), "【" + flowName + "】流程version为空!");
         Long id = IdUtils.snowflakeId();
         //发布
         definition.setIsPublish(1);
@@ -64,19 +64,19 @@ public class FlowConfigUtil {
         for (FlowNode node : nodeList)
         {
             initNodeAndCondition(node, id, definition.getVersion());
-            if (NodeTypeEnum.start.getKey().equals(node.getNodeType())) {
+            if (NodeType.start.getKey().equals(node.getNodeType())) {
                 startNum++;
-                AssertUtil.isFalse(startNum > 1, "[" + NodeTypeEnum.getValueByKey(node.getNodeType()) + "]" + FlowConstant.MUL_START_NODE);
+                AssertUtil.isTrue(startNum > 1, "[" + NodeType.getValueByKey(node.getNodeType()) + "]" + FlowConstant.MUL_START_NODE);
             }
             //保证不存在重复的nodeCode
-            AssertUtil.isFalse(nodeCodeSet.contains(node.getNodeCode()),
-                    "【" + NodeTypeEnum.getValueByKey(node.getNodeType()) + "】" + FlowConstant.SAME_NODE_CODE);
+            AssertUtil.isTrue(nodeCodeSet.contains(node.getNodeCode()),
+                    "【" + NodeType.getValueByKey(node.getNodeType()) + "】" + FlowConstant.SAME_NODE_CODE);
             nodeCodeSet.add(node.getNodeCode());
             allNodes.add(node);
             allSkips.addAll(node.getSkipList());
         }
 
-        AssertUtil.isFalse(startNum == 0, "[" + flowName + "]" + FlowConstant.LOST_START_NODE);
+        AssertUtil.isTrue(startNum == 0, "[" + flowName + "]" + FlowConstant.LOST_START_NODE);
         //校验所有目标结点是否都存在
         validaIsExistDestNode(allSkips, nodeCodeSet);
         return combine;
@@ -86,14 +86,14 @@ public class FlowConfigUtil {
         FlowDefinition definition = new FlowDefinition();
         definition.setFlowCode("leaveFlow");
         definition.setFlowName("请假流程");
-        definition.setVersion("5.0");
+        definition.setVersion("8.0");
 
         List<FlowNode> nodeList = new ArrayList<>();
         definition.setNodeList(nodeList);
 
         FlowNode start = new FlowNode();
         nodeList.add(start);
-        start.setNodeType(NodeTypeEnum.getKeyByValue("start"));
+        start.setNodeType(NodeType.getKeyByValue("start"));
         start.setNodeCode("1");
         start.setNodeName("待审批");
         List<FlowSkip> startSkipList = new ArrayList<>();
@@ -104,14 +104,14 @@ public class FlowConfigUtil {
 
         FlowNode end = new FlowNode();
         nodeList.add(end);
-        end.setNodeType(NodeTypeEnum.getKeyByValue("end"));
+        end.setNodeType(NodeType.getKeyByValue("end"));
         end.setNodeCode("5");
         end.setNodeName("审批完成");
         end.setSkipList(new ArrayList<>());
 
         FlowNode betweenNode1 = new FlowNode();
         nodeList.add(betweenNode1);
-        betweenNode1.setNodeType(NodeTypeEnum.getKeyByValue("between"));
+        betweenNode1.setNodeType(NodeType.getKeyByValue("between"));
         betweenNode1.setNodeCode("2");
         betweenNode1.setNodeName("组长审批");
         List<FlowSkip> betweenSkipList1 = new ArrayList<>();
@@ -130,7 +130,7 @@ public class FlowConfigUtil {
 
         FlowNode betweenNode2 = new FlowNode();
         nodeList.add(betweenNode2);
-        betweenNode2.setNodeType(NodeTypeEnum.getKeyByValue("between"));
+        betweenNode2.setNodeType(NodeType.getKeyByValue("between"));
         betweenNode2.setNodeCode("3");
         betweenNode2.setNodeName("部门经理审批");
         List<FlowSkip> betweenSkipList2 = new ArrayList<>();
@@ -149,7 +149,7 @@ public class FlowConfigUtil {
 
         FlowNode betweenNode3 = new FlowNode();
         nodeList.add(betweenNode3);
-        betweenNode3.setNodeType(NodeTypeEnum.getKeyByValue("between"));
+        betweenNode3.setNodeType(NodeType.getKeyByValue("between"));
         betweenNode3.setNodeCode("4");
         betweenNode3.setNodeName("hr审批");
         List<FlowSkip> betweenSkipList3 = new ArrayList<>();
@@ -178,7 +178,7 @@ public class FlowConfigUtil {
     private static void validaIsExistDestNode(List<FlowSkip> allSkips, Set<String> nodeCodeSet) {
         for (int i = 0; i < allSkips.size(); i++) {
             String nextNodeCode = allSkips.get(i).getNextNodeCode();
-            AssertUtil.isFalse(!nodeCodeSet.contains(nextNodeCode), "【" + nextNodeCode + "】" + FlowConstant.NULL_NODE_CODE);
+            AssertUtil.isTrue(!nodeCodeSet.contains(nextNodeCode), "【" + nextNodeCode + "】" + FlowConstant.NULL_NODE_CODE);
         }
     }
 
@@ -195,10 +195,10 @@ public class FlowConfigUtil {
         String nodeName = node.getNodeName();
         String nodeCode = node.getNodeCode();
         List<FlowSkip> skipList = node.getSkipList();
-        if (!NodeTypeEnum.end.getKey().equals(node.getNodeType())) {
-            AssertUtil.isFalse(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有<skip>子结点");
+        if (!NodeType.end.getKey().equals(node.getNodeType())) {
+            AssertUtil.isTrue(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
         }
-        AssertUtil.notBlank(nodeCode, "[" + nodeName + "]" + FlowConstant.LOST_NODE_CODE);
+        AssertUtil.isBlank(nodeCode, "[" + nodeName + "]" + FlowConstant.LOST_NODE_CODE);
 
         node.setId(IdUtils.snowflakeId());
         node.setVersion(version);
@@ -221,11 +221,11 @@ public class FlowConfigUtil {
             skip.setNowNodeCode(nodeCode);
             //目标结点
             String target = skip.getNextNodeCode();
-            AssertUtil.notBlank(target, "【" + nodeName + "】" + FlowConstant.LOST_DEST_NODE);
-            AssertUtil.isFalse(targetSet.contains(target), "[" + nodeName + "]" + FlowConstant.SAME_DEST_NODE);
+            AssertUtil.isBlank(target, "【" + nodeName + "】" + FlowConstant.LOST_DEST_NODE);
+            AssertUtil.isTrue(targetSet.contains(target), "[" + nodeName + "]" + FlowConstant.SAME_DEST_NODE);
             targetSet.add(target);
             String value = skip.getConditionValue();
-            AssertUtil.isFalse(conditionSet.contains(value), "[" + nodeName + "]" + FlowConstant.SAME_CONDITION_VALUE);
+            AssertUtil.isTrue(conditionSet.contains(value), "[" + nodeName + "]" + FlowConstant.SAME_CONDITION_VALUE);
             conditionSet.add(value);
         }
     }

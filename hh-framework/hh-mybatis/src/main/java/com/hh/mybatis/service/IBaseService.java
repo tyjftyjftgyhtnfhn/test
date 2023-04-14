@@ -23,12 +23,28 @@ public interface IBaseService<T extends BaseEntity>
     T selectById(Serializable id);
 
     /**
+     * 根据ids查询
+     *
+     * @param ids 主键
+     * @return 实体
+     */
+    List<T> selectByIds(Collection<? extends Serializable> ids);
+
+    /**
      * 查询列表
      *
      * @param entity 实体列表
      * @return 集合
      */
     List<T> selectList(T entity);
+
+    /**
+     * 查询一条记录
+     *
+     * @param entity 实体列表
+     * @return 结果
+     */
+    T selectOne(T entity);
 
     /**
      * 新增
