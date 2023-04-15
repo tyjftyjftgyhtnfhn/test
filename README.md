@@ -1,5 +1,5 @@
 ## 平台简介
-这是基于ruoyi-vue改造的快速开发平台，关于基础功能可以直接看ruoyi-vue
+这是基于ruoyi-vue改造的快速开发平台，关于基础功能可以直接看ruoyi-vue， 欢迎pr
 
 ## 完成记录和未来计划
 https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
@@ -30,3 +30,8 @@ https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
 ## 页面table固定表头列、斑马纹，调整行高，内容过长隐藏，排序
 ![输入图片说明](https://foruda.gitee.com/images/1681103143862522010/e0b99ae0_2218307.png "屏幕截图")
 ![输入图片说明](https://foruda.gitee.com/images/1681225521683015165/d5b210d6_2218307.png "屏幕截图")
+
+
+
+
+
