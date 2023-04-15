@@ -77,7 +77,7 @@ public class BaseController<T extends BaseEntity>
     public R baseAdd(T entity)
     {
         try {
-            return toR(getBaseService().insert(entity));
+            return toR(getBaseService().save(entity));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.add");
             logger.error(msg, e);
@@ -88,7 +88,7 @@ public class BaseController<T extends BaseEntity>
     public R baseEit(T entity)
     {
         try {
-            return toR(getBaseService().update(entity));
+            return toR(getBaseService().edit(entity));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.update");
             logger.error(msg, e);

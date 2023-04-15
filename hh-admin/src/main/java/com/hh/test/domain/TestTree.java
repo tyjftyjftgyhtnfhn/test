@@ -27,7 +27,7 @@ public class TestTree extends TreeEntity
     @Excel(name = "版本")
     private Long version;
 
-    /** 删除标志 */
-    private Long delFlag;
+    /** 删除标志（0代表存在 2代表删除） */
+    private String delFlag;
 
 }

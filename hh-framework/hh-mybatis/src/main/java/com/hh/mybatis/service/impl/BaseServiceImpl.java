@@ -54,6 +54,17 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     }
 
     /**
+     * 根据ids查询
+     *
+     * @param ids 主键
+     * @return 实体
+     */
+    @Override
+    public List<T> selectByIds(Collection<? extends Serializable> ids) {
+        return getBaseMapper().selectByIds(ids);
+    }
+
+    /**
      * 查询列表
      *
      * @param entity 实体列表
@@ -65,6 +76,18 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     }
 
     /**
+     * 查询一条记录
+     *
+     * @param entity 实体列表
+     * @return 结果
+     */
+    @Override
+    public T selectOne(T entity) {
+        List<T> list = getBaseMapper().selectList(entity);
+        return CollUtil.isEmpty(list) ? null: list.get(0);
+    }
+
+    /**
      * 新增
      *
      * @param entity 实体
@@ -72,11 +95,49 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      */
     @Override
     public int insert(T entity) {
+
         DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
         if (ObjectUtil.isNotNull(dataFillHandler)) {
             dataFillHandler.insertFill(entity);
         }
         return getBaseMapper().insert(entity);
+    }
+
+    /**
+     * 先校验后修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    @Override
+    public int save(T entity) {
+
+        checkSave(entity);
+        return insert(entity);
+    }
+
+    /**
+     * 新增前校验
+     * @param entity
+     */
+    protected void checkSave(T entity)
+    {
+
+    }
+
+    /**
+     * 根据id修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    @Override
+    public int updateById(T entity) {
+        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
+        if (ObjectUtil.isNotNull(dataFillHandler)) {
+            dataFillHandler.updateFill(entity);
+        }
+        return getBaseMapper().updateById(entity);
     }
 
     /**
@@ -92,6 +153,24 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
             dataFillHandler.updateFill(entity);
         }
         return getBaseMapper().update(entity);
+    }
+
+    /**
+     * 先校验后修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    @Override
+    public int edit(T entity)
+    {
+        checkEdit(entity);
+        return updateById(entity);
+    }
+
+    public void checkEdit(T entity)
+    {
+
     }
 
     /**
@@ -165,7 +244,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
                 if (ObjectUtil.isNotNull(dataFillHandler)) {
                     dataFillHandler.updateFill(record);
                 }
-                mapper.update(record);
+                mapper.updateById(record);
                 batch++;
                 if (batch == 800) {
                     session.commit();

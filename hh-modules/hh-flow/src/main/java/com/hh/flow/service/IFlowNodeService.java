@@ -4,6 +4,8 @@ import com.hh.flow.domain.FlowNode;
 import com.hh.mybatis.service.IBaseService;
 
 import javax.validation.constraints.NotBlank;
+import java.io.Serializable;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -29,4 +31,12 @@ public interface IFlowNodeService extends IBaseService<FlowNode> {
      * @return
      */
     List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);
+
+    /**
+     * 根据definitionId删除
+     *
+     * @param definitionId 需要删除的definitionId
+     * @return 结果
+     */
+    int deleteByDefinitionId(Long definitionId);
 }

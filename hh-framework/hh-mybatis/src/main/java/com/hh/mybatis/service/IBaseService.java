@@ -1,6 +1,7 @@
 package com.hh.mybatis.service;
 
 import com.hh.common.core.domain.BaseEntity;
+import com.hh.mybatis.mapper.BaseMapper;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -14,6 +15,7 @@ import java.util.List;
  */
 public interface IBaseService<T extends BaseEntity>
 {
+
     /**
      * 根据id查询
      *
@@ -21,6 +23,14 @@ public interface IBaseService<T extends BaseEntity>
      * @return 实体
      */
     T selectById(Serializable id);
+
+    /**
+     * 根据ids查询
+     *
+     * @param ids 主键
+     * @return 实体
+     */
+    List<T> selectByIds(Collection<? extends Serializable> ids);
 
     /**
      * 查询列表
@@ -31,6 +41,14 @@ public interface IBaseService<T extends BaseEntity>
     List<T> selectList(T entity);
 
     /**
+     * 查询一条记录
+     *
+     * @param entity 实体列表
+     * @return 结果
+     */
+    T selectOne(T entity);
+
+    /**
      * 新增
      *
      * @param entity 实体
@@ -39,12 +57,35 @@ public interface IBaseService<T extends BaseEntity>
     int insert(T entity);
 
     /**
+     * 新增
+     * @param entity
+     * @return
+     */
+    int save(T entity);
+
+    /**
+     * 根据id修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    int updateById(T entity);
+
+    /**
      * 修改
      *
      * @param entity 实体
      * @return 结果
      */
     int update(T entity);
+
+    /**
+     * 先校验后修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    int edit(T entity);
 
     /**
      * 根据id删除

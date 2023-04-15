@@ -96,7 +96,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="update" parameterType="TestCommon">
+    <update id="updateById" parameterType="TestCommon">
         update test_common
         <trim prefix="SET" suffixOverrides=",">
             <if test="createBy != null">create_by = #{createBy},</if>
@@ -118,6 +118,29 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="imageId != null">imageId = #{imageId},</if>
         </trim>
         where id = #{id}
+    </update>
+
+    <update id="update" parameterType="TestCommon">
+        update test_common
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="level != null">level = #{level},</if>
+            <if test="sendDocNo != null">send_doc_no = #{sendDocNo},</if>
+            <if test="sendDocUnit != null">send_doc_unit = #{sendDocUnit},</if>
+            <if test="publishTime != null">publish_time = #{publishTime},</if>
+            <if test="deadline != null">deadline = #{deadline},</if>
+            <if test="label != null">label = #{label},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="money != null">money = #{money},</if>
+            <if test="views != null">views = #{views},</if>
+            <if test="newfileId != null">newfileId = #{newfileId},</if>
+            <if test="imageId != null">imageId = #{imageId},</if>
+        </trim>
     </update>
 
     <delete id="deleteById" parameterType="Long">

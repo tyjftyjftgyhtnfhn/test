@@ -15,25 +15,37 @@ public class AssertUtil {
 
     }
 
-    public static void notNull(Object obj, String errorMsg) {
+    public static void isNull(Object obj, String errorMsg) {
         if (obj == null) {
             throw new ServiceException(errorMsg);
         }
     }
 
-    public static void notBlank(String obj, String errorMsg) {
+    public static void isNotNull(Object obj, String errorMsg) {
+        if (obj != null) {
+            throw new ServiceException(errorMsg);
+        }
+    }
+
+    public static void isBlank(String obj, String errorMsg) {
         if (StringUtil.isEmpty(obj)) {
             throw new ServiceException(errorMsg);
         }
     }
 
-    public static void isTrue(boolean obj, String errorMsg) {
-        if (!obj) {
+    public static void isNotBlank(String obj, String errorMsg) {
+        if (StringUtil.isNotEmpty(obj)) {
             throw new ServiceException(errorMsg);
         }
     }
 
     public static void isFalse(boolean obj, String errorMsg) {
+        if (!obj) {
+            throw new ServiceException(errorMsg);
+        }
+    }
+
+    public static void isTrue(boolean obj, String errorMsg) {
         if (obj) {
             throw new ServiceException(errorMsg);
         }

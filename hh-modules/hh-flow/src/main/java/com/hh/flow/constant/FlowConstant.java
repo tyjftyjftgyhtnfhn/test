@@ -12,7 +12,7 @@ public class FlowConstant {
 
     public static final String SAME_CONDITION_VALUE = "同一个结点不能有相同的跳转条件!";
 
-    public static final String SAME_DEST_NODE = "同一起点下多个跳转指向同一个目标结点!";
+    public static final String SAME_DEST_NODE = "同一结点不能跳转同一个目标结点!";
 
     public static final String SAME_FLOW_CODE = "相同流程的编码的不能重复,!";
 
@@ -31,6 +31,10 @@ public class FlowConstant {
     public static final String MUL_FROM_STATUS = "存在流程状态不同的流程,无法批量处理!";
 
     public static final String NULL_DEST_NODE = "无法跳转到结点,请检查跳转条件和当前角色是否匹配!";
+
+    public static final String NULL_CONDITIONVALUE_NODE = "无法跳转到结点,请检查跳转条件是否匹配!";
+
+    public static final String NULL_ROLE_NODE = "无法跳转到结点,请检查当前角色是否匹配!";
 
     public static final String MEANINGLESS_CONDITION = "开始结点不需要设置跳转条件和角色!";
 
@@ -57,6 +61,8 @@ public class FlowConstant {
     public static final String NOT_DEFINITION_ID = "流程定义id不能为空!";
 
     public static final String NOT_NODE_DATA = "流程结点数据缺失!";
+
+    public static final String NOT_PUBLISH_NODE = "不存在已发布的流程定义!";
 
     public static final String NOT_FOUNT_HIS = "实例历史记录缺失!";
 

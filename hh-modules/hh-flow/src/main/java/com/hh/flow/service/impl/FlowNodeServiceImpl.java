@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import javax.validation.constraints.NotBlank;
+import java.io.Serializable;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -34,5 +36,10 @@ public class FlowNodeServiceImpl extends BaseServiceImpl<FlowNode> implements IF
     @Override
     public List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version) {
         return nodeMapper.queryFlowNodeByFlowCodeAndVersion(flowCode, version);
+    }
+
+    @Override
+    public int deleteByDefinitionId(Long definitionId){
+        return nodeMapper.deleteByDefinitionId(definitionId);
     }
 }
