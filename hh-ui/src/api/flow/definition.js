@@ -42,3 +42,53 @@ export function delDefinition(id) {
     method: 'delete'
   })
 }
+
+// 保存流程结点
+export function saveNode(data, definitionId) {
+  return request({
+    url: '/flow/definition/saveNode?definitionId=' + definitionId,
+    method: 'post',
+    data: data
+  })
+}
+
+// 查询流程结点详细
+export function getNodeList(definitionId) {
+  return request({
+    url: '/flow/definition/getNodeList/' + definitionId,
+    method: 'get'
+  })
+}
+
+// 查询流程跳转详细
+export function getSkipList(nodeId) {
+  return request({
+    url: '/flow/definition/getSkipList/' + nodeId,
+    method: 'get'
+  })
+}
+
+// 保存流程跳转
+export function saveSkip(data, nodeId) {
+  return request({
+    url: '/flow/definition/saveSkip?nodeId=' + nodeId,
+    method: 'post',
+    data: data
+  })
+}
+
+// 发布流程定义
+export function publish(id) {
+  return request({
+    url: '/flow/definition/publish/' + id,
+    method: 'get'
+  })
+}
+
+// 取消发布流程定义
+export function unPublish(id) {
+  return request({
+    url: '/flow/definition/unPublish/' + id,
+    method: 'get'
+  })
+}

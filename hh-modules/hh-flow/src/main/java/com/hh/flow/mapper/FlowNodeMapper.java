@@ -4,6 +4,8 @@ import com.hh.flow.domain.FlowNode;
 import com.hh.mybatis.mapper.BaseMapper;
 
 import javax.validation.constraints.NotBlank;
+import java.io.Serializable;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -16,4 +18,12 @@ public interface FlowNodeMapper extends BaseMapper<FlowNode> {
     List<FlowNode> queryNewVersionFlowNodeByFlowCode(String flowCode);
 
     List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);
+
+    /**
+     * 根据definitionId删除
+     *
+     * @param definitionId 需要删除的definitionId
+     * @return 结果
+     */
+    int deleteByDefinitionId(Long definitionId);
 }

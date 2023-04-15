@@ -5,7 +5,7 @@ package com.hh.flow.enums;
  * @author minliuhua
  * @date: 2023/3/31 12:16
  */
-public enum NodeTypeEnum {
+public enum NodeType {
 	start(0,"start"),
 	between(1,"between"),
 	end(2,"end");
@@ -13,7 +13,7 @@ public enum NodeTypeEnum {
 	private Integer key;
 	private String value;
 
-	private NodeTypeEnum(Integer key, String value)
+	private NodeType(Integer key, String value)
 	{
 		this.key = key;
 		this.value = value;
@@ -31,7 +31,7 @@ public enum NodeTypeEnum {
 
 	public static Integer getKeyByValue(String value)
 	{
-		for (NodeTypeEnum item : NodeTypeEnum.values())
+		for (NodeType item : NodeType.values())
 		{
 			if (item.getValue().equals(value))
 			{
@@ -43,7 +43,7 @@ public enum NodeTypeEnum {
 
 	public static String getValueByKey(Integer key)
 	{
-		for (NodeTypeEnum item : NodeTypeEnum.values())
+		for (NodeType item : NodeType.values())
 		{
 			if (item.getKey().equals(key))
 			{

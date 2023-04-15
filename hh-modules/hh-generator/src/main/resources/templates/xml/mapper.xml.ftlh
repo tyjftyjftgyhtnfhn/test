@@ -64,11 +64,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where t.${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
 <#elseIf table.sub>
         select<#list columns as column> a.${column.columnName}<#if column_index + 1 !=  columns?size>,</#if></#list>,
-           <#list subTable.columns as column> b.${column.columnName} as sub_${column.columnName}<#if column_index + 1 != subTable.columns?size>,</#if></#list>
-
+              <#list subTable.columns as column> b.${column.columnName} as sub_${column.columnName}<#if column_index + 1 != subTable.columns?size>,</#if></#list>
         from ${tableName} a
-        left join ${subTableName} b on b.${subTableFkName} = a.${pkColumn.columnName}
+             left join ${subTableName} b on b.${subTableFkName} = a.${pkColumn.columnName}
         where a.${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
+</#if>
+    </select>
+
+    <select id="selectByIds" parameterType="${pkColumn.javaType}" resultMap="<#if table.sub>${ClassName}${subClassName}Result<#else>${ClassName}Result</#if>">
+<#if table.crud || table.tree>
+        <include refid="selectVo"/>
+        where t.${pkColumn.columnName} in
+        <foreach item="${pkColumn.javaField}" collection="list" open="(" separator="," close=")">
+            ${r"#"}{${pkColumn.javaField}}
+        </foreach>
 </#if>
     </select>
 
@@ -86,7 +95,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="update" parameterType="${ClassName}">
+    <update id="updateById" parameterType="${ClassName}">
         update ${tableName}
         <trim prefix="SET" suffixOverrides=",">
 <#list columns as column>
@@ -97,6 +106,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </trim>
         where ${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
     </update>
+	
+    <update id="update" parameterType="${ClassName}">
+        update ${tableName}
+        <trim prefix="SET" suffixOverrides=",">
+<#list columns as column>
+<#if column.columnName != pkColumn.columnName>
+            <if test="${column.javaField} != null<#if column.javaType == 'String' && column.required> and ${column.javaField} != ''</#if>">${column.columnName} = ${r"#"}{${column.javaField}},</if>
+</#if>
+</#list>
+        </trim>
+    </update>	
 
     <delete id="deleteById" parameterType="${pkColumn.javaType}">
         delete from ${tableName} where ${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
@@ -112,7 +132,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <delete id="delete${subClassName}By${subTableFkClassName}s" parameterType="${pkColumn.javaType}">
         delete from ${subTableName} where ${subTableFkName} in
-        <foreach item="${subTableFkclassName}" collection="array" open="(" separator="," close=")">
+        <foreach item="${subTableFkclassName}" collection="list" open="(" separator="," close=")">
             ${r"#"}{${subTableFkclassName}}
         </foreach>
     </delete>

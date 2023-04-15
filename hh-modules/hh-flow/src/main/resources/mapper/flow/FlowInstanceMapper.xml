@@ -90,6 +90,26 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
+    <update id="updateById" parameterType="FlowInstance">
+        update flow_instance
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="businessId != null and businessId != ''">business_id = #{businessId},</if>
+            <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
+            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
+            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
+            <if test="flowVersion != null and flowVersion != ''">flow_version = #{flowVersion},</if>
+            <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="definitionId != null">definition_id = #{definitionId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
     <update id="update" parameterType="FlowInstance">
         update flow_instance
         <trim prefix="SET" suffixOverrides=",">
