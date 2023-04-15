@@ -7,7 +7,7 @@ https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
 ## 企业化模块开发，拆分结构
 把ruoyi拆分到足够细，可以继续对每个模块增强改造，新增新组件
 后期兼容ruoyi微服务，形成组件化
-![输入图片说明](https://foruda.gitee.com/images/1680202251689519081/0b332839_2218307.png "屏幕截图")
+![输入图片说明](https://foruda.gitee.com/images/1681551139552455683/817717c3_2218307.png "屏幕截图")
 
 ## 工作流
 ![输入图片说明](https://foruda.gitee.com/images/1681544734403929291/baebd6e1_2218307.png "屏幕截图")
@@ -30,8 +30,3 @@ https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
 ## 页面table固定表头列、斑马纹，调整行高，内容过长隐藏，排序
 ![输入图片说明](https://foruda.gitee.com/images/1681103143862522010/e0b99ae0_2218307.png "屏幕截图")
 ![输入图片说明](https://foruda.gitee.com/images/1681225521683015165/d5b210d6_2218307.png "屏幕截图")
-
-
-
-
-
