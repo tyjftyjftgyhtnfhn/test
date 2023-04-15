@@ -84,7 +84,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     @Override
     public T selectOne(T entity) {
         List<T> list = getBaseMapper().selectList(entity);
-
         return CollUtil.isEmpty(list) ? null: list.get(0);
     }
 
@@ -127,6 +126,21 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     }
 
     /**
+     * 根据id修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    @Override
+    public int updateById(T entity) {
+        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
+        if (ObjectUtil.isNotNull(dataFillHandler)) {
+            dataFillHandler.updateFill(entity);
+        }
+        return getBaseMapper().updateById(entity);
+    }
+
+    /**
      * 修改
      *
      * @param entity 实体
@@ -151,7 +165,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     public int edit(T entity)
     {
         checkEdit(entity);
-        return update(entity);
+        return updateById(entity);
     }
 
     public void checkEdit(T entity)
@@ -230,7 +244,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
                 if (ObjectUtil.isNotNull(dataFillHandler)) {
                     dataFillHandler.updateFill(record);
                 }
-                mapper.update(record);
+                mapper.updateById(record);
                 batch++;
                 if (batch == 800) {
                     session.commit();

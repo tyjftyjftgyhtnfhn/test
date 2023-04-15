@@ -79,6 +79,23 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
+    <update id="updateById" parameterType="FlowSkip">
+        update flow_skip
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="definitionId != null">definition_id = #{definitionId},</if>
+            <if test="nodeId != null">node_id = #{nodeId},</if>
+            <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code = #{nowNodeCode},</if>
+            <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code = #{nextNodeCode},</if>
+            <if test="conditionValue != null">condition_value = #{conditionValue},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
     <update id="update" parameterType="FlowSkip">
         update flow_skip
         <trim prefix="SET" suffixOverrides=",">

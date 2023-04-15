@@ -5,7 +5,6 @@ import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.AssertUtil;
 import com.hh.common.utils.StringUtils;
-import com.hh.common.utils.spring.SpringUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
@@ -16,7 +15,6 @@ import com.hh.flow.mapper.FlowDefinitionMapper;
 import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;
-import com.hh.mybatis.handler.DataFillHandler;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -218,7 +216,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         FlowDefinition flowDefinition = new FlowDefinition();
         flowDefinition.setId(id);
         flowDefinition.setIsPublish(PublishStatus.PUBLISHED.getKey());
-        return update(flowDefinition);
+        return updateById(flowDefinition);
     }
 
     @Override
@@ -227,6 +225,6 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         FlowDefinition flowDefinition = new FlowDefinition();
         flowDefinition.setId(id);
         flowDefinition.setIsPublish(PublishStatus.UNPUBLISHED.getKey());
-        return update(flowDefinition);
+        return updateById(flowDefinition);
     }
 }

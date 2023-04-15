@@ -47,6 +47,14 @@ public interface BaseMapper<T extends BaseEntity>
     int insert(T entity);
 
     /**
+     * 根据id修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    int updateById(T entity);
+
+    /**
      * 修改
      *
      * @param entity 实体

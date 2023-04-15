@@ -81,7 +81,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="update" parameterType="FlowDefinition">
+    <update id="updateById" parameterType="FlowDefinition">
         update flow_definition
         <trim prefix="SET" suffixOverrides=",">
             <if test="flowCode != null and flowCode != ''">flow_code = #{flowCode},</if>
@@ -95,6 +95,21 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
         where id = #{id}
+    </update>
+
+    <update id="update" parameterType="FlowDefinition">
+        update flow_definition
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="flowCode != null and flowCode != ''">flow_code = #{flowCode},</if>
+            <if test="flowName != null and flowName != ''">flow_name = #{flowName},</if>
+            <if test="version != null and version != ''">version = #{version},</if>
+            <if test="isPublish != null">is_publish = #{isPublish},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
     </update>
 
     <update id="closeFlowByCodeList"  parameterType="java.util.List">

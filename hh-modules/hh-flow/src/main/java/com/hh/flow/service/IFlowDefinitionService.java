@@ -21,13 +21,6 @@ public interface IFlowDefinitionService extends IBaseService<FlowDefinition> {
     void closeFlowByCodeList(List<String> flowCodeList);
 
     /**
-     * 保存流程定义
-     * @param flowDefinition
-     * @return
-     */
-    int save(FlowDefinition flowDefinition);
-
-    /**
      * 查询流程节点列表
      * @param definitionId
      * @return

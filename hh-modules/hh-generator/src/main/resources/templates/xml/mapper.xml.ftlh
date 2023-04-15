@@ -70,7 +70,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where a.${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
 </#if>
     </select>
-	
+
     <select id="selectByIds" parameterType="${pkColumn.javaType}" resultMap="<#if table.sub>${ClassName}${subClassName}Result<#else>${ClassName}Result</#if>">
 <#if table.crud || table.tree>
         <include refid="selectVo"/>
@@ -95,7 +95,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="update" parameterType="${ClassName}">
+    <update id="updateById" parameterType="${ClassName}">
         update ${tableName}
         <trim prefix="SET" suffixOverrides=",">
 <#list columns as column>
@@ -106,6 +106,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </trim>
         where ${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
     </update>
+	
+    <update id="update" parameterType="${ClassName}">
+        update ${tableName}
+        <trim prefix="SET" suffixOverrides=",">
+<#list columns as column>
+<#if column.columnName != pkColumn.columnName>
+            <if test="${column.javaField} != null<#if column.javaType == 'String' && column.required> and ${column.javaField} != ''</#if>">${column.columnName} = ${r"#"}{${column.javaField}},</if>
+</#if>
+</#list>
+        </trim>
+    </update>	
 
     <delete id="deleteById" parameterType="${pkColumn.javaType}">
         delete from ${tableName} where ${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}

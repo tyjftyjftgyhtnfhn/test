@@ -1,6 +1,7 @@
 package com.hh.mybatis.service;
 
 import com.hh.common.core.domain.BaseEntity;
+import com.hh.mybatis.mapper.BaseMapper;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -14,6 +15,7 @@ import java.util.List;
  */
 public interface IBaseService<T extends BaseEntity>
 {
+
     /**
      * 根据id查询
      *
@@ -54,7 +56,20 @@ public interface IBaseService<T extends BaseEntity>
      */
     int insert(T entity);
 
+    /**
+     * 新增
+     * @param entity
+     * @return
+     */
     int save(T entity);
+
+    /**
+     * 根据id修改
+     *
+     * @param entity 实体
+     * @return 结果
+     */
+    int updateById(T entity);
 
     /**
      * 修改

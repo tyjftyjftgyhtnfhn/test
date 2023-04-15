@@ -88,6 +88,23 @@
         </trim>
     </insert>
 
+    <update id="updateById" parameterType="TestMater">
+        update test_mater
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="lawFirmName != null">law_firm_name = #{lawFirmName},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="fileId != null">file_id = #{fileId},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="publishTime != null">publish_time = #{publishTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
     <update id="update" parameterType="TestMater">
         update test_mater
         <trim prefix="SET" suffixOverrides=",">

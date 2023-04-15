@@ -59,11 +59,11 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int update(TestMater testMater)
+    public int updateById(TestMater testMater)
     {
         testMaterMapper.deleteTestSubByLegalId(testMater.getId());
         insertTestSub(testMater);
-        return super.update(testMater);
+        return super.updateById(testMater);
     }
 
     /**

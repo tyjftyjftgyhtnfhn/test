@@ -104,7 +104,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="update" parameterType="FlowInsHis">
+    <update id="updateById" parameterType="FlowInsHis">
         update flow_ins_his
         <trim prefix="SET" suffixOverrides=",">
             <if test="nodeFrom != null and nodeFrom != ''">node_from = #{nodeFrom},</if>
@@ -123,6 +123,26 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
         where id = #{id}
+    </update>
+
+    <update id="update" parameterType="FlowInsHis">
+        update flow_ins_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nodeFrom != null and nodeFrom != ''">node_from = #{nodeFrom},</if>
+            <if test="nodeFromName != null and nodeFromName != ''">node_from_name = #{nodeFromName},</if>
+            <if test="nodeTo != null and nodeTo != ''">node_to = #{nodeTo},</if>
+            <if test="nodeToName != null and nodeToName != ''">node_to_name = #{nodeToName},</if>
+            <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="instanceId != null">instance_id = #{instanceId},</if>
+            <if test="message != null">message = #{message},</if>
+            <if test="conditionValue != null">condition_value = #{conditionValue},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
     </update>
 
     <delete id="deleteById" parameterType="Long">
