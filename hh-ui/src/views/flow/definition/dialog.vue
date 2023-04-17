@@ -53,6 +53,9 @@ export default {
         flowCode: [
           { required: true, message: "流程编码不能为空", trigger: "blur" }
         ],
+        flowName: [
+          { required: true, message: "流程名称不能为空", trigger: "blur" }
+        ],
         version: [
           { required: true, message: "流程版本不能为空", trigger: "blur" }
         ],

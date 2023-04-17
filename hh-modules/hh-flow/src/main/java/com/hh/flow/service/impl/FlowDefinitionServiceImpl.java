@@ -2,6 +2,7 @@ package com.hh.flow.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.AssertUtil;
 import com.hh.common.utils.StringUtils;
@@ -99,10 +100,16 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     @Transactional(rollbackFor = Exception.class)
     public void saveNode(@RequestBody List<FlowNode> flowNodeList, Long definitionId)
     {
-        // TODO min 需要关联skip，最好区间删除、新增、更新类型
         List<Integer> nodeTypes = flowNodeList.stream().map(FlowNode::getNodeType).collect(Collectors.toList());
-        AssertUtil.isFalse(nodeTypes.contains(NodeType.start.getKey())
+        AssertUtil.isTrue(nodeTypes.contains(NodeType.start.getKey())
                 && nodeTypes.contains(NodeType.end.getKey()), "必须有开始结点和结束结点");
+
+        // 校验
+        for (FlowNode flowNode : flowNodeList) {
+            AssertUtil.isTrue(StrUtil.isAllNotBlank(flowNode.getNodeCode(), flowNode.getNodeName()), "结点编码和结点名称不能为空");
+            AssertUtil.isFalse(ObjectUtil.isNull(flowNode.getNodeType()), "结点类型不能为空");
+        }
+
         FlowNode nodeQuery = new FlowNode();
         nodeQuery.setDefinitionId(definitionId);
         // 获取原始结点
@@ -166,6 +173,12 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     @Transactional(rollbackFor = Exception.class)
     public void saveSkip(List<FlowSkip> skipList, Long nodeId)
     {
+        // 校验
+        for (FlowSkip flowSkip : skipList) {
+            AssertUtil.isTrue(StrUtil.isAllNotBlank(flowSkip.getNextNodeCode(), flowSkip.getConditionValue())
+                    , "下一个流程结点编码和跳转不能为空");
+        }
+
         FlowNode node = nodeService.selectById(nodeId);
         //跳转条件的集合
         Set<String> conditionSet = new HashSet<>();
@@ -177,10 +190,10 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
             //目标结点
             String target = skip.getNextNodeCode();
             AssertUtil.isBlank(target, FlowConstant.LOST_DEST_NODE);
-            AssertUtil.isTrue(targetSet.contains(target), FlowConstant.SAME_DEST_NODE);
+            AssertUtil.isFalse(targetSet.contains(target), FlowConstant.SAME_DEST_NODE);
             targetSet.add(target);
             String value = skip.getConditionValue();
-            AssertUtil.isTrue(conditionSet.contains(value), FlowConstant.SAME_CONDITION_VALUE);
+            AssertUtil.isFalse(conditionSet.contains(value), FlowConstant.SAME_CONDITION_VALUE);
             conditionSet.add(value);
 
             skip.setNodeId(node.getId());

@@ -29,7 +29,7 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
 
     @Override
     public List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds) {
-        AssertUtil.isTrue(definitionIds == null || definitionIds.size() == 0, FlowConstant.NOT_FOUNT_FLOW);
+        AssertUtil.isFalse(definitionIds == null || definitionIds.size() == 0, FlowConstant.NOT_FOUNT_FLOW);
         for (int i = 0; i < definitionIds.size(); i++) {
             AssertUtil.isNull(definitionIds.get(i), "流程定义id不能为空!");
         }

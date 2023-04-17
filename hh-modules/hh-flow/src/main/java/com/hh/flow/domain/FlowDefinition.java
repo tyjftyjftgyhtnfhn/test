@@ -24,6 +24,7 @@ public class FlowDefinition extends BaseEntity {
     private String flowCode;
 
     /** 流程名称 */
+    @NotBlank(message = "流程名称不能为空")
     @Size(max = 100, message = "流程名称长度不能超过100")
     private String flowName;
 

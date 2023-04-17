@@ -66,17 +66,17 @@ public class FlowConfigUtil {
             initNodeAndCondition(node, id, definition.getVersion());
             if (NodeType.start.getKey().equals(node.getNodeType())) {
                 startNum++;
-                AssertUtil.isTrue(startNum > 1, "[" + NodeType.getValueByKey(node.getNodeType()) + "]" + FlowConstant.MUL_START_NODE);
+                AssertUtil.isFalse(startNum > 1, "[" + NodeType.getValueByKey(node.getNodeType()) + "]" + FlowConstant.MUL_START_NODE);
             }
             //保证不存在重复的nodeCode
-            AssertUtil.isTrue(nodeCodeSet.contains(node.getNodeCode()),
+            AssertUtil.isFalse(nodeCodeSet.contains(node.getNodeCode()),
                     "【" + NodeType.getValueByKey(node.getNodeType()) + "】" + FlowConstant.SAME_NODE_CODE);
             nodeCodeSet.add(node.getNodeCode());
             allNodes.add(node);
             allSkips.addAll(node.getSkipList());
         }
 
-        AssertUtil.isTrue(startNum == 0, "[" + flowName + "]" + FlowConstant.LOST_START_NODE);
+        AssertUtil.isFalse(startNum == 0, "[" + flowName + "]" + FlowConstant.LOST_START_NODE);
         //校验所有目标结点是否都存在
         validaIsExistDestNode(allSkips, nodeCodeSet);
         return combine;
@@ -178,7 +178,7 @@ public class FlowConfigUtil {
     private static void validaIsExistDestNode(List<FlowSkip> allSkips, Set<String> nodeCodeSet) {
         for (int i = 0; i < allSkips.size(); i++) {
             String nextNodeCode = allSkips.get(i).getNextNodeCode();
-            AssertUtil.isTrue(!nodeCodeSet.contains(nextNodeCode), "【" + nextNodeCode + "】" + FlowConstant.NULL_NODE_CODE);
+            AssertUtil.isFalse(!nodeCodeSet.contains(nextNodeCode), "【" + nextNodeCode + "】" + FlowConstant.NULL_NODE_CODE);
         }
     }
 
@@ -196,7 +196,7 @@ public class FlowConfigUtil {
         String nodeCode = node.getNodeCode();
         List<FlowSkip> skipList = node.getSkipList();
         if (!NodeType.end.getKey().equals(node.getNodeType())) {
-            AssertUtil.isTrue(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
+            AssertUtil.isFalse(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
         }
         AssertUtil.isBlank(nodeCode, "[" + nodeName + "]" + FlowConstant.LOST_NODE_CODE);
 
@@ -222,10 +222,10 @@ public class FlowConfigUtil {
             //目标结点
             String target = skip.getNextNodeCode();
             AssertUtil.isBlank(target, "【" + nodeName + "】" + FlowConstant.LOST_DEST_NODE);
-            AssertUtil.isTrue(targetSet.contains(target), "[" + nodeName + "]" + FlowConstant.SAME_DEST_NODE);
+            AssertUtil.isFalse(targetSet.contains(target), "[" + nodeName + "]" + FlowConstant.SAME_DEST_NODE);
             targetSet.add(target);
             String value = skip.getConditionValue();
-            AssertUtil.isTrue(conditionSet.contains(value), "[" + nodeName + "]" + FlowConstant.SAME_CONDITION_VALUE);
+            AssertUtil.isFalse(conditionSet.contains(value), "[" + nodeName + "]" + FlowConstant.SAME_CONDITION_VALUE);
             conditionSet.add(value);
         }
     }
