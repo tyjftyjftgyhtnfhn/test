@@ -37,7 +37,18 @@ public class FlowDefinition extends BaseEntity {
     @NotNull(message = "是否发布（0未发布 1已发布 9失效）不能为空")
     private Integer isPublish;
 
+    /** 审批表单是否自定义（Y是 2否） */
+    @NotBlank(message = "审批表单是否自定义（Y是 2否）不能为空")
+    @Size(max = 1, message = "审批表单是否自定义（Y是 2否）长度不能超过1")
+    private String fromCustom;
+
+    /** 审批表单是否自定义（Y是 2否） */
+    @NotBlank(message = "审批表单是否自定义（Y是 2否）不能为空")
+    @Size(max = 100, message = "审批表单是否自定义（Y是 2否）长度不能超过100")
+    private String fromPath;
+
     /** 删除标志（0代表存在 2代表删除） */
+    @Size(max = 1, message = "删除标志（0代表存在 2代表删除）长度不能超过1")
     private String delFlag;
 
     private List<FlowNode> nodeList;

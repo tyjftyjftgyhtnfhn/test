@@ -35,6 +35,14 @@ export function updateLeave(data) {
   })
 }
 
+// 提交审批OA 请假申请
+export function approve(id) {
+  return request({
+    url: '/test/leave/approve/' + id,
+    method: 'get'
+  })
+}
+
 // 删除OA 请假申请
 export function delLeave(id) {
   return request({

@@ -20,7 +20,7 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程流转后状态
      */
-    public FlowInstance skipFlow(Long definitionId, String conditionValue, FlowParams flowUser) throws Exception;
+    public FlowInstance skipFlow(Long definitionId, String conditionValue, FlowParams flowUser);
 
     /**
      * 流程流转,根据conditionValue跳转到指定结点 【附带跳转信息】
@@ -31,7 +31,7 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程流转后状态
      */
-    public FlowInstance skipFlow(Long definitionId, String conditionValue, String message, FlowParams flowUser) throws Exception;
+    public FlowInstance skipFlow(Long definitionId, String conditionValue, String message, FlowParams flowUser);
 
 
     /**
@@ -43,7 +43,7 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程流转后状态
      */
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, FlowParams flowUser) throws Exception;
+    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, FlowParams flowUser);
 
 
     /**
@@ -64,7 +64,6 @@ public interface FlowManagerService {
     /**
      * 开启一个新的流程,设置流程版本号。
      *
-     * @param codeEnum   流程名
      * @param businessId 业务id
      * @param version    流程版本
      * @param flowUser 用户信息
@@ -75,7 +74,6 @@ public interface FlowManagerService {
     /**
      * 开启多个新的流程,默认使用发布的那个流程
      *
-     * @param codeEnum    流程名
      * @param businessIds 业务id集合
      * @param flowUser 用户信息
      * @return 流程当前状态
@@ -85,7 +83,6 @@ public interface FlowManagerService {
     /**
      * 开启多个新的流程,设置流程版本号。
      *
-     * @param codeEnum    流程名
      * @param businessIds 业务id集合
      * @param version     流程版本
      * @param flowUser 用户信息
@@ -113,6 +110,6 @@ public interface FlowManagerService {
      * @param flowUser 用户信息
      * @return 流程流转后状态
      */
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message, FlowParams flowUser) throws Exception;
+    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message, FlowParams flowUser);
 
 }

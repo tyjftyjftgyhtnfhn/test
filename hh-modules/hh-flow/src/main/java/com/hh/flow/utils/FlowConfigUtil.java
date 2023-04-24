@@ -66,11 +66,11 @@ public class FlowConfigUtil {
             initNodeAndCondition(node, id, definition.getVersion());
             if (NodeType.start.getKey().equals(node.getNodeType())) {
                 startNum++;
-                AssertUtil.isFalse(startNum > 1, "[" + NodeType.getValueByKey(node.getNodeType()) + "]" + FlowConstant.MUL_START_NODE);
+                AssertUtil.isFalse(startNum > 1, "[" + flowName + "]" + FlowConstant.MUL_START_NODE);
             }
             //保证不存在重复的nodeCode
             AssertUtil.isFalse(nodeCodeSet.contains(node.getNodeCode()),
-                    "【" + NodeType.getValueByKey(node.getNodeType()) + "】" + FlowConstant.SAME_NODE_CODE);
+                    "【" + flowName + "】" + FlowConstant.SAME_NODE_CODE);
             nodeCodeSet.add(node.getNodeCode());
             allNodes.add(node);
             allSkips.addAll(node.getSkipList());

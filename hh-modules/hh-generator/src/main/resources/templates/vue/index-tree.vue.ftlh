@@ -300,7 +300,6 @@
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
         <el-button @click="cancel" v-if="!disabled">取 消</el-button>
-        <el-button @click="cancel" v-if="disabled">关 闭</el-button>
       </div>
     </el-dialog>
   </div>

@@ -35,4 +35,9 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
         }
         return instanceMapper.queryByidWithUpdateLock(definitionIds);
     }
+
+    @Override
+    public List<FlowInstance> getList(FlowInstance flowInstance) {
+        return instanceMapper.getList(flowInstance);
+    }
 }

@@ -43,7 +43,6 @@ public class ${ClassName} extends ${Entity}
     <#if column.columnName != pkColumn.columnName>
         <#if !table.isSuperColumn(column.javaField)>
     /** ${column.columnComment} */
-            <#if column.list>
                 <#assign parentheseIndex = column.columnComment?index_of("（")>
                 <#if parentheseIndex != -1>
                     <#assign comment = column.columnComment?substring(0, parentheseIndex)>
@@ -97,7 +96,6 @@ public class ${ClassName} extends ${Entity}
     @Range(Max="${map["first"]}", message = "${column.columnComment}的范围是0-${map["first"]}")
                     </#if>-->
                 </#if>
-            </#if>
     private ${column.javaType} ${column.javaField};
 
         </#if>

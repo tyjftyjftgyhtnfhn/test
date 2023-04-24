@@ -22,6 +22,18 @@
             ></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="审批表单是否自定义" prop="fromCustom">
+          <el-radio-group v-model="form.fromCustom">
+            <el-radio
+              v-for="dict in dict.type.sys_yes_no"
+              :key="dict.value"
+              :label="dict.value"
+            >{{dict.label}}</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="审批表单路径" prop="fromPath">
+          <el-input v-model="form.fromPath" placeholder="请输入审批表单路径" maxlength="100" show-word-limit/>
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
@@ -37,7 +49,7 @@ import { getDefinition, addDefinition, updateDefinition } from "@/api/flow/defin
 
 export default {
   name: "Dialog",
-  dicts: ['is_publish'],
+  dicts: ['sys_yes_no', 'is_publish'],
   data() {
     return {
       // 是否禁用表单
@@ -61,6 +73,12 @@ export default {
         ],
         isPublish: [
           { required: true, message: "是否开启流程不能为空", trigger: "change" }
+        ],
+        fromCustom: [
+          { required: true, message: "审批表单是否自定义不能为空", trigger: "change" }
+        ],
+        fromPath: [
+          { required: true, message: "审批表单是否自定义不能为空", trigger: "blur" }
         ],
       }
     };
@@ -97,6 +115,8 @@ export default {
         flowName: null,
         version: null,
         isPublish: null,
+        fromCustom: null,
+        fromPath: null,
         createBy: null,
         createTime: null,
         updateBy: null,

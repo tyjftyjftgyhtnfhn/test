@@ -242,7 +242,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         insHis.setConditionValue(conditionValue);
         insHis.setMessage(message);
         insHis.setCreateTime(new Date());
-        insHis.setUserCode(flowUser.getUserName());
+        insHis.setCreateBy(flowUser.getCreateBy());
         insHis.setUserName(flowUser.getNickName());
         return insHis;
     }
@@ -269,7 +269,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         instance.setFlowVersion(startNode.getVersion());
         instance.setCreateTime(now);
         instance.setUpdateTime(now);
-        instance.setUserCode(flowUser.getUserName());
+        instance.setCreateBy(flowUser.getCreateBy());
         instance.setUserName(flowUser.getNickName());
         return instance;
     }
@@ -289,7 +289,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         insHis.setNodeTo(startNode.getNodeCode());
         insHis.setNodeToName(startNode.getNodeName());
         insHis.setCreateTime(new Date());
-        insHis.setUserCode(flowUser.getUserName());
+        insHis.setCreateBy(flowUser.getCreateBy());
         insHis.setUserName(flowUser.getNickName());
         return insHis;
     }
@@ -320,15 +320,14 @@ public class FlowManagerServiceImpl implements FlowManagerService {
             return null;
         }
         // TODO min 后续抽取用户角色
-        List<FlowRole> roleList = flowUser.getRoles();
-        AssertUtil.isFalse(roleList == null || roleList.size() == 0, FlowConstant.NOT_ROLE_PERMISSIONS);
-        List<String> roleKeys = roleList.stream().map(FlowRole::getRoleKey).collect(Collectors.toList());
+        List<String> roleList = flowUser.getRoles();
+        // AssertUtil.isFalse(roleList == null || roleList.size() == 0, FlowConstant.NOT_ROLE_PERMISSIONS);
         FlowNode flowNode = new FlowNode();
         flowNode.setDefinitionId(instance.getDefinitionId());
         flowNode.setNodeCode(instance.getNodeCode());
         FlowNode node = nodeService.selectOne(flowNode);
-        AssertUtil.isFalse(StringUtils.isNotBlank(node.getRoleCode()) && (CollUtil.isEmpty(roleKeys)
-                || !roleKeys.contains(node.getRoleCode())), FlowConstant.NULL_ROLE_NODE);
+        AssertUtil.isFalse(StringUtils.isNotBlank(node.getRoleCode()) && (CollUtil.isEmpty(roleList)
+                || !roleList.contains(node.getRoleCode())), FlowConstant.NULL_ROLE_NODE);
 
         // 第一个结点不需要过滤
         if (!NodeType.start.getKey().equals(instance.getFlowStatus())) {

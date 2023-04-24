@@ -91,6 +91,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PostMapping
     public R add(@RequestBody TestLeave testLeave)
     {
+        testLeave.setFlowStatus(0);
         return baseAdd(testLeave);
     }
 
@@ -114,5 +115,23 @@ public class TestLeaveController extends BaseController<TestLeave>
     public R remove(@PathVariable List<Long> ids)
     {
         return baserRemove(ids);
+    }
+
+    /**
+     * 提交审批
+     */
+    @PreAuthorize("@ss.hasPermi('test:leave:approve')")
+    @Log(title = "OA 请假申请", businessType = BusinessType.APPROVE)
+    @GetMapping(value = "/approve/{id}")
+    public R approve(@PathVariable("id") Long id)
+    {
+        try {
+            testLeaveService.approve(id);
+            return R.ok();
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.approve");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 }

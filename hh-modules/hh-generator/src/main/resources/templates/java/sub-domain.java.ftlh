@@ -23,7 +23,6 @@ public class ${subClassName} extends BaseEntity
 <#list subTable.columns as column>
     <#if !table.isSuperColumn(column.javaField)>
     /** ${column.columnComment} */
-        <#if column.list>
             <#assign parentheseIndex = column.columnComment?indexOf("（")>
             <#if parentheseIndex != -1>
                 <#assign comment = column.columnComment?substring(0, parentheseIndex)>
@@ -38,7 +37,6 @@ public class ${subClassName} extends BaseEntity
             <#else>
     @Excel(name = "${comment}")
             </#if>
-        </#if>
     private ${column.javaType} ${column.javaField};
 
     </#if>

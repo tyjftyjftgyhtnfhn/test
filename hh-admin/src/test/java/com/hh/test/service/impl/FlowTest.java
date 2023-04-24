@@ -2,14 +2,12 @@ package com.hh.test.service.impl;
 
 
 import com.hh.flow.domain.FlowParams;
-import com.hh.flow.domain.FlowRole;
 import com.hh.flow.facade.FlowManagerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
 
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -21,13 +19,9 @@ public class FlowTest {
     public FlowParams getUser() {
         FlowParams flowParams = new FlowParams();
         flowParams.setFlowCode("leaveFlow");
-        flowParams.setUserName("zhangshan");
+        flowParams.setCreateBy("zhangshan");
         flowParams.setNickName("张三");
-        List<FlowRole> roles = new ArrayList<>();
-        FlowRole role = new FlowRole();
-        roles.add(role);
-        role.setRoleKey("xianren");
-        flowParams.setRoles(roles);
+        flowParams.setRoles(Arrays.asList("xianren"));
         return flowParams;
     }
 

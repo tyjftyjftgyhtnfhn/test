@@ -19,6 +19,7 @@ import com.hh.flow.service.IFlowSkipService;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.annotation.Resource;
@@ -105,9 +106,15 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
                 && nodeTypes.contains(NodeType.end.getKey()), "必须有开始结点和结束结点");
 
         // 校验
+        //每一个流程的开始结点个数
+        int startNum = 0;
         for (FlowNode flowNode : flowNodeList) {
             AssertUtil.isTrue(StrUtil.isAllNotBlank(flowNode.getNodeCode(), flowNode.getNodeName()), "结点编码和结点名称不能为空");
             AssertUtil.isFalse(ObjectUtil.isNull(flowNode.getNodeType()), "结点类型不能为空");
+            if (NodeType.start.getKey().equals(flowNode.getNodeType())) {
+                startNum++;
+                AssertUtil.isFalse(startNum > 1, FlowConstant.MUL_START_NODE);
+            }
         }
 
         FlowNode nodeQuery = new FlowNode();
@@ -180,6 +187,9 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         }
 
         FlowNode node = nodeService.selectById(nodeId);
+        if (!NodeType.end.getKey().equals(node.getNodeType())) {
+            AssertUtil.isFalse(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
+        }
         //跳转条件的集合
         Set<String> conditionSet = new HashSet<>();
         //目标结点的集合 这两个集合都不能重复

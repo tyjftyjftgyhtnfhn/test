@@ -14,6 +14,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="userCode"    column="user_code"    />
         <result property="userName"    column="user_name"    />
         <result property="definitionId"    column="definition_id"    />
+        <result property="flowName"    column="flow_name"    />
         <result property="createBy"    column="create_by"    />
         <result property="createTime"    column="create_time"    />
         <result property="updateBy"    column="update_by"    />
@@ -52,6 +53,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{item}
         </foreach>
         for update
+    </select>
+    <select id="getList" resultMap="FlowInstanceResult">
+        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.user_name, t.definition_id, t.create_by, t.create_time,
+               t.update_by, t.update_time, t.del_flag, d.flow_name from flow_instance t
+        LEFT JOIN flow_definition d
+                  on t.definition_id = d.id
     </select>
 
     <insert id="insert" parameterType="FlowInstance">

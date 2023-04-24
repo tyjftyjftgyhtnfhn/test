@@ -4,6 +4,9 @@ import com.hh.common.core.domain.BaseEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
+
 /**
  * 流程实例对象 flow_instance
  *
@@ -54,6 +57,9 @@ public class FlowInstance extends BaseEntity {
      * definitionId
      */
     private Long definitionId;
+
+    /** 流程名称 */
+    private String flowName;
 
     /**
      * 删除标志（0代表存在 2代表删除）
