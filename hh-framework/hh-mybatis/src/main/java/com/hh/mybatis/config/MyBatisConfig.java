@@ -1,9 +1,10 @@
-package com.hh.common.config;
+package com.hh.mybatis.config;
 
 import com.hh.common.utils.StringUtils;
 import org.apache.ibatis.io.VFS;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
+import org.mybatis.spring.annotation.MapperScan;
 import org.mybatis.spring.boot.autoconfigure.SpringBootVFS;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,6 +31,8 @@ import java.util.List;
  * @author hh
  */
 @Configuration
+// 指定要扫描的Mapper类的包的路径
+@MapperScan("com.hh.**.mapper")
 public class MyBatisConfig
 {
     @Resource

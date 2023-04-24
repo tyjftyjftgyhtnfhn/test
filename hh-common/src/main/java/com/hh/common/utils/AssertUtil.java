@@ -1,6 +1,5 @@
 package com.hh.common.utils;
 
-import com.github.pagehelper.util.StringUtil;
 import com.hh.common.exception.ServiceException;
 
 import java.util.Collection;
@@ -22,7 +21,7 @@ public class AssertUtil {
     }
 
     public static void isBlank(String obj, String errorMsg) {
-        if (StringUtil.isEmpty(obj)) {
+        if (StringUtils.isBlank(obj)) {
             throw new ServiceException(errorMsg);
         }
     }
