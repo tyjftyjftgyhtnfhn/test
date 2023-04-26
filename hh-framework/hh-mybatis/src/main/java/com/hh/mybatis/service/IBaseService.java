@@ -25,14 +25,6 @@ public interface IBaseService<T extends BaseEntity>
     T selectById(Serializable id);
 
     /**
-     * 根据ids查询
-     *
-     * @param ids 主键
-     * @return 实体
-     */
-    List<T> selectByIds(Collection<? extends Serializable> ids);
-
-    /**
      * 查询列表
      *
      * @param entity 实体列表
@@ -70,14 +62,6 @@ public interface IBaseService<T extends BaseEntity>
      * @return 结果
      */
     int updateById(T entity);
-
-    /**
-     * 修改
-     *
-     * @param entity 实体
-     * @return 结果
-     */
-    int update(T entity);
 
     /**
      * 先校验后修改

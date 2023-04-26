@@ -1,5 +1,8 @@
 package com.hh.flow.domain;
 
+import io.mybatis.mapper.logical.LogicalColumn;
+import io.mybatis.provider.Entity;
+import io.mybatis.provider.Style;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import javax.validation.constraints.*;
@@ -15,6 +18,7 @@ import java.util.List;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
+@Entity.Table(value = "flow_definition")
 public class FlowDefinition extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
@@ -49,8 +53,11 @@ public class FlowDefinition extends BaseEntity {
 
     /** 删除标志（0代表存在 2代表删除） */
     @Size(max = 1, message = "删除标志（0代表存在 2代表删除）长度不能超过1")
+    @LogicalColumn(delete = "2")
+    @Entity.Column(updatable = false, insertable = false)
     private String delFlag;
 
+    @Entity.Transient
     private List<FlowNode> nodeList;
 
 }

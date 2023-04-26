@@ -41,11 +41,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
 
-    <select id="selectById" parameterType="Long" resultMap="FlowInstanceResult">
-        <include refid="selectVo"/>
-        where id = #{id}
-    </select>
-
     <select id="queryByidWithUpdateLock" resultMap="FlowInstanceResult">
         <include refid="selectVo"/>
         where t.id in
@@ -61,90 +56,4 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                   on t.definition_id = d.id
     </select>
 
-    <insert id="insert" parameterType="FlowInstance">
-        insert into flow_instance
-        <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null">id,</if>
-            <if test="businessId != null and businessId != ''">business_id,</if>
-            <if test="nodeCode != null and nodeCode != ''">node_code,</if>
-            <if test="nodeName != null and nodeName != ''">node_name,</if>
-            <if test="flowStatus != null">flow_status,</if>
-            <if test="flowVersion != null and flowVersion != ''">flow_version,</if>
-            <if test="userCode != null and userCode != ''">user_code,</if>
-            <if test="userName != null and userName != ''">user_name,</if>
-            <if test="definitionId != null">definition_id,</if>
-            <if test="createBy != null">create_by,</if>
-            <if test="createTime != null">create_time,</if>
-            <if test="updateBy != null">update_by,</if>
-            <if test="updateTime != null">update_time,</if>
-            <if test="delFlag != null">del_flag,</if>
-         </trim>
-        <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="id != null">#{id},</if>
-            <if test="businessId != null and businessId != ''">#{businessId},</if>
-            <if test="nodeCode != null and nodeCode != ''">#{nodeCode},</if>
-            <if test="nodeName != null and nodeName != ''">#{nodeName},</if>
-            <if test="flowStatus != null">#{flowStatus},</if>
-            <if test="flowVersion != null and flowVersion != ''">#{flowVersion},</if>
-            <if test="userCode != null and userCode != ''">#{userCode},</if>
-            <if test="userName != null and userName != ''">#{userName},</if>
-            <if test="definitionId != null">#{definitionId},</if>
-            <if test="createBy != null">#{createBy},</if>
-            <if test="createTime != null">#{createTime},</if>
-            <if test="updateBy != null">#{updateBy},</if>
-            <if test="updateTime != null">#{updateTime},</if>
-            <if test="delFlag != null">#{delFlag},</if>
-         </trim>
-    </insert>
-
-    <update id="updateById" parameterType="FlowInstance">
-        update flow_instance
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="businessId != null and businessId != ''">business_id = #{businessId},</if>
-            <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
-            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
-            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
-            <if test="flowVersion != null and flowVersion != ''">flow_version = #{flowVersion},</if>
-            <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
-            <if test="userName != null and userName != ''">user_name = #{userName},</if>
-            <if test="definitionId != null">definition_id = #{definitionId},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
-        </trim>
-        where id = #{id}
-    </update>
-
-    <update id="update" parameterType="FlowInstance">
-        update flow_instance
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="businessId != null and businessId != ''">business_id = #{businessId},</if>
-            <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
-            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
-            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
-            <if test="flowVersion != null and flowVersion != ''">flow_version = #{flowVersion},</if>
-            <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
-            <if test="userName != null and userName != ''">user_name = #{userName},</if>
-            <if test="definitionId != null">definition_id = #{definitionId},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
-        </trim>
-        where id = #{id}
-    </update>
-
-    <delete id="deleteById" parameterType="Long">
-        delete from flow_instance where id = #{id}
-    </delete>
-
-    <delete id="deleteByIds" parameterType="Long">
-        delete from flow_instance where id in
-        <foreach item="id" collection="list" open="(" separator="," close=")">
-            #{id}
-        </foreach>
-    </delete>
 </mapper>

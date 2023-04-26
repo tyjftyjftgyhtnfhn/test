@@ -1,6 +1,8 @@
 package com.hh.flow.domain;
 
 import com.hh.common.core.domain.BaseEntity;
+import io.mybatis.mapper.logical.LogicalColumn;
+import io.mybatis.provider.Entity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -12,6 +14,7 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
+@Entity.Table(value = "flow_ins_his")
 public class FlowInsHis extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
@@ -63,6 +66,8 @@ public class FlowInsHis extends BaseEntity {
     /**
      * 删除标志（0代表存在 2代表删除）
      */
+    @LogicalColumn(delete = "2")
+    @Entity.Column(updatable = false, insertable = false)
     private String delFlag;
 
 }

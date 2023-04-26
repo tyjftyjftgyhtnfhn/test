@@ -1,6 +1,6 @@
 package com.hh.datascope.aspect;
 
-import com.hh.common.core.domain.BaseEntity;
+import com.hh.common.utils.reflect.ReflectUtils;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.LoginUser;
@@ -14,6 +14,7 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.springframework.stereotype.Component;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,10 +55,10 @@ public class DataScopeAspect
     /**
      * 数据权限过滤关键字
      */
-    public static final String DATA_SCOPE = "dataScope";
+    public static final String DATA_SCOPE_SQL = "dataScopeSql";
 
     @Before("@annotation(controllerDataScope)")
-    public void doBefore(JoinPoint point, DataScope controllerDataScope) throws Throwable
+    public void doBefore(JoinPoint point, DataScope controllerDataScope)
     {
         clearDataScope(point);
         handleDataScope(point, controllerDataScope);
@@ -152,10 +153,13 @@ public class DataScopeAspect
         if (StringUtils.isNotBlank(sqlString.toString()))
         {
             Object params = joinPoint.getArgs()[0];
-            if (StringUtils.isNotNull(params) && params instanceof BaseEntity)
+            if (StringUtils.isNotNull(params))
             {
-                BaseEntity baseEntity = (BaseEntity) params;
-                baseEntity.getParams().put(DATA_SCOPE, " AND (" + sqlString.substring(4) + ")");
+                Field field = ReflectUtils.getAccessibleField(params, "dataScope");
+                if (StringUtils.isNotNull(field))
+                {
+                    ReflectUtils.setFieldValue(params, DATA_SCOPE_SQL, " AND (" + sqlString.substring(4) + ")");
+                }
             }
         }
     }
@@ -166,10 +170,13 @@ public class DataScopeAspect
     private void clearDataScope(final JoinPoint joinPoint)
     {
         Object params = joinPoint.getArgs()[0];
-        if (StringUtils.isNotNull(params) && params instanceof BaseEntity)
+        if (StringUtils.isNotNull(params))
         {
-            BaseEntity baseEntity = (BaseEntity) params;
-            baseEntity.getParams().put(DATA_SCOPE, "");
+            Field field = ReflectUtils.getAccessibleField(params, "dataScope");
+            if (StringUtils.isNotNull(field))
+            {
+                ReflectUtils.setFieldValue(params, DATA_SCOPE_SQL, "");
+            }
         }
     }
 }

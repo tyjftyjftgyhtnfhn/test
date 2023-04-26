@@ -3,6 +3,7 @@ package com.hh.test.mapper;
 import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.test.domain.TestMater;
 import com.hh.test.domain.TestSub;
+import org.apache.poi.ss.formula.functions.T;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -17,6 +18,14 @@ import java.util.List;
 public interface TestMaterMapper extends BaseMapper<TestMater>
 {
 
+    /**
+    * 根据id查询
+    * // TODO min mapper 主子表生成方式确定
+    * @param id 主键
+    * @return 实体
+    */
+    @Override
+    TestMater selectById(Serializable id);
     /**
      * 批量删除子
      *

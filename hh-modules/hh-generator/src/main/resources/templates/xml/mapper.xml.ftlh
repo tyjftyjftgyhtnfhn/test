@@ -71,16 +71,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 </#if>
     </select>
 
-    <select id="selectByIds" parameterType="${pkColumn.javaType}" resultMap="<#if table.sub>${ClassName}${subClassName}Result<#else>${ClassName}Result</#if>">
-<#if table.crud || table.tree>
-        <include refid="selectVo"/>
-        where t.${pkColumn.columnName} in
-        <foreach item="${pkColumn.javaField}" collection="list" open="(" separator="," close=")">
-            ${r"#"}{${pkColumn.javaField}}
-        </foreach>
-</#if>
-    </select>
-
     <insert id="insert" parameterType="${ClassName}">
         insert into ${tableName}
         <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -106,7 +96,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </trim>
         where ${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
     </update>
-	
+
     <update id="update" parameterType="${ClassName}">
         update ${tableName}
         <trim prefix="SET" suffixOverrides=",">
@@ -116,7 +106,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 </#if>
 </#list>
         </trim>
-    </update>	
+    </update>
 
     <delete id="deleteById" parameterType="${pkColumn.javaType}">
         delete from ${tableName} where ${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}

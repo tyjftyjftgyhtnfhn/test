@@ -121,7 +121,7 @@ public class TestLeaveController extends BaseController<TestLeave>
      * 提交审批
      */
     @PreAuthorize("@ss.hasPermi('test:leave:approve')")
-    @Log(title = "OA 请假申请", businessType = BusinessType.APPROVE)
+    @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
     @GetMapping(value = "/approve/{id}")
     public R approve(@PathVariable("id") Long id)
     {

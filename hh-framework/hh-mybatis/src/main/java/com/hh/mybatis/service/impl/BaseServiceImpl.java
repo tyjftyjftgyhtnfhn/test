@@ -54,17 +54,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     }
 
     /**
-     * 根据ids查询
-     *
-     * @param ids 主键
-     * @return 实体
-     */
-    @Override
-    public List<T> selectByIds(Collection<? extends Serializable> ids) {
-        return getBaseMapper().selectByIds(ids);
-    }
-
-    /**
      * 查询列表
      *
      * @param entity 实体列表
@@ -138,21 +127,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
             dataFillHandler.updateFill(entity);
         }
         return getBaseMapper().updateById(entity);
-    }
-
-    /**
-     * 修改
-     *
-     * @param entity 实体
-     * @return 结果
-     */
-    @Override
-    public int update(T entity) {
-        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
-        if (ObjectUtil.isNotNull(dataFillHandler)) {
-            dataFillHandler.updateFill(entity);
-        }
-        return getBaseMapper().update(entity);
     }
 
     /**
