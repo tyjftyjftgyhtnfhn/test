@@ -4,6 +4,7 @@ import com.hh.common.core.domain.BaseEntity;
 import com.hh.mybatis.provider.BaseProvider;
 import io.mybatis.mapper.base.EntityProvider;
 import io.mybatis.mapper.example.Example;
+import io.mybatis.mapper.example.ExampleProvider;
 import io.mybatis.mapper.logical.LogicalProvider;
 import io.mybatis.provider.Caching;
 import org.apache.ibatis.annotations.*;
@@ -31,6 +32,16 @@ public interface BaseMapper<T extends BaseEntity>
     T selectById(Serializable id);
 
     /**
+     * 根据 Example 条件批量查询
+     *
+     * @param example 条件
+     * @return 实体列表
+     */
+    @Lang(Caching.class)
+    @SelectProvider(type = BaseProvider.class, method = "selectList")
+    List<T> selectList1(Example<T> example);
+
+    /**
      * 保存实体
      *
      * @param entity 实体类
@@ -42,12 +53,12 @@ public interface BaseMapper<T extends BaseEntity>
 
     /**
      * 根据主键更新实体
-     * // TODO min mapper 字符串判空有问题
+     *
      * @param entity 实体类
      * @return 1成功，0失败
      */
     @Lang(Caching.class)
-    @UpdateProvider(type = LogicalProvider.class, method = "updateByPrimaryKeySelective")
+    @UpdateProvider(type = BaseProvider.class, method = "updateById")
     int updateById(T entity);
 
     /**
@@ -77,20 +88,4 @@ public interface BaseMapper<T extends BaseEntity>
      * @return 集合
      */
     List<T> selectList(T entity);
-    //
-    // /**
-    //  * 新增
-    //  *
-    //  * @param entity 实体
-    //  * @return 结果
-    //  */
-    // int insert(T entity);
-    //
-    // /**
-    //  * 根据id修改
-    //  *
-    //  * @param entity 实体
-    //  * @return 结果
-    //  */
-    // int updateById(T entity);
 }

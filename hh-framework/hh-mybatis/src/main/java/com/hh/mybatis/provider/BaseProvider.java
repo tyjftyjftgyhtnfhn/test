@@ -1,7 +1,9 @@
 package com.hh.mybatis.provider;
 
 import io.mybatis.common.util.Assert;
+import io.mybatis.mapper.example.ExampleProvider;
 import io.mybatis.mapper.logical.LogicalColumn;
+import io.mybatis.mapper.logical.LogicalProvider;
 import io.mybatis.provider.EntityColumn;
 import io.mybatis.provider.EntityTable;
 import io.mybatis.provider.SqlScript;
@@ -18,11 +20,56 @@ import java.util.stream.Collectors;
 public class BaseProvider {
 
     private interface LogicalSqlScript extends SqlScript {
-
         default String logicalNotEqualCondition(EntityTable entity) {
             EntityColumn logicalColumn = getLogicalColumn(entity);
             return " AND " + columnNotEqualsValueCondition(logicalColumn, deleteValue(logicalColumn)) + LF;
         }
+    }
+
+    /**
+     * 根据 Example 条件批量查询，根据 Example 条件查询总数，查询结果的数量由方法定义
+     *
+     * @param providerContext 上下文
+     * @return cacheKey
+     */
+    public static String selectList(ProviderContext providerContext) {
+        return SqlScript.caching(providerContext, new LogicalSqlScript() {
+            @Override
+            public String getSql(EntityTable entity) {
+                return ifTest("startSql != null and startSql != ''", () -> "${startSql}")
+                        + "SELECT "
+                        + ifTest("distinct", () -> "distinct ")
+                        + ifTest("selectColumns != null and selectColumns != ''", () -> "${selectColumns}")
+                        + ifTest("selectColumns == null or selectColumns == ''", entity::baseColumnAsPropertyList)
+                        + " FROM " + entity.tableName()
+                        + ifParameterNotNull(() -> ExampleProvider.EXAMPLE_WHERE_CLAUSE)
+                        + ifTest("orderByClause != null", () -> " ORDER BY ${orderByClause}")
+                        + ifTest("orderByClause == null", () -> entity.orderByColumn().orElse(""))
+                        + ifTest("endSql != null and endSql != ''", () -> "${endSql}")
+                        + logicalNotEqualCondition(entity);
+            }
+        });
+    }
+
+    /**
+     * 根据主键更新实体中不为空的字段
+     *
+     * @param providerContext 上下文
+     * @return cacheKey
+     */
+    public static String updateById(ProviderContext providerContext) {
+        return SqlScript.caching(providerContext, new LogicalSqlScript() {
+            @Override
+            public String getSql(EntityTable entity) {
+                return "UPDATE " + entity.table()
+                        + set(() ->
+                        entity.updateColumns().stream().map(column ->
+                                ifTest(column.notEmptyTest(), () -> column.columnEqualsProperty() + ",")
+                        ).collect(Collectors.joining(LF)))
+                        + where(() -> entity.idColumns().stream().map(EntityColumn::columnEqualsProperty).collect(Collectors.joining(" AND ")))
+                        + logicalNotEqualCondition(entity);
+            }
+        });
     }
 
     /**
