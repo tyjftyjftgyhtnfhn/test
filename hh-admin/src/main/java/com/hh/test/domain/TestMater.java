@@ -54,6 +54,7 @@ public class TestMater extends BaseEntity
     private Date publishTime;
 
     /** 子信息 */
+    @Entity.Transient
     private List<TestSub> testSubList;
 
 }

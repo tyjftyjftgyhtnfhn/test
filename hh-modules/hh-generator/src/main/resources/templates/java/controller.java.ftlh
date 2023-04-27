@@ -51,7 +51,7 @@ import io.swagger.annotations.ApiOperation;
 @Validated
 @RestController
 @RequestMapping("/${moduleName}/${businessName}")
-public class ${ClassName}Controller extends BaseController<${ClassName}>
+public class ${ClassName}Controller extends BaseController<${ClassName}, ${pkColumn.javaType}>
 {
     @Resource
     private I${ClassName}Service ${className}Service;

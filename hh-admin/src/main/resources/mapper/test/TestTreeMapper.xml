@@ -20,13 +20,4 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select t.id, t.parent_id, t.tree_name, t.version, t.create_time, t.create_by, t.update_time, t.update_by, t.del_flag from test_tree t
     </sql>
 
-    <select id="selectList" parameterType="TestTree" resultMap="TestTreeResult">
-        <include refid="selectVo"/>
-        <where>
-            <if test="parentId != null "> and t.parent_id = #{parentId}</if>
-            <if test="treeName != null  and treeName != ''"> and t.tree_name like concat('%', #{treeName}, '%')</if>
-            <if test="version != null "> and t.version = #{version}</if>
-        </where>
-    </select>
-
 </mapper>

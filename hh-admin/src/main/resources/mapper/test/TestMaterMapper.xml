@@ -39,17 +39,6 @@
         select t.id, t.law_firm_name, t.address, t.file_id, t.del_flag, t.state, t.publish_time, t.create_by, t.create_time, t.update_by, t.update_time from test_mater t
     </sql>
 
-    <select id="selectList" parameterType="TestMater" resultMap="TestMaterResult">
-        <include refid="selectVo"/>
-        <where>
-            <if test="lawFirmName != null  and lawFirmName != ''"> and t.law_firm_name like concat('%', #{lawFirmName}, '%')</if>
-            <if test="address != null  and address != ''"> and t.address = #{address}</if>
-            <if test="fileId != null  and fileId != ''"> and t.file_id = #{fileId}</if>
-            <if test="state != null "> and t.state = #{state}</if>
-            <if test="params.beginPublishTime != null and params.beginPublishTime != '' and params.endPublishTime != null and params.endPublishTime != ''"> and t.publish_time between #{params.beginPublishTime} and #{params.endPublishTime}</if>
-        </where>
-    </select>
-
     <select id="selectById" parameterType="Long" resultMap="TestMaterTestSubResult">
         select a.id, a.law_firm_name, a.address, a.file_id, a.del_flag, a.state, a.publish_time, a.create_by, a.create_time, a.update_by, a.update_time,
                b.id as sub_id, b.legal_id as sub_legal_id, b.lawyer_name as sub_lawyer_name, b.phone as sub_phone, b.brief_introduction as sub_brief_introduction, b.del_flag as sub_del_flag, b.create_by as sub_create_by, b.create_time as sub_create_time, b.update_by as sub_update_by, b.update_time as sub_update_time

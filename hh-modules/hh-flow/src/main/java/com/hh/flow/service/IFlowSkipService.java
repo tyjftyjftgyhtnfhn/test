@@ -12,7 +12,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowSkipService extends IBaseService<FlowSkip> {
+public interface IFlowSkipService extends IBaseService<FlowSkip, Long> {
 
     /**
      * 根据nodeId删除

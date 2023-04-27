@@ -24,15 +24,4 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select t.id, t.type, t.reason, t.start_time, t.end_time, t.day, t.instance_id, t.flow_status, t.create_by, t.create_time, t.update_by, t.update_time, t.del_flag from test_leave t
     </sql>
 
-    <select id="selectList" parameterType="TestLeave" resultMap="TestLeaveResult">
-        <include refid="selectVo"/>
-        <where>
-            <if test="type != null "> and t.type = #{type}</if>
-            <if test="day != null "> and t.day = #{day}</if>
-            <if test="flowStatus != null "> and t.flow_status = #{flowStatus}</if>
-            <if test="createBy != null  and createBy != ''"> and t.create_by = #{createBy}</if>
-            <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''"> and t.create_time between #{params.beginCreateTime} and #{params.endCreateTime}</if>
-        </where>
-    </select>
-
 </mapper>

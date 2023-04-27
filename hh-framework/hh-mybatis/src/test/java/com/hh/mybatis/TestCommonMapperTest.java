@@ -46,7 +46,7 @@ public class TestCommonMapperTest extends BaseMapperTest {
     public void testDeleteById() {
         SqlSession sqlSession = getSqlSession();
         TestCommonMapper testCommonMapper = sqlSession.getMapper(TestCommonMapper.class);
-        System.out.println(testCommonMapper.deleteById(1651126810391482368L));
+        System.out.println(testCommonMapper.deleteById(1651478143829151744L));
         sqlSession.commit();
     }
 

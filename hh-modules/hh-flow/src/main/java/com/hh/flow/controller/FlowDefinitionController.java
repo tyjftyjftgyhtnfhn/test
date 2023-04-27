@@ -31,13 +31,10 @@ import com.hh.mybatis.domain.TableDataInfo;
 @Api(value = "流程定义控制器", tags = {"流程定义管理"})
 @RestController
 @RequestMapping("/flow/definition")
-public class FlowDefinitionController extends BaseController<FlowDefinition>
+public class FlowDefinitionController extends BaseController<FlowDefinition, Long>
 {
     @Resource
     private IFlowDefinitionService definitionService;
-
-    @Resource
-    private IFlowNodeService nodeService;
 
     @Resource
     private IFlowSkipService skipService;

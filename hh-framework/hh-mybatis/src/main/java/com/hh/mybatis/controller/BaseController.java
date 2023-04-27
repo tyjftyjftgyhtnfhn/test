@@ -22,6 +22,7 @@ import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
 
 import java.beans.PropertyEditorSupport;
+import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
@@ -30,11 +31,11 @@ import java.util.List;
  *
  * @author hh
  */
-public class BaseController<T extends BaseEntity>
+public class BaseController<T extends BaseEntity, I extends Serializable>
 {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public IBaseService<T> getBaseService() {
+    public IBaseService<T, I> getBaseService() {
         return null;
     }
 
@@ -63,7 +64,7 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R<T> getBaseInfo(Long id)
+    public R<T> getBaseInfo(I id)
     {
         try {
             return R.ok(getBaseService().selectById(id));
@@ -96,7 +97,7 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R baserRemove(List<Long> ids)
+    public R baserRemove(List<I> ids)
     {
         try {
             return toR(getBaseService().deleteByIds(ids));

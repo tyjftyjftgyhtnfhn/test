@@ -16,9 +16,18 @@ import java.util.List;
  * @author ${author}
  * @date ${datetime}
  */
-public interface ${ClassName}Mapper extends BaseMapper<${ClassName}>
+public interface ${ClassName}Mapper extends BaseMapper<${ClassName}, ${pkColumn.javaType}>
 {
 <#if table.sub>
+
+    /**
+     * 根据${pkColumn.javaField}查询
+     *
+     * @param ${pkColumn.javaField} 主键
+     * @return 实体
+     */
+    @Override
+    ${ClassName} selectById(${pkColumn.javaType} ${pkColumn.javaField});
 
     /**
      * 批量删除${subTable.functionName}
@@ -26,7 +35,7 @@ public interface ${ClassName}Mapper extends BaseMapper<${ClassName}>
      * @param ${pkColumn.javaField}s 需要删除的数据主键集合
      * @return 结果
      */
-    public int delete${subClassName}By${subTableFkClassName}s(Collection<? extends Serializable> ${pkColumn.javaField}s);
+    int delete${subClassName}By${subTableFkClassName}s(Collection<? extends Serializable> ${pkColumn.javaField}s);
 
     /**
      * 批量新增${subTable.functionName}
@@ -34,7 +43,7 @@ public interface ${ClassName}Mapper extends BaseMapper<${ClassName}>
      * @param ${subclassName}List ${subTable.functionName}列表
      * @return 结果
      */
-    public int batch${subClassName}(List<${subClassName}> ${subclassName}List);
+    int batch${subClassName}(List<${subClassName}> ${subclassName}List);
 
 
     /**
@@ -43,6 +52,6 @@ public interface ${ClassName}Mapper extends BaseMapper<${ClassName}>
      * @param ${pkColumn.javaField} ${functionName}ID
      * @return 结果
      */
-    public int delete${subClassName}By${subTableFkClassName}(Serializable ${pkColumn.javaField});
+    int delete${subClassName}By${subTableFkClassName}(Serializable ${pkColumn.javaField});
 </#if>
 }

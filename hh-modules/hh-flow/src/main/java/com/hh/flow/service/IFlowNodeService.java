@@ -14,7 +14,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowNodeService extends IBaseService<FlowNode> {
+public interface IFlowNodeService extends IBaseService<FlowNode, Long> {
     /**
      * 根据流程编码获取开启的唯一流程的流程结点集合
      *

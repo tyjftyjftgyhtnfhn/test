@@ -33,7 +33,7 @@ import com.hh.mybatis.domain.TableDataInfo;
  */
 @RestController
 @RequestMapping("/test/leave")
-public class TestLeaveController extends BaseController<TestLeave>
+public class TestLeaveController extends BaseController<TestLeave, Long>
 {
     @Resource
     private ITestLeaveService testLeaveService;

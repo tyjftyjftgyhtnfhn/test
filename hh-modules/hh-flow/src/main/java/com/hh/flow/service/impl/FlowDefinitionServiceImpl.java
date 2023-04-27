@@ -17,6 +17,7 @@ import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
+import io.mybatis.mapper.example.ExampleWrapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -33,7 +34,7 @@ import java.util.stream.Collectors;
  * @date 2023-03-29
  */
 @Service
-public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> implements IFlowDefinitionService {
+public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition, Long> implements IFlowDefinitionService {
     @Resource
     private FlowDefinitionMapper definitionMapper;
 
@@ -249,5 +250,15 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         flowDefinition.setId(id);
         flowDefinition.setIsPublish(PublishStatus.UNPUBLISHED.getKey());
         return updateById(flowDefinition);
+    }
+
+    @Override
+    public ExampleWrapper<FlowDefinition, Long> buildExample(FlowDefinition flowDefinition) {
+        ExampleWrapper<FlowDefinition, Long> wrapper = definitionMapper.wrapper();
+        wrapper.eq(StringUtils.isNotBlank(flowDefinition.getFlowCode()), FlowDefinition::getFlowCode, flowDefinition.getFlowCode());
+        wrapper.contains(StringUtils.isNotBlank(flowDefinition.getFlowName()), FlowDefinition::getFlowName, flowDefinition.getFlowName());
+        wrapper.eq(StringUtils.isNotBlank(flowDefinition.getVersion()), FlowDefinition::getVersion, flowDefinition.getVersion());
+        wrapper.eq(ObjectUtil.isNotNull(flowDefinition.getIsPublish()), FlowDefinition::getIsPublish, flowDefinition.getIsPublish());
+        return wrapper;
     }
 }

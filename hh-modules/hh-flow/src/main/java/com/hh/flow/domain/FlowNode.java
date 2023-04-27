@@ -65,6 +65,7 @@ public class FlowNode extends BaseEntity {
     /**
      * 跳转规则描述
      */
+    @Entity.Transient
     private String skipDescribe;
 
     /**

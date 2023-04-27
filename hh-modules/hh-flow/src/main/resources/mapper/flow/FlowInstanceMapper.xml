@@ -27,19 +27,19 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                t.update_by, t.update_time, t.del_flag from flow_instance t
     </sql>
 
-    <select id="selectList" parameterType="FlowInstance" resultMap="FlowInstanceResult">
-        <include refid="selectVo"/>
-        <where>
-            <if test="businessId != null  and businessId != ''"> and t.business_id = #{businessId}</if>
-            <if test="nodeCode != null  and nodeCode != ''"> and t.node_code = #{nodeCode}</if>
-            <if test="nodeName != null  and nodeName != ''"> and t.node_name like concat('%', #{nodeName}, '%')</if>
-            <if test="flowStatus != null"> and t.flow_status = #{flowStatus}</if>
-            <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
-            <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
-            <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>
-            <if test="definitionId != null "> and t.definition_id = #{definitionId}</if>
-        </where>
-    </select>
+<!--    <select id="queryList" parameterType="FlowInstance" resultMap="FlowInstanceResult">-->
+<!--        <include refid="selectVo"/>-->
+<!--        <where>-->
+<!--            <if test="businessId != null  and businessId != ''"> and t.business_id = #{businessId}</if>-->
+<!--            <if test="nodeCode != null  and nodeCode != ''"> and t.node_code = #{nodeCode}</if>-->
+<!--            <if test="nodeName != null  and nodeName != ''"> and t.node_name like concat('%', #{nodeName}, '%')</if>-->
+<!--            <if test="flowStatus != null"> and t.flow_status = #{flowStatus}</if>-->
+<!--            <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>-->
+<!--            <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>-->
+<!--            <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>-->
+<!--            <if test="definitionId != null "> and t.definition_id = #{definitionId}</if>-->
+<!--        </where>-->
+<!--    </select>-->
 
     <select id="queryByidWithUpdateLock" resultMap="FlowInstanceResult">
         <include refid="selectVo"/>

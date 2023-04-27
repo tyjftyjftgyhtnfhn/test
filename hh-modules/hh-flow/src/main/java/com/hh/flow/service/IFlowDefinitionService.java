@@ -15,7 +15,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowDefinitionService extends IBaseService<FlowDefinition> {
+public interface IFlowDefinitionService extends IBaseService<FlowDefinition, Long> {
     List<FlowDefinition> queryByCodeList(List<String> flowCodeList);
 
     void closeFlowByCodeList(List<String> flowCodeList);

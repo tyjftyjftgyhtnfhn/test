@@ -1,8 +1,10 @@
 package com.hh.flow.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.AssertUtil;
+import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowNode;
@@ -12,6 +14,7 @@ import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;
 import com.hh.mybatis.domain.R;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
+import io.mybatis.mapper.example.ExampleWrapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -28,7 +31,7 @@ import java.util.Set;
  * @date 2023-03-29
  */
 @Service
-public class FlowSkipServiceImpl extends BaseServiceImpl<FlowSkip> implements IFlowSkipService {
+public class FlowSkipServiceImpl extends BaseServiceImpl<FlowSkip, Long> implements IFlowSkipService {
     @Resource
     private FlowSkipMapper flowSkipMapper;
 
@@ -52,5 +55,16 @@ public class FlowSkipServiceImpl extends BaseServiceImpl<FlowSkip> implements IF
     public int deleteByNodeIds(List<Long> nodeIds)
     {
         return flowSkipMapper.deleteByNodeIds(nodeIds);
+    }
+
+    @Override
+    public ExampleWrapper<FlowSkip, Long> buildExample(FlowSkip flowSkip) {
+        ExampleWrapper<FlowSkip, Long> wrapper = flowSkipMapper.wrapper();
+        wrapper.eq(ObjectUtil.isNotNull(flowSkip.getDefinitionId()), FlowSkip::getDefinitionId, flowSkip.getDefinitionId());
+        wrapper.eq(ObjectUtil.isNotNull(flowSkip.getNodeId()), FlowSkip::getNodeId, flowSkip.getNodeId());
+        wrapper.eq(StringUtils.isNotBlank(flowSkip.getNowNodeCode()), FlowSkip::getNowNodeCode, flowSkip.getNowNodeCode());
+        wrapper.eq(StringUtils.isNotBlank(flowSkip.getNextNodeCode()), FlowSkip::getNextNodeCode, flowSkip.getNextNodeCode());
+        wrapper.eq(StringUtils.isNotBlank(flowSkip.getConditionValue()), FlowSkip::getConditionValue, flowSkip.getConditionValue());
+        return wrapper;
     }
 }

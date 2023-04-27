@@ -8,7 +8,7 @@ import com.hh.mybatis.domain.TestCommon;
  * @author hh
  * @date 2023-04-07
  */
-public interface TestCommonMapper extends BaseMapper<TestCommon>
+public interface TestCommonMapper extends BaseMapper<TestCommon, Long>
 {
 
 

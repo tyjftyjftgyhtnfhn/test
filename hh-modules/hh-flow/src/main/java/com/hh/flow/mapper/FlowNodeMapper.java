@@ -14,7 +14,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface FlowNodeMapper extends BaseMapper<FlowNode> {
+public interface FlowNodeMapper extends BaseMapper<FlowNode, Long> {
     List<FlowNode> queryNewVersionFlowNodeByFlowCode(String flowCode);
 
     List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);

@@ -11,7 +11,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowInsHisService extends IBaseService<FlowInsHis> {
+public interface IFlowInsHisService extends IBaseService<FlowInsHis, Long> {
     /**
      * 根据instanceIds查询出流程相关的记录(根据时间逆序)
      *

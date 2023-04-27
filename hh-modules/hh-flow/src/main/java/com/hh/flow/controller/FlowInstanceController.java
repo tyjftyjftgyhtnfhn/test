@@ -33,7 +33,7 @@ import com.hh.mybatis.domain.TableDataInfo;
 @Validated
 @RestController
 @RequestMapping("/flow/instance")
-public class FlowInstanceController extends BaseController<FlowInstance>
+public class FlowInstanceController extends BaseController<FlowInstance, Long>
 {
     @Resource
     private IFlowInstanceService flowInstanceService;

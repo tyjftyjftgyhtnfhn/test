@@ -1,11 +1,13 @@
 package com.hh.common.core.domain;
 
+import io.mybatis.provider.Entity;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Tree基类
- * 
+ *
  * @author hh
  */
 public class TreeEntity extends BaseEntity
@@ -13,18 +15,22 @@ public class TreeEntity extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 父菜单名称 */
+    @Entity.Transient
     private String parentName;
 
     /** 父菜单ID */
     private Long parentId;
 
     /** 显示顺序 */
+    @Entity.Transient
     private Integer orderNum;
 
     /** 祖级列表 */
+    @Entity.Transient
     private String ancestors;
 
     /** 子部门 */
+    @Entity.Transient
     private List<?> children = new ArrayList<>();
 
     public String getParentName()

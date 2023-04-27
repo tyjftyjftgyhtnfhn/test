@@ -9,7 +9,7 @@ import com.hh.test.domain.TestCommon;
  * @author hh
  * @date 2023-04-07
  */
-public interface ITestCommonService extends IBaseService<TestCommon>
+public interface ITestCommonService extends IBaseService<TestCommon, Long>
 {
 
 }

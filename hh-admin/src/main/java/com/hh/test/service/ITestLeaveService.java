@@ -9,7 +9,7 @@ import com.hh.test.domain.TestLeave;
  * @author hh
  * @date 2023-04-07
  */
-public interface ITestLeaveService extends IBaseService<TestLeave>
+public interface ITestLeaveService extends IBaseService<TestLeave, Long>
 {
 
     /**

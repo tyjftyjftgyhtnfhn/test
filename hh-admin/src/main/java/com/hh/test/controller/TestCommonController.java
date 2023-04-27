@@ -38,7 +38,7 @@ import io.swagger.annotations.ApiOperation;
 @Validated
 @RestController
 @RequestMapping("/test/common")
-public class TestCommonController extends BaseController<TestCommon>
+public class TestCommonController extends BaseController<TestCommon, Long>
 {
     @Resource
     private ITestCommonService testCommonService;

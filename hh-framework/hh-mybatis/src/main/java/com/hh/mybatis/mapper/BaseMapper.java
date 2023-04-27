@@ -2,9 +2,8 @@ package com.hh.mybatis.mapper;
 
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.mybatis.provider.BaseProvider;
-import io.mybatis.mapper.base.EntityProvider;
 import io.mybatis.mapper.example.Example;
-import io.mybatis.mapper.example.ExampleProvider;
+import io.mybatis.mapper.logical.LogicalMapper;
 import io.mybatis.mapper.logical.LogicalProvider;
 import io.mybatis.provider.Caching;
 import org.apache.ibatis.annotations.*;
@@ -19,7 +18,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public interface BaseMapper<T extends BaseEntity>
+public interface BaseMapper<T extends BaseEntity, I extends Serializable> extends io.mybatis.mapper.BaseMapper<T, I>
 {
     /**
      * 根据主键查询实体
@@ -28,28 +27,18 @@ public interface BaseMapper<T extends BaseEntity>
      * @return 实体
      */
     @Lang(Caching.class)
-    @SelectProvider(type = LogicalProvider.class, method = "selectByPrimaryKey")
-    T selectById(Serializable id);
+    @SelectProvider(type = BaseProvider.class, method = "selectById")
+    T selectById(I id);
 
     /**
-     * 根据 Example 条件批量查询
-     *
-     * @param example 条件
-     * @return 实体列表
+     * 条件批量查询，根据 Example 条件查询总数，查询结果的数量由方法定义
+     * @param example
+     * @return
      */
+    @Override
     @Lang(Caching.class)
-    @SelectProvider(type = BaseProvider.class, method = "selectList")
-    List<T> selectList1(Example<T> example);
-
-    /**
-     * 保存实体
-     *
-     * @param entity 实体类
-     * @return 1成功，0失败
-     */
-    @Lang(Caching.class)
-    @InsertProvider(type = EntityProvider.class, method = "insertSelective")
-    int insert(T entity);
+    @SelectProvider(type = BaseProvider.class, method = "selectByExample")
+    List<T> selectByExample(Example<T> example);
 
     /**
      * 根据主键更新实体
@@ -68,8 +57,8 @@ public interface BaseMapper<T extends BaseEntity>
     * @return 1成功，0失败
     */
     @Lang(Caching.class)
-    @DeleteProvider(type = LogicalProvider.class, method = "deleteByPrimaryKey")
-    int deleteById(Serializable id);
+    @DeleteProvider(type = BaseProvider.class, method = "deleteById")
+    int deleteById(I id);
 
     /**
      * 根据主键删除
@@ -79,13 +68,6 @@ public interface BaseMapper<T extends BaseEntity>
      */
     @Lang(Caching.class)
     @DeleteProvider(type = BaseProvider.class, method = "deleteByIds")
-    int deleteByIds(Collection<? extends Serializable> ids);
+    int deleteByIds(Collection<I> ids);
 
-    /**
-     * 查询列表
-     * // TODO min mapper 查询条件改造
-     * @param entity 实体列表
-     * @return 集合
-     */
-    List<T> selectList(T entity);
 }
