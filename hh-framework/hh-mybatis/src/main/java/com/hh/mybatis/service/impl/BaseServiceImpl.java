@@ -7,6 +7,7 @@ import com.hh.common.utils.spring.SpringUtils;
 import com.hh.mybatis.handler.DataFillHandler;
 import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.mybatis.service.IBaseService;
+import com.hh.mybatis.utils.ReflectUtil;
 import io.mybatis.mapper.example.ExampleWrapper;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
@@ -28,19 +29,11 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
     @Resource
     private SqlSessionFactory sqlSessionFactory;
 
-    public <T extends BaseEntity, M extends BaseMapper<T, I>> Class<M> getMapperTarget(M mapper) {
-        Class<M> mapperClass = null;
-        Class<?>[] classes = AopProxyUtils.proxiedUserInterfaces(mapper);
-        if (classes.length > 0) {
-            mapperClass = (Class<M>) classes[0];
-        }
-        return mapperClass;
-    }
-
+    /** 基础mapper，强制字类实现 */
     protected abstract BaseMapper<T, I> getBaseMapper();
 
     private Class<BaseMapper<T, I>> currentMapperClass() {
-        return getMapperTarget(getBaseMapper());
+        return ReflectUtil.getMapperTarget(getBaseMapper());
     }
 
     /**
@@ -94,7 +87,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
         if (ObjectUtil.isNotNull(dataFillHandler)) {
             dataFillHandler.insertFill(entity);
         }
-        return getBaseMapper().insert(entity);
+        return getBaseMapper().insertSelective(entity);
     }
 
     /**
@@ -108,15 +101,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
 
         checkSave(entity);
         return insert(entity);
-    }
-
-    /**
-     * 新增前校验
-     * @param entity
-     */
-    protected void checkSave(T entity)
-    {
-
     }
 
     /**
@@ -145,11 +129,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
     {
         checkEdit(entity);
         return updateById(entity);
-    }
-
-    public void checkEdit(T entity)
-    {
-
     }
 
     /**
@@ -192,7 +171,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
                 if (ObjectUtil.isNotNull(dataFillHandler)) {
                     dataFillHandler.insertFill(record);
                 }
-                mapper.insert(record);
+                mapper.insertSelective(record);
                 batch++;
                 if (batch == 800) {
                     session.commit();
@@ -259,5 +238,17 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
             }
             session.commit();
         }
+    }
+
+    /**
+     * 新增前校验
+     * @param entity
+     */
+    protected void checkSave(T entity)
+    {
+    }
+
+    public void checkEdit(T entity)
+    {
     }
 }

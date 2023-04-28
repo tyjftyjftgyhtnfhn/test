@@ -27,4 +27,13 @@ public interface IFlowInstanceService extends IBaseService<FlowInstance, Long> {
      * @return
      */
     List<FlowInstance> getList(FlowInstance flowInstance);
+
+    /**
+     * 办理流程
+     * @param id
+     * @param conditionValue
+     * @param message
+     * @return
+     */
+    Object handle(Long id, String conditionValue, String message);
 }

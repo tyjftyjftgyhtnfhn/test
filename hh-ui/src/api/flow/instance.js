@@ -9,6 +9,14 @@ export function listInstance(query) {
   })
 }
 
+// 办理
+export function handle(id, conditionValue, message) {
+  return request({
+    url: '/flow/instance/handle?id=' + id + '&conditionValue=' + conditionValue + '&message=' + message,
+    method: 'get'
+  })
+}
+
 // 查询流程实例详细
 export function getInstance(id) {
   return request({

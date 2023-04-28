@@ -17,6 +17,7 @@
         <module>hh-dependencies</module>
         <module>hh-framework</module>
         <module>hh-modules</module>
+        <module>mybati-flex-test</module>
     </modules>
 
     <properties>

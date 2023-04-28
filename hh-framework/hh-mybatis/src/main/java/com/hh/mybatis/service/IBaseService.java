@@ -1,6 +1,7 @@
 package com.hh.mybatis.service;
 
 import com.hh.common.core.domain.BaseEntity;
+import com.hh.mybatis.domain.R;
 import com.hh.mybatis.mapper.BaseMapper;
 import io.mybatis.mapper.example.ExampleWrapper;
 
@@ -108,9 +109,10 @@ public interface IBaseService<T extends BaseEntity,  I extends Serializable>
     void batchUpdate(List<T> list);
 
     /**
-     * TODO min 批量更新性能提升不大，待跟进处理
+     *
      * 批量更新
      * @param ids
      */
     void batchDelete(Collection<I> ids);
+
 }

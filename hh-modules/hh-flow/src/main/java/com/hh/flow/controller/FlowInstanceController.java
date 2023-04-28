@@ -5,17 +5,12 @@ import javax.annotation.Resource;
 
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.apache.poi.ss.formula.functions.T;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import com.hh.log.annotaion.Log;
 import com.hh.mybatis.controller.BaseController;
 import com.hh.mybatis.domain.R;
@@ -30,6 +25,7 @@ import com.hh.mybatis.domain.TableDataInfo;
  * @author hh
  * @date 2023-04-18
  */
+@Api(value = "流程实例控制器", tags = {"流程实例管理"})
 @Validated
 @RestController
 @RequestMapping("/flow/instance")
@@ -59,6 +55,25 @@ public class FlowInstanceController extends BaseController<FlowInstance, Long>
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);
             return TableDataInfo.fail(ExceptionUtil.handleMsg(msg, e));
+        }
+    }
+
+    /**
+     * 办理
+     */
+    @ApiOperation("办理")
+    @PreAuthorize("@ss.hasPermi('flow:instance:handle')")
+    @Log(title = "流程实例", businessType = BusinessType.OTHER)
+    @GetMapping("/handle")
+    public R handle(Long id, String conditionValue
+            , String message)
+    {
+        try {
+            return R.ok(flowInstanceService.handle(id, conditionValue, message));
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.handle");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
         }
     }
 

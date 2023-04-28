@@ -54,6 +54,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                t.update_by, t.update_time, t.del_flag, d.flow_name from flow_instance t
         LEFT JOIN flow_definition d
                   on t.definition_id = d.id
+        order by t.create_time desc
     </select>
 
 </mapper>

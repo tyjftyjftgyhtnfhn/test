@@ -167,7 +167,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition, L
         // 执行删除
         if (CollUtil.isNotEmpty(nodesDelete)) {
             skipService.deleteByNodeIds(nodesDelete);
-            nodeService.batchDelete(nodesDelete);
+            nodeService.deleteByIds(nodesDelete);
         }
 
     }

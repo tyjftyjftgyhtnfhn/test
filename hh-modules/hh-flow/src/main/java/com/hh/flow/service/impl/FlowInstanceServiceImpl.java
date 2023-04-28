@@ -5,14 +5,21 @@ import com.hh.common.utils.AssertUtil;
 import com.hh.common.utils.StringUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowInstance;
+import com.hh.flow.domain.FlowParams;
+import com.hh.flow.facade.FlowManagerService;
 import com.hh.flow.mapper.FlowInstanceMapper;
 import com.hh.flow.service.IFlowInstanceService;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.security.utils.SecurityUtils;
+import com.hh.system.api.LoginUser;
 import io.mybatis.mapper.example.ExampleWrapper;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * 流程实例Service业务层处理
@@ -24,6 +31,9 @@ import java.util.List;
 public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance, Long> implements IFlowInstanceService {
     @Resource
     private FlowInstanceMapper instanceMapper;
+
+    @Resource
+    private FlowManagerService flowManagerService;
 
     @Override
     public FlowInstanceMapper getBaseMapper() {
@@ -42,6 +52,21 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance, Long>
     @Override
     public List<FlowInstance> getList(FlowInstance flowInstance) {
         return instanceMapper.getList(flowInstance);
+    }
+
+    @Override
+    public Object handle(Long id, String conditionValue, String message) {
+        LoginUser user = SecurityUtils.getLoginUser();
+        FlowParams flowParams = new FlowParams();
+        flowParams.setCreateBy(user.getUser().getCreateBy());
+        flowParams.setNickName(user.getUser().getNickName());
+        Long[] roleIds = user.getUser().getRoleIds();
+        if (Objects.nonNull(roleIds)) {
+            List<String> roleList = Arrays.stream(roleIds).map(roleId -> String.valueOf(roleId)).collect(Collectors.toList());
+            flowParams.setRoles(roleList);
+        }
+        flowManagerService.skipFlow(id, conditionValue, message, flowParams);
+        return null;
     }
 
     @Override

@@ -44,7 +44,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave, Long> imple
     }
 
     @Override
-    // @Transactional(rollbackFor = Exception.class)
+    @Transactional(rollbackFor = Exception.class)
     public boolean approve(Long id) {
         TestLeave testLeave = getBaseMapper().selectById(id);
         LoginUser user = SecurityUtils.getLoginUser();

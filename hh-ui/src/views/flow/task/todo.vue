@@ -174,7 +174,7 @@ export default {
     },
     /** 办理按钮操作 */
     handle(id) {
-      this.$refs.dialog.show();
+      this.$refs.dialog.show(id);
       // // 实际情况是，不同条件对应不同的页面，所以用动态组件
       // let path = 'flow/task/dialog' ;
       // this.todoDetail = (resolve) => require([`@/views/${path}`], resolve)

@@ -1,7 +1,11 @@
 package com.hh.mybatis.mapper;
 
+import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.core.domain.BaseEntity;
+import com.hh.common.utils.spring.SpringUtils;
+import com.hh.mybatis.handler.DataFillHandler;
 import com.hh.mybatis.provider.BaseProvider;
+import io.mybatis.mapper.base.EntityProvider;
 import io.mybatis.mapper.example.Example;
 import io.mybatis.mapper.logical.LogicalMapper;
 import io.mybatis.mapper.logical.LogicalProvider;
@@ -20,6 +24,7 @@ import java.util.List;
  */
 public interface BaseMapper<T extends BaseEntity, I extends Serializable> extends io.mybatis.mapper.BaseMapper<T, I>
 {
+
     /**
      * 根据主键查询实体
      *
