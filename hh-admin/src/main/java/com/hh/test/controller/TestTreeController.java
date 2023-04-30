@@ -32,7 +32,7 @@ import com.hh.test.service.ITestTreeService;
  */
 @RestController
 @RequestMapping("/test/tree")
-public class TestTreeController extends BaseController<TestTree, Long>
+public class TestTreeController extends BaseController<TestTree>
 {
     @Resource
     private ITestTreeService testTreeService;

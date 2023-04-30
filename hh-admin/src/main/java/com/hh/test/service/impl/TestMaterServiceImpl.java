@@ -5,16 +5,19 @@ import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
-import io.mybatis.mapper.example.ExampleWrapper;
-import org.springframework.stereotype.Service;
+import com.hh.test.domain.TestMater;
 import com.hh.test.domain.TestSub;
 import com.hh.test.mapper.TestMaterMapper;
-import com.hh.test.domain.TestMater;
 import com.hh.test.service.ITestMaterService;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.*;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Date;
+import java.util.List;
 
 /**
  * 主子演示Service业务层处理
@@ -23,7 +26,7 @@ import java.util.*;
  * @date 2023-04-13
  */
 @Service
-public class TestMaterServiceImpl extends BaseServiceImpl<TestMater, Long> implements ITestMaterService
+public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements ITestMaterService
 {
     @Resource
     private TestMaterMapper testMaterMapper;
@@ -31,19 +34,6 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater, Long> imple
     @Override
     public TestMaterMapper getBaseMapper() {
         return testMaterMapper;
-    }
-
-    @Override
-    public ExampleWrapper<TestMater, Long> buildExample(TestMater testMater) {
-        Map<String, Object> params = testMater.getParams();
-        ExampleWrapper<TestMater, Long> wrapper = testMaterMapper.wrapper();
-        wrapper.contains(StringUtils.isNotBlank(testMater.getLawFirmName()), TestMater::getLawFirmName, testMater.getLawFirmName());
-        wrapper.eq(StringUtils.isNotBlank(testMater.getAddress()), TestMater::getAddress, testMater.getAddress());
-        wrapper.eq(StringUtils.isNotBlank(testMater.getFileId()), TestMater::getFileId, testMater.getFileId());
-        wrapper.eq(ObjectUtil.isNotNull(testMater.getState()), TestMater::getState, testMater.getState());
-        wrapper.between(!ObjectUtil.hasNull(params.get("beginPublishTime"), params.get("endPublishTime")),
-                TestMater::getPublishTime ,params.get("beginPublishTime"), params.get("endPublishTime"));
-        return wrapper;
     }
 
     /**
@@ -84,7 +74,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater, Long> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteByIds(Collection<Long> ids)
+    public int deleteByIds(Collection<? extends Serializable> ids)
     {
         testMaterMapper.deleteTestSubByLegalIds(ids);
         return super.deleteByIds(ids);
@@ -98,7 +88,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater, Long> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteById(Long id)
+    public int deleteById(Serializable id)
     {
         testMaterMapper.deleteTestSubByLegalId(id);
         return super.deleteById(id);

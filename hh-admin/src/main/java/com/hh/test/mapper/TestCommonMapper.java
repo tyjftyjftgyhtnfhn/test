@@ -13,6 +13,6 @@ import java.util.List;
  * @author hh
  * @date 2023-04-27
  */
-public interface TestCommonMapper extends BaseMapper<TestCommon, Long>
+public interface TestCommonMapper extends BaseMapper<TestCommon>
 {
 }

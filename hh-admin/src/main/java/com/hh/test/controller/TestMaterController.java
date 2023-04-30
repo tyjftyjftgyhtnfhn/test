@@ -33,7 +33,7 @@ import com.hh.mybatis.domain.TableDataInfo;
  */
 @RestController
 @RequestMapping("/test/mater")
-public class TestMaterController extends BaseController<TestMater, Long>
+public class TestMaterController extends BaseController<TestMater>
 {
     @Resource
     private ITestMaterService testMaterService;

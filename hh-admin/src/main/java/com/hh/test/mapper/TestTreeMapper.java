@@ -9,7 +9,7 @@ import com.hh.test.domain.TestTree;
  * @author hh
  * @date 2023-04-07
  */
-public interface TestTreeMapper extends BaseMapper<TestTree, Long>
+public interface TestTreeMapper extends BaseMapper<TestTree>
 {
 
 }

@@ -1,23 +1,22 @@
 package com.hh.flow.controller;
 
-import java.util.List;
-import javax.annotation.Resource;
-
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
+import com.hh.flow.domain.FlowInstance;
+import com.hh.flow.service.IFlowInstanceService;
+import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatis.domain.R;
+import com.hh.mybatis.domain.TableDataInfo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.apache.poi.ss.formula.functions.T;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import com.hh.log.annotaion.Log;
-import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.R;
-import com.hh.log.enums.BusinessType;
-import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.service.IFlowInstanceService;
-import com.hh.mybatis.domain.TableDataInfo;
+
+import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * 流程实例Controller
@@ -29,7 +28,7 @@ import com.hh.mybatis.domain.TableDataInfo;
 @Validated
 @RestController
 @RequestMapping("/flow/instance")
-public class FlowInstanceController extends BaseController<FlowInstance, Long>
+public class FlowInstanceController extends BaseController<FlowInstance>
 {
     @Resource
     private IFlowInstanceService flowInstanceService;

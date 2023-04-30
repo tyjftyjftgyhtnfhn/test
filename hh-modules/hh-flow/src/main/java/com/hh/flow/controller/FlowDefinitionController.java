@@ -1,25 +1,24 @@
 package com.hh.flow.controller;
 
-import java.util.List;
-import javax.annotation.Resource;
-
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
+import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
-import com.hh.flow.service.IFlowNodeService;
+import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowSkipService;
+import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatis.domain.R;
+import com.hh.mybatis.domain.TableDataInfo;
 import io.swagger.annotations.Api;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import com.hh.log.annotaion.Log;
-import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.R;
-import com.hh.log.enums.BusinessType;
-import com.hh.flow.domain.FlowDefinition;
-import com.hh.flow.service.IFlowDefinitionService;
-import com.hh.mybatis.domain.TableDataInfo;
+
+import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * 流程定义Controller
@@ -31,7 +30,7 @@ import com.hh.mybatis.domain.TableDataInfo;
 @Api(value = "流程定义控制器", tags = {"流程定义管理"})
 @RestController
 @RequestMapping("/flow/definition")
-public class FlowDefinitionController extends BaseController<FlowDefinition, Long>
+public class FlowDefinitionController extends BaseController<FlowDefinition>
 {
     @Resource
     private IFlowDefinitionService definitionService;

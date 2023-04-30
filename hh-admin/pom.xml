@@ -2,11 +2,15 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>hh</artifactId>
+        <groupId>com.hh</groupId>
+        <version>${revision}</version>
+    </parent>
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.hh</groupId>
-    <version>1.0.0</version>
-    <packaging>jar</packaging>
+
     <artifactId>hh-admin</artifactId>
+    <packaging>jar</packaging>
 
     <description>
         web服务入口
@@ -61,19 +65,8 @@
             <groupId>com.hh</groupId>
             <artifactId>hh-banner</artifactId>
         </dependency>
-    </dependencies>
 
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>com.hh</groupId>
-                <artifactId>hh-dependencies</artifactId>
-                <version>${revision}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
+    </dependencies>
 
     <profiles>
         <profile>

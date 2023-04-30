@@ -11,7 +11,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface FlowInstanceMapper extends BaseMapper<FlowInstance, Long> {
+public interface FlowInstanceMapper extends BaseMapper<FlowInstance> {
 
     List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds);
 

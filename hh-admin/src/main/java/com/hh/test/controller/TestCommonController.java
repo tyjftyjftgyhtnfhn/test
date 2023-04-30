@@ -1,32 +1,25 @@
 package com.hh.test.controller;
 
-import java.util.List;
-import javax.servlet.http.HttpServletResponse;
-import javax.annotation.Resource;
-
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.controller.BaseController;
 import com.hh.mybatis.domain.R;
-import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.test.domain.TestCommon;
 import com.hh.test.service.ITestCommonService;
-import com.hh.mybatis.domain.TableDataInfo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.util.List;
 
 /**
  * 常规演示Controller
@@ -38,7 +31,7 @@ import io.swagger.annotations.ApiOperation;
 @Validated
 @RestController
 @RequestMapping("/test/common")
-public class TestCommonController extends BaseController<TestCommon, Long>
+public class TestCommonController extends BaseController<TestCommon>
 {
     @Resource
     private ITestCommonService testCommonService;

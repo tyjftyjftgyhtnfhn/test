@@ -8,11 +8,10 @@ import com.hh.mybatis.handler.DataFillHandler;
 import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.mybatis.service.IBaseService;
 import com.hh.mybatis.utils.ReflectUtil;
-import io.mybatis.mapper.example.ExampleWrapper;
+import com.mybatisflex.core.query.QueryWrapper;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
-import org.springframework.aop.framework.AopProxyUtils;
 
 import javax.annotation.Resource;
 import java.io.Serializable;
@@ -25,14 +24,14 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializable> implements IBaseService<T, I> {
+public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseService<T> {
     @Resource
     private SqlSessionFactory sqlSessionFactory;
 
     /** 基础mapper，强制字类实现 */
-    protected abstract BaseMapper<T, I> getBaseMapper();
+    protected abstract BaseMapper<T> getBaseMapper();
 
-    private Class<BaseMapper<T, I>> currentMapperClass() {
+    private Class<BaseMapper<T>> currentMapperClass() {
         return ReflectUtil.getMapperTarget(getBaseMapper());
     }
 
@@ -43,8 +42,8 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
      * @return 实体
      */
     @Override
-    public T selectById(I id) {
-        return getBaseMapper().selectById(id);
+    public T selectById(Serializable id) {
+        return getBaseMapper().selectOneById(id);
     }
 
     /**
@@ -55,7 +54,8 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
      */
     @Override
     public List<T> selectList(T entity) {
-        List<T> list = buildExample(entity).list();
+        QueryWrapper query = new QueryWrapper();
+        List<T> list = getBaseMapper().selectListByQuery(query);
         if (CollUtil.isEmpty(list)) {
             return CollUtil.newArrayList();
         }
@@ -115,7 +115,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
         if (ObjectUtil.isNotNull(dataFillHandler)) {
             dataFillHandler.updateFill(entity);
         }
-        return getBaseMapper().updateById(entity);
+        return getBaseMapper().updateSelective(entity);
     }
 
     /**
@@ -138,7 +138,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
      * @return 结果
      */
     @Override
-    public int deleteById(I id) {
+    public int deleteById(Serializable id) {
         return getBaseMapper().deleteById(id);
     }
 
@@ -149,8 +149,8 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
      * @return 结果
      */
     @Override
-    public int deleteByIds(Collection<I> ids) {
-        return getBaseMapper().deleteByIds(ids);
+    public int deleteByIds(Collection<? extends Serializable> ids) {
+        return getBaseMapper().deleteBatchByIds(ids);
     }
 
     /**
@@ -202,7 +202,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
                 if (ObjectUtil.isNotNull(dataFillHandler)) {
                     dataFillHandler.updateFill(record);
                 }
-                mapper.updateById(record);
+                mapper.updateSelective(record);
                 batch++;
                 if (batch == 800) {
                     session.commit();
@@ -220,7 +220,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity, I extends Serializab
      * @param ids
      */
     @Override
-    public void batchDelete(final Collection<I> ids) {
+    public void batchDelete(final Collection<? extends Serializable> ids) {
         if (CollUtil.isEmpty(ids)) {
             return;
         }

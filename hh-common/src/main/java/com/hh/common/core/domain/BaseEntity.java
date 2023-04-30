@@ -3,7 +3,8 @@ package com.hh.common.core.domain;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.mybatis.provider.Entity;
+import com.mybatisflex.annotation.Column;
+import com.mybatisflex.annotation.Id;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -20,12 +21,12 @@ public class BaseEntity implements Serializable
     private static final long serialVersionUID = 1L;
 
     /** 主键 */
-    @Entity.Column(id = true)
+    @Id
     private Long id;
 
     /** 搜索值 */
     @JsonIgnore
-    @Entity.Transient
+    @Column(ignore = true)
     private String searchValue;
 
     /** 创建者 */
@@ -33,7 +34,6 @@ public class BaseEntity implements Serializable
 
     /** 创建时间 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    @Entity.Column(value = "create_time", orderBy = "DESC")
     private Date createTime;
 
     /** 更新者 */
@@ -45,7 +45,7 @@ public class BaseEntity implements Serializable
 
     /** 请求参数 */
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    @Entity.Transient
+    @Column(ignore = true)
     private Map<String, Object> params;
 
     public Long getId() {

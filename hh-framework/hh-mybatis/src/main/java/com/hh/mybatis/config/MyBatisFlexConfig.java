@@ -1,6 +1,7 @@
 package com.hh.mybatis.config;
 
 import com.hh.common.utils.StringUtils;
+import com.mybatisflex.core.FlexGlobalConfig;
 import org.apache.ibatis.io.VFS;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
@@ -33,7 +34,7 @@ import java.util.List;
 @Configuration
 // 指定要扫描的Mapper类的包的路径
 @MapperScan("com.hh.**.mapper")
-public class MyBatisConfig
+public class MyBatisFlexConfig
 {
     @Resource
     private Environment env;
@@ -119,9 +120,9 @@ public class MyBatisConfig
     @Bean
     public SqlSessionFactory sqlSessionFactory(DataSource dataSource) throws Exception
     {
-        String typeAliasesPackage = env.getProperty("mybatis.typeAliasesPackage");
-        String mapperLocations = env.getProperty("mybatis.mapperLocations");
-        String configLocation = env.getProperty("mybatis.configLocation");
+        String typeAliasesPackage = env.getProperty("mybatis-flex.typeAliasesPackage");
+        String mapperLocations = env.getProperty("mybatis-flex.mapperLocations");
+        String configLocation = env.getProperty("mybatis-flex.configLocation");
         typeAliasesPackage = setTypeAliasesPackage(typeAliasesPackage);
         VFS.addImplClass(SpringBootVFS.class);
 
@@ -130,6 +131,17 @@ public class MyBatisConfig
         sessionFactory.setTypeAliasesPackage(typeAliasesPackage);
         sessionFactory.setMapperLocations(resolveMapperLocations(StringUtils.split(mapperLocations, ",")));
         sessionFactory.setConfigLocation(new DefaultResourceLoader().getResource(configLocation));
+
+        //设置mybatis-flex全局配置
+        setflexGlobalConfig();
+
         return sessionFactory.getObject();
+    }
+
+    public void setflexGlobalConfig()
+    {
+        FlexGlobalConfig globalConfig = FlexGlobalConfig.getDefaultConfig();
+        //设置数据已被删除时的值
+        globalConfig.setDeletedValueOfLogicDelete("2");
     }
 }

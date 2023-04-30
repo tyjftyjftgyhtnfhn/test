@@ -3,7 +3,6 @@ package com.hh.test.mapper;
 import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.test.domain.TestMater;
 import com.hh.test.domain.TestSub;
-import org.apache.poi.ss.formula.functions.T;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -15,7 +14,7 @@ import java.util.List;
  * @author hh
  * @date 2023-04-13
  */
-public interface TestMaterMapper extends BaseMapper<TestMater, Long>
+public interface TestMaterMapper extends BaseMapper<TestMater>
 {
 
     /**
@@ -24,8 +23,7 @@ public interface TestMaterMapper extends BaseMapper<TestMater, Long>
      * @param id 主键
      * @return 实体
      */
-    @Override
-    TestMater selectById(Long id);
+    TestMater selectById(Serializable id);
 
     /**
      * 批量删除子
@@ -33,7 +31,7 @@ public interface TestMaterMapper extends BaseMapper<TestMater, Long>
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */
-    int deleteTestSubByLegalIds(Collection<? extends Serializable> ids);
+    int deleteTestSubByLegalIds(Collection<?> ids);
 
     /**
      * 批量新增子

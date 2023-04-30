@@ -1,9 +1,6 @@
 package com.hh.mybatis.service;
 
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.mybatis.domain.R;
-import com.hh.mybatis.mapper.BaseMapper;
-import io.mybatis.mapper.example.ExampleWrapper;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -15,7 +12,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public interface IBaseService<T extends BaseEntity,  I extends Serializable>
+public interface IBaseService<T extends BaseEntity>
 {
 
     /**
@@ -24,7 +21,7 @@ public interface IBaseService<T extends BaseEntity,  I extends Serializable>
      * @param id 主键
      * @return 实体
      */
-    T selectById(I id);
+    T selectById(Serializable id);
 
     /**
      * 查询列表
@@ -34,12 +31,12 @@ public interface IBaseService<T extends BaseEntity,  I extends Serializable>
      */
     List<T> selectList(T entity);
 
-    /**
-     * selectList 查询条件
-     * @param entity
-     * @return
-     */
-    ExampleWrapper<T,I> buildExample(T entity);
+    // /**
+    //  * selectList 查询条件
+    //  * @param entity
+    //  * @return
+    //  */
+    // ExampleWrapper<T,I> buildExample(T entity);
 
     /**
      * 查询一条记录
@@ -86,7 +83,7 @@ public interface IBaseService<T extends BaseEntity,  I extends Serializable>
      * @param id 主键
      * @return 结果
      */
-    int deleteById(I id);
+    int deleteById(Serializable id);
 
     /**
      * 根据ids批量删除
@@ -94,7 +91,7 @@ public interface IBaseService<T extends BaseEntity,  I extends Serializable>
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */
-    int deleteByIds(Collection<I> ids);
+    int deleteByIds(Collection<? extends Serializable> ids);
 
     /**
      * 批量新增
@@ -113,6 +110,6 @@ public interface IBaseService<T extends BaseEntity,  I extends Serializable>
      * 批量更新
      * @param ids
      */
-    void batchDelete(Collection<I> ids);
+    void batchDelete(Collection<? extends Serializable> ids);
 
 }

@@ -4,7 +4,6 @@ import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
 import com.hh.mybatis.service.IBaseService;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
@@ -15,7 +14,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowDefinitionService extends IBaseService<FlowDefinition, Long> {
+public interface IFlowDefinitionService extends IBaseService<FlowDefinition> {
     List<FlowDefinition> queryByCodeList(List<String> flowCodeList);
 
     void closeFlowByCodeList(List<String> flowCodeList);

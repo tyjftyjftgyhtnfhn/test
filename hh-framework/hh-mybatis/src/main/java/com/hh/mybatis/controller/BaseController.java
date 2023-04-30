@@ -31,11 +31,11 @@ import java.util.List;
  *
  * @author hh
  */
-public class BaseController<T extends BaseEntity, I extends Serializable>
+public class BaseController<T extends BaseEntity>
 {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public IBaseService<T, I> getBaseService() {
+    public IBaseService<T> getBaseService() {
         return null;
     }
 
@@ -64,7 +64,7 @@ public class BaseController<T extends BaseEntity, I extends Serializable>
         }
     }
 
-    public R<T> getBaseInfo(I id)
+    public R<T> getBaseInfo(Serializable id)
     {
         try {
             return R.ok(getBaseService().selectById(id));
@@ -97,7 +97,7 @@ public class BaseController<T extends BaseEntity, I extends Serializable>
         }
     }
 
-    public R baserRemove(List<I> ids)
+    public R baserRemove(List<? extends Serializable> ids)
     {
         try {
             return toR(getBaseService().deleteByIds(ids));

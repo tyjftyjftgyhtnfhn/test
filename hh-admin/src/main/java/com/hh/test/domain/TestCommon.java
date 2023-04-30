@@ -1,18 +1,19 @@
 package com.hh.test.domain;
 
-import java.math.BigDecimal;
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
-import io.mybatis.mapper.logical.LogicalColumn;
-import io.mybatis.provider.Entity;
-import io.mybatis.provider.Style;
+import com.mybatisflex.annotation.Column;
+import com.mybatisflex.annotation.Table;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import javax.validation.constraints.*;
-import com.hh.common.core.domain.BaseEntity;
+
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
+import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  * 常规演示对象 test_common
@@ -23,14 +24,13 @@ import com.hh.common.core.domain.BaseEntity;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ApiModel("常规演示对象")
-@Entity.Table(value = "test_common")
+@Table(value = "test_common")
 public class TestCommon extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 删除标志（0代表存在 2代表删除） */
-    @LogicalColumn(delete = "2")
-    @Entity.Column(updatable = false, insertable = false)
+    @Column(isLogicDelete = true)
     private String delFlag;
 
     /** 标题 */
@@ -93,14 +93,14 @@ public class TestCommon extends BaseEntity
     @ApiModelProperty(value = "附件")
     @Excel(name = "附件")
     @Size(max = 100, message = "附件长度不能超过100")
-    @Entity.Column(value = "newfileId")
+    @Column("newfileId")
     private String newfileId;
 
     /** 图片 */
     @ApiModelProperty(value = "图片")
     @Excel(name = "图片")
     @Size(max = 100, message = "图片长度不能超过100")
-    @Entity.Column(value = "imageId")
+    @Column("imageId")
     private String imageId;
 
 }

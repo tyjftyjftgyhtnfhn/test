@@ -11,7 +11,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface FlowSkipMapper extends BaseMapper<FlowSkip, Long> {
+public interface FlowSkipMapper extends BaseMapper<FlowSkip> {
 
     /**
      * 根据nodeId删除

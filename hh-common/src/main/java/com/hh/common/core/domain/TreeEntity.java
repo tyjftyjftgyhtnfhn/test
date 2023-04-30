@@ -1,6 +1,6 @@
 package com.hh.common.core.domain;
 
-import io.mybatis.provider.Entity;
+import com.mybatisflex.annotation.Column;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,22 +15,22 @@ public class TreeEntity extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 父菜单名称 */
-    @Entity.Transient
+    @Column(ignore = true)
     private String parentName;
 
     /** 父菜单ID */
     private Long parentId;
 
     /** 显示顺序 */
-    @Entity.Transient
+    @Column(ignore = true)
     private Integer orderNum;
 
     /** 祖级列表 */
-    @Entity.Transient
+    @Column(ignore = true)
     private String ancestors;
 
     /** 子部门 */
-    @Entity.Transient
+    @Column(ignore = true)
     private List<?> children = new ArrayList<>();
 
     public String getParentName()

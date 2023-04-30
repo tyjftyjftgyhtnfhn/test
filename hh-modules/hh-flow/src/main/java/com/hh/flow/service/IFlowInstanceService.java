@@ -11,7 +11,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowInstanceService extends IBaseService<FlowInstance, Long> {
+public interface IFlowInstanceService extends IBaseService<FlowInstance> {
 
     /**
      * 根据id集合进行查询 行锁

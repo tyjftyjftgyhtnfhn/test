@@ -9,7 +9,7 @@ import com.hh.test.domain.TestTree;
  * @author hh
  * @date 2023-04-07
  */
-public interface ITestTreeService extends IBaseService<TestTree, Long>
+public interface ITestTreeService extends IBaseService<TestTree>
 {
 
 }
