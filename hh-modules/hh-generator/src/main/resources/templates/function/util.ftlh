@@ -1,12 +1,10 @@
 <#function getCondition javaType className AttrName>
     <#if javaType == 'String'>
-        <#return 'StringUtils.isNotBlank(' + className+ '.get' + AttrName + '())'>
-    <#else>
-        <#return  'ObjectUtil.isNotNull(' + className+ '.get' + AttrName +'())'>
+        <#return '.when(StringUtils.isNotBlank(' + className+ '.get' + AttrName + '()))'>
     </#if>
 </#function>
 
-<#function querWay queryType>
+<#function queryWay queryType>
     <#if queryType == "EQ">
         <#return  'eq'>
     <#elseIf queryType == "NE">
@@ -20,6 +18,6 @@
     <#elseIf queryType == "LTE">
         <#return  'le'>
     <#elseIf queryType == "LIKE">
-        <#return  'contains'>
+        <#return  'like'>
     </#if>
 </#function>

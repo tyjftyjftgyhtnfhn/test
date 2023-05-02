@@ -1,8 +1,16 @@
-package com.hh.mybatis.config;
+package com.hh.config;
 
+import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.utils.StringUtils;
+import com.hh.listener.HhInsertListener;
+import com.hh.listener.HhUpdateListener;
+import com.hh.mybatis.keygen.SnowFlakeKeyGenerator;
 import com.mybatisflex.core.FlexGlobalConfig;
+import com.mybatisflex.core.keygen.KeyGeneratorFactory;
+import com.mybatisflex.core.mybatis.FlexConfiguration;
+import com.mybatisflex.spring.FlexSqlSessionFactoryBean;
 import org.apache.ibatis.io.VFS;
+import org.apache.ibatis.logging.stdout.StdOutImpl;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.annotation.MapperScan;
@@ -10,7 +18,6 @@ import org.mybatis.spring.boot.autoconfigure.SpringBootVFS;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
-import org.springframework.core.io.DefaultResourceLoader;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.core.type.classreading.CachingMetadataReaderFactory;
@@ -43,7 +50,7 @@ public class MyBatisFlexConfig
 
     public static String setTypeAliasesPackage(String typeAliasesPackage)
     {
-        ResourcePatternResolver resolver = (ResourcePatternResolver) new PathMatchingResourcePatternResolver();
+        ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
         MetadataReaderFactory metadataReaderFactory = new CachingMetadataReaderFactory(resolver);
         List<String> allResult = new ArrayList<String>();
         try
@@ -98,7 +105,7 @@ public class MyBatisFlexConfig
     public org.springframework.core.io.Resource[] resolveMapperLocations(String[] mapperLocations)
     {
         ResourcePatternResolver resourceResolver = new PathMatchingResourcePatternResolver();
-        List<org.springframework.core.io.Resource> resources = new ArrayList<org.springframework.core.io.Resource>();
+        List<org.springframework.core.io.Resource> resources = new ArrayList<>();
         if (mapperLocations != null)
         {
             for (String mapperLocation : mapperLocations)
@@ -126,22 +133,34 @@ public class MyBatisFlexConfig
         typeAliasesPackage = setTypeAliasesPackage(typeAliasesPackage);
         VFS.addImplClass(SpringBootVFS.class);
 
-        final SqlSessionFactoryBean sessionFactory = new SqlSessionFactoryBean();
+        // 设置日志打印方式
+        FlexConfiguration configuration = new FlexConfiguration();
+        configuration.setLogImpl(StdOutImpl.class);
+
+        SqlSessionFactoryBean sessionFactory = new FlexSqlSessionFactoryBean();
         sessionFactory.setDataSource(dataSource);
         sessionFactory.setTypeAliasesPackage(typeAliasesPackage);
         sessionFactory.setMapperLocations(resolveMapperLocations(StringUtils.split(mapperLocations, ",")));
-        sessionFactory.setConfigLocation(new DefaultResourceLoader().getResource(configLocation));
+        sessionFactory.setConfiguration(configuration);
+        // sessionFactory.setConfigLocation((new DefaultResourceLoader().getResource(configLocation)));
 
         //设置mybatis-flex全局配置
-        setflexGlobalConfig();
+        setFlexConfig();
 
         return sessionFactory.getObject();
     }
 
-    public void setflexGlobalConfig()
+    public void setFlexConfig()
     {
         FlexGlobalConfig globalConfig = FlexGlobalConfig.getDefaultConfig();
         //设置数据已被删除时的值
         globalConfig.setDeletedValueOfLogicDelete("2");
+
+        // 注册id策略
+        KeyGeneratorFactory.register("snowId", new SnowFlakeKeyGenerator());
+
+        // 注册全局填充监听器
+        globalConfig.registerInsertListener(new HhInsertListener(), BaseEntity.class);
+        globalConfig.registerUpdateListener(new HhUpdateListener(), BaseEntity.class);
     }
 }

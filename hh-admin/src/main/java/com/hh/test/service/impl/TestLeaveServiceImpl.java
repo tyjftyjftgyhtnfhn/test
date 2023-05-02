@@ -1,5 +1,7 @@
 package com.hh.test.service.impl;
 
+import cn.hutool.core.util.ObjectUtil;
+import com.hh.common.utils.StringUtils;
 import com.hh.enums.FlowType;
 import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.domain.FlowParams;
@@ -10,14 +12,18 @@ import com.hh.system.api.LoginUser;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.mapper.TestLeaveMapper;
 import com.hh.test.service.ITestLeaveService;
+import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static com.hh.test.domain.tables.TestLeaveTableDef.test_leave;
 
 /**
  * OA 请假申请Service业务层处理
@@ -37,6 +43,19 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
     @Override
     public TestLeaveMapper getBaseMapper() {
         return testLeaveMapper;
+    }
+
+    @Override
+    public QueryWrapper buildWrapper(TestLeave testLeave) {
+        Map<String, Object> params = testLeave.getParams();
+        QueryWrapper query = QueryWrapper.create();
+        query.and(test_leave.type.eq(testLeave.getType()));
+        query.and(test_leave.day.eq(testLeave.getDay()));
+        query.and(test_leave.flow_status.eq(testLeave.getFlowStatus()));
+        query.and(test_leave.create_by.eq(testLeave.getCreateBy()).when(StringUtils.isNotBlank(testLeave.getCreateBy())));
+        query.and(test_leave.create_time.between(params.get("beginCreateTime"), params.get("endCreateTime"))
+                .when(!ObjectUtil.hasNull(params.get("beginCreateTime"), params.get("endCreateTime"))));
+        return query;
     }
 
     @Override

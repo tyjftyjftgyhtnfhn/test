@@ -7,6 +7,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatis.domain.PageQuery;
 import com.hh.mybatis.domain.R;
 import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.test.domain.TestCommon;
@@ -48,9 +49,9 @@ public class TestCommonController extends BaseController<TestCommon>
     @ApiOperation("分页查询常规演示列表")
     @PreAuthorize("@ss.hasPermi('test:common:list')")
     @GetMapping("/list")
-    public TableDataInfo<TestCommon> list(TestCommon testCommon)
+    public TableDataInfo<TestCommon> list(PageQuery pageQuery, TestCommon testCommon)
     {
-        return basePage(testCommon);
+        return basePage(pageQuery, testCommon);
     }
 
     /**

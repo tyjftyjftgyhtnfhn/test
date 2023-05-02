@@ -7,14 +7,10 @@ import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.StringUtils;
 </#if>
 import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.mybatisflex.core.query.QueryWrapper;
 <#if table.sub>
 import com.hh.security.utils.SecurityUtils;
 </#if>
-<#list columns as column>
-    <#if column.javaField == 'createTime' || column.javaField == 'updateTime'>
-        <#break>
-    </#if>
-</#list>
 import org.springframework.stereotype.Service;
 <#if table.sub>
 import ${packageName}.domain.${subClassName};
@@ -27,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 </#if>
 
 import javax.annotation.Resource;
+
 <#if table.sub>
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -36,9 +33,11 @@ import java.util.List;
 </#if>
 <#list columns as column>
     <#if  column.queryType == "BETWEEN">
-        import java.util.Map;
+import java.util.Map;
     </#if>
 </#list>
+
+import static ${packageName}.domain.tables.${ClassName}TableDef.${tableName};
 
 /**
  * ${functionName}Service业务层处理
@@ -47,7 +46,7 @@ import java.util.List;
  * @date ${datetime}
  */
 @Service
-public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}, ${pkColumn.javaType}> implements I${ClassName}Service
+public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> implements I${ClassName}Service
 {
     @Resource
     private ${ClassName}Mapper ${className}Mapper;
@@ -58,33 +57,37 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}, ${pkC
     }
 
     @Override
-    public ExampleWrapper<${ClassName}, ${pkColumn.javaType}> buildExample(${ClassName} ${className}) {
+    public QueryWrapper buildWrapper(${ClassName} ${className}) {
 <#list columns as column>
     <#if  column.queryType == "BETWEEN">
         Map<String, Object> params = ${className}.getParams();
         <#break/>
     </#if>
 </#list>
-        ExampleWrapper<${ClassName}, ${pkColumn.javaType}> wrapper = ${className}Mapper.wrapper();
+        QueryWrapper query = QueryWrapper.create();
+<#assign  connection = 'where'>
 <#list columns as column>
     <#if column.query>
         <#assign  queryType = column.queryType>
         <#assign  javaType = column.javaType>
         <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
         <#import "/templates/function/util.ftlh" as util>
-        <#if  queryType != "BETWEEN">
-        wrapper.${util.querWay(queryType)}(${util.getCondition(javaType  className AttrName)}, ${ClassName}::get${AttrName}, ${className}.get${AttrName}());
-        <#elseIf  queryType == "BETWEEN">
-        wrapper.between(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}")),
-            ${ClassName}::get${AttrName} ,params.get("begin${AttrName}"), params.get("end${AttrName}"));
+        <#if connection == 'where'>
+            <#assign  connection = 'and'>
         </#if>
+            <#if  queryType != "BETWEEN">
+        query.${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}())${util.getCondition(javaType  className AttrName)});
+            <#elseIf  queryType == "BETWEEN">
+        query.${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
+                .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))));
+            </#if>
     </#if>
 </#list>
-        return wrapper;
+        return query;
     }
-skip_describe
+
 <#if table.sub>
- /**
+    /**
      * 新增${functionName}
      *
      * @param ${className} ${functionName}

@@ -16,7 +16,7 @@ import java.util.List;
  * @author ${author}
  * @date ${datetime}
  */
-public interface ${ClassName}Mapper extends BaseMapper<${ClassName}, ${pkColumn.javaType}>
+public interface ${ClassName}Mapper extends BaseMapper<${ClassName}>
 {
 <#if table.sub>
 

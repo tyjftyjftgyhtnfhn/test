@@ -1,13 +1,12 @@
 package com.hh.mybatis.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.common.utils.spring.SpringUtils;
-import com.hh.mybatis.handler.DataFillHandler;
-import com.hh.mybatis.mapper.BaseMapper;
+import com.hh.mybatis.domain.PageQuery;
 import com.hh.mybatis.service.IBaseService;
 import com.hh.mybatis.utils.ReflectUtil;
+import com.mybatisflex.core.BaseMapper;
+import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
@@ -50,16 +49,36 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * 查询列表
      *
      * @param entity 实体列表
+     * @return
+     */
+    @Override
+    public Page<T> selectPage(PageQuery pageQuery, T entity) {
+        QueryWrapper query = buildWrapper(entity);
+        Page<T> page = getBaseMapper().paginate(pageQuery.build(), query);
+        if (CollUtil.isEmpty(page.getRecords())) {
+            page.setRecords(CollUtil.newArrayList());
+        }
+        return page;
+    }
+
+    /**
+     * 查询列表
+     *
+     * @param entity 实体列表
      * @return 集合
      */
     @Override
     public List<T> selectList(T entity) {
-        QueryWrapper query = new QueryWrapper();
+        QueryWrapper query = buildWrapper(entity);
         List<T> list = getBaseMapper().selectListByQuery(query);
         if (CollUtil.isEmpty(list)) {
             return CollUtil.newArrayList();
         }
         return list;
+    }
+
+    public QueryWrapper buildWrapper(T testCommon) {
+        return QueryWrapper.create();
     }
 
     /**
@@ -82,11 +101,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      */
     @Override
     public int insert(T entity) {
-
-        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
-        if (ObjectUtil.isNotNull(dataFillHandler)) {
-            dataFillHandler.insertFill(entity);
-        }
         return getBaseMapper().insertSelective(entity);
     }
 
@@ -111,11 +125,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      */
     @Override
     public int updateById(T entity) {
-        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
-        if (ObjectUtil.isNotNull(dataFillHandler)) {
-            dataFillHandler.updateFill(entity);
-        }
-        return getBaseMapper().updateSelective(entity);
+        return getBaseMapper().update(entity);
     }
 
     /**
@@ -164,13 +174,9 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
             return;
         }
         try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false)) {
-            DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
             BaseMapper mapper = session.getMapper(currentMapperClass());
             int batch = 0;
             for (T record : list) {
-                if (ObjectUtil.isNotNull(dataFillHandler)) {
-                    dataFillHandler.insertFill(record);
-                }
                 mapper.insertSelective(record);
                 batch++;
                 if (batch == 800) {
@@ -195,14 +201,10 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
             return;
         }
         try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false)) {
-            DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
             BaseMapper mapper = session.getMapper(currentMapperClass());
             int batch = 0;
             for (T record : list) {
-                if (ObjectUtil.isNotNull(dataFillHandler)) {
-                    dataFillHandler.updateFill(record);
-                }
-                mapper.updateSelective(record);
+                mapper.update(record);
                 batch++;
                 if (batch == 800) {
                     session.commit();

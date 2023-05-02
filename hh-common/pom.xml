@@ -139,7 +139,6 @@
         <dependency>
             <groupId>com.mybatis-flex</groupId>
             <artifactId>mybatis-flex-annotation</artifactId>
-            <optional>true</optional>
         </dependency>
     </dependencies>
 </project>

@@ -132,6 +132,7 @@ public class FreemarkerUtils
     {
         List<String> templates = new ArrayList<String>();
         templates.add("templates/java/domain.java.ftlh");
+        templates.add("templates/java/tableDef.java.ftlh");
         templates.add("templates/java/mapper.java.ftlh");
         templates.add("templates/java/service.java.ftlh");
         templates.add("templates/java/serviceImpl.java.ftlh");
@@ -180,6 +181,10 @@ public class FreemarkerUtils
         if (template.contains("domain.java.ftlh"))
         {
             fileName = StringUtils.format("{}/domain/{}.java", javaPath, className);
+        }
+        if (template.contains("tableDef.java.ftlh"))
+        {
+            fileName = StringUtils.format("{}/domain/tables/{}TableDef.java", javaPath, className);
         }
         if (template.contains("sub-domain.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
         {

@@ -17,6 +17,7 @@ import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -25,6 +26,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
+
+import static com.hh.flow.domain.tables.FlowDefinitionTableDef.flow_definition;
 
 /**
  * 流程定义Service业务层处理
@@ -46,6 +49,18 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     @Override
     public FlowDefinitionMapper getBaseMapper() {
         return definitionMapper;
+    }
+
+    @Override
+    public QueryWrapper buildWrapper(FlowDefinition flowDefinition) {
+        QueryWrapper query = QueryWrapper.create();
+        query.and(flow_definition.flow_code.eq(flowDefinition.getFlowCode()).when(StringUtils.isNotBlank(flowDefinition.getFlowCode())));
+        query.and(flow_definition.flow_name.like(flowDefinition.getFlowName()).when(StringUtils.isNotBlank(flowDefinition.getFlowName())));
+        query.and(flow_definition.version.eq(flowDefinition.getVersion()).when(StringUtils.isNotBlank(flowDefinition.getVersion())));
+        query.and(flow_definition.is_publish.eq(flowDefinition.getIsPublish()));
+        query.and(flow_definition.from_custom.eq(flowDefinition.getFromCustom()).when(StringUtils.isNotBlank(flowDefinition.getFromCustom())));
+        query.and(flow_definition.from_path.eq(flowDefinition.getFromPath()).when(StringUtils.isNotBlank(flowDefinition.getFromPath())));
+        return query;
     }
 
     @Override

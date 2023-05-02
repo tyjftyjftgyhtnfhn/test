@@ -18,6 +18,7 @@ import com.hh.common.core.domain.BaseEntity;
 <#elseif table.tree>
 import com.hh.common.core.domain.TreeEntity;
 </#if>
+import com.mybatisflex.annotation.*;
 
 /**
  * ${functionName}对象 ${tableName}
@@ -96,6 +97,12 @@ public class ${ClassName} extends ${Entity}
     @Range(Max="${map["first"]}", message = "${column.columnComment}的范围是0-${map["first"]}")
                     </#if>-->
                 </#if>
+<#if column.javaField=='delFlag'>
+    @Column(isLogicDelete = true)
+</#if>
+<#if column.javaField=='version'>
+    @Column(version = true)
+</#if>
     private ${column.javaType} ${column.javaField};
 
         </#if>

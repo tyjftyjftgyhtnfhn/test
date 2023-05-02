@@ -16,10 +16,6 @@
         web服务入口
     </description>
 
-    <properties>
-        <revision>1.0.0</revision>
-    </properties>
-
     <dependencies>
         <!-- spring-boot-devtools -->
         <dependency>

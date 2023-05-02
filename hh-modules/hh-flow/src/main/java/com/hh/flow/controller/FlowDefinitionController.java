@@ -10,6 +10,7 @@ import com.hh.flow.service.IFlowSkipService;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatis.domain.PageQuery;
 import com.hh.mybatis.domain.R;
 import com.hh.mybatis.domain.TableDataInfo;
 import io.swagger.annotations.Api;
@@ -49,9 +50,9 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
      */
     @PreAuthorize("@ss.hasPermi('flow:definition:list')")
     @GetMapping("/list")
-    public TableDataInfo<FlowDefinition> list(FlowDefinition flowDefinition)
+    public TableDataInfo<FlowDefinition> list(PageQuery pageQuery, FlowDefinition flowDefinition)
     {
-        return basePage(flowDefinition);
+        return basePage(pageQuery, flowDefinition);
     }
 
 

@@ -9,7 +9,7 @@ import ${packageName}.domain.${ClassName};
  * @author ${author}
  * @date ${datetime}
  */
-public interface I${ClassName}Service extends IBaseService<${ClassName}, ${pkColumn.javaType}>
+public interface I${ClassName}Service extends IBaseService<${ClassName}>
 {
 
 }

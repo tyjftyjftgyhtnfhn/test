@@ -1,7 +1,7 @@
 package com.hh.flow.mapper;
 
 import com.hh.flow.domain.FlowNode;
-import com.hh.mybatis.mapper.BaseMapper;
+import com.mybatisflex.core.BaseMapper;
 
 import javax.validation.constraints.NotBlank;
 import java.io.Serializable;

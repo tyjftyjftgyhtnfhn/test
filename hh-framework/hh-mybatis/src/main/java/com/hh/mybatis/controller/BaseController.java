@@ -10,12 +10,10 @@ import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.sql.SqlUtil;
-import com.hh.mybatis.domain.PageDomain;
-import com.hh.mybatis.domain.R;
-import com.hh.mybatis.domain.TableDataInfo;
-import com.hh.mybatis.domain.TableSupport;
+import com.hh.mybatis.domain.*;
 import com.hh.mybatis.service.IBaseService;
 import com.hh.mybatis.utils.PageUtils;
+import com.mybatisflex.core.paginate.Page;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.WebDataBinder;
@@ -39,12 +37,11 @@ public class BaseController<T extends BaseEntity>
         return null;
     }
 
-    public TableDataInfo<T> basePage(T entity)
+    public TableDataInfo<T> basePage(PageQuery pageQuery, T entity)
     {
         try {
-            startPage();
-            List<T> list = getBaseService().selectList(entity);
-            return getDataTable(list);
+            Page<T> page = getBaseService().selectPage(pageQuery, entity);
+            return getFlexTable(page);
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);
@@ -166,6 +163,19 @@ public class BaseController<T extends BaseEntity>
         rspData.setMsg("查询成功");
         rspData.setRows(list);
         rspData.setTotal(new PageInfo(list).getTotal());
+        return rspData;
+    }
+
+    /**
+     * 响应请求分页数据
+     */
+    protected <T> TableDataInfo<T> getFlexTable(Page<T> page)
+    {
+        TableDataInfo rspData = new TableDataInfo();
+        rspData.setCode(HttpStatus.SUCCESS);
+        rspData.setMsg("查询成功");
+        rspData.setRows(page.getRecords());
+        rspData.setTotal(page.getTotalRow());
         return rspData;
     }
 

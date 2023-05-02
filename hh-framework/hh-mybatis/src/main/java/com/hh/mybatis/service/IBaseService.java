@@ -1,6 +1,8 @@
 package com.hh.mybatis.service;
 
 import com.hh.common.core.domain.BaseEntity;
+import com.hh.mybatis.domain.PageQuery;
+import com.mybatisflex.core.paginate.Page;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -22,6 +24,14 @@ public interface IBaseService<T extends BaseEntity>
      * @return 实体
      */
     T selectById(Serializable id);
+
+    /**
+     * 查询列表
+     *
+     * @param entity 实体列表
+     * @return
+     */
+    Page<T> selectPage(PageQuery pageQuery, T entity);
 
     /**
      * 查询列表

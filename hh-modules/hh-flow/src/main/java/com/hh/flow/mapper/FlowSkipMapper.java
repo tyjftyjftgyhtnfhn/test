@@ -1,7 +1,7 @@
 package com.hh.flow.mapper;
 
 import com.hh.flow.domain.FlowSkip;
-import com.hh.mybatis.mapper.BaseMapper;
+import com.mybatisflex.core.BaseMapper;
 
 import java.util.List;
 
