@@ -1,4 +1,4 @@
-package com.hh.mybatis.keygen;
+package com.hh.flex.keygen;
 
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.core.domain.BaseEntity;

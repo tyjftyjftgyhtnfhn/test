@@ -42,18 +42,8 @@
         <!-- mybatis增强 -->
         <dependency>
             <groupId>com.mybatis-flex</groupId>
-            <artifactId>mybatis-flex-core</artifactId>
-            <exclusions>
-                <exclusion>
-                    <artifactId>mybatis-flex-processor</artifactId>
-                    <groupId>com.mybatis-flex</groupId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-
-        <dependency>
-            <groupId>com.mybatis-flex</groupId>
-            <artifactId>mybatis-flex-spring</artifactId>
+            <artifactId>mybatis-flex-spring-boot-starter</artifactId>
+            <version>1.2.0</version>
         </dependency>
     </dependencies>
 </project>

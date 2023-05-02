@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.mybatisflex.annotation.Column;
 import com.mybatisflex.annotation.Id;
-import com.mybatisflex.annotation.KeyType;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -22,7 +21,7 @@ public class BaseEntity implements Serializable
     private static final long serialVersionUID = 1L;
 
     /** 主键 */
-    @Id(keyType = KeyType.Generator, value = "snowId")
+    @Id
     private Long id;
 
     /** 搜索值 */
