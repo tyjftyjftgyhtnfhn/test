@@ -10,6 +10,7 @@ import com.hh.flow.enums.NodeType;
 import com.hh.flow.service.*;
 import com.hh.flow.utils.FlowConfigUtil;
 import com.hh.flow.vo.FlowCombine;
+import com.mybatisflex.core.query.QueryWrapper;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
+
+import static com.hh.flow.domain.tables.FlowNodeTableDef.flow_node;
+import static com.hh.flow.domain.tables.FlowSkipTableDef.flow_skip;
 
 /**
  * @author minliuhua
@@ -137,7 +141,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         }
         // 把之前的流程全部关闭,为开启新的流程做准备
         definitionService.closeFlowByCodeList(flowCodeList);
-        definitionService.insert(definition);
+        definitionService.insertSelective(definition);
         nodeService.batchInsert(allNodes);
         skipService.batchInsert(allSkips);
     }
@@ -288,10 +292,9 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         // TODO min 后续抽取用户角色
         List<String> roleList = flowUser.getRoles();
         // AssertUtil.isFalse(roleList == null || roleList.size() == 0, FlowConstant.NOT_ROLE_PERMISSIONS);
-        FlowNode flowNode = new FlowNode();
-        flowNode.setDefinitionId(instance.getDefinitionId());
-        flowNode.setNodeCode(instance.getNodeCode());
-        FlowNode node = nodeService.selectOne(flowNode);
+        QueryWrapper queryWrapper = QueryWrapper.create().where(flow_node.definition_id.eq(instance.getDefinitionId()))
+                .and(flow_node.node_code.eq(instance.getNodeCode()));
+        FlowNode node = nodeService.getOne(queryWrapper);
         AssertUtil.isFalse(StringUtils.isNotBlank(node.getRoleCode()) && (CollUtil.isEmpty(roleList)
                 || !roleList.contains(node.getRoleCode())), FlowConstant.NULL_ROLE_NODE);
 
@@ -321,16 +324,14 @@ public class FlowManagerServiceImpl implements FlowManagerService {
             , FlowParams flowUser) {
         AssertUtil.isNull(instance.getDefinitionId(), FlowConstant.NOT_DEFINITION_ID);
         AssertUtil.isBlank(instance.getNodeCode(), FlowConstant.LOST_NODE_CODE);
-        FlowSkip skipCondition = new FlowSkip();
-        skipCondition.setDefinitionId(instance.getDefinitionId());
-        skipCondition.setNowNodeCode(instance.getNodeCode());
-        List<FlowSkip> flowSkips = skipService.selectList(skipCondition);
+        QueryWrapper queryWrapper = QueryWrapper.create().where(flow_skip.definition_id.eq(instance.getDefinitionId()))
+                .and(flow_skip.now_node_code.eq(instance.getNodeCode()));
+        List<FlowSkip> flowSkips = skipService.list(queryWrapper);
         FlowSkip nextSkip = checkAuthAndCondition(instance, flowSkips, conditionValue, flowUser);
         AssertUtil.isFalse(nextSkip == null, FlowConstant.NULL_DEST_NODE);
-        FlowNode query = new FlowNode();
-        query.setDefinitionId(instance.getDefinitionId());
-        query.setNodeCode(nextSkip.getNextNodeCode());
-        List<FlowNode> nodes = nodeService.selectList(query);
+        QueryWrapper wrapper = QueryWrapper.create().where(flow_node.definition_id.eq(instance.getDefinitionId()))
+                .and(flow_node.node_code.eq(nextSkip.getNextNodeCode()));
+        List<FlowNode> nodes = nodeService.list(wrapper);
         AssertUtil.isFalse(nodes.size() == 0, FlowConstant.NOT_NODE_DATA);
         AssertUtil.isFalse(nodes.size() > 1, "[" + nextSkip.getNextNodeCode() + "]" + FlowConstant.SAME_NODE_CODE);
         return nodes.get(0);

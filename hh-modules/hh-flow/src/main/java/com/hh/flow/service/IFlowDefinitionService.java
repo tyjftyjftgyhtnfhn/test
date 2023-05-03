@@ -44,19 +44,19 @@ public interface IFlowDefinitionService extends IBaseService<FlowDefinition> {
      * 删除流程定义
      * @param ids
      */
-    int remove(List<Long> ids);
+    boolean remove(List<Long> ids);
 
     /**
      * 发布流程定义
      * @param id
      * @return
      */
-    int publish(Long id);
+    boolean publish(Long id);
 
     /**
      * 取消发布流程定义
      * @param id
      * @return
      */
-    int unPublish(Long id);
+    boolean unPublish(Long id);
 }

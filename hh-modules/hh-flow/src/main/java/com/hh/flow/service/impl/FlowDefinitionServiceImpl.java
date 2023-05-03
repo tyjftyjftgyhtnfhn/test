@@ -28,6 +28,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.hh.flow.domain.tables.FlowDefinitionTableDef.flow_definition;
+import static com.hh.flow.domain.tables.FlowNodeTableDef.flow_node;
+import static com.hh.flow.domain.tables.FlowSkipTableDef.flow_skip;
 
 /**
  * 流程定义Service业务层处理
@@ -88,16 +90,14 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     @Override
     public List<FlowNode> getNodeList(Long definitionId)
     {
-        FlowNode flowNode = new FlowNode();
-        flowNode.setDefinitionId(definitionId);
-        List<FlowNode> flowNodes = nodeService.selectList(flowNode);
+        QueryWrapper queryWrapper = query().where(flow_node.definition_id.eq(definitionId));
+        List<FlowNode> flowNodes = nodeService.list(queryWrapper);
         StringBuffer skipDescribe;
         Map<String, String> nodeMap = flowNodes.stream().collect(Collectors.toMap(FlowNode::getNodeCode, FlowNode::getNodeName));
         for (FlowNode node : flowNodes) {
             skipDescribe = new StringBuffer();
-            FlowSkip skip = new FlowSkip();
-            skip.setNodeId(node.getId());
-            List<FlowSkip> skips = skipService.selectList(skip);
+            QueryWrapper wrapper = query().where(flow_skip.node_id.eq(node.getId()));
+            List<FlowSkip> skips = skipService.list(wrapper);
             for (FlowSkip flowSkip : skips) {
                 skipDescribe.append("【").append(flowSkip.getConditionValue()).append("】").append("后跳转到").append("【")
                         .append(nodeMap.get(flowSkip.getNextNodeCode())).append("】;  ");
@@ -135,7 +135,8 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         FlowNode nodeQuery = new FlowNode();
         nodeQuery.setDefinitionId(definitionId);
         // 获取原始结点
-        List<FlowNode> flowNodesOrig = nodeService.selectList(nodeQuery);
+        QueryWrapper wrapper = query().and(flow_node.definition_id.eq(definitionId));
+        List<FlowNode> flowNodesOrig = nodeService.list(wrapper);
 
         Set<Long> origNodeIds = flowNodesOrig.stream().map(FlowNode::getId).collect(Collectors.toSet());
         Set<Long> tarNodeIds = flowNodeList.stream().map(FlowNode::getId).collect(Collectors.toSet());
@@ -162,7 +163,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         }
 
         //  执行新增
-        FlowDefinition flowDefinition = selectById(definitionId);
+        FlowDefinition flowDefinition = getById(definitionId);
         for (FlowNode flowNode : nodesAdd) {
             flowNode.setDefinitionId(definitionId);
             flowNode.setVersion(flowDefinition.getVersion());
@@ -181,9 +182,8 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         // 执行删除
         if (CollUtil.isNotEmpty(nodesDelete)) {
             skipService.deleteByNodeIds(nodesDelete);
-            nodeService.deleteByIds(nodesDelete);
+            nodeService.removeByIds(nodesDelete);
         }
-
     }
 
     /**
@@ -201,7 +201,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
                     , "下一个流程结点编码和跳转不能为空");
         }
 
-        FlowNode node = nodeService.selectById(nodeId);
+        FlowNode node = nodeService.getById(nodeId);
         if (!NodeType.end.getKey().equals(node.getNodeType())) {
             AssertUtil.isFalse(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
         }
@@ -236,17 +236,17 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public int remove(List<Long> ids)
+    public boolean remove(List<Long> ids)
     {
         definitionMapper.deleteFlowNodeByDefinitionIds(ids);
         definitionMapper.deleteFlowSkipByDefinitionIds(ids);
-        return deleteByIds(ids);
+        return removeByIds(ids);
     }
 
     @Override
-    public int publish(Long id)
+    public boolean publish(Long id)
     {
-        FlowDefinition definition = selectById(id);
+        FlowDefinition definition = getById(id);
         List<String> flowCodeList = Arrays.asList(definition.getFlowCode());
         // 把之前的流程定义改为已失效
         closeFlowByCodeList(flowCodeList);
@@ -258,7 +258,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     }
 
     @Override
-    public int unPublish(Long id)
+    public boolean unPublish(Long id)
     {
         FlowDefinition flowDefinition = new FlowDefinition();
         flowDefinition.setId(id);

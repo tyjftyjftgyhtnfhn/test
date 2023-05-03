@@ -155,6 +155,8 @@ public class FreemarkerUtils
             templates.add("templates/vue/dialog.vue.ftlh");
             templates.add("templates/java/sub-domain.java.ftlh");
             templates.add("templates/java/sub-mapper.java.ftlh");
+            templates.add("templates/java/sub-service.java.ftlh");
+            templates.add("templates/java/sub-serviceImpl.java.ftlh");
             templates.add("templates/xml/sub-mapper.xml.ftlh");
         }
         return templates;
@@ -204,7 +206,15 @@ public class FreemarkerUtils
         {
             fileName = StringUtils.format("{}/service/I{}Service.java", javaPath, className);
         }
+        else if (template.contains("sub-service.java.ftlh"))
+        {
+            fileName = StringUtils.format("{}/service/I{}Service.java", javaPath, className);
+        }
         else if (template.contains("serviceImpl.java.ftlh"))
+        {
+            fileName = StringUtils.format("{}/service/impl/{}ServiceImpl.java", javaPath, className);
+        }
+        else if (template.contains("sub-serviceImpl.java.ftlh"))
         {
             fileName = StringUtils.format("{}/service/impl/{}ServiceImpl.java", javaPath, className);
         }

@@ -14,14 +14,4 @@ import java.io.Serializable;
 public interface TestMaterMapper extends BaseMapper<TestMater>
 {
 
-    /**
-     * 根据id查询
-     *
-     * @param id 主键
-     * @return 实体
-     */
-    default TestMater selectById(Serializable id)
-    {
-        return selectOneById(id);
-    }
 }

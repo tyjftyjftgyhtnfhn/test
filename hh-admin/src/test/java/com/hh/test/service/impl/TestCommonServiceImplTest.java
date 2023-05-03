@@ -25,7 +25,7 @@ public class TestCommonServiceImplTest {
         for (int i = 0; i < 1; i++) {
             TestCommon testCommon = new TestCommon();
             testCommon.setTitle(String.valueOf(i));
-            testCommonService.insert(testCommon);
+            testCommonService.insertSelective(testCommon);
         }
 
         long end = System.currentTimeMillis();

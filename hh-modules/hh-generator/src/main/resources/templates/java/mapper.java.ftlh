@@ -18,15 +18,5 @@ import java.util.List;
  */
 public interface ${ClassName}Mapper extends BaseMapper<${ClassName}>
 {
-<#if table.sub>
 
-    /**
-     * 根据${pkColumn.javaField}查询
-     *
-     * @param ${pkColumn.javaField} 主键
-     * @return 实体
-     */
-    @Override
-    ${ClassName} selectById(${pkColumn.javaType} ${pkColumn.javaField});
-</#if>
 }

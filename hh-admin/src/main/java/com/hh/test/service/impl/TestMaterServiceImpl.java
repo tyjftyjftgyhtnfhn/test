@@ -6,8 +6,8 @@ import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.test.domain.TestMater;
 import com.hh.test.domain.TestSub;
 import com.hh.test.mapper.TestMaterMapper;
-import com.hh.test.mapper.TestSubMapper;
 import com.hh.test.service.ITestMaterService;
+import com.hh.test.service.ITestSubService;
 import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,7 +34,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
     private TestMaterMapper testMaterMapper;
 
     @Resource
-    private TestSubMapper testSubMapper;
+    private ITestSubService testSubService;
 
     @Override
     public TestMaterMapper getBaseMapper() {
@@ -61,8 +61,11 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      * @return 实体
      */
     @Override
-    public TestMater selectById(Serializable id) {
-        return testMaterMapper.selectById(id);
+    public TestMater getById(Serializable id) {
+        TestMater testMater = super.getById(id);
+        List<TestSub> testSubList = testSubService.list(test_sub.legal_id.eq(testMater.getId()));
+        testMater.setTestSubList(testSubList);
+        return testMater;
     }
 
     /**
@@ -73,11 +76,11 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int insert(TestMater testMater)
+    public boolean insertSelective(TestMater testMater)
     {
-        int rows = super.insert(testMater);
+        boolean flag = super.insertSelective(testMater);
         insertTestSub(testMater);
-        return rows;
+        return flag;
     }
 
     /**
@@ -88,9 +91,9 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int updateById(TestMater testMater)
+    public boolean updateById(TestMater testMater)
     {
-        testSubMapper.deleteByCondition(test_sub.legal_id.eq(testMater.getId()));
+        testSubService.remove(test_sub.legal_id.eq(testMater.getId()));
         insertTestSub(testMater);
         return super.updateById(testMater);
     }
@@ -103,10 +106,10 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteByIds(Collection<? extends Serializable> ids)
+    public boolean removeByIds(Collection<? extends Serializable> ids)
     {
-        testSubMapper.deleteByCondition(test_sub.legal_id.in(ids));
-        return super.deleteByIds(ids);
+        testSubService.remove(test_sub.legal_id.in(ids));
+        return super.removeByIds(ids);
     }
 
     /**
@@ -117,10 +120,10 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteById(Serializable id)
+    public boolean removeById(Serializable id)
     {
-        testSubMapper.deleteByCondition(test_sub.legal_id.eq(id));
-        return super.deleteById(id);
+        testSubService.remove(test_sub.legal_id.eq(id));
+        return super.removeById(id);
     }
 
     /**
@@ -130,6 +133,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     private void insertTestSub(TestMater testMater)
     {
+        // TODO min 软删除问题，id重复
         List<TestSub> testSubList = testMater.getTestSubList();
         Long id = testMater.getId();
         if (CollUtil.isNotEmpty(testSubList))
@@ -138,7 +142,10 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
             {
                 testSub.setLegalId(id);
             }
-            testSubMapper.insertBatch(testSubList);
+            if (CollUtil.isNotEmpty(testSubList))
+            {
+                testSubService.batchInsert(testSubList);
+            }
         }
     }
 }

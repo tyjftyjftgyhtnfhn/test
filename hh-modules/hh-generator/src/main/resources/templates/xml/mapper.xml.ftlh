@@ -25,14 +25,4 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <sql id="selectVo">
         select<#list columns as column> t.${column.columnName}<#if column_index + 1 != columns?size>,</#if></#list> from ${tableName} t
     </sql>
-
-<#if table.sub>
-    <select id="selectById" parameterType="${pkColumn.javaType}" resultMap="<#if table.sub>${ClassName}${subClassName}Result<#else>${ClassName}Result</#if>">
-        select<#list columns as column> a.${column.columnName}<#if column_index + 1 !=  columns?size>,</#if></#list>,
-              <#list subTable.columns as column> b.${column.columnName} as sub_${column.columnName}<#if column_index + 1 != subTable.columns?size>,</#if></#list>
-        from ${tableName} a
-             left join ${subTableName} b on b.${subTableFkName} = a.${pkColumn.columnName}
-        where a.${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
-    </select>
-</#if>
 </mapper>

@@ -64,7 +64,7 @@ public class BaseController<T extends BaseEntity>
     public R<T> getBaseInfo(Serializable id)
     {
         try {
-            return R.ok(getBaseService().selectById(id));
+            return R.ok(getBaseService().getById(id));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.detail");
             logger.error(msg, e);
@@ -97,7 +97,7 @@ public class BaseController<T extends BaseEntity>
     public R baserRemove(List<? extends Serializable> ids)
     {
         try {
-            return toR(getBaseService().deleteByIds(ids));
+            return toR(getBaseService().removeByIds(ids));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.delete");
             logger.error(msg, e);
@@ -247,6 +247,17 @@ public class BaseController<T extends BaseEntity>
     protected R toR(int rows)
     {
         return rows > 0 ? R.ok() : R.fail();
+    }
+
+    /**
+     * 响应返回结果
+     *
+     * @param flag true/false
+     * @return 操作结果
+     */
+    protected R toR(boolean flag)
+    {
+        return flag ? R.ok() : R.fail();
     }
 
     /**

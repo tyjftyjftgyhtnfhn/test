@@ -60,7 +60,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean approve(Long id) {
-        TestLeave testLeave = selectById(id);
+        TestLeave testLeave = getById(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = new FlowParams();
         flowParams.setFlowCode(FlowType.leaveFlow.getKey());

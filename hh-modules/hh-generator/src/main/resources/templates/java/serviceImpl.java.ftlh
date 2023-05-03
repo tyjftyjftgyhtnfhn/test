@@ -11,11 +11,11 @@ import org.springframework.stereotype.Service;
 import ${packageName}.domain.${subClassName};
 </#if>
 import ${packageName}.mapper.${ClassName}Mapper;
-<#if table.sub>
-import ${packageName}.mapper.${subClassName}Mapper;
-</#if>
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
+<#if table.sub>
+import ${packageName}.service.I${subClassName}Service;
+</#if>
 <#if table.sub>
 import org.springframework.transaction.annotation.Transactional;
 </#if>
@@ -52,7 +52,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
 
 <#if table.sub>
     @Resource
-    private ${subClassName}Mapper ${subclassName}Mapper;
+    private I${subClassName}Service ${subclassName}Service;
 
 </#if>
     @Override
@@ -106,8 +106,11 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
     * @return 实体
     */
     @Override
-    public TestMater selectBy${pkColumn.capJavaField}(Serializable ${pkColumn.javaField}) {
-        return ${className}Mapper.selectBy${pkColumn.capJavaField}(${pkColumn.javaField});
+    public ${ClassName} selectBy${pkColumn.capJavaField}(Serializable ${pkColumn.javaField}) {
+        ${ClassName} ${className} = super.selectBy${pkColumn.capJavaField}(${pkColumn.javaField});
+        List<${subClassName}> ${subclassName}List = ${subclassName}Mapper.selectListByCondition(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
+        ${className}.set${subClassName}List(${subclassName}List);
+        return ${className};
     }
 
     /**
@@ -183,7 +186,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
             {
                 ${subclassName}.set${subTableFkClassName}(${pkColumn.javaField});
             }
-            ${subclassName}Mapper.insertBatch(${subclassName}List);
+            if (CollUtil.isNotEmpty(${subclassName}List))
+            {
+                ${subclassName}Service.batchInsert(${subclassName}List);
+            }
         }
     }
 </#if>
