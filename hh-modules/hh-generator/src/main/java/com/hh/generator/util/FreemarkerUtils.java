@@ -154,6 +154,8 @@ public class FreemarkerUtils
             templates.add("templates/vue/index.vue.ftlh");
             templates.add("templates/vue/dialog.vue.ftlh");
             templates.add("templates/java/sub-domain.java.ftlh");
+            templates.add("templates/java/sub-mapper.java.ftlh");
+            templates.add("templates/xml/sub-mapper.xml.ftlh");
         }
         return templates;
     }
@@ -182,17 +184,21 @@ public class FreemarkerUtils
         {
             fileName = StringUtils.format("{}/domain/{}.java", javaPath, className);
         }
-        if (template.contains("tableDef.java.ftlh"))
+        else if (template.contains("tableDef.java.ftlh"))
         {
             fileName = StringUtils.format("{}/domain/tables/{}TableDef.java", javaPath, className);
         }
-        if (template.contains("sub-domain.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
+        else if (template.contains("sub-domain.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
         {
             fileName = StringUtils.format("{}/domain/{}.java", javaPath, genTable.getSubTable().getClassName());
         }
         else if (template.contains("mapper.java.ftlh"))
         {
             fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, className);
+        }
+        else if (template.contains("sub-mapper.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
+        {
+            fileName = StringUtils.format("{}/domain/{}Mapper.java", javaPath, genTable.getSubTable().getClassName());
         }
         else if (template.contains("service.java.ftlh"))
         {
@@ -207,6 +213,10 @@ public class FreemarkerUtils
             fileName = StringUtils.format("{}/controller/{}Controller.java", javaPath, className);
         }
         else if (template.contains("mapper.xml.ftlh"))
+        {
+            fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, className);
+        }
+        else if (template.contains("sub-mapper.xml.ftlh"))
         {
             fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, className);
         }

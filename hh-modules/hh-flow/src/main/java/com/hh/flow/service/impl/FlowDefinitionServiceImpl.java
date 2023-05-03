@@ -53,13 +53,13 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
 
     @Override
     public QueryWrapper buildWrapper(FlowDefinition flowDefinition) {
-        QueryWrapper query = QueryWrapper.create();
-        query.and(flow_definition.flow_code.eq(flowDefinition.getFlowCode()).when(StringUtils.isNotBlank(flowDefinition.getFlowCode())));
-        query.and(flow_definition.flow_name.like(flowDefinition.getFlowName()).when(StringUtils.isNotBlank(flowDefinition.getFlowName())));
-        query.and(flow_definition.version.eq(flowDefinition.getVersion()).when(StringUtils.isNotBlank(flowDefinition.getVersion())));
-        query.and(flow_definition.is_publish.eq(flowDefinition.getIsPublish()));
-        query.and(flow_definition.from_custom.eq(flowDefinition.getFromCustom()).when(StringUtils.isNotBlank(flowDefinition.getFromCustom())));
-        query.and(flow_definition.from_path.eq(flowDefinition.getFromPath()).when(StringUtils.isNotBlank(flowDefinition.getFromPath())));
+        QueryWrapper query = QueryWrapper.create()
+                .and(flow_definition.flow_code.eq(flowDefinition.getFlowCode()))
+                .and(flow_definition.flow_name.like(flowDefinition.getFlowName()))
+                .and(flow_definition.version.eq(flowDefinition.getVersion()))
+                .and(flow_definition.is_publish.eq(flowDefinition.getIsPublish()))
+                .and(flow_definition.from_custom.eq(flowDefinition.getFromCustom()))
+                .and(flow_definition.from_path.eq(flowDefinition.getFromPath()));
         return query;
     }
 

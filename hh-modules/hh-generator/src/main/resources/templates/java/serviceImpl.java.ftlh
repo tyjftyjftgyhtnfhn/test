@@ -1,21 +1,19 @@
 package ${packageName}.service.impl;
 
-import cn.hutool.core.util.ObjectUtil;
-import com.hh.common.utils.StringUtils;
 <#if table.sub>
-import com.hh.common.utils.DateUtils;
-import com.hh.common.utils.StringUtils;
+import cn.hutool.core.collection.CollUtil;
 </#if>
+import cn.hutool.core.util.ObjectUtil;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.mybatisflex.core.query.QueryWrapper;
-<#if table.sub>
-import com.hh.security.utils.SecurityUtils;
-</#if>
 import org.springframework.stereotype.Service;
 <#if table.sub>
 import ${packageName}.domain.${subClassName};
 </#if>
 import ${packageName}.mapper.${ClassName}Mapper;
+<#if table.sub>
+import ${packageName}.mapper.${subClassName}Mapper;
+</#if>
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
 <#if table.sub>
@@ -26,9 +24,7 @@ import javax.annotation.Resource;
 
 <#if table.sub>
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Date;
 import java.util.List;
 </#if>
 <#list columns as column>
@@ -38,6 +34,9 @@ import java.util.Map;
 </#list>
 
 import static ${packageName}.domain.tables.${ClassName}TableDef.${tableName};
+<#if table.sub>
+import static ${packageName}.domain.tables.${subClassName}TableDef.${subTableName};
+</#if>
 
 /**
  * ${functionName}Service业务层处理
@@ -51,6 +50,11 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
     @Resource
     private ${ClassName}Mapper ${className}Mapper;
 
+<#if table.sub>
+    @Resource
+    private ${subClassName}Mapper ${subclassName}Mapper;
+
+</#if>
     @Override
     public ${ClassName}Mapper getBaseMapper() {
         return ${className}Mapper;
@@ -64,10 +68,18 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
         <#break/>
     </#if>
 </#list>
-        QueryWrapper query = QueryWrapper.create();
-<#assign  connection = 'where'>
+        QueryWrapper query = QueryWrapper.create()
+<#assign  endNum = 0>
 <#list columns as column>
     <#if column.query>
+        <#assign  endNum = endNum + 1>
+    </#if>
+</#list>
+<#assign  connection = 'where'>
+<#assign  queryNum = 0>
+<#list columns as column>
+    <#if column.query>
+        <#assign  queryNum = queryNum + 1>
         <#assign  queryType = column.queryType>
         <#assign  javaType = column.javaType>
         <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
@@ -75,18 +87,29 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
         <#if connection == 'where'>
             <#assign  connection = 'and'>
         </#if>
-            <#if  queryType != "BETWEEN">
-        query.${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}())${util.getCondition(javaType  className AttrName)});
-            <#elseIf  queryType == "BETWEEN">
-        query.${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
-                .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))));
-            </#if>
+        <#if  queryType != "BETWEEN">
+            .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}()))<#if queryNum == endNum>;</#if>
+        <#else>
+            .${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
+                .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))))<#if queryNum == endNum>;</#if>
+        </#if>
     </#if>
 </#list>
         return query;
     }
 
 <#if table.sub>
+    /**
+    * 根据${pkColumn.javaField}查询
+    *
+    * @param ${pkColumn.javaField} 主键
+    * @return 实体
+    */
+    @Override
+    public TestMater selectBy${pkColumn.capJavaField}(Serializable ${pkColumn.javaField}) {
+        return ${className}Mapper.selectBy${pkColumn.capJavaField}(${pkColumn.javaField});
+    }
+
     /**
      * 新增${functionName}
      *
@@ -110,11 +133,11 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int update(${ClassName} ${className})
+    public int updateBy${pkColumn.capJavaField}(${ClassName} ${className})
     {
-        ${className}Mapper.delete${subClassName}By${subTableFkClassName}(${className}.get${pkColumn.capJavaField}());
+        ${subclassName}Mapper.deleteByCondition(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
         insert${subClassName}(${className});
-        return super.update(${className});
+        return super.updateBy${pkColumn.capJavaField}(${className});
     }
 
     /**
@@ -127,7 +150,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
     @Override
     public int deleteBy${pkColumn.capJavaField}s(Collection<? extends Serializable> ${pkColumn.javaField}s)
     {
-        ${className}Mapper.delete${subClassName}By${subTableFkClassName}s(${pkColumn.javaField}s);
+        ${subclassName}Mapper.deleteByCondition(${subTableName}.${subTableFkName}.in(${pkColumn.javaField}s));
         return super.deleteByIds(${pkColumn.javaField}s);
     }
 
@@ -141,7 +164,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
     @Override
     public int deleteBy${pkColumn.capJavaField}(Serializable ${pkColumn.javaField})
     {
-        ${className}Mapper.delete${subClassName}By${subTableFkClassName}(${pkColumn.javaField});
+        ${subclassName}Mapper.deleteByCondition(${subTableName}.${subTableFkName}.eq(${pkColumn.javaField}));
         return super.deleteById(${pkColumn.javaField});
     }
 
@@ -154,28 +177,13 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
     {
         List<${subClassName}> ${subclassName}List = ${className}.get${subClassName}List();
         ${pkColumn.javaType} ${pkColumn.javaField} = ${className}.get${pkColumn.capJavaField}();
-        if (StringUtils.isNotNull(${subclassName}List))
+        if (CollUtil.isNotEmpty(${subclassName}List))
         {
-            List<${subClassName}> list = new ArrayList<>();
             for (${subClassName} ${subclassName} : ${subclassName}List)
             {
-                Date date = ObjectUtil.isNotNull(${subclassName}.getCreateTime())
-                        ? ${subclassName}.getCreateTime() : DateUtils.getNowDate();
-                String username = StringUtils.isNotBlank(testSub.getCreateBy())
-                        ? ${subclassName}.getCreateBy() : SecurityUtils.getUsernameNe();
-
                 ${subclassName}.set${subTableFkClassName}(${pkColumn.javaField});
-                ${subclassName}.setCreateTime(date);
-                ${subclassName}.setUpdateTime(date);
-                ${subclassName}.setCreateBy(username);
-                ${subclassName}.setUpdateBy(username);
-                ${subclassName}.setDelFlag("0");
-                list.add(${subclassName});
             }
-            if (list.size() > 0)
-            {
-                ${className}Mapper.batch${subClassName}(list);
-            }
+            ${subclassName}Mapper.insertBatch(${subclassName}List);
         }
     }
 </#if>

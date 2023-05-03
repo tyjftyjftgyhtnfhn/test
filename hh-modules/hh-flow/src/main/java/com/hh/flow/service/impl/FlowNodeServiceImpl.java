@@ -1,7 +1,5 @@
 package com.hh.flow.service.impl;
 
-import cn.hutool.core.util.ObjectUtil;
-import com.hh.common.utils.StringUtils;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.mapper.FlowNodeMapper;
 import com.hh.flow.service.IFlowNodeService;
@@ -33,12 +31,12 @@ public class FlowNodeServiceImpl extends BaseServiceImpl<FlowNode> implements IF
 
     @Override
     public QueryWrapper buildWrapper(FlowNode flowNode) {
-        QueryWrapper query = QueryWrapper.create();
-        query.and(flow_node.node_type.eq(flowNode.getNodeType()));
-        query.and(flow_node.definition_id.eq(flowNode.getDefinitionId()));
-        query.and(flow_node.node_name.like(flowNode.getNodeName()).when(StringUtils.isNotBlank(flowNode.getNodeName())));
-        query.and(flow_node.node_code.eq(flowNode.getNodeCode()).when(StringUtils.isNotBlank(flowNode.getNodeCode())));
-        query.and(flow_node.version.eq(flowNode.getVersion()).when(StringUtils.isNotBlank(flowNode.getVersion())));
+        QueryWrapper query = QueryWrapper.create()
+                .and(flow_node.node_type.eq(flowNode.getNodeType()))
+                .and(flow_node.definition_id.eq(flowNode.getDefinitionId()))
+                .and(flow_node.node_name.like(flowNode.getNodeName()))
+                .and(flow_node.node_code.eq(flowNode.getNodeCode()))
+                .and(flow_node.version.eq(flowNode.getVersion()));
         return query;
     }
 

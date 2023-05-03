@@ -44,13 +44,13 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
 
     @Override
     public QueryWrapper buildWrapper(FlowInstance flowInstance) {
-        QueryWrapper query = QueryWrapper.create();
-        query.and(flow_instance.node_name.like(flowInstance.getNodeName()).when(StringUtils.isNotBlank(flowInstance.getNodeName())));
-        query.and(flow_instance.flow_status.eq(flowInstance.getFlowStatus()));
-        query.and(flow_instance.flow_version.eq(flowInstance.getFlowVersion()).when(StringUtils.isNotBlank(flowInstance.getFlowVersion())));
-        query.and(flow_instance.user_name.like(flowInstance.getUserName()).when(StringUtils.isNotBlank(flowInstance.getUserName())));
-        query.and(flow_instance.create_by.eq(flowInstance.getCreateBy()).when(StringUtils.isNotBlank(flowInstance.getCreateBy())));
-        query.and(flow_instance.create_time.eq(flowInstance.getCreateTime()));
+        QueryWrapper query = QueryWrapper.create()
+                .and(flow_instance.node_name.like(flowInstance.getNodeName()))
+                .and(flow_instance.flow_status.eq(flowInstance.getFlowStatus()))
+                .and(flow_instance.flow_version.eq(flowInstance.getFlowVersion()))
+                .and(flow_instance.user_name.like(flowInstance.getUserName()))
+                .and(flow_instance.create_by.eq(flowInstance.getCreateBy()))
+                .and(flow_instance.create_time.eq(flowInstance.getCreateTime()));
         return query;
     }
 

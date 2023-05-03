@@ -20,9 +20,6 @@ public class TestSub extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 律师id */
-    private Long id;
-
     /** 事务所id */
     @Excel(name = "事务所id")
     private Long legalId;

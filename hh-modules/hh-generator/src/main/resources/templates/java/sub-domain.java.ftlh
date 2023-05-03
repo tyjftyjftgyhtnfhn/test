@@ -21,7 +21,8 @@ public class ${subClassName} extends BaseEntity
     private static final long serialVersionUID = 1L;
 
 <#list subTable.columns as column>
-    <#if !table.isSuperColumn(column.javaField)>
+    <#if column.columnName != pkColumn.columnName>
+        <#if !table.isSuperColumn(column.javaField)>
     /** ${column.columnComment} */
             <#assign parentheseIndex = column.columnComment?indexOf("（")>
             <#if parentheseIndex != -1>
@@ -39,6 +40,7 @@ public class ${subClassName} extends BaseEntity
             </#if>
     private ${column.javaType} ${column.javaField};
 
+        </#if>
     </#if>
 </#list>
 }

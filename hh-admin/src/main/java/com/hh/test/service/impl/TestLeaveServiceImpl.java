@@ -1,7 +1,6 @@
 package com.hh.test.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.common.utils.StringUtils;
 import com.hh.enums.FlowType;
 import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.domain.FlowParams;
@@ -48,13 +47,13 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
     @Override
     public QueryWrapper buildWrapper(TestLeave testLeave) {
         Map<String, Object> params = testLeave.getParams();
-        QueryWrapper query = QueryWrapper.create();
-        query.and(test_leave.type.eq(testLeave.getType()));
-        query.and(test_leave.day.eq(testLeave.getDay()));
-        query.and(test_leave.flow_status.eq(testLeave.getFlowStatus()));
-        query.and(test_leave.create_by.eq(testLeave.getCreateBy()).when(StringUtils.isNotBlank(testLeave.getCreateBy())));
-        query.and(test_leave.create_time.between(params.get("beginCreateTime"), params.get("endCreateTime"))
-                .when(!ObjectUtil.hasNull(params.get("beginCreateTime"), params.get("endCreateTime"))));
+        QueryWrapper query = QueryWrapper.create()
+                .and(test_leave.type.eq(testLeave.getType()))
+                .and(test_leave.day.eq(testLeave.getDay()))
+                .and(test_leave.flow_status.eq(testLeave.getFlowStatus()))
+                .and(test_leave.create_by.eq(testLeave.getCreateBy()))
+                .and(test_leave.create_time.between(params.get("beginCreateTime"), params.get("endCreateTime"))
+                        .when(!ObjectUtil.hasNull(params.get("beginCreateTime"), params.get("endCreateTime"))));
         return query;
     }
 

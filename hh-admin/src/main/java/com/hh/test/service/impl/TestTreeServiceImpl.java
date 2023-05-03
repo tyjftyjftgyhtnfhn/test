@@ -1,6 +1,5 @@
 package com.hh.test.service.impl;
 
-import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.test.domain.TestTree;
 import com.hh.test.mapper.TestTreeMapper;
@@ -31,10 +30,10 @@ public class TestTreeServiceImpl extends BaseServiceImpl<TestTree> implements IT
 
     @Override
     public QueryWrapper buildWrapper(TestTree testTree) {
-        QueryWrapper query = QueryWrapper.create();
-        query.and(test_tree.parent_id.eq(testTree.getParentId()));
-        query.and(test_tree.tree_name.like(testTree.getTreeName()).when(StringUtils.isNotBlank(testTree.getTreeName())));
-        query.and(test_tree.version.eq(testTree.getVersion()));
+        QueryWrapper query = QueryWrapper.create()
+                .and(test_tree.parent_id.eq(testTree.getParentId()))
+                .and(test_tree.tree_name.like(testTree.getTreeName()))
+                .and(test_tree.version.eq(testTree.getVersion()));
         return query;
     }
 

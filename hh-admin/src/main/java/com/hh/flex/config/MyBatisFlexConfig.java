@@ -1,9 +1,9 @@
 package com.hh.flex.config;
 
 import com.hh.common.core.domain.BaseEntity;
+import com.hh.flex.keygen.SnowFlakeKeyGenerator;
 import com.hh.flex.listener.HhInsertListener;
 import com.hh.flex.listener.HhUpdateListener;
-import com.hh.flex.keygen.SnowFlakeKeyGenerator;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.core.FlexGlobalConfig;
 import com.mybatisflex.core.keygen.KeyGeneratorFactory;
@@ -28,6 +28,9 @@ public class MyBatisFlexConfig
         // 关闭banner
         globalConfig.setPrintBanner(false);
 
+
+        //设置数据库正常时的值
+        globalConfig.setNormalValueOfLogicDelete("0");
         //设置数据已被删除时的值
         globalConfig.setDeletedValueOfLogicDelete("2");
 

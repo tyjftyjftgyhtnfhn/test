@@ -35,25 +35,4 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where a.${pkColumn.columnName} = ${r"#"}{${pkColumn.javaField}}
     </select>
 </#if>
-
-<#if table.sub>
-
-    <delete id="delete${subClassName}By${subTableFkClassName}s" parameterType="${pkColumn.javaType}">
-        delete from ${subTableName} where ${subTableFkName} in
-        <foreach item="${subTableFkclassName}" collection="list" open="(" separator="," close=")">
-            ${r"#"}{${subTableFkclassName}}
-        </foreach>
-    </delete>
-
-    <delete id="delete${subClassName}By${subTableFkClassName}" parameterType="${pkColumn.javaType}">
-        delete from ${subTableName} where ${subTableFkName} = ${r"#"}{${subTableFkclassName}}
-    </delete>
-
-    <insert id="batch${subClassName}">
-        insert into ${subTableName}(<#list subTable.columns as column> ${column.columnName}<#if column_index + 1 != subTable.columns?size>,</#if></#list>) values
-		<foreach item="item" index="index" collection="list" separator=",">
-            (<#list subTable.columns as column> ${r"#"}{item.${column.javaField}}<#if column_index + 1  !=  subTable.columns?size>,</#if></#list>)
-        </foreach>
-    </insert>
-</#if>
 </mapper>
