@@ -1,12 +1,15 @@
 package com.hh.test.domain;
 
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
+import com.mybatisflex.annotation.Column;
+import com.mybatisflex.annotation.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import javax.validation.constraints.*;
-import com.hh.common.core.domain.BaseEntity;
+
+import javax.validation.constraints.NotNull;
+import java.util.Date;
 
 /**
  * OA 请假申请对象 test_leave
@@ -16,6 +19,7 @@ import com.hh.common.core.domain.BaseEntity;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
+@Table(value = "test_leave")
 public class TestLeave extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -48,11 +52,13 @@ public class TestLeave extends BaseEntity
     /** 流程实例的编号 */
     private String instanceId;
 
-    /** 流程状态 */
-    @Excel(name = "流程状态")
+    /** 流程状态（0待审批 1审批中 2审批结束） */
+    @Excel(name = "流程状态（0待审批 1审批中 2审批结束）")
     private Integer flowStatus;
 
     /** 删除标志（0代表存在 2代表删除） */
+    /** 删除标志（0代表存在 2代表删除） */
+    @Column(isLogicDelete = true)
     private String delFlag;
 
 }

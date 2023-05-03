@@ -139,6 +139,8 @@ export default {
     return {
       // 遮罩层
       loading: true,
+      // 唯一标识符
+      uniqueId: "",
       // 选中数组
       ids: [],
       // 非单个禁用
@@ -163,6 +165,14 @@ export default {
   },
   created() {
     this.getList();
+  },
+  activated() {
+    const time = this.$route.query.t;
+    if (time != null && time != this.uniqueId) {
+      this.uniqueId = time;
+      this.queryParams.pageNum = Number(this.$route.query.pageNum);
+      this.getList();
+    }
   },
   methods: {
     /** 查询流程定义列表 */
@@ -195,15 +205,15 @@ export default {
       this.$refs.dialog.show();
     },
 
-    /** 流程设计按钮操作 */
+    /** 查看流程设计按钮操作 */
     handleQueryDesign(id) {
-      const params = { disabled: true };
+      const params = { disabled: true, pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
     },
 
     /** 流程设计按钮操作 */
     handleDesign(id) {
-      const params = { disabled: false };
+      const params = { disabled: false, pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
     },
 

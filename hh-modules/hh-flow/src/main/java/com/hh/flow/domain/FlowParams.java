@@ -20,13 +20,13 @@ public class FlowParams
     private String flowCode;
 
     /** 用户账号，唯一标识就行 */
-    private String userName;
+    private String createBy;
 
     /** 用户昵称 */
     private String nickName;
 
 
     /** 角色对象 */
-    private List<FlowRole> roles;
+    private List<String> roles;
 
 }

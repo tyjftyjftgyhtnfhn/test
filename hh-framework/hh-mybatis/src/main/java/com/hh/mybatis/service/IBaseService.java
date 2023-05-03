@@ -1,11 +1,17 @@
 package com.hh.mybatis.service;
 
+import cn.hutool.core.collection.CollUtil;
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.mybatis.mapper.BaseMapper;
+import com.hh.mybatis.domain.PageQuery;
+import com.hh.mybatis.utils.SqlHelper;
+import com.mybatisflex.core.BaseMapper;
+import com.mybatisflex.core.paginate.Page;
+import com.mybatisflex.core.query.QueryCondition;
+import com.mybatisflex.core.query.QueryWrapper;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.Serializable;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 
 /**
  * Service接口
@@ -15,22 +21,372 @@ import java.util.List;
  */
 public interface IBaseService<T extends BaseEntity>
 {
+    /**
+     * 获取对应实体类（Entity）的基础映射类（BaseMapper）。
+     *
+     * @return 基础映射类（BaseMapper）
+     */
+    BaseMapper<T> getBaseMapper();
+
+    /** 封装mybatis-flex基础映射类（BaseMapper） ------------------------------------------- */
+
+    // ===== 保存（增）操作 =====
 
     /**
-     * 根据id查询
+     * 保存实体类对象数据。
      *
-     * @param id 主键
-     * @return 实体
+     * @param entity 实体类对象
+     * @return {@code true} 保存成功，{@code false} 保存失败。
+     * @apiNote 默认调用的是 {@link BaseMapper#insertSelective(Object)} 方法，忽略
+     * {@code null} 字段的数据，使数据库配置的默认值生效。
      */
-    T selectById(Serializable id);
+    default boolean save(T entity) {
+        return SqlHelper.retBool(getBaseMapper().insertSelective(entity));
+    }
 
     /**
-     * 根据ids查询
+     * 保存或者更新实体类对象数据。
      *
-     * @param ids 主键
-     * @return 实体
+     * @param entity 实体类对象
+     * @return {@code true} 保存或更新成功，{@code false} 保存或更新失败。
+     * @apiNote 如果实体类对象主键有值，则更新数据，若没有值，则保存数据。
      */
-    List<T> selectByIds(Collection<? extends Serializable> ids);
+    default boolean saveOrUpdate(T entity) {
+        return SqlHelper.retBool(getBaseMapper().insertOrUpdate(entity));
+    }
+
+    /**
+     * 批量保存实体类对象数据。
+     *
+     * @param entities 实体类对象
+     * @return {@code true} 保存成功，{@code false} 保存失败。
+     */
+    @Transactional(rollbackFor = Exception.class)
+    default boolean saveBatch(Collection<T> entities) {
+        return SqlHelper.retBool(getBaseMapper().insertBatch(new ArrayList<>(entities)));
+    }
+
+    /**
+     * 批量保存实体类对象数据。
+     *
+     * @param entities 实体类对象
+     * @param size 每次保存切分的数量
+     * @return {@code true} 保存成功，{@code false} 保存失败。
+     */
+    @Transactional(rollbackFor = Exception.class)
+    default boolean saveBatch(Collection<T> entities, int size) {
+        return SqlHelper.retBool(getBaseMapper().insertBatch(new ArrayList<>(entities), size));
+    }
+
+    // ===== 删除（删）操作 =====
+
+    /**
+     * 根据查询条件删除数据。
+     *
+     * @param query 查询条件
+     * @return {@code true} 删除成功，{@code false} 删除失败。
+     */
+    default boolean remove(QueryWrapper query) {
+        return SqlHelper.retBool(getBaseMapper().deleteByQuery(query));
+    }
+
+    /**
+     * 根据查询条件删除数据。
+     *
+     * @param query 查询条件
+     * @return {@code true} 删除成功，{@code false} 删除失败。
+     */
+    default boolean remove(QueryCondition query) {
+        return SqlHelper.retBool(getBaseMapper().deleteByCondition(query));
+    }
+
+    /**
+     * 根据数据主键删除数据。
+     *
+     * @param id 数据主键
+     * @return {@code true} 删除成功，{@code false} 删除失败。
+     */
+    default boolean removeById(Serializable id) {
+        return SqlHelper.retBool(getBaseMapper().deleteById(id));
+    }
+
+    /**
+     * 根据数据主键批量删除数据。
+     *
+     * @param ids 数据主键
+     * @return {@code true} 删除成功，{@code false} 删除失败。
+     */
+    @Transactional(rollbackFor = Exception.class)
+    default boolean removeByIds(Collection<? extends Serializable> ids) {
+        if (CollUtil.isEmpty(ids)) {
+            return false;
+        }
+        return SqlHelper.retBool(getBaseMapper().deleteBatchByIds(ids));
+    }
+
+    /**
+     * 根据 {@link Map} 构建查询条件删除数据。
+     *
+     * @param query 查询条件
+     * @return {@code true} 删除成功，{@code false} 删除失败。
+     */
+    default boolean removeByMap(Map<String, Object> query) {
+        return SqlHelper.retBool(getBaseMapper().deleteByMap(query));
+    }
+
+    // ===== 更新（改）操作 =====
+
+    /**
+     * 根据查询条件更新数据。
+     *
+     * @param entity 实体类对象
+     * @param query 查询条件
+     * @return {@code true} 更新成功，{@code false} 更新失败。
+     */
+    default boolean update(T entity, QueryWrapper query) {
+        return SqlHelper.retBool(getBaseMapper().updateByQuery(entity, query));
+    }
+
+    /**
+     * 根据查询条件更新数据。
+     *
+     * @param entity 实体类对象
+     * @param query 查询条件
+     * @return {@code true} 更新成功，{@code false} 更新失败。
+     */
+    default boolean update(T entity, QueryCondition query) {
+        return SqlHelper.retBool(getBaseMapper().updateByCondition(entity, query));
+    }
+
+    /**
+     * 根据数据主键更新数据。
+     *
+     * @param entity 实体类对象
+     * @return {@code true} 更新成功，{@code false} 更新失败。
+     */
+    default boolean updateById(T entity) {
+        return SqlHelper.retBool(getBaseMapper().update(entity));
+    }
+
+    /**
+     * 根据 {@link Map} 构建查询条件更新数据。
+     *
+     * @param entity 实体类对象
+     * @param query 查询条件
+     * @return {@code true} 更新成功，{@code false} 更新失败。
+     */
+    default boolean updateByMap(T entity, Map<String, Object> query) {
+        return SqlHelper.retBool(getBaseMapper().updateByMap(entity, query));
+    }
+
+    // ===== 查询（查）操作 =====
+
+    /**
+     * 根据数据主键查询一条数据。
+     *
+     * @param id 数据主键
+     * @return 查询结果数据
+     */
+    default T getById(Serializable id) {
+        return getBaseMapper().selectOneById(id);
+    }
+
+    /**
+     * 根据数据主键查询一条数据。
+     *
+     * @param id 数据主键
+     * @return 查询结果数据
+     * @apiNote 该方法会将查询结果封装为 {@link Optional} 类进行返回，方便链式操作。
+     */
+    default Optional<T> getByIdOpt(Serializable id) {
+        return Optional.ofNullable(getById(id));
+    }
+
+    /**
+     * 根据查询条件查询一条数据。
+     *
+     * @param query 查询条件
+     * @return 查询结果数据
+     */
+    default T getOne(QueryWrapper query) {
+        return getBaseMapper().selectOneByQuery(query);
+    }
+
+    /**
+     * 根据查询条件查询一条数据。
+     *
+     * @param query 查询条件
+     * @return 查询结果数据
+     * @apiNote 该方法会将查询结果封装为 {@link Optional} 类进行返回，方便链式操作。
+     */
+    default Optional<T> getOneOpt(QueryWrapper query) {
+        return Optional.ofNullable(getOne(query));
+    }
+
+    /**
+     * 根据查询条件查询一条数据。
+     *
+     * @param query 查询条件
+     * @return 查询结果数据
+     */
+    default T getOne(QueryCondition query) {
+        return getBaseMapper().selectOneByCondition(query);
+    }
+
+    /**
+     * 根据查询条件查询一条数据。
+     *
+     * @param query 查询条件
+     * @return 查询结果数据
+     * @apiNote 该方法会将查询结果封装为 {@link Optional} 类进行返回，方便链式操作。
+     */
+    default Optional<T> getOneOpt(QueryCondition query) {
+        return Optional.ofNullable(getOne(query));
+    }
+
+    /**
+     * 查询所有数据。
+     *
+     * @return 所有数据
+     */
+    default List<T> list() {
+        return getBaseMapper().selectAll();
+    }
+
+    /**
+     * 根据查询条件查询数据集合。
+     *
+     * @param query 查询条件
+     * @return 数据集合
+     */
+    default List<T> list(QueryWrapper query) {
+        return getBaseMapper().selectListByQuery(query);
+    }
+
+    /**
+     * 根据查询条件查询数据集合。
+     *
+     * @param query 查询条件
+     * @return 数据集合
+     */
+    default List<T> list(QueryCondition query) {
+        return getBaseMapper().selectListByCondition(query);
+    }
+
+    /**
+     * 根据数据主键查询数据集合。
+     *
+     * @param ids 数据主键
+     * @return 数据集合
+     */
+    default List<T> listByIds(Collection<? extends Serializable> ids) {
+        return getBaseMapper().selectListByIds(ids);
+    }
+
+    /**
+     * 根据 {@link Map} 构建查询条件查询数据集合。
+     *
+     * @param query 查询条件
+     * @return 数据集合
+     */
+    default List<T> listByMap(Map<String, Object> query) {
+        return getBaseMapper().selectListByMap(query);
+    }
+
+    // ===== 数量查询操作 =====
+
+    /**
+     * 查询所有数据数量。
+     *
+     * @return 所有数据数量
+     */
+    default Long count() {
+        return getBaseMapper().selectCountByQuery(query());
+    }
+
+    /**
+     * 根据查询条件查询数据数量。
+     *
+     * @param query 查询条件
+     * @return 数据数量
+     */
+    default Long count(QueryWrapper query) {
+        return getBaseMapper().selectCountByQuery(query);
+    }
+
+    /**
+     * 根据查询条件查询数据数量。
+     *
+     * @param query 查询条件
+     * @return 数据数量
+     */
+    default Long count(QueryCondition query) {
+        return getBaseMapper().selectCountByCondition(query);
+    }
+
+    // ===== 分页查询操作 =====
+
+    /**
+     * 分页查询所有数据。
+     *
+     * @param page 分页对象
+     * @return 分页对象
+     */
+    default Page<T> page(Page<T> page) {
+        return getBaseMapper().paginate(page, query());
+    }
+
+    /**
+     * 根据查询条件分页查询数据。
+     *
+     * @param page 分页对象
+     * @param query 查询条件
+     * @return 分页对象
+     */
+    default Page<T> page(Page<T> page, QueryWrapper query) {
+        return getBaseMapper().paginate(page, query);
+    }
+
+    /**
+     * 根据查询条件分页查询数据。
+     *
+     * @param page 分页对象
+     * @param query 查询条件
+     * @return 分页对象
+     */
+    default Page<T> page(Page<T> page, QueryCondition query) {
+        return getBaseMapper().paginate(page, query().where(query));
+    }
+
+    /**
+     * 查询包装器。
+     *
+     * @return 查询包装器
+     */
+    default QueryWrapper query() {
+        return QueryWrapper.create();
+    }
+
+    /** 封装基础映射类（BaseMapper） ------------------------------------------- */
+
+
+    /** hh系统业务封装 --------------------------------------------------------- */
+
+    /**
+     * 根据查询条件分页查询数据。
+     *
+     * @param pageQuery 分页对象
+     * @param entity 查询条件
+     * @return 分页对象
+     */
+    default Page<T> selectPage(PageQuery pageQuery, T entity) {
+        QueryWrapper query = buildWrapper(entity);
+        Page<T> page = page(pageQuery.build(), query);
+        if (CollUtil.isEmpty(page.getRecords())) {
+            page.setRecords(CollUtil.newArrayList());
+        }
+        return page;
+    }
 
     /**
      * 查询列表
@@ -38,46 +394,25 @@ public interface IBaseService<T extends BaseEntity>
      * @param entity 实体列表
      * @return 集合
      */
-    List<T> selectList(T entity);
+    default List<T> selectList(T entity) {
+        QueryWrapper query = buildWrapper(entity);
+        List<T> list = getBaseMapper().selectListByQuery(query);
+        if (CollUtil.isEmpty(list)) {
+            return CollUtil.newArrayList();
+        }
+        return list;
+    }
 
-    /**
-     * 查询一条记录
-     *
-     * @param entity 实体列表
-     * @return 结果
-     */
-    T selectOne(T entity);
-
-    /**
-     * 新增
-     *
-     * @param entity 实体
-     * @return 结果
-     */
-    int insert(T entity);
+    default QueryWrapper buildWrapper(T entity) {
+        return query();
+    }
 
     /**
      * 新增
      * @param entity
      * @return
      */
-    int save(T entity);
-
-    /**
-     * 根据id修改
-     *
-     * @param entity 实体
-     * @return 结果
-     */
-    int updateById(T entity);
-
-    /**
-     * 修改
-     *
-     * @param entity 实体
-     * @return 结果
-     */
-    int update(T entity);
+    boolean add(T entity);
 
     /**
      * 先校验后修改
@@ -85,23 +420,7 @@ public interface IBaseService<T extends BaseEntity>
      * @param entity 实体
      * @return 结果
      */
-    int edit(T entity);
-
-    /**
-     * 根据id删除
-     *
-     * @param id 主键
-     * @return 结果
-     */
-    int deleteById(Serializable id);
-
-    /**
-     * 根据ids批量删除
-     *
-     * @param ids 需要删除的数据主键集合
-     * @return 结果
-     */
-    int deleteByIds(Collection<? extends Serializable> ids);
+    boolean edit(T entity);
 
     /**
      * 批量新增
@@ -116,9 +435,12 @@ public interface IBaseService<T extends BaseEntity>
     void batchUpdate(List<T> list);
 
     /**
-     * TODO min 批量更新性能提升不大，待跟进处理
+     *
      * 批量更新
      * @param ids
      */
     void batchDelete(Collection<? extends Serializable> ids);
+
+    /** hh系统业务封装 --------------------------------------------------------- */
+
 }

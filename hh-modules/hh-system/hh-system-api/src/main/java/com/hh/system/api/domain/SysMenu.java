@@ -67,6 +67,9 @@ public class SysMenu extends BaseEntity
     /** 子菜单 */
     private List<SysMenu> children = new ArrayList<SysMenu>();
 
+    /** 备注 */
+    private String remark;
+
     public Long getMenuId()
     {
         return menuId;
@@ -232,6 +235,14 @@ public class SysMenu extends BaseEntity
     public void setChildren(List<SysMenu> children)
     {
         this.children = children;
+    }
+
+    public String getRemark() {
+        return remark;
+    }
+
+    public void setRemark(String remark) {
+        this.remark = remark;
     }
 
     @Override

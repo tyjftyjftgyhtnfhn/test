@@ -14,7 +14,7 @@ public class HhApplication
 {
     public static void main(String[] args)
     {
-        // System.setProperty("spring.devtools.restart.enabled", "false");
+        System.setProperty("spring.devtools.restart.enabled", "false");
         SpringApplication.run(HhApplication.class, args);
     }
 }

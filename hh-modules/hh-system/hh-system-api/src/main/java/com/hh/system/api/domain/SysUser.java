@@ -92,6 +92,12 @@ public class SysUser extends BaseEntity
     /** 角色ID */
     private Long roleId;
 
+    /** 备注 */
+    private String remark;
+
+    /** 数据权限 */
+    private String dataScopeSql;
+
     public SysUser()
     {
 
@@ -300,6 +306,22 @@ public class SysUser extends BaseEntity
         this.roleId = roleId;
     }
 
+    public String getRemark() {
+        return remark;
+    }
+
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
+
+    public String getDataScopeSql() {
+        return dataScopeSql;
+    }
+
+    public void setDataScopeSql(String dataScopeSql) {
+        this.dataScopeSql = dataScopeSql;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -322,6 +344,7 @@ public class SysUser extends BaseEntity
             .append("updateTime", getUpdateTime())
             .append("remark", getRemark())
             .append("dept", getDept())
+            .append("dataScopeSql", getDataScopeSql())
             .toString();
     }
 }

@@ -1,25 +1,28 @@
 package com.hh.flow.controller;
 
-import java.util.List;
-import javax.annotation.Resource;
-
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
+import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
-import com.hh.flow.service.IFlowNodeService;
+import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowSkipService;
+import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatis.domain.PageQuery;
+import com.hh.mybatis.domain.R;
+import com.hh.mybatis.domain.TableDataInfo;
+import com.mybatisflex.core.query.QueryWrapper;
 import io.swagger.annotations.Api;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import com.hh.log.annotaion.Log;
-import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.R;
-import com.hh.log.enums.BusinessType;
-import com.hh.flow.domain.FlowDefinition;
-import com.hh.flow.service.IFlowDefinitionService;
-import com.hh.mybatis.domain.TableDataInfo;
+
+import javax.annotation.Resource;
+import java.util.List;
+
+import static com.hh.flow.domain.tables.FlowSkipTableDef.flow_skip;
 
 /**
  * 流程定义Controller
@@ -37,9 +40,6 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
     private IFlowDefinitionService definitionService;
 
     @Resource
-    private IFlowNodeService nodeService;
-
-    @Resource
     private IFlowSkipService skipService;
 
     @Override
@@ -53,9 +53,9 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
      */
     @PreAuthorize("@ss.hasPermi('flow:definition:list')")
     @GetMapping("/list")
-    public TableDataInfo<FlowDefinition> list(FlowDefinition flowDefinition)
+    public TableDataInfo<FlowDefinition> list(PageQuery pageQuery, FlowDefinition flowDefinition)
     {
-        return basePage(flowDefinition);
+        return basePage(pageQuery, flowDefinition);
     }
 
 
@@ -86,9 +86,8 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
     @GetMapping(value = "/getSkipList/{nodeId}")
     public R<List<FlowSkip>> getSkipList(@PathVariable("nodeId") Long nodeId)
     {
-        FlowSkip skip = new FlowSkip();
-        skip.setNodeId(nodeId);
-        return R.ok(skipService.selectList(skip));
+        QueryWrapper queryWrapper = QueryWrapper.create().where(flow_skip.node_id.eq(nodeId));
+        return R.ok(skipService.list(queryWrapper));
     }
 
     /**
@@ -168,7 +167,7 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
     @PutMapping
     public R edit(@RequestBody FlowDefinition flowDefinition)
     {
-        return baseEit(flowDefinition);
+        return baseEdit(flowDefinition);
     }
 
     /**

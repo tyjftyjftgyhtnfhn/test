@@ -1,23 +1,16 @@
 package com.hh.generator.methodmodel;
 
-import cn.hutool.core.map.MapUtil;
-import com.hh.common.utils.StringUtils;
 import com.hh.generator.constant.GenConstants;
 import com.hh.generator.util.GenUtils;
 import freemarker.template.TemplateMethodModelEx;
-import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.collections.MapUtils;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * @description:  获取长度
  * @author minliuhua
  * @date: 2023/4/5 17:22
  */
-@Slf4j
 public class LengthTemplate implements TemplateMethodModelEx
 {
 	/**

@@ -1,29 +1,32 @@
 package com.hh.test.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.common.utils.DateUtils;
-import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.security.utils.SecurityUtils;
+import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 import com.hh.test.domain.TestSub;
 import com.hh.test.mapper.TestMaterMapper;
 import com.hh.test.domain.TestMater;
 import com.hh.test.service.ITestMaterService;
+import com.hh.test.service.ITestSubService;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Date;
 import java.util.List;
+import java.util.Map;
+
+import static com.hh.test.domain.tables.TestMaterTableDef.test_mater;
+import static com.hh.test.domain.tables.TestSubTableDef.test_sub;
 
 /**
  * 主子演示Service业务层处理
  *
  * @author hh
- * @date 2023-04-13
+ * @date 2023-05-03
  */
 @Service
 public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements ITestMaterService
@@ -31,9 +34,39 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
     @Resource
     private TestMaterMapper testMaterMapper;
 
+    @Resource
+    private ITestSubService testSubService;
+
     @Override
     public TestMaterMapper getBaseMapper() {
         return testMaterMapper;
+    }
+
+    @Override
+    public QueryWrapper buildWrapper(TestMater testMater) {
+        Map<String, Object> params = testMater.getParams();
+        QueryWrapper query = QueryWrapper.create()
+                .and(test_mater.law_firm_name.like(testMater.getLawFirmName()))
+                .and(test_mater.address.eq(testMater.getAddress()))
+                .and(test_mater.file_id.eq(testMater.getFileId()))
+                .and(test_mater.state.eq(testMater.getState()))
+                .and(test_mater.publish_time.between(params.get("beginPublishTime"), params.get("endPublishTime"))
+                        .when(!ObjectUtil.hasNull(params.get("beginPublishTime"), params.get("endPublishTime"))));
+        return query;
+    }
+
+    /**
+     * 根据id查询
+     *
+     * @param id 主键
+     * @return 实体
+     */
+    @Override
+    public TestMater getById(Serializable id) {
+        TestMater testMater = super.getById(id);
+        List<TestSub> testSubList = testSubService.list(test_sub.legal_id.eq(testMater.getId()));
+        testMater.setTestSubList(testSubList);
+        return testMater;
     }
 
     /**
@@ -44,11 +77,11 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int insert(TestMater testMater)
+    public boolean add(TestMater testMater)
     {
-        int rows = super.insert(testMater);
+        boolean flag = super.save(testMater);
         insertTestSub(testMater);
-        return rows;
+        return flag;
     }
 
     /**
@@ -59,9 +92,9 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int updateById(TestMater testMater)
+    public boolean edit(TestMater testMater)
     {
-        testMaterMapper.deleteTestSubByLegalId(testMater.getId());
+        testSubService.remove(test_sub.legal_id.eq(testMater.getId()));
         insertTestSub(testMater);
         return super.updateById(testMater);
     }
@@ -74,10 +107,10 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteByIds(Collection<? extends Serializable> ids)
+    public boolean removeByIds(Collection<? extends Serializable> ids)
     {
-        testMaterMapper.deleteTestSubByLegalIds(ids);
-        return super.deleteByIds(ids);
+        testSubService.remove(test_sub.legal_id.in(ids));
+        return super.removeByIds(ids);
     }
 
     /**
@@ -88,10 +121,10 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteById(Serializable id)
+    public boolean removeById(Serializable id)
     {
-        testMaterMapper.deleteTestSubByLegalId(id);
-        return super.deleteById(id);
+        testSubService.remove(test_sub.legal_id.eq(id));
+        return super.removeById(id);
     }
 
     /**
@@ -103,28 +136,14 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
     {
         List<TestSub> testSubList = testMater.getTestSubList();
         Long id = testMater.getId();
-        if (StringUtils.isNotNull(testSubList))
+        if (CollUtil.isNotEmpty(testSubList))
         {
-            List<TestSub> list = new ArrayList<>();
             for (TestSub testSub : testSubList)
             {
-                Date date = ObjectUtil.isNotNull(testSub.getCreateTime())
-                        ? testSub.getCreateTime() : DateUtils.getNowDate();
-                String username = StringUtils.isNotBlank(testSub.getCreateBy())
-                        ? testSub.getCreateBy() : SecurityUtils.getUsernameNe();
-
+                testSub.setId(null);
                 testSub.setLegalId(id);
-                testSub.setCreateTime(date);
-                testSub.setUpdateTime(date);
-                testSub.setCreateBy(username);
-                testSub.setUpdateBy(username);
-                testSub.setDelFlag("0");
-                list.add(testSub);
             }
-            if (list.size() > 0)
-            {
-                testMaterMapper.batchTestSub(list);
-            }
+            testSubService.batchInsert(testSubList);
         }
     }
 }

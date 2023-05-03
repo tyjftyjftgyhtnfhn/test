@@ -134,7 +134,7 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="200" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -148,6 +148,12 @@
             @click="handleUpdate(scope.row.id)"
             v-hasPermi="['test:leave:edit']"
           >修改</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="handleApprove(scope.row.id)"
+            v-hasPermi="['test:leave:approve']"
+          >提交审批</el-button>
           <el-button
             size="mini"
             type="text"
@@ -170,7 +176,7 @@
 </template>
 
 <script>
-import { listLeave, delLeave } from "@/api/test/leave";
+import {listLeave, delLeave, approve} from "@/api/test/leave";
 import Dialog from "@/views/test/leave/dialog";
 
 export default {
@@ -255,6 +261,15 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(id) {
       this.$refs.dialog.show(id);
+    },
+    /** 提交审批按钮操作 */
+    handleApprove(id){
+      this.$modal.confirm('你确定提交审批吗').then(function() {
+        return approve(id);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("提交审批成功");
+      }).catch(() => {});
     },
     /** 删除按钮操作 */
     handleDelete(row) {

@@ -1,6 +1,5 @@
 package com.hh.common.utils;
 
-import com.github.pagehelper.util.StringUtil;
 import com.hh.common.exception.ServiceException;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
@@ -47,7 +46,7 @@ public class ExceptionUtil
     {
         if (e instanceof ServiceException)
         {
-            if (StringUtil.isEmpty(msg))
+            if (StringUtils.isEmpty(msg))
             {
                 return e.getMessage();
             }

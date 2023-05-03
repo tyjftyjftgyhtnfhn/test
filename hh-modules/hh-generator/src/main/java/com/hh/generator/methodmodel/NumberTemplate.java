@@ -4,7 +4,6 @@ import com.hh.common.utils.StringUtils;
 import com.hh.generator.constant.GenConstants;
 import com.hh.generator.util.GenUtils;
 import freemarker.template.TemplateMethodModelEx;
-import lombok.extern.slf4j.Slf4j;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -15,7 +14,6 @@ import java.util.List;
  * @author minliuhua
  * @date: 2023/4/5 17:22
  */
-@Slf4j
 public class NumberTemplate implements TemplateMethodModelEx
 {
 	/**

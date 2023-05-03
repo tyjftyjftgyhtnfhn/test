@@ -25,37 +25,32 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                t.update_by, t.update_time, t.del_flag from flow_node t
     </sql>
 
-    <select id="selectList" parameterType="FlowNode" resultMap="FlowNodeResult">
-        <include refid="selectVo"/>
-        <where>
-            <if test="nodeType != null">
-                and t.node_type = #{nodeType}
-            </if>
-            <if test="definitionId != null">
-                and t.definition_id = #{definitionId}
-            </if>
-            <if test="nodeName != null and nodeName != ''">
-                and t.node_name like concat('%',#{nodeName}, '%')
-            </if>
-            <if test="nodeCode != null and nodeCode != ''">
-                and t.node_code = #{nodeCode}
-            </if>
-            <if test="roleCode != null and roleCode != ''">
-                and t.role_code = #{roleCode}
-            </if>
-            <if test="roleName != null and roleName != ''">
-                and t.role_name like concat('%',#{roleName}, '%')
-            </if>
-            <if test="version != null and version != ''">
-                and t.version = #{version}
-            </if>
-        </where>
-    </select>
-
-    <select id="selectById" parameterType="Long" resultMap="FlowNodeResult">
-        <include refid="selectVo"/>
-        where id = #{id}
-    </select>
+<!--    <select id="queryList" parameterType="FlowNode" resultMap="FlowNodeResult">-->
+<!--        <include refid="selectVo"/>-->
+<!--        <where>-->
+<!--            <if test="nodeType != null">-->
+<!--                and t.node_type = #{nodeType}-->
+<!--            </if>-->
+<!--            <if test="definitionId != null">-->
+<!--                and t.definition_id = #{definitionId}-->
+<!--            </if>-->
+<!--            <if test="nodeName != null and nodeName != ''">-->
+<!--                and t.node_name like concat('%',#{nodeName}, '%')-->
+<!--            </if>-->
+<!--            <if test="nodeCode != null and nodeCode != ''">-->
+<!--                and t.node_code = #{nodeCode}-->
+<!--            </if>-->
+<!--            <if test="roleCode != null and roleCode != ''">-->
+<!--                and t.role_code = #{roleCode}-->
+<!--            </if>-->
+<!--            <if test="roleName != null and roleName != ''">-->
+<!--                and t.role_name like concat('%',#{roleName}, '%')-->
+<!--            </if>-->
+<!--            <if test="version != null and version != ''">-->
+<!--                and t.version = #{version}-->
+<!--            </if>-->
+<!--        </where>-->
+<!--    </select>-->
 
     <select id="queryNewVersionFlowNodeByFlowCode" resultMap="FlowNodeResult" parameterType="java.lang.String">
         select a.id,
@@ -78,88 +73,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                b.version from flow_node a INNER JOIN
         flow_definition b on b.flow_code = #{flowCode} and a.definition_id = b.id and b.version = #{version}
     </select>
-
-    <insert id="insert" parameterType="FlowNode">
-        insert into flow_node
-        <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null">id,</if>
-            <if test="nodeType != null">node_type,</if>
-            <if test="definitionId != null">definition_id,</if>
-            <if test="nodeName != null and nodeName != ''">node_name,</if>
-            <if test="nodeCode != null and nodeCode != ''">node_code,</if>
-            <if test="roleCode != null">role_code,</if>
-            <if test="roleName != null">role_name,</if>
-            <if test="version != null and version != ''">version,</if>
-            <if test="createBy != null">create_by,</if>
-            <if test="createTime != null">create_time,</if>
-            <if test="updateBy != null">update_by,</if>
-            <if test="updateTime != null">update_time,</if>
-            <if test="delFlag != null">del_flag,</if>
-         </trim>
-        <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="id != null">#{id},</if>
-            <if test="nodeType != null">#{nodeType},</if>
-            <if test="definitionId != null">#{definitionId},</if>
-            <if test="nodeName != null and nodeName != ''">#{nodeName},</if>
-            <if test="nodeCode != null and nodeCode != ''">#{nodeCode},</if>
-            <if test="roleCode != null">#{roleCode},</if>
-            <if test="roleName != null">#{roleName},</if>
-            <if test="version != null and version != ''">#{version},</if>
-            <if test="createBy != null">#{createBy},</if>
-            <if test="createTime != null">#{createTime},</if>
-            <if test="updateBy != null">#{updateBy},</if>
-            <if test="updateTime != null">#{updateTime},</if>
-            <if test="delFlag != null">#{delFlag},</if>
-         </trim>
-    </insert>
-
-    <update id="updateById" parameterType="FlowNode">
-        update flow_node
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="nodeType != null">node_type = #{nodeType},</if>
-            <if test="definitionId != null">definition_id = #{definitionId},</if>
-            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
-            <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
-            <if test="roleCode != null">role_code = #{roleCode},</if>
-            <if test="roleName != null">role_name = #{roleName},</if>
-            <if test="version != null and version != ''">version = #{version},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
-        </trim>
-        where id = #{id}
-    </update>
-
-    <update id="update" parameterType="FlowNode">
-        update flow_node
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="nodeType != null">node_type = #{nodeType},</if>
-            <if test="definitionId != null">definition_id = #{definitionId},</if>
-            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
-            <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
-            <if test="roleCode != null">role_code = #{roleCode},</if>
-            <if test="roleName != null">role_name = #{roleName},</if>
-            <if test="version != null and version != ''">version = #{version},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
-        </trim>
-    </update>
-
-    <delete id="deleteById" parameterType="Long">
-        delete from flow_node where id = #{id}
-    </delete>
-
-    <delete id="deleteByIds" parameterType="Long">
-        delete from flow_node where id in
-        <foreach item="id" collection="list" open="(" separator="," close=")">
-            #{id}
-        </foreach>
-    </delete>
 
     <delete id="deleteByDefinitionId" parameterType="Long">
         delete from flow_node where definition_id = #{definitionId}

@@ -1,6 +1,5 @@
 package com.hh.common.utils;
 
-import com.github.pagehelper.util.StringUtil;
 import com.hh.common.exception.ServiceException;
 
 import java.util.Collection;
@@ -21,31 +20,19 @@ public class AssertUtil {
         }
     }
 
-    public static void isNotNull(Object obj, String errorMsg) {
-        if (obj != null) {
-            throw new ServiceException(errorMsg);
-        }
-    }
-
     public static void isBlank(String obj, String errorMsg) {
-        if (StringUtil.isEmpty(obj)) {
-            throw new ServiceException(errorMsg);
-        }
-    }
-
-    public static void isNotBlank(String obj, String errorMsg) {
-        if (StringUtil.isNotEmpty(obj)) {
-            throw new ServiceException(errorMsg);
-        }
-    }
-
-    public static void isFalse(boolean obj, String errorMsg) {
-        if (!obj) {
+        if (StringUtils.isBlank(obj)) {
             throw new ServiceException(errorMsg);
         }
     }
 
     public static void isTrue(boolean obj, String errorMsg) {
+        if (!obj) {
+            throw new ServiceException(errorMsg);
+        }
+    }
+
+    public static void isFalse(boolean obj, String errorMsg) {
         if (obj) {
             throw new ServiceException(errorMsg);
         }

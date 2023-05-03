@@ -23,106 +23,26 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                t.update_by, t.update_time, t.del_flag from flow_skip t
     </sql>
 
-    <select id="selectList" parameterType="FlowSkip" resultMap="FlowLineResult">
-        <include refid="selectVo"/>
-        <where>
-            <if test="definitionId != null">
-                and t.definition_id = #{definitionId}
-            </if>
-            <if test="nodeId != null">
-                and t.node_id = #{nodeId}
-            </if>
-            <if test="nowNodeCode != null">
-                and t.now_node_code = #{nowNodeCode}
-            </if>
-            <if test="nextNodeCode != null and nextNodeCode != ''">
-                and t.next_node_code = #{nextNodeCode}
-            </if>
-            <if test="conditionValue != null and conditionValue != ''">
-                and t.condition_value = #{conditionValue}
-            </if>
-        </where>
-    </select>
-
-    <select id="selectById" parameterType="Long" resultMap="FlowLineResult">
-        <include refid="selectVo"/>
-        where id = #{id}
-    </select>
-
-    <insert id="insert" parameterType="FlowSkip">
-        insert into flow_skip
-        <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null">id,</if>
-            <if test="definitionId != null">definition_id,</if>
-            <if test="nodeId != null">node_id,</if>
-            <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code,</if>
-            <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code,</if>
-            <if test="conditionValue != null">condition_value,</if>
-            <if test="createBy != null">create_by,</if>
-            <if test="createTime != null">create_time,</if>
-            <if test="updateBy != null">update_by,</if>
-            <if test="updateTime != null">update_time,</if>
-            <if test="delFlag != null">del_flag,</if>
-         </trim>
-        <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="id != null">#{id},</if>
-            <if test="definitionId != null">#{definitionId},</if>
-            <if test="nodeId != null">#{nodeId},</if>
-            <if test="nowNodeCode != null and nowNodeCode != ''">#{nowNodeCode},</if>
-            <if test="nextNodeCode != null and nextNodeCode != ''">#{nextNodeCode},</if>
-            <if test="conditionValue != null">#{conditionValue},</if>
-            <if test="createBy != null">#{createBy},</if>
-            <if test="createTime != null">#{createTime},</if>
-            <if test="updateBy != null">#{updateBy},</if>
-            <if test="updateTime != null">#{updateTime},</if>
-            <if test="delFlag != null">#{delFlag},</if>
-         </trim>
-    </insert>
-
-    <update id="updateById" parameterType="FlowSkip">
-        update flow_skip
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="definitionId != null">definition_id = #{definitionId},</if>
-            <if test="nodeId != null">node_id = #{nodeId},</if>
-            <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code = #{nowNodeCode},</if>
-            <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code = #{nextNodeCode},</if>
-            <if test="conditionValue != null">condition_value = #{conditionValue},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
-        </trim>
-        where id = #{id}
-    </update>
-
-    <update id="update" parameterType="FlowSkip">
-        update flow_skip
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="definitionId != null">definition_id = #{definitionId},</if>
-            <if test="nodeId != null">node_id = #{nodeId},</if>
-            <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code = #{nowNodeCode},</if>
-            <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code = #{nextNodeCode},</if>
-            <if test="conditionValue != null">condition_value = #{conditionValue},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
-        </trim>
-        where id = #{id}
-    </update>
-
-    <delete id="deleteById" parameterType="Long">
-        delete from flow_skip where id = #{id}
-    </delete>
-
-    <delete id="deleteByIds" parameterType="Long">
-        delete from flow_skip where id in
-        <foreach item="id" collection="list" open="(" separator="," close=")">
-            #{id}
-        </foreach>
-    </delete>
+<!--    <select id="queryList" parameterType="FlowSkip" resultMap="FlowLineResult">-->
+<!--        <include refid="selectVo"/>-->
+<!--        <where>-->
+<!--            <if test="definitionId != null">-->
+<!--                and t.definition_id = #{definitionId}-->
+<!--            </if>-->
+<!--            <if test="nodeId != null">-->
+<!--                and t.node_id = #{nodeId}-->
+<!--            </if>-->
+<!--            <if test="nowNodeCode != null">-->
+<!--                and t.now_node_code = #{nowNodeCode}-->
+<!--            </if>-->
+<!--            <if test="nextNodeCode != null and nextNodeCode != ''">-->
+<!--                and t.next_node_code = #{nextNodeCode}-->
+<!--            </if>-->
+<!--            <if test="conditionValue != null and conditionValue != ''">-->
+<!--                and t.condition_value = #{conditionValue}-->
+<!--            </if>-->
+<!--        </where>-->
+<!--    </select>-->
 
     <delete id="deleteByNodeId" parameterType="Long">
         delete from flow_skip where node_id = #{nodeId}
