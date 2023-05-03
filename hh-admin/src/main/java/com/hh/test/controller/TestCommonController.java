@@ -106,7 +106,7 @@ public class TestCommonController extends BaseController<TestCommon>
     @PutMapping
     public R edit(@RequestBody TestCommon testCommon)
     {
-        return baseEit(testCommon);
+        return baseEdit(testCommon);
     }
 
     /**

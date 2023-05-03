@@ -101,7 +101,7 @@ public class TestTreeController extends BaseController<TestTree>
     @PutMapping
     public R edit(@RequestBody TestTree testTree)
     {
-        return baseEit(testTree);
+        return baseEdit(testTree);
     }
 
     /**

@@ -3,16 +3,17 @@ package com.hh.test.service.impl;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.test.domain.TestMater;
-import com.hh.test.domain.TestSub;
-import com.hh.test.mapper.TestMaterMapper;
-import com.hh.test.service.ITestMaterService;
-import com.hh.test.service.ITestSubService;
 import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
+import com.hh.test.domain.TestSub;
+import com.hh.test.mapper.TestMaterMapper;
+import com.hh.test.domain.TestMater;
+import com.hh.test.service.ITestMaterService;
+import com.hh.test.service.ITestSubService;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
@@ -25,7 +26,7 @@ import static com.hh.test.domain.tables.TestSubTableDef.test_sub;
  * 主子演示Service业务层处理
  *
  * @author hh
- * @date 2023-04-13
+ * @date 2023-05-03
  */
 @Service
 public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements ITestMaterService
@@ -76,9 +77,9 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean insertSelective(TestMater testMater)
+    public boolean add(TestMater testMater)
     {
-        boolean flag = super.insertSelective(testMater);
+        boolean flag = super.save(testMater);
         insertTestSub(testMater);
         return flag;
     }
@@ -91,7 +92,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean updateById(TestMater testMater)
+    public boolean edit(TestMater testMater)
     {
         testSubService.remove(test_sub.legal_id.eq(testMater.getId()));
         insertTestSub(testMater);
@@ -133,19 +134,16 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     private void insertTestSub(TestMater testMater)
     {
-        // TODO min 软删除问题，id重复
         List<TestSub> testSubList = testMater.getTestSubList();
         Long id = testMater.getId();
         if (CollUtil.isNotEmpty(testSubList))
         {
             for (TestSub testSub : testSubList)
             {
+                testSub.setId(null);
                 testSub.setLegalId(id);
             }
-            if (CollUtil.isNotEmpty(testSubList))
-            {
-                testSubService.batchInsert(testSubList);
-            }
+            testSubService.batchInsert(testSubList);
         }
     }
 }

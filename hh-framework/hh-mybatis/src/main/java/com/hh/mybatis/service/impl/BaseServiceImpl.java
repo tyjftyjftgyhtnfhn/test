@@ -2,12 +2,9 @@ package com.hh.mybatis.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.mybatis.domain.PageQuery;
 import com.hh.mybatis.service.IBaseService;
 import com.hh.mybatis.utils.ReflectUtil;
 import com.mybatisflex.core.BaseMapper;
-import com.mybatisflex.core.paginate.Page;
-import com.mybatisflex.core.query.QueryWrapper;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
@@ -38,10 +35,9 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @return 结果
      */
     @Override
-    public boolean save(T entity) {
-
+    public boolean add(T entity) {
         checkSave(entity);
-        return insertSelective(entity);
+        return save(entity);
     }
 
     /**

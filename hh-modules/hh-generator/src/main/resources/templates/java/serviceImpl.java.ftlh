@@ -106,9 +106,9 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
     * @return 实体
     */
     @Override
-    public ${ClassName} selectBy${pkColumn.capJavaField}(Serializable ${pkColumn.javaField}) {
-        ${ClassName} ${className} = super.selectBy${pkColumn.capJavaField}(${pkColumn.javaField});
-        List<${subClassName}> ${subclassName}List = ${subclassName}Mapper.selectListByCondition(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
+    public ${ClassName} getById(Serializable ${pkColumn.javaField}) {
+        ${ClassName} ${className} = super.getById(${pkColumn.javaField});
+        List<${subClassName}> ${subclassName}List = ${subclassName}Service.list(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
         ${className}.set${subClassName}List(${subclassName}List);
         return ${className};
     }
@@ -121,11 +121,11 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int insert(${ClassName} ${className})
+    public boolean add(${ClassName} ${className})
     {
-        int rows = super.insert(${className});
+        boolean flag = super.save(${className});
         insert${subClassName}(${className});
-        return rows;
+        return flag;
     }
 
     /**
@@ -136,11 +136,11 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int updateBy${pkColumn.capJavaField}(${ClassName} ${className})
+    public boolean edit(${ClassName} ${className})
     {
-        ${subclassName}Mapper.deleteByCondition(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
+        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
         insert${subClassName}(${className});
-        return super.updateBy${pkColumn.capJavaField}(${className});
+        return super.updateById(${className});
     }
 
     /**
@@ -151,10 +151,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteBy${pkColumn.capJavaField}s(Collection<? extends Serializable> ${pkColumn.javaField}s)
+    public boolean removeByIds(Collection<? extends Serializable> ${pkColumn.javaField}s)
     {
-        ${subclassName}Mapper.deleteByCondition(${subTableName}.${subTableFkName}.in(${pkColumn.javaField}s));
-        return super.deleteByIds(${pkColumn.javaField}s);
+        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.in(${pkColumn.javaField}s));
+        return super.removeByIds(${pkColumn.javaField}s);
     }
 
     /**
@@ -165,10 +165,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteBy${pkColumn.capJavaField}(Serializable ${pkColumn.javaField})
+    public boolean removeById(Serializable ${pkColumn.javaField})
     {
-        ${subclassName}Mapper.deleteByCondition(${subTableName}.${subTableFkName}.eq(${pkColumn.javaField}));
-        return super.deleteById(${pkColumn.javaField});
+        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.eq(${pkColumn.javaField}));
+        return super.removeById(${pkColumn.javaField});
     }
 
     /**
@@ -184,12 +184,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
         {
             for (${subClassName} ${subclassName} : ${subclassName}List)
             {
+                ${subclassName}.set${subTable.pkColumn.capJavaField}(null);
                 ${subclassName}.set${subTableFkClassName}(${pkColumn.javaField});
             }
-            if (CollUtil.isNotEmpty(${subclassName}List))
-            {
-                ${subclassName}Service.batchInsert(${subclassName}List);
-            }
+            ${subclassName}Service.batchInsert(${subclassName}List);
         }
     }
 </#if>

@@ -40,7 +40,7 @@ public interface IBaseService<T extends BaseEntity>
      * @apiNote 默认调用的是 {@link BaseMapper#insertSelective(Object)} 方法，忽略
      * {@code null} 字段的数据，使数据库配置的默认值生效。
      */
-    default boolean insertSelective(T entity) {
+    default boolean save(T entity) {
         return SqlHelper.retBool(getBaseMapper().insertSelective(entity));
     }
 
@@ -412,7 +412,7 @@ public interface IBaseService<T extends BaseEntity>
      * @param entity
      * @return
      */
-    boolean save(T entity);
+    boolean add(T entity);
 
     /**
      * 先校验后修改

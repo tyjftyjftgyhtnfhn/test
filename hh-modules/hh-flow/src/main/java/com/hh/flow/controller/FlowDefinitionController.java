@@ -167,7 +167,7 @@ public class FlowDefinitionController extends BaseController<FlowDefinition>
     @PutMapping
     public R edit(@RequestBody FlowDefinition flowDefinition)
     {
-        return baseEit(flowDefinition);
+        return baseEdit(flowDefinition);
     }
 
     /**

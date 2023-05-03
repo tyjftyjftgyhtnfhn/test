@@ -141,7 +141,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         }
         // 把之前的流程全部关闭,为开启新的流程做准备
         definitionService.closeFlowByCodeList(flowCodeList);
-        definitionService.insertSelective(definition);
+        definitionService.save(definition);
         nodeService.batchInsert(allNodes);
         skipService.batchInsert(allSkips);
     }

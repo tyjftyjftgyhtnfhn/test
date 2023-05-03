@@ -106,7 +106,7 @@ public class FlowInstanceController extends BaseController<FlowInstance>
     @PutMapping
     public R edit(@RequestBody FlowInstance flowInstance)
     {
-        return baseEit(flowInstance);
+        return baseEdit(flowInstance);
     }
 
     /**

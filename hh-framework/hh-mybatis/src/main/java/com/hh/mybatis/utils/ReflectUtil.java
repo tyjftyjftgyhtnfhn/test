@@ -14,7 +14,6 @@ public class ReflectUtil {
     {
     }
 
-
     /**
      * 获取mapper被代理的类型
      * @param mapper

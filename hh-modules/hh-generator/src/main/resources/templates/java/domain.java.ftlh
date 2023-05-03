@@ -10,6 +10,8 @@ import com.hh.excel.poi.annotation.Excel;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 </#if>
+import com.mybatisflex.annotation.Column;
+import com.mybatisflex.annotation.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import javax.validation.constraints.*;
@@ -18,7 +20,6 @@ import com.hh.common.core.domain.BaseEntity;
 <#elseif table.tree>
 import com.hh.common.core.domain.TreeEntity;
 </#if>
-import com.mybatisflex.annotation.*;
 
 /**
  * ${functionName}对象 ${tableName}
@@ -36,6 +37,7 @@ import com.mybatisflex.annotation.*;
 <#if table.swaggerEnable == 'Y'>
 @ApiModel("${functionName}对象")
 </#if>
+@Table(value = "${tableName}")
 public class ${ClassName} extends ${Entity}
 {
     private static final long serialVersionUID = 1L;
@@ -110,6 +112,7 @@ public class ${ClassName} extends ${Entity}
 </#list>
 <#if table.sub>
     /** ${table.subTable.functionName}信息 */
+    @Column(ignore = true)
     private List<${subClassName}> ${subclassName}List;
 
 </#if>

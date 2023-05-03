@@ -96,7 +96,7 @@ public class TestMaterController extends BaseController<TestMater>
     @PutMapping
     public R edit(@RequestBody TestMater testMater)
     {
-        return baseEit(testMater);
+        return baseEdit(testMater);
     }
 
     /**

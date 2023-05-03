@@ -97,7 +97,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PutMapping
     public R edit(@RequestBody TestLeave testLeave)
     {
-        return baseEit(testLeave);
+        return baseEdit(testLeave);
     }
 
     /**
