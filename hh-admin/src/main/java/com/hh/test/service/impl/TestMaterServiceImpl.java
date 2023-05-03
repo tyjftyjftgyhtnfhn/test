@@ -46,7 +46,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
     public QueryWrapper buildWrapper(TestMater testMater) {
         Map<String, Object> params = testMater.getParams();
         QueryWrapper query = QueryWrapper.create()
-                .and(test_mater.law_firm_name.like(testMater.getLawFirmName()))
+                .where(test_mater.law_firm_name.like(testMater.getLawFirmName()))
                 .and(test_mater.address.eq(testMater.getAddress()))
                 .and(test_mater.file_id.eq(testMater.getFileId()))
                 .and(test_mater.state.eq(testMater.getState()))

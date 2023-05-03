@@ -25,33 +25,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                t.update_by, t.update_time, t.del_flag from flow_node t
     </sql>
 
-<!--    <select id="queryList" parameterType="FlowNode" resultMap="FlowNodeResult">-->
-<!--        <include refid="selectVo"/>-->
-<!--        <where>-->
-<!--            <if test="nodeType != null">-->
-<!--                and t.node_type = #{nodeType}-->
-<!--            </if>-->
-<!--            <if test="definitionId != null">-->
-<!--                and t.definition_id = #{definitionId}-->
-<!--            </if>-->
-<!--            <if test="nodeName != null and nodeName != ''">-->
-<!--                and t.node_name like concat('%',#{nodeName}, '%')-->
-<!--            </if>-->
-<!--            <if test="nodeCode != null and nodeCode != ''">-->
-<!--                and t.node_code = #{nodeCode}-->
-<!--            </if>-->
-<!--            <if test="roleCode != null and roleCode != ''">-->
-<!--                and t.role_code = #{roleCode}-->
-<!--            </if>-->
-<!--            <if test="roleName != null and roleName != ''">-->
-<!--                and t.role_name like concat('%',#{roleName}, '%')-->
-<!--            </if>-->
-<!--            <if test="version != null and version != ''">-->
-<!--                and t.version = #{version}-->
-<!--            </if>-->
-<!--        </where>-->
-<!--    </select>-->
-
     <select id="queryNewVersionFlowNodeByFlowCode" resultMap="FlowNodeResult" parameterType="java.lang.String">
         select a.id,
                a.definition_id,
@@ -73,8 +46,4 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                b.version from flow_node a INNER JOIN
         flow_definition b on b.flow_code = #{flowCode} and a.definition_id = b.id and b.version = #{version}
     </select>
-
-    <delete id="deleteByDefinitionId" parameterType="Long">
-        delete from flow_node where definition_id = #{definitionId}
-    </delete>
 </mapper>

@@ -2,7 +2,7 @@ package com.hh.flow.facade;
 
 
 import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.domain.FlowParams;
+import com.hh.flow.dto.FlowParams;
 
 import java.util.List;
 

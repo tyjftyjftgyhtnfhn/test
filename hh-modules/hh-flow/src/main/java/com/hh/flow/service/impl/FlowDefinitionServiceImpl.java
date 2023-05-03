@@ -13,6 +13,7 @@ import com.hh.flow.domain.FlowSkip;
 import com.hh.flow.enums.NodeType;
 import com.hh.flow.enums.PublishStatus;
 import com.hh.flow.mapper.FlowDefinitionMapper;
+import com.hh.flow.mapper.FlowNodeMapper;
 import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;
@@ -56,23 +57,24 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     @Override
     public QueryWrapper buildWrapper(FlowDefinition flowDefinition) {
         QueryWrapper query = QueryWrapper.create()
-                .and(flow_definition.flow_code.eq(flowDefinition.getFlowCode()))
+                .where(flow_definition.flow_code.eq(flowDefinition.getFlowCode()))
                 .and(flow_definition.flow_name.like(flowDefinition.getFlowName()))
                 .and(flow_definition.version.eq(flowDefinition.getVersion()))
-                .and(flow_definition.is_publish.eq(flowDefinition.getIsPublish()))
-                .and(flow_definition.from_custom.eq(flowDefinition.getFromCustom()))
-                .and(flow_definition.from_path.eq(flowDefinition.getFromPath()));
+                .and(flow_definition.is_publish.eq(flowDefinition.getIsPublish()));
         return query;
     }
 
     @Override
     public List<FlowDefinition> queryByCodeList(List<String> flowCodeList) {
-        return definitionMapper.queryByCodeList(flowCodeList);
+        QueryWrapper queryWrapper = query().where(flow_definition.flow_code.in(flowCodeList));
+        return list(queryWrapper);
     }
 
     @Override
     public void closeFlowByCodeList(List<String> flowCodeList) {
-        definitionMapper.closeFlowByCodeList(flowCodeList);
+        FlowDefinition flowDefinition = new FlowDefinition();
+        flowDefinition.setIsPublish(9);
+        update(flowDefinition, flow_definition.flow_code.in(flowCodeList));
     }
 
     @Override
@@ -175,7 +177,6 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
 
         // 执行更新
         if (CollUtil.isNotEmpty(nodesUpdate)) {
-
             nodeService.batchUpdate(nodesUpdate);
         }
 
@@ -238,8 +239,8 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     @Transactional(rollbackFor = Exception.class)
     public boolean remove(List<Long> ids)
     {
-        definitionMapper.deleteFlowNodeByDefinitionIds(ids);
-        definitionMapper.deleteFlowSkipByDefinitionIds(ids);
+        nodeService.remove(flow_node.definition_id.in(ids));
+        skipService.remove(flow_skip.definition_id.in(ids));
         return removeByIds(ids);
     }
 

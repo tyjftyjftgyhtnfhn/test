@@ -7,7 +7,7 @@ import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
 import com.hh.flow.enums.NodeType;
-import com.hh.flow.vo.FlowCombine;
+import com.hh.flow.dto.FlowCombine;
 import org.springframework.util.CollectionUtils;
 
 import java.util.*;

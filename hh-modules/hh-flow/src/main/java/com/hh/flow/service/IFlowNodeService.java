@@ -31,12 +31,4 @@ public interface IFlowNodeService extends IBaseService<FlowNode> {
      * @return
      */
     List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);
-
-    /**
-     * 根据definitionId删除
-     *
-     * @param definitionId 需要删除的definitionId
-     * @return 结果
-     */
-    int deleteByDefinitionId(Long definitionId);
 }
