@@ -10,6 +10,8 @@ import com.hh.excel.poi.annotation.Excel;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 </#if>
+import com.mybatisflex.annotation.Column;
+import com.mybatisflex.annotation.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import javax.validation.constraints.*;
@@ -35,6 +37,7 @@ import com.hh.common.core.domain.TreeEntity;
 <#if table.swaggerEnable == 'Y'>
 @ApiModel("${functionName}对象")
 </#if>
+@Table(value = "${tableName}")
 public class ${ClassName} extends ${Entity}
 {
     private static final long serialVersionUID = 1L;
@@ -43,7 +46,6 @@ public class ${ClassName} extends ${Entity}
     <#if column.columnName != pkColumn.columnName>
         <#if !table.isSuperColumn(column.javaField)>
     /** ${column.columnComment} */
-            <#if column.list>
                 <#assign parentheseIndex = column.columnComment?index_of("（")>
                 <#if parentheseIndex != -1>
                     <#assign comment = column.columnComment?substring(0, parentheseIndex)>
@@ -97,7 +99,12 @@ public class ${ClassName} extends ${Entity}
     @Range(Max="${map["first"]}", message = "${column.columnComment}的范围是0-${map["first"]}")
                     </#if>-->
                 </#if>
-            </#if>
+<#if column.javaField=='delFlag'>
+    @Column(isLogicDelete = true)
+</#if>
+<#if column.javaField=='version'>
+    @Column(version = true)
+</#if>
     private ${column.javaType} ${column.javaField};
 
         </#if>
@@ -105,6 +112,7 @@ public class ${ClassName} extends ${Entity}
 </#list>
 <#if table.sub>
     /** ${table.subTable.functionName}信息 */
+    @Column(ignore = true)
     private List<${subClassName}> ${subclassName}List;
 
 </#if>

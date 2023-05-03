@@ -5,6 +5,8 @@ import ${import};
 </#list>
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
+import com.mybatisflex.annotation.Column;
+import com.mybatisflex.annotation.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -16,14 +18,15 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
+@Table(value = "${subTableName}")
 public class ${subClassName} extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
 <#list subTable.columns as column>
-    <#if !table.isSuperColumn(column.javaField)>
+    <#if column.columnName != pkColumn.columnName>
+        <#if !table.isSuperColumn(column.javaField)>
     /** ${column.columnComment} */
-        <#if column.list>
             <#assign parentheseIndex = column.columnComment?indexOf("（")>
             <#if parentheseIndex != -1>
                 <#assign comment = column.columnComment?substring(0, parentheseIndex)>
@@ -38,9 +41,15 @@ public class ${subClassName} extends BaseEntity
             <#else>
     @Excel(name = "${comment}")
             </#if>
-        </#if>
+<#if column.javaField=='delFlag'>
+    @Column(isLogicDelete = true)
+</#if>
+<#if column.javaField=='version'>
+    @Column(version = true)
+</#if>
     private ${column.javaType} ${column.javaField};
 
+        </#if>
     </#if>
 </#list>
 }

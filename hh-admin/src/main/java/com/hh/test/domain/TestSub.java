@@ -2,6 +2,8 @@ package com.hh.test.domain;
 
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
+import com.mybatisflex.annotation.Column;
+import com.mybatisflex.annotation.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -13,12 +15,10 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
+@Table(value = "test_sub")
 public class TestSub extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
-
-    /** 律师id */
-    private Long id;
 
     /** 事务所id */
     @Excel(name = "事务所id")
@@ -37,6 +37,7 @@ public class TestSub extends BaseEntity
     private String briefIntroduction;
 
     /** 删除标志（0代表存在 2代表删除） */
+    @Column(isLogicDelete = true)
     private String delFlag;
 
 }

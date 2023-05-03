@@ -10,18 +10,17 @@ import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.sql.SqlUtil;
-import com.hh.mybatis.domain.PageDomain;
-import com.hh.mybatis.domain.R;
-import com.hh.mybatis.domain.TableDataInfo;
-import com.hh.mybatis.domain.TableSupport;
+import com.hh.mybatis.domain.*;
 import com.hh.mybatis.service.IBaseService;
 import com.hh.mybatis.utils.PageUtils;
+import com.mybatisflex.core.paginate.Page;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
 
 import java.beans.PropertyEditorSupport;
+import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
@@ -38,12 +37,11 @@ public class BaseController<T extends BaseEntity>
         return null;
     }
 
-    public TableDataInfo<T> basePage(T entity)
+    public TableDataInfo<T> basePage(PageQuery pageQuery, T entity)
     {
         try {
-            startPage();
-            List<T> list = getBaseService().selectList(entity);
-            return getDataTable(list);
+            Page<T> page = getBaseService().selectPage(pageQuery, entity);
+            return getFlexTable(page);
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);
@@ -63,10 +61,10 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R<T> getBaseInfo(Long id)
+    public R<T> getBaseInfo(Serializable id)
     {
         try {
-            return R.ok(getBaseService().selectById(id));
+            return R.ok(getBaseService().getById(id));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.detail");
             logger.error(msg, e);
@@ -77,7 +75,7 @@ public class BaseController<T extends BaseEntity>
     public R baseAdd(T entity)
     {
         try {
-            return toR(getBaseService().save(entity));
+            return toR(getBaseService().add(entity));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.add");
             logger.error(msg, e);
@@ -85,7 +83,7 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R baseEit(T entity)
+    public R baseEdit(T entity)
     {
         try {
             return toR(getBaseService().edit(entity));
@@ -96,10 +94,10 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R baserRemove(List<Long> ids)
+    public R baserRemove(List<? extends Serializable> ids)
     {
         try {
-            return toR(getBaseService().deleteByIds(ids));
+            return toR(getBaseService().removeByIds(ids));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.delete");
             logger.error(msg, e);
@@ -165,6 +163,19 @@ public class BaseController<T extends BaseEntity>
         rspData.setMsg("查询成功");
         rspData.setRows(list);
         rspData.setTotal(new PageInfo(list).getTotal());
+        return rspData;
+    }
+
+    /**
+     * 响应请求分页数据
+     */
+    protected <T> TableDataInfo<T> getFlexTable(Page<T> page)
+    {
+        TableDataInfo rspData = new TableDataInfo();
+        rspData.setCode(HttpStatus.SUCCESS);
+        rspData.setMsg("查询成功");
+        rspData.setRows(page.getRecords());
+        rspData.setTotal(page.getTotalRow());
         return rspData;
     }
 
@@ -236,6 +247,17 @@ public class BaseController<T extends BaseEntity>
     protected R toR(int rows)
     {
         return rows > 0 ? R.ok() : R.fail();
+    }
+
+    /**
+     * 响应返回结果
+     *
+     * @param flag true/false
+     * @return 操作结果
+     */
+    protected R toR(boolean flag)
+    {
+        return flag ? R.ok() : R.fail();
     }
 
     /**

@@ -136,10 +136,17 @@ export default {
           this.form.nodeList = this.nodeList;
           saveNode(this.form.nodeList, this.definitionId).then(response => {
             this.$modal.msgSuccess("保存成功");
-            this.getList()
+            if (response.code === 200) {
+              this.close();
+            }
           });
         }
       });
+    },
+    /** 关闭按钮 */
+    close() {
+      const obj = { path: "/flow/definition", query: { t: Date.now(), pageNum: this.$route.query.pageNum } };
+      this.$tab.closeOpenPage(obj);
     },
     /** 流程结点序号 */
     rowFlowNodeIndex({ row, rowIndex }) {

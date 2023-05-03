@@ -1,7 +1,7 @@
 package com.hh.flow.mapper;
 
 import com.hh.flow.domain.FlowInstance;
-import com.hh.mybatis.mapper.BaseMapper;
+import com.mybatisflex.core.BaseMapper;
 
 import java.util.List;
 
@@ -14,4 +14,11 @@ import java.util.List;
 public interface FlowInstanceMapper extends BaseMapper<FlowInstance> {
 
     List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds);
+
+    /**
+     * 获取流程实例
+     * @param flowInstance
+     * @return
+     */
+    List<FlowInstance> getList(FlowInstance flowInstance);
 }

@@ -132,6 +132,7 @@ public class FreemarkerUtils
     {
         List<String> templates = new ArrayList<String>();
         templates.add("templates/java/domain.java.ftlh");
+        templates.add("templates/java/tableDef.java.ftlh");
         templates.add("templates/java/mapper.java.ftlh");
         templates.add("templates/java/service.java.ftlh");
         templates.add("templates/java/serviceImpl.java.ftlh");
@@ -153,6 +154,10 @@ public class FreemarkerUtils
             templates.add("templates/vue/index.vue.ftlh");
             templates.add("templates/vue/dialog.vue.ftlh");
             templates.add("templates/java/sub-domain.java.ftlh");
+            templates.add("templates/java/sub-mapper.java.ftlh");
+            templates.add("templates/java/sub-service.java.ftlh");
+            templates.add("templates/java/sub-serviceImpl.java.ftlh");
+            templates.add("templates/xml/sub-mapper.xml.ftlh");
         }
         return templates;
     }
@@ -170,6 +175,7 @@ public class FreemarkerUtils
         String moduleName = genTable.getModuleName();
         // 大写类名
         String className = genTable.getClassName();
+        String subClassName = genTable.getSubTable().getClassName();
         // 业务名称
         String businessName = genTable.getBusinessName();
 
@@ -177,51 +183,73 @@ public class FreemarkerUtils
         String mybatisPath = MYBATIS_PATH + "/" + moduleName;
         String vuePath = "vue";
 
-        if (template.contains("domain.java.ftlh"))
+        String[] split = template.split("/");
+        template = split[split.length - 1];
+        if (template.equals("domain.java.ftlh"))
         {
             fileName = StringUtils.format("{}/domain/{}.java", javaPath, className);
         }
-        if (template.contains("sub-domain.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
+        if (template.equals("sub-domain.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
         {
-            fileName = StringUtils.format("{}/domain/{}.java", javaPath, genTable.getSubTable().getClassName());
+            fileName = StringUtils.format("{}/domain/{}.java", javaPath, subClassName);
         }
-        else if (template.contains("mapper.java.ftlh"))
+        else if (template.equals("tableDef.java.ftlh"))
+        {
+            fileName = StringUtils.format("{}/domain/tables/{}TableDef.java", javaPath, className);
+        }
+        else if (template.equals("mapper.java.ftlh"))
         {
             fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, className);
         }
-        else if (template.contains("service.java.ftlh"))
+        else if (template.equals("sub-mapper.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
+        {
+            fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, subClassName);
+        }
+        else if (template.equals("service.java.ftlh"))
         {
             fileName = StringUtils.format("{}/service/I{}Service.java", javaPath, className);
         }
-        else if (template.contains("serviceImpl.java.ftlh"))
+        else if (template.equals("sub-service.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
+        {
+            fileName = StringUtils.format("{}/service/I{}Service.java", javaPath, subClassName);
+        }
+        else if (template.equals("serviceImpl.java.ftlh"))
         {
             fileName = StringUtils.format("{}/service/impl/{}ServiceImpl.java", javaPath, className);
         }
-        else if (template.contains("controller.java.ftlh"))
+        else if (template.equals("sub-serviceImpl.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
+        {
+            fileName = StringUtils.format("{}/service/impl/{}ServiceImpl.java", javaPath, subClassName);
+        }
+        else if (template.equals("controller.java.ftlh"))
         {
             fileName = StringUtils.format("{}/controller/{}Controller.java", javaPath, className);
         }
-        else if (template.contains("mapper.xml.ftlh"))
+        else if (template.equals("mapper.xml.ftlh"))
         {
             fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, className);
         }
-        else if (template.contains("sql.ftlh"))
+        else if (template.equals("sub-mapper.xml.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
+        {
+            fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, subClassName);
+        }
+        else if (template.equals("sql.ftlh"))
         {
             fileName = businessName + "Menu.sql";
         }
-        else if (template.contains("api.js.ftlh"))
+        else if (template.equals("api.js.ftlh"))
         {
             fileName = StringUtils.format("{}/api/{}/{}.js", vuePath, moduleName, businessName);
         }
-        else if (template.contains("index.vue.ftlh"))
+        else if (template.equals("index.vue.ftlh"))
         {
             fileName = StringUtils.format("{}/views/{}/{}/index.vue", vuePath, moduleName, businessName);
         }
-        else if (template.contains("dialog.vue.ftlh"))
+        else if (template.equals("dialog.vue.ftlh"))
         {
             fileName = StringUtils.format("{}/views/{}/{}/dialog.vue", vuePath, moduleName, businessName);
         }
-        else if (template.contains("index-tree.vue.ftlh"))
+        else if (template.equals("index-tree.vue.ftlh"))
         {
             fileName = StringUtils.format("{}/views/{}/{}/index.vue", vuePath, moduleName, businessName);
         }

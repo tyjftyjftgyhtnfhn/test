@@ -18,7 +18,8 @@ import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysUser;
 import com.hh.thread.manager.AsyncManager;
 import com.hh.thread.manager.factory.AsyncFactory;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -33,9 +34,9 @@ import javax.annotation.Resource;
  * @author hh
  */
 @Component
-@Slf4j
 public class SysLoginService
 {
+    protected final Logger log = LoggerFactory.getLogger(this.getClass());
     @Resource
     private TokenService tokenService;
 

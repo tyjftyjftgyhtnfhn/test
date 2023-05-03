@@ -4,13 +4,14 @@ import com.hh.flow.domain.FlowNode;
 import com.hh.flow.mapper.FlowNodeMapper;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import javax.validation.constraints.NotBlank;
-import java.io.Serializable;
-import java.util.Collection;
 import java.util.List;
+
+import static com.hh.flow.domain.tables.FlowNodeTableDef.flow_node;
 
 /**
  * 流程结点Service业务层处理
@@ -29,6 +30,17 @@ public class FlowNodeServiceImpl extends BaseServiceImpl<FlowNode> implements IF
     }
 
     @Override
+    public QueryWrapper buildWrapper(FlowNode flowNode) {
+        QueryWrapper query = QueryWrapper.create()
+                .and(flow_node.node_type.eq(flowNode.getNodeType()))
+                .and(flow_node.definition_id.eq(flowNode.getDefinitionId()))
+                .and(flow_node.node_name.like(flowNode.getNodeName()))
+                .and(flow_node.node_code.eq(flowNode.getNodeCode()))
+                .and(flow_node.version.eq(flowNode.getVersion()));
+        return query;
+    }
+
+    @Override
     public List<FlowNode> queryNewVersionFlowNodeByFlowCode(@NotBlank String flowCode) {
         return nodeMapper.queryNewVersionFlowNodeByFlowCode(flowCode);
     }
@@ -42,4 +54,5 @@ public class FlowNodeServiceImpl extends BaseServiceImpl<FlowNode> implements IF
     public int deleteByDefinitionId(Long definitionId){
         return nodeMapper.deleteByDefinitionId(definitionId);
     }
+
 }

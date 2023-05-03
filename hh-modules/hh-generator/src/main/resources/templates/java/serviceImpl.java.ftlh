@@ -1,15 +1,11 @@
 package ${packageName}.service.impl;
 
+<#if table.sub>
+import cn.hutool.core.collection.CollUtil;
+</#if>
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.common.utils.DateUtils;
-import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.security.utils.SecurityUtils;
-<#list columns as column>
-    <#if column.javaField == 'createTime' || column.javaField == 'updateTime'>
-        <#break>
-    </#if>
-</#list>
+import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 <#if table.sub>
 import ${packageName}.domain.${subClassName};
@@ -17,14 +13,30 @@ import ${packageName}.domain.${subClassName};
 import ${packageName}.mapper.${ClassName}Mapper;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
+<#if table.sub>
+import ${packageName}.service.I${subClassName}Service;
+</#if>
+<#if table.sub>
 import org.springframework.transaction.annotation.Transactional;
+</#if>
 
 import javax.annotation.Resource;
+
+<#if table.sub>
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Date;
 import java.util.List;
+</#if>
+<#list columns as column>
+    <#if  column.queryType == "BETWEEN">
+import java.util.Map;
+    </#if>
+</#list>
+
+import static ${packageName}.domain.tables.${ClassName}TableDef.${tableName};
+<#if table.sub>
+import static ${packageName}.domain.tables.${subClassName}TableDef.${subTableName};
+</#if>
 
 /**
  * ${functionName}Service业务层处理
@@ -38,13 +50,70 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
     @Resource
     private ${ClassName}Mapper ${className}Mapper;
 
+<#if table.sub>
+    @Resource
+    private I${subClassName}Service ${subclassName}Service;
+
+</#if>
     @Override
     public ${ClassName}Mapper getBaseMapper() {
         return ${className}Mapper;
     }
 
+    @Override
+    public QueryWrapper buildWrapper(${ClassName} ${className}) {
+<#list columns as column>
+    <#if  column.queryType == "BETWEEN">
+        Map<String, Object> params = ${className}.getParams();
+        <#break/>
+    </#if>
+</#list>
+        QueryWrapper query = QueryWrapper.create()
+<#assign  endNum = 0>
+<#list columns as column>
+    <#if column.query>
+        <#assign  endNum = endNum + 1>
+    </#if>
+</#list>
+<#assign  connection = 'where'>
+<#assign  queryNum = 0>
+<#list columns as column>
+    <#if column.query>
+        <#assign  queryNum = queryNum + 1>
+        <#assign  queryType = column.queryType>
+        <#assign  javaType = column.javaType>
+        <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
+        <#import "/templates/function/util.ftlh" as util>
+        <#if connection == 'where'>
+            <#assign  connection = 'and'>
+        </#if>
+        <#if  queryType != "BETWEEN">
+            .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}()))<#if queryNum == endNum>;</#if>
+        <#else>
+            .${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
+                .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))))<#if queryNum == endNum>;</#if>
+        </#if>
+    </#if>
+</#list>
+        return query;
+    }
+
 <#if table.sub>
- /**
+    /**
+    * 根据${pkColumn.javaField}查询
+    *
+    * @param ${pkColumn.javaField} 主键
+    * @return 实体
+    */
+    @Override
+    public ${ClassName} getById(Serializable ${pkColumn.javaField}) {
+        ${ClassName} ${className} = super.getById(${pkColumn.javaField});
+        List<${subClassName}> ${subclassName}List = ${subclassName}Service.list(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
+        ${className}.set${subClassName}List(${subclassName}List);
+        return ${className};
+    }
+
+    /**
      * 新增${functionName}
      *
      * @param ${className} ${functionName}
@@ -52,11 +121,11 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int insert(${ClassName} ${className})
+    public boolean add(${ClassName} ${className})
     {
-        int rows = super.insert(${className});
+        boolean flag = super.save(${className});
         insert${subClassName}(${className});
-        return rows;
+        return flag;
     }
 
     /**
@@ -67,11 +136,11 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int update(${ClassName} ${className})
+    public boolean edit(${ClassName} ${className})
     {
-        ${className}Mapper.delete${subClassName}By${subTableFkClassName}(${className}.get${pkColumn.capJavaField}());
+        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
         insert${subClassName}(${className});
-        return super.update(${className});
+        return super.updateById(${className});
     }
 
     /**
@@ -82,10 +151,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteBy${pkColumn.capJavaField}s(Collection<? extends Serializable> ${pkColumn.javaField}s)
+    public boolean removeByIds(Collection<? extends Serializable> ${pkColumn.javaField}s)
     {
-        ${className}Mapper.delete${subClassName}By${subTableFkClassName}s(${pkColumn.javaField}s);
-        return super.deleteByIds(${pkColumn.javaField}s);
+        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.in(${pkColumn.javaField}s));
+        return super.removeByIds(${pkColumn.javaField}s);
     }
 
     /**
@@ -96,10 +165,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public int deleteBy${pkColumn.capJavaField}(Serializable ${pkColumn.javaField})
+    public boolean removeById(Serializable ${pkColumn.javaField})
     {
-        ${className}Mapper.delete${subClassName}By${subTableFkClassName}(${pkColumn.javaField});
-        return super.deleteById(${pkColumn.javaField});
+        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.eq(${pkColumn.javaField}));
+        return super.removeById(${pkColumn.javaField});
     }
 
     /**
@@ -111,28 +180,14 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
     {
         List<${subClassName}> ${subclassName}List = ${className}.get${subClassName}List();
         ${pkColumn.javaType} ${pkColumn.javaField} = ${className}.get${pkColumn.capJavaField}();
-        if (StringUtils.isNotNull(${subclassName}List))
+        if (CollUtil.isNotEmpty(${subclassName}List))
         {
-            List<${subClassName}> list = new ArrayList<>();
             for (${subClassName} ${subclassName} : ${subclassName}List)
             {
-                Date date = ObjectUtil.isNotNull(${subclassName}.getCreateTime())
-                        ? ${subclassName}.getCreateTime() : DateUtils.getNowDate();
-                String username = StringUtils.isNotBlank(testSub.getCreateBy())
-                        ? ${subclassName}.getCreateBy() : SecurityUtils.getUsernameNe();
-
+                ${subclassName}.set${subTable.pkColumn.capJavaField}(null);
                 ${subclassName}.set${subTableFkClassName}(${pkColumn.javaField});
-                ${subclassName}.setCreateTime(date);
-                ${subclassName}.setUpdateTime(date);
-                ${subclassName}.setCreateBy(username);
-                ${subclassName}.setUpdateBy(username);
-                ${subclassName}.setDelFlag("0");
-                list.add(${subclassName});
             }
-            if (list.size() > 0)
-            {
-                ${className}Mapper.batch${subClassName}(list);
-            }
+            ${subclassName}Service.batchInsert(${subclassName}List);
         }
     }
 </#if>

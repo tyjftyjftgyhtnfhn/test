@@ -1,6 +1,8 @@
 package com.hh.flow.domain;
 
 import com.hh.common.core.domain.BaseEntity;
+import com.mybatisflex.annotation.Column;
+import com.mybatisflex.annotation.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -12,6 +14,7 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
+@Table(value = "flow_skip")
 public class FlowSkip extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
@@ -43,6 +46,7 @@ public class FlowSkip extends BaseEntity {
     /**
      * 删除标志（0代表存在 2代表删除）
      */
+    @Column(isLogicDelete = true)
     private String delFlag;
 
 }

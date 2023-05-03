@@ -12,4 +12,10 @@ import com.hh.test.domain.TestLeave;
 public interface ITestLeaveService extends IBaseService<TestLeave>
 {
 
+    /**
+     * 提交审批
+     * @param id
+     * @return
+     */
+    boolean approve(Long id);
 }

@@ -1,6 +1,6 @@
 package com.hh.test.mapper;
 
-import com.hh.mybatis.mapper.BaseMapper;
+import com.mybatisflex.core.BaseMapper;
 import com.hh.test.domain.TestLeave;
 
 /**
