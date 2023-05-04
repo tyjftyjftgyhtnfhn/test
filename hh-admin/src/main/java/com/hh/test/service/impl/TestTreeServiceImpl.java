@@ -31,7 +31,7 @@ public class TestTreeServiceImpl extends BaseServiceImpl<TestTree> implements IT
     @Override
     public QueryWrapper buildWrapper(TestTree testTree) {
         QueryWrapper query = QueryWrapper.create()
-                .and(test_tree.parent_id.eq(testTree.getParentId()))
+                .where(test_tree.parent_id.eq(testTree.getParentId()))
                 .and(test_tree.tree_name.like(testTree.getTreeName()))
                 .and(test_tree.version.eq(testTree.getVersion()));
         return query;

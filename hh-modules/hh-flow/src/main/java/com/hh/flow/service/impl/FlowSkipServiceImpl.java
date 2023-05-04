@@ -31,7 +31,7 @@ public class FlowSkipServiceImpl extends BaseServiceImpl<FlowSkip> implements IF
     @Override
     public QueryWrapper buildWrapper(FlowSkip flowSkip) {
         QueryWrapper query = QueryWrapper.create()
-                .and(flow_skip.definition_id.eq(flowSkip.getDefinitionId()))
+                .where(flow_skip.definition_id.eq(flowSkip.getDefinitionId()))
                 .and(flow_skip.node_id.eq(flowSkip.getNodeId()))
                 .and(flow_skip.now_node_code.eq(flowSkip.getNowNodeCode()))
                 .and(flow_skip.next_node_code.eq(flowSkip.getNextNodeCode()))
@@ -40,8 +40,8 @@ public class FlowSkipServiceImpl extends BaseServiceImpl<FlowSkip> implements IF
     }
 
     @Override
-    public int deleteByNodeId(Long nodeId) {
-        return flowSkipMapper.deleteByNodeId(nodeId);
+    public boolean deleteByNodeId(Long nodeId) {
+        return remove(flow_skip.node_id.eq(nodeId));
     }
 
     /**
@@ -51,9 +51,9 @@ public class FlowSkipServiceImpl extends BaseServiceImpl<FlowSkip> implements IF
      * @return 结果
      */
     @Override
-    public int deleteByNodeIds(List<Long> nodeIds)
+    public boolean deleteByNodeIds(List<Long> nodeIds)
     {
-        return flowSkipMapper.deleteByNodeIds(nodeIds);
+        return remove(flow_skip.node_id.in(nodeIds));
     }
 
 }

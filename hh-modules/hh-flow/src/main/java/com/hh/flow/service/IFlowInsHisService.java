@@ -18,14 +18,5 @@ public interface IFlowInsHisService extends IBaseService<FlowInsHis> {
      * @param instanceIds
      * @return
      */
-    @Deprecated
-    List<FlowInsHis> queryByNewInstanceId(List<Long> instanceIds);
-
-    /**
-     * 根据instanceIds查询出流程相关的记录(根据时间逆序)
-     *
-     * @param instanceIds
-     * @return
-     */
     List<FlowInsHis> queryByInstanceId(List<Long> instanceIds);
 }

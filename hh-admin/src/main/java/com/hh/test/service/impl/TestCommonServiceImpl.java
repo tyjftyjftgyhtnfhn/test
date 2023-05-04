@@ -34,7 +34,7 @@ public class TestCommonServiceImpl extends BaseServiceImpl<TestCommon> implement
     public QueryWrapper buildWrapper(TestCommon testCommon) {
         Map<String, Object> params = testCommon.getParams();
         QueryWrapper query = QueryWrapper.create()
-            .and(test_common.title.eq(testCommon.getTitle()))
+            .where(test_common.title.eq(testCommon.getTitle()))
             .and(test_common.level.gt(testCommon.getLevel()))
             .and(test_common.send_doc_no.eq(testCommon.getSendDocNo()))
             .and(test_common.send_doc_unit.like(testCommon.getSendDocUnit()))

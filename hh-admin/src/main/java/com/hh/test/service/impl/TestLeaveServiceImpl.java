@@ -3,7 +3,7 @@ package com.hh.test.service.impl;
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.enums.FlowType;
 import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.domain.FlowParams;
+import com.hh.flow.dto.FlowParams;
 import com.hh.flow.facade.FlowManagerService;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
@@ -48,7 +48,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
     public QueryWrapper buildWrapper(TestLeave testLeave) {
         Map<String, Object> params = testLeave.getParams();
         QueryWrapper query = QueryWrapper.create()
-                .and(test_leave.type.eq(testLeave.getType()))
+                .where(test_leave.type.eq(testLeave.getType()))
                 .and(test_leave.day.eq(testLeave.getDay()))
                 .and(test_leave.flow_status.eq(testLeave.getFlowStatus()))
                 .and(test_leave.create_by.eq(testLeave.getCreateBy()))

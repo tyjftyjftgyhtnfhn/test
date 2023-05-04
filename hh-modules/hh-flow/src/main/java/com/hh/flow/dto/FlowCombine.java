@@ -1,4 +1,4 @@
-package com.hh.flow.vo;
+package com.hh.flow.dto;
 
 
 import com.hh.flow.domain.FlowDefinition;

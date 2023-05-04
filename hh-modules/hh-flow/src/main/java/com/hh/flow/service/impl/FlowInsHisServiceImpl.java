@@ -31,7 +31,7 @@ public class FlowInsHisServiceImpl extends BaseServiceImpl<FlowInsHis> implement
     @Override
     public QueryWrapper buildWrapper(FlowInsHis flowInsHis) {
         QueryWrapper query = QueryWrapper.create()
-                .and(flow_ins_his.node_from.eq(flowInsHis.getNodeFrom()))
+                .where(flow_ins_his.node_from.eq(flowInsHis.getNodeFrom()))
                 .and(flow_ins_his.node_from_name.like(flowInsHis.getNodeFromName()))
                 .and(flow_ins_his.node_to.eq(flowInsHis.getNodeTo()))
                 .and(flow_ins_his.node_to_name.like(flowInsHis.getNodeToName()))
@@ -44,13 +44,8 @@ public class FlowInsHisServiceImpl extends BaseServiceImpl<FlowInsHis> implement
     }
 
     @Override
-    public List<FlowInsHis> queryByNewInstanceId(List<Long> instanceIds) {
-        return insHisMapper.queryByNewInstanceId(instanceIds);
-    }
-
-    @Override
     public List<FlowInsHis> queryByInstanceId(List<Long> instanceIds) {
-        return insHisMapper.queryByInstanceId(instanceIds);
+        return list(flow_ins_his.instance_id.in(instanceIds));
     }
 
 }

@@ -32,10 +32,12 @@ public class FlowNodeServiceImpl extends BaseServiceImpl<FlowNode> implements IF
     @Override
     public QueryWrapper buildWrapper(FlowNode flowNode) {
         QueryWrapper query = QueryWrapper.create()
-                .and(flow_node.node_type.eq(flowNode.getNodeType()))
+                .where(flow_node.node_type.eq(flowNode.getNodeType()))
                 .and(flow_node.definition_id.eq(flowNode.getDefinitionId()))
                 .and(flow_node.node_name.like(flowNode.getNodeName()))
                 .and(flow_node.node_code.eq(flowNode.getNodeCode()))
+                .and(flow_node.role_code.eq(flowNode.getRoleCode()))
+                .and(flow_node.role_name.like(flowNode.getNodeName()))
                 .and(flow_node.version.eq(flowNode.getVersion()));
         return query;
     }
@@ -43,16 +45,6 @@ public class FlowNodeServiceImpl extends BaseServiceImpl<FlowNode> implements IF
     @Override
     public List<FlowNode> queryNewVersionFlowNodeByFlowCode(@NotBlank String flowCode) {
         return nodeMapper.queryNewVersionFlowNodeByFlowCode(flowCode);
-    }
-
-    @Override
-    public List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version) {
-        return nodeMapper.queryFlowNodeByFlowCodeAndVersion(flowCode, version);
-    }
-
-    @Override
-    public int deleteByDefinitionId(Long definitionId){
-        return nodeMapper.deleteByDefinitionId(definitionId);
     }
 
 }
