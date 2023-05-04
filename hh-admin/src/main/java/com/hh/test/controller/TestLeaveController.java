@@ -7,7 +7,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.PageQuery;
+import com.hh.mybatis.domain.PageDomain;
 import com.hh.mybatis.domain.R;
 import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.test.domain.TestLeave;
@@ -43,9 +43,9 @@ public class TestLeaveController extends BaseController<TestLeave>
      */
     @PreAuthorize("@ss.hasPermi('test:leave:list')")
     @GetMapping("/list")
-    public TableDataInfo<TestLeave> list(PageQuery pageQuery, TestLeave testLeave)
+    public TableDataInfo<TestLeave> list(PageDomain pageDomain, TestLeave testLeave)
     {
-        return basePage(pageQuery, testLeave);
+        return basePage(pageDomain, testLeave);
     }
 
     /**

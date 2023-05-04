@@ -37,10 +37,10 @@ public class BaseController<T extends BaseEntity>
         return null;
     }
 
-    public TableDataInfo<T> basePage(PageQuery pageQuery, T entity)
+    public TableDataInfo<T> basePage(PageDomain pageDomain, T entity)
     {
         try {
-            Page<T> page = getBaseService().selectPage(pageQuery, entity);
+            Page<T> page = getBaseService().selectPage(pageDomain, entity);
             return getFlexTable(page);
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");

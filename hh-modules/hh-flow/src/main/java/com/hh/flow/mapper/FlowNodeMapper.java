@@ -4,9 +4,6 @@ import com.hh.flow.domain.FlowNode;
 import com.mybatisflex.core.BaseMapper;
 import com.mybatisflex.core.query.QueryWrapper;
 
-import javax.validation.constraints.NotBlank;
-import java.io.Serializable;
-import java.util.Collection;
 import java.util.List;
 
 import static com.hh.flow.domain.tables.FlowDefinitionTableDef.flow_definition;

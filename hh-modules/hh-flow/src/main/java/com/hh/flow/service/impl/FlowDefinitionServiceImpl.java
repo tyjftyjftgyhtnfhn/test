@@ -10,6 +10,7 @@ import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
+import com.hh.flow.domain.tables.FlowDefinitionTableDef;
 import com.hh.flow.enums.NodeType;
 import com.hh.flow.enums.PublishStatus;
 import com.hh.flow.mapper.FlowDefinitionMapper;

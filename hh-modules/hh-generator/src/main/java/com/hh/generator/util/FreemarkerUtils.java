@@ -175,7 +175,6 @@ public class FreemarkerUtils
         String moduleName = genTable.getModuleName();
         // 大写类名
         String className = genTable.getClassName();
-        String subClassName = genTable.getSubTable().getClassName();
         // 业务名称
         String businessName = genTable.getBusinessName();
 
@@ -191,7 +190,7 @@ public class FreemarkerUtils
         }
         if (template.equals("sub-domain.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
         {
-            fileName = StringUtils.format("{}/domain/{}.java", javaPath, subClassName);
+            fileName = StringUtils.format("{}/domain/{}.java", javaPath, genTable.getSubTable().getClassName());
         }
         else if (template.equals("tableDef.java.ftlh"))
         {
@@ -203,7 +202,7 @@ public class FreemarkerUtils
         }
         else if (template.equals("sub-mapper.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
         {
-            fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, subClassName);
+            fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, genTable.getSubTable().getClassName());
         }
         else if (template.equals("service.java.ftlh"))
         {
@@ -211,7 +210,7 @@ public class FreemarkerUtils
         }
         else if (template.equals("sub-service.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
         {
-            fileName = StringUtils.format("{}/service/I{}Service.java", javaPath, subClassName);
+            fileName = StringUtils.format("{}/service/I{}Service.java", javaPath, genTable.getSubTable().getClassName());
         }
         else if (template.equals("serviceImpl.java.ftlh"))
         {
@@ -219,7 +218,7 @@ public class FreemarkerUtils
         }
         else if (template.equals("sub-serviceImpl.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
         {
-            fileName = StringUtils.format("{}/service/impl/{}ServiceImpl.java", javaPath, subClassName);
+            fileName = StringUtils.format("{}/service/impl/{}ServiceImpl.java", javaPath, genTable.getSubTable().getClassName());
         }
         else if (template.equals("controller.java.ftlh"))
         {
@@ -231,7 +230,7 @@ public class FreemarkerUtils
         }
         else if (template.equals("sub-mapper.xml.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory()))
         {
-            fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, subClassName);
+            fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, genTable.getSubTable().getClassName());
         }
         else if (template.equals("sql.ftlh"))
         {

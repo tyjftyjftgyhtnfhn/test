@@ -2,7 +2,8 @@ package com.hh.mybatis.service;
 
 import cn.hutool.core.collection.CollUtil;
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.mybatis.domain.PageQuery;
+import com.hh.common.utils.StringUtils;
+import com.hh.mybatis.domain.PageDomain;
 import com.hh.mybatis.utils.SqlHelper;
 import com.mybatisflex.core.BaseMapper;
 import com.mybatisflex.core.paginate.Page;
@@ -375,13 +376,17 @@ public interface IBaseService<T extends BaseEntity>
     /**
      * 根据查询条件分页查询数据。
      *
-     * @param pageQuery 分页对象
+     * @param pageDomain 分页对象
      * @param entity 查询条件
      * @return 分页对象
      */
-    default Page<T> selectPage(PageQuery pageQuery, T entity) {
+    default Page<T> selectPage(PageDomain pageDomain, T entity) {
         QueryWrapper query = buildWrapper(entity);
-        Page<T> page = page(pageQuery.build(), query);
+        if (StringUtils.isNotBlank(pageDomain.getOrderBy())) {
+            query.orderBy(pageDomain.getOrderBy());
+        }
+        Page<T> page = new Page<>(pageDomain.getPageNum(), pageDomain.getPageSize());
+        page = page(page, query);
         if (CollUtil.isEmpty(page.getRecords())) {
             page.setRecords(CollUtil.newArrayList());
         }

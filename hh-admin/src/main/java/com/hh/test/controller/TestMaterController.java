@@ -7,7 +7,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.PageQuery;
+import com.hh.mybatis.domain.PageDomain;
 import com.hh.mybatis.domain.R;
 import com.hh.mybatis.domain.TableDataInfo;
 import com.hh.test.domain.TestMater;
@@ -43,9 +43,9 @@ public class TestMaterController extends BaseController<TestMater>
      */
     @PreAuthorize("@ss.hasPermi('test:mater:list')")
     @GetMapping("/list")
-    public TableDataInfo<TestMater> list(PageQuery pageQuery, TestMater testMater)
+    public TableDataInfo<TestMater> list(PageDomain pageDomain, TestMater testMater)
     {
-        return basePage(pageQuery, testMater);
+        return basePage(pageDomain, testMater);
     }
 
     /**
