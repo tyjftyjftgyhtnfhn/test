@@ -86,7 +86,7 @@ public class FlowConfigUtil {
         FlowDefinition definition = new FlowDefinition();
         definition.setFlowCode("leaveFlow");
         definition.setFlowName("请假流程");
-        definition.setVersion("8.0");
+        definition.setVersion("11.0");
 
         List<FlowNode> nodeList = new ArrayList<>();
         definition.setNodeList(nodeList);

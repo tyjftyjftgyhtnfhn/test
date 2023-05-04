@@ -12,6 +12,5 @@ import java.util.List;
  * @date 2023-03-29
  */
 public interface FlowInsHisMapper extends BaseMapper<FlowInsHis> {
-    List<FlowInsHis> queryByNewInstanceId(List<Long> instanceIds);
 
 }

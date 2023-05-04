@@ -47,8 +47,4 @@ public class FlowNodeServiceImpl extends BaseServiceImpl<FlowNode> implements IF
         return nodeMapper.queryNewVersionFlowNodeByFlowCode(flowCode);
     }
 
-    @Override
-    public List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version) {
-        return nodeMapper.queryFlowNodeByFlowCodeAndVersion(flowCode, version);
-    }
 }

@@ -26,15 +26,4 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select t.id, t.node_from, t.node_from_name, t.node_to, t.node_to_name, t.user_code, t.user_name,
                t.instance_id, t.message, t.condition_value, t.create_by, t.create_time, t.update_by, t.update_time, t.del_flag from flow_ins_his t
     </sql>
-
-    <select id="queryByNewInstanceId" resultMap="FlowInsHisResult">
-        <include refid="selectVo"/>
-        left join flow_ins_his r on t.instance_id in
-        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
-            #{item}
-        </foreach>
-        and t.instance_id = r.instance_id
-        and t.create_time &lt; r.create_time
-        where r.create_time is null
-    </select>
 </mapper>

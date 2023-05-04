@@ -44,11 +44,6 @@ public class FlowInsHisServiceImpl extends BaseServiceImpl<FlowInsHis> implement
     }
 
     @Override
-    public List<FlowInsHis> queryByNewInstanceId(List<Long> instanceIds) {
-        return insHisMapper.queryByNewInstanceId(instanceIds);
-    }
-
-    @Override
     public List<FlowInsHis> queryByInstanceId(List<Long> instanceIds) {
         return list(flow_ins_his.instance_id.in(instanceIds));
     }

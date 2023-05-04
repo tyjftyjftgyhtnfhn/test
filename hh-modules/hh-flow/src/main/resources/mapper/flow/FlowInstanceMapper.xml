@@ -35,12 +35,5 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </foreach>
         for update
     </select>
-    <select id="getList" resultMap="FlowInstanceResult">
-        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.user_name, t.definition_id, t.create_by, t.create_time,
-               t.update_by, t.update_time, t.del_flag, d.flow_name from flow_instance t
-        LEFT JOIN flow_definition d
-                  on t.definition_id = d.id
-        order by t.create_time desc
-    </select>
 
 </mapper>
