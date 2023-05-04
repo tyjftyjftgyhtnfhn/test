@@ -49,7 +49,7 @@
               :row-style="{ height:'0px' }"
               :cell-style="{ padding:'0px' }"
               :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-              @sort-change="changeSort"
+              @sort-change="handleSortChange"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
       <el-table-column label="流程编码" align="center" prop="flowCode" width="100" sortable="custom" :show-overflow-tooltip="true"/>
@@ -252,17 +252,11 @@ export default {
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
     },
-    /** 列表字段排序 */
-    changeSort(custom) {
-      this.queryParams['orderByColumn'] = custom.prop;
-      if ('ascending' == custom.order) {
-        this.queryParams['isAsc'] = 'asc';
-      } else if ('descending' == custom.order) {
-        this.queryParams['isAsc'] = 'desc';
-      }
+    /** 排序触发事件 */
+    handleSortChange(column) {
+      this.queryParams.orderByColumn = column.prop;
+      this.queryParams.isAsc = column.order;
       this.getList();
-      this.queryParams['orderByColumn'] = null
-      this.queryParams['isAsc'] = null
     },
   }
 };

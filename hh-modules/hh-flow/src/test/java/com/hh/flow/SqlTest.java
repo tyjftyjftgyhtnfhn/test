@@ -3,8 +3,6 @@ package com.hh.flow;
 import com.hh.flow.domain.tables.FlowDefinitionTableDef;
 import com.hh.flow.domain.tables.FlowNodeTableDef;
 import com.mybatisflex.core.dialect.IDialect;
-import com.mybatisflex.core.dialect.KeywordWrap;
-import com.mybatisflex.core.dialect.LimitOffsetProcesser;
 import com.mybatisflex.core.dialect.impl.CommonsDialectImpl;
 import com.mybatisflex.core.query.QueryWrapper;
 import org.junit.jupiter.api.Test;
@@ -21,7 +19,7 @@ public class SqlTest {
     public void testSelect1ColumnsSql() {
         QueryWrapper queryWrapper = QueryWrapper.create()
                 .where(flow_instance.id.in(Arrays.asList(1L)))
-                .and("for update");
+                .orderBy("create_time desc");
 
         printSql(queryWrapper);
     }

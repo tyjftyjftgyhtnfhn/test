@@ -117,7 +117,7 @@
               :row-style="{ height:'0px' }"
               :cell-style="{ padding:'0px' }"
               :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-              @sort-change="changeSort"
+              @sort-change="handleSortChange"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
       <el-table-column label="标题" align="center" prop="title" sortable="custom" :show-overflow-tooltip="true"/>
@@ -282,14 +282,9 @@ export default {
         ...this.queryParams
       }, `常规演示_${new Date().getTime()}.xlsx`)
     },
-    /** 列表字段排序 */
-    changeSort(custom) {
-      this.queryParams['orderByColumn'] = custom.prop;
-      if ('ascending' == custom.order) {
-        this.queryParams['isAsc'] = 'asc';
-      } else if ('descending' == custom.order) {
-        this.queryParams['isAsc'] = 'desc';
-      }
+    handleSortChange(column) {
+      this.queryParams.orderByColumn = column.prop;
+      this.queryParams.isAsc = column.order;
       this.getList();
     },
   }

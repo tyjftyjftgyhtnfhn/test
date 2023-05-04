@@ -26,7 +26,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 </#if>
 import com.hh.log.annotaion.Log;
 import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.PageQuery;
+import com.hh.mybatis.domain.PageDomain;
 import com.hh.mybatis.domain.R;
 import com.hh.log.enums.BusinessType;
 import ${packageName}.domain.${ClassName};
@@ -72,9 +72,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:list')")
     @GetMapping("/list")
 <#if table.crud || table.sub>
-    public TableDataInfo<${ClassName}> list(PageQuery pageQuery, ${ClassName} ${className})
+    public TableDataInfo<${ClassName}> list(PageDomain pageDomain, ${ClassName} ${className})
     {
-        return basePage(pageQuery, ${className});
+        return basePage(pageDomain, ${className});
     }
 <#elseif table.tree>
     public R<List<${ClassName}>> list(${ClassName} ${className})
