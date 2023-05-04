@@ -84,14 +84,14 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
         <#assign  javaType = column.javaType>
         <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
         <#import "/templates/function/util.ftlh" as util>
-        <#if connection == 'where'>
-            <#assign  connection = 'and'>
-        </#if>
         <#if  queryType != "BETWEEN">
             .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}()))<#if queryNum == endNum>;</#if>
         <#else>
             .${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
                 .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))))<#if queryNum == endNum>;</#if>
+        </#if>
+        <#if connection == 'where'>
+            <#assign  connection = 'and'>
         </#if>
     </#if>
 </#list>

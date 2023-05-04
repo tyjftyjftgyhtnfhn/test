@@ -1,4 +1,4 @@
-package com.hh.flow.domain;
+package com.hh.flow.dto;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;

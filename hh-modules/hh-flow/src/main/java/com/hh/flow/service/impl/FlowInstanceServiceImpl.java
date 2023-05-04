@@ -1,11 +1,9 @@
 package com.hh.flow.service.impl;
 
-import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.utils.AssertUtil;
-import com.hh.common.utils.StringUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.domain.FlowParams;
+import com.hh.flow.dto.FlowParams;
 import com.hh.flow.facade.FlowManagerService;
 import com.hh.flow.mapper.FlowInstanceMapper;
 import com.hh.flow.service.IFlowInstanceService;
@@ -45,12 +43,14 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
     @Override
     public QueryWrapper buildWrapper(FlowInstance flowInstance) {
         QueryWrapper query = QueryWrapper.create()
+                .where(flow_instance.business_id.eq(flowInstance.getBusinessId()))
+                .and(flow_instance.node_code.eq(flowInstance.getNodeCode()))
                 .and(flow_instance.node_name.like(flowInstance.getNodeName()))
                 .and(flow_instance.flow_status.eq(flowInstance.getFlowStatus()))
                 .and(flow_instance.flow_version.eq(flowInstance.getFlowVersion()))
+                .and(flow_instance.user_code.eq(flowInstance.getUserCode()))
                 .and(flow_instance.user_name.like(flowInstance.getUserName()))
-                .and(flow_instance.create_by.eq(flowInstance.getCreateBy()))
-                .and(flow_instance.create_time.eq(flowInstance.getCreateTime()));
+                .and(flow_instance.definition_id.eq(flowInstance.getDefinitionId()));
         return query;
     }
 

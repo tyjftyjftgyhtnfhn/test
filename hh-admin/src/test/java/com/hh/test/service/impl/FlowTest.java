@@ -1,7 +1,7 @@
 package com.hh.test.service.impl;
 
 
-import com.hh.flow.domain.FlowParams;
+import com.hh.flow.dto.FlowParams;
 import com.hh.flow.facade.FlowManagerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

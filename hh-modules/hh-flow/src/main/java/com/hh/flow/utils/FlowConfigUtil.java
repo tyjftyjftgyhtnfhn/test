@@ -7,7 +7,7 @@ import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
 import com.hh.flow.enums.NodeType;
-import com.hh.flow.vo.FlowCombine;
+import com.hh.flow.dto.FlowCombine;
 import org.springframework.util.CollectionUtils;
 
 import java.util.*;
@@ -86,7 +86,7 @@ public class FlowConfigUtil {
         FlowDefinition definition = new FlowDefinition();
         definition.setFlowCode("leaveFlow");
         definition.setFlowName("请假流程");
-        definition.setVersion("8.0");
+        definition.setVersion("11.0");
 
         List<FlowNode> nodeList = new ArrayList<>();
         definition.setNodeList(nodeList);
