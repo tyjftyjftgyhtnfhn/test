@@ -151,6 +151,7 @@
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.flowStatus === 0"
             @click="handleApprove(scope.row.id)"
             v-hasPermi="['test:leave:approve']"
           >提交审批</el-button>
