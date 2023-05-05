@@ -76,52 +76,25 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public FlowInstance skipFlow(Long definitionId, String conditionValue, FlowParams flowUser) {
-        return skipFlow(Arrays.asList(definitionId), conditionValue, null, flowUser).get(0);
+        return skipFlowAct(Arrays.asList(definitionId), conditionValue, null, flowUser).get(0);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, FlowParams flowUser) {
-        return skipFlow(definitionIds, conditionValue, null, flowUser);
+        return skipFlowAct(definitionIds, conditionValue, null, flowUser);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public FlowInstance skipFlow(Long definitionId, String conditionValue, String message, FlowParams flowUser) {
-        return skipFlow(Arrays.asList(definitionId), conditionValue, message, flowUser).get(0);
+        return skipFlowAct(Arrays.asList(definitionId), conditionValue, message, flowUser).get(0);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message
-            , FlowParams flowUser) {
-        AssertUtil.isFalse(message != null && message.length() > 500, FlowConstant.MSG_OVER_LENGTH);
-        // 获取当前流程
-        List<FlowInstance> instances = instanceService.queryByidWithUpdateLock(definitionIds);
-        AssertUtil.isFalse(instances == null || instances.size() == 0, FlowConstant.NOT_FOUNT_INSTANCE);
-        AssertUtil.isFalse(instances.size() < definitionIds.size(), FlowConstant.LOST_FOUNT_FLOW);
-        // 校验这些流程的流程状态是否相同，只有相同的情况下，下面才好做统一处理
-        checkSameStatus(instances);
-        List<FlowInsHis> insHisList = new ArrayList<>();
-
-        // 第一个结点禁止跳转
-        AssertUtil.isFalse(NodeType.start.getKey().equals(instances.get(0).getFlowStatus())
-                , FlowConstant.FRIST_FORBID_SKIP);
-        // 获取关联的结点
-        FlowNode nextNode = getNextNode(instances.get(0), conditionValue, flowUser);
-        for (int i = 0; i < instances.size(); i++) {
-            FlowInstance instance = instances.get(i);
-            // 设置流程实例历史信息
-            FlowInsHis insHis = setSkipInsHis(conditionValue, message, instance, nextNode, flowUser);
-            insHisList.add(insHis);
-
-            // 设置流程实例信息
-            setSkipInstance(nextNode, instance);
-        }
-
-        flowInsHisService.batchInsert(insHisList);
-        instanceService.batchUpdate(instances);
-        return instances;
+    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message, FlowParams flowUser) {
+        return skipFlowAct(definitionIds, conditionValue, message, flowUser);
     }
 
     /**
@@ -177,6 +150,37 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         }
         instanceService.batchInsert(instances);
         flowInsHisService.batchInsert(insHisList);
+        return instances;
+    }
+
+    private List<FlowInstance> skipFlowAct(List<Long> definitionIds, String conditionValue, String message
+            , FlowParams flowUser) {
+        AssertUtil.isFalse(message != null && message.length() > 500, FlowConstant.MSG_OVER_LENGTH);
+        // 获取当前流程
+        List<FlowInstance> instances = instanceService.queryByidWithUpdateLock(definitionIds);
+        AssertUtil.isFalse(instances == null || instances.size() == 0, FlowConstant.NOT_FOUNT_INSTANCE);
+        AssertUtil.isFalse(instances.size() < definitionIds.size(), FlowConstant.LOST_FOUNT_FLOW);
+        // 校验这些流程的流程状态是否相同，只有相同的情况下，下面才好做统一处理
+        checkSameStatus(instances);
+        List<FlowInsHis> insHisList = new ArrayList<>();
+
+        // 第一个结点禁止跳转
+        AssertUtil.isFalse(NodeType.start.getKey().equals(instances.get(0).getFlowStatus())
+                , FlowConstant.FRIST_FORBID_SKIP);
+        // 获取关联的结点
+        FlowNode nextNode = getNextNode(instances.get(0), conditionValue, flowUser);
+        for (int i = 0; i < instances.size(); i++) {
+            FlowInstance instance = instances.get(i);
+            // 设置流程实例历史信息
+            FlowInsHis insHis = setSkipInsHis(conditionValue, message, instance, nextNode, flowUser);
+            insHisList.add(insHis);
+
+            // 设置流程实例信息
+            setSkipInstance(nextNode, instance);
+        }
+
+        flowInsHisService.batchInsert(insHisList);
+        instanceService.batchUpdate(instances);
         return instances;
     }
 
