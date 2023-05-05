@@ -1,11 +1,12 @@
 ## 平台简介
 
-**这是基于ruoyi-vue改造的快速开发平台，对flex完整封装可以参考此项目， 欢迎pr**
+ **这是基于ruoyi-vue改造的快速开发平台，对flex完整封装可以参考此项目， 欢迎pr** 
+
+ **希望一键三连，你的⭐️ Star ⭐️是我最大的动力** 
 
 
-
-**以下是对ruoyi-vue的3.8.5版本简单集成，具体改动地方可以查看提交记录**
-
+ **以下是对ruoyi-vue的3.8.5版本简单集成，具体改动地方可以查看提交记录**
+ 
 > spring集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/
 > springboot集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-boot-flex/
 ## 
