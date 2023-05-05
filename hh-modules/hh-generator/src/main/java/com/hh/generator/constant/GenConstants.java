@@ -44,7 +44,7 @@ public class GenConstants
     public static final String[] COLUMNTYPE_NUMBER = { "tinyint", "smallint", "mediumint", "int", "number", "integer",
             "bit", "bigint", "float", "double", "decimal" };
 
-    /** 页面不需要编辑字段 */
+    /** 页面不需要新增字段 */
     public static final String[] COLUMNNAME_NOT_INSERT = { "id", "create_by", "create_time", "del_flag", "update_by",
             "update_time", "remark" };
 
