@@ -22,6 +22,13 @@
           <template slot-scope="scope">
             <el-input v-model="scope.row.conditionValue" placeholder="请输入跳转条件"/>
           </template>
+
+          <template slot-scope="scope">
+            <el-select v-model="scope.row.conditionValue">
+              <el-option label="审核通过" value="审核通过" />
+              <el-option label="驳回" value="驳回" />
+            </el-select>
+          </template>
         </el-table-column>
       </el-table>
       <div slot="footer" class="dialog-footer">

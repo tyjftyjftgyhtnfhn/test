@@ -34,7 +34,7 @@ public class FlowConstant {
 
     public static final String NULL_CONDITIONVALUE_NODE = "无法跳转到结点,请检查跳转条件是否匹配!";
 
-    public static final String FRIST_FORBID_SKIP = "第一个结点禁止跳转";
+    public static final String FRIST_FORBID_BACK = "第一个结点禁止驳回";
 
     public static final String NULL_ROLE_NODE = "无法跳转到结点,请检查当前角色是否匹配!";
 

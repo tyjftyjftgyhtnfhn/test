@@ -1,6 +1,7 @@
 package com.hh.test.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
+import com.hh.common.utils.uuid.IdUtils;
 import com.hh.enums.FlowType;
 import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.dto.FlowParams;
@@ -58,7 +59,37 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
     }
 
     @Override
+    public boolean startFlow(TestLeave testLeave) {
+
+        Long id = IdUtils.snowflakeId();
+        LoginUser user = SecurityUtils.getLoginUser();
+        FlowParams flowParams = new FlowParams();
+        flowParams.setFlowCode(FlowType.leaveFlow.getKey());
+        flowParams.setCreateBy(user.getUser().getCreateBy());
+        flowParams.setNickName(user.getUser().getNickName());
+        Long[] roleIds = user.getUser().getRoleIds();
+        if (Objects.nonNull(roleIds)) {
+            List<String> roleList = Arrays.stream(roleIds).map(roleId -> String.valueOf(roleId)).collect(Collectors.toList());
+            flowParams.setRoles(roleList);
+        }
+        FlowInstance flowInstance = flowManagerService.startFlow(String.valueOf(id), flowParams);
+        testLeave.setFlowStatus(flowInstance.getFlowStatus());
+        testLeave.setInstanceId(flowInstance.getId());
+        return save(testLeave);
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
+    public boolean deleteLeave(List<Long> ids) {
+        List<TestLeave> leaveList = listByIds(ids);
+        if (removeByIds(ids)) {
+            List<Long> instanceIds = leaveList.stream().map(TestLeave::getInstanceId).collect(Collectors.toList());
+            return flowManagerService.removeTasks(instanceIds);
+        }
+        return false;
+    }
+
+    @Override
     public boolean approve(Long id) {
         TestLeave testLeave = getById(id);
         LoginUser user = SecurityUtils.getLoginUser();
@@ -71,11 +102,9 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
             List<String> roleList = Arrays.stream(roleIds).map(roleId -> String.valueOf(roleId)).collect(Collectors.toList());
             flowParams.setRoles(roleList);
         }
-        FlowInstance flowInstance = flowManagerService.startFlow(String.valueOf(id), flowParams);
-        flowInstance = flowManagerService.skipFlow(flowInstance.getId(), "提交", flowParams);
+        FlowInstance flowInstance = flowManagerService.skipFlow(testLeave.getInstanceId(), "提交", flowParams);
         testLeave.setFlowStatus(flowInstance.getFlowStatus());
-        updateById(testLeave);
-        return true;
+        return updateById(testLeave);
     }
 
 }

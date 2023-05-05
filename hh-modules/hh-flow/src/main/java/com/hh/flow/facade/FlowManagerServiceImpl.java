@@ -1,6 +1,7 @@
 package com.hh.flow.facade;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.AssertUtil;
 import com.hh.common.utils.uuid.IdUtils;
@@ -20,6 +21,8 @@ import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static com.hh.flow.domain.tables.FlowInsHisTableDef.flow_ins_his;
+import static com.hh.flow.domain.tables.FlowInstanceTableDef.flow_instance;
 import static com.hh.flow.domain.tables.FlowNodeTableDef.flow_node;
 import static com.hh.flow.domain.tables.FlowSkipTableDef.flow_skip;
 
@@ -97,6 +100,23 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         return skipFlowAct(definitionIds, conditionValue, message, flowUser);
     }
 
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean removeTask(Long definitionId) {
+        return removeTasks(Arrays.asList(definitionId));
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean removeTasks(List<Long> definitionIds) {
+        boolean success = flowInsHisService.remove(flow_ins_his.instance_id.in(definitionIds));
+        if(success)
+        {
+            return instanceService.removeByIds(definitionIds);
+        }
+        return false;
+    }
+
     /**
      * 每次只做新增操作,保证新增的flowCode+version是唯一的
      *
@@ -164,9 +184,6 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         checkSameStatus(instances);
         List<FlowInsHis> insHisList = new ArrayList<>();
 
-        // 第一个结点禁止跳转
-        AssertUtil.isFalse(NodeType.start.getKey().equals(instances.get(0).getFlowStatus())
-                , FlowConstant.FRIST_FORBID_SKIP);
         // 获取关联的结点
         FlowNode nextNode = getNextNode(instances.get(0), conditionValue, flowUser);
         for (int i = 0; i < instances.size(); i++) {
@@ -303,14 +320,14 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         AssertUtil.isFalse(StringUtils.isNotBlank(node.getRoleCode()) && (CollUtil.isEmpty(roleList)
                 || !roleList.contains(node.getRoleCode())), FlowConstant.NULL_ROLE_NODE);
 
-        // 第一个结点不需要过滤
-        if (!NodeType.start.getKey().equals(instance.getFlowStatus())) {
-            if (StringUtils.isBlank(conditionValue)) {
-                skips = skips.stream().filter(t -> StringUtils.isBlank(t.getConditionValue())).collect(Collectors.toList());
-            } else {
-                skips = skips.stream().filter(t -> conditionValue.equals(t.getConditionValue())).collect(Collectors.toList());
-            }
+        if (StringUtils.isBlank(conditionValue)) {
+            skips = skips.stream().filter(t -> StringUtils.isBlank(t.getConditionValue())).collect(Collectors.toList());
+        } else {
+            skips = skips.stream().filter(t -> conditionValue.equals(t.getConditionValue())).collect(Collectors.toList());
         }
+        // 第一个结点禁止跳转
+        AssertUtil.isFalse(NodeType.start.getKey().equals(instance.getFlowStatus())
+                && skips.size() == 0, FlowConstant.FRIST_FORBID_BACK);
         AssertUtil.isFalse(skips.size() == 0, FlowConstant.NULL_CONDITIONVALUE_NODE);
         // 第一个结点
         return skips.get(0);

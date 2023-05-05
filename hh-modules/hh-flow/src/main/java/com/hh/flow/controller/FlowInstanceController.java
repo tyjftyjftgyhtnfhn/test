@@ -7,6 +7,7 @@ import com.hh.flow.service.IFlowInstanceService;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatis.domain.PageDomain;
 import com.hh.mybatis.domain.R;
 import com.hh.mybatis.domain.TableDataInfo;
 import io.swagger.annotations.Api;
@@ -44,17 +45,9 @@ public class FlowInstanceController extends BaseController<FlowInstance>
      */
     @PreAuthorize("@ss.hasPermi('flow:instance:list')")
     @GetMapping("/list")
-    public TableDataInfo<FlowInstance> list(FlowInstance flowInstance)
+    public TableDataInfo<FlowInstance> toDoList(PageDomain pageDomain,  FlowInstance flowInstance)
     {
-        try {
-            startPage();
-            List<FlowInstance> list = flowInstanceService.getList(flowInstance);
-            return getDataTable(list);
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.page");
-            logger.error(msg, e);
-            return TableDataInfo.fail(ExceptionUtil.handleMsg(msg, e));
-        }
+        return basePage(pageDomain, flowInstance);
     }
 
     /**

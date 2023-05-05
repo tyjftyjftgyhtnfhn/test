@@ -97,6 +97,11 @@
               @sort-change="handleSortChange"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="序号" width="55" align="center" key="id" prop="id">
+        <template slot-scope="scope">
+          {{ scope.$index + 1 }}
+        </template>
+      </el-table-column>
       <el-table-column label="律师所名称" align="center" prop="lawFirmName" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="地址" align="center" prop="address" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="logo图片id" align="center" prop="fileId" width="100">

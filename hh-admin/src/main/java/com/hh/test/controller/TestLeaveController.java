@@ -85,8 +85,14 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PostMapping
     public R add(@RequestBody TestLeave testLeave)
     {
-        testLeave.setFlowStatus(0);
-        return baseAdd(testLeave);
+        try {
+            testLeaveService.startFlow(testLeave);
+            return R.ok();
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.approve");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**
@@ -108,7 +114,13 @@ public class TestLeaveController extends BaseController<TestLeave>
 	@DeleteMapping("/{ids}")
     public R remove(@PathVariable List<Long> ids)
     {
-        return baserRemove(ids);
+        try {
+            return toR(testLeaveService.deleteLeave(ids));
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.delete");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**

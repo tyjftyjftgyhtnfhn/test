@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static com.hh.flow.domain.tables.FlowDefinitionTableDef.flow_definition;
 import static com.hh.flow.domain.tables.FlowInstanceTableDef.flow_instance;
 
 /**
@@ -42,16 +43,14 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
 
     @Override
     public QueryWrapper buildWrapper(FlowInstance flowInstance) {
-        QueryWrapper query = QueryWrapper.create()
-                .where(flow_instance.business_id.eq(flowInstance.getBusinessId()))
-                .and(flow_instance.node_code.eq(flowInstance.getNodeCode()))
-                .and(flow_instance.node_name.like(flowInstance.getNodeName()))
-                .and(flow_instance.flow_status.eq(flowInstance.getFlowStatus()))
-                .and(flow_instance.flow_version.eq(flowInstance.getFlowVersion()))
-                .and(flow_instance.user_code.eq(flowInstance.getUserCode()))
-                .and(flow_instance.user_name.like(flowInstance.getUserName()))
-                .and(flow_instance.definition_id.eq(flowInstance.getDefinitionId()));
-        return query;
+        QueryWrapper queryWrapper = QueryWrapper.create()
+                .select(flow_instance.all_columns)
+                .select(flow_definition.flow_name)
+                .from(flow_instance).as("t")
+                .leftJoin(flow_definition).as("d")
+                .on(flow_instance.definition_id.eq(flow_definition.id))
+                .orderBy(flow_instance.create_time.desc());
+        return queryWrapper;
     }
 
     @Override
@@ -61,11 +60,6 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
             AssertUtil.isNull(definitionIds.get(i), "流程定义id不能为空!");
         }
         return instanceMapper.queryByidWithUpdateLock(definitionIds);
-    }
-
-    @Override
-    public List<FlowInstance> getList(FlowInstance flowInstance) {
-        return instanceMapper.getList(flowInstance);
     }
 
     @Override

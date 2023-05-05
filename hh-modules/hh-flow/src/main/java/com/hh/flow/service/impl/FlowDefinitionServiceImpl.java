@@ -222,7 +222,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
             String value = skip.getConditionValue();
             AssertUtil.isFalse(conditionSet.contains(value), FlowConstant.SAME_CONDITION_VALUE);
             conditionSet.add(value);
-
+            skip.setId(null);
             skip.setNodeId(node.getId());
             skip.setDefinitionId(node.getDefinitionId());
             skip.setNowNodeCode(node.getNodeCode());

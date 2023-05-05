@@ -64,6 +64,11 @@
               @sort-change="handleSortChange"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="序号" width="55" align="center" key="id" prop="id">
+        <template slot-scope="scope">
+          {{ scope.$index + 1 }}
+        </template>
+      </el-table-column>
       <el-table-column label="流程名称" align="center" prop="flowName" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="任务名称" align="center" prop="nodeName" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="流程发起人" align="center" prop="userName" sortable="custom" :show-overflow-tooltip="true"/>

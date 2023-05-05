@@ -120,6 +120,11 @@
               @sort-change="handleSortChange"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="序号" width="55" align="center" key="id" prop="id">
+        <template slot-scope="scope">
+          {{ scope.$index + 1 }}
+        </template>
+      </el-table-column>
       <el-table-column label="标题" align="center" prop="title" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="级别" align="center" prop="level" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="发文字号" align="center" prop="sendDocNo" sortable="custom" :show-overflow-tooltip="true"/>

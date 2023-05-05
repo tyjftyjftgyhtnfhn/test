@@ -19,6 +19,11 @@ public class FlowInstance extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
+     * 对应flow_definition表的id
+     */
+    private Long definitionId;
+
+    /**
      * 业务id
      */
     private String businessId;
@@ -53,10 +58,6 @@ public class FlowInstance extends BaseEntity {
      */
     private String userName;
 
-    /**
-     * definitionId
-     */
-    private Long definitionId;
 
     /** 流程名称 */
     private String flowName;

@@ -50,7 +50,7 @@ public class TestLeave extends BaseEntity
     private Integer day;
 
     /** 流程实例的编号 */
-    private String instanceId;
+    private Long instanceId;
 
     /** 流程状态（0待审批 1审批中 2审批结束） */
     @Excel(name = "流程状态（0待审批 1审批中 2审批结束）")

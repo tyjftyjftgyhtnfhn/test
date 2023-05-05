@@ -22,13 +22,6 @@ public interface IFlowInstanceService extends IBaseService<FlowInstance> {
     List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds);
 
     /**
-     * 获取流程实例
-     * @param flowInstance
-     * @return
-     */
-    List<FlowInstance> getList(FlowInstance flowInstance);
-
-    /**
      * 办理流程
      * @param id
      * @param conditionValue

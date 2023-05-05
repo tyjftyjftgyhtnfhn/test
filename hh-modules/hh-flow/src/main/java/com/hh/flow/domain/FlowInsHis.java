@@ -19,6 +19,11 @@ public class FlowInsHis extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**
+     * 流程实例表id
+     */
+    private Long instanceId;
+
+    /**
      * 开始结点编码
      */
     private String nodeFrom;
@@ -47,11 +52,6 @@ public class FlowInsHis extends BaseEntity {
      * 账号名称
      */
     private String userName;
-
-    /**
-     * 流程实例表
-     */
-    private Long instanceId;
 
     /**
      * 流程中间信息

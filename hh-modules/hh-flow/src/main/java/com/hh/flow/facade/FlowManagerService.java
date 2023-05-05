@@ -83,4 +83,18 @@ public interface FlowManagerService {
      */
     List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message, FlowParams flowUser);
 
+    /**
+     * 删除流程
+     * @param definitionId
+     * @return
+     */
+    boolean removeTask(Long definitionId);
+
+    /**
+     * 删除流程
+     * @param definitionIds
+     * @return
+     */
+    boolean removeTasks(List<Long> definitionIds);
+
 }

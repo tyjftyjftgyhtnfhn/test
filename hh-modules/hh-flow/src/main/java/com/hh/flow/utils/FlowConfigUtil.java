@@ -86,7 +86,7 @@ public class FlowConfigUtil {
         FlowDefinition definition = new FlowDefinition();
         definition.setFlowCode("leaveFlow");
         definition.setFlowName("请假流程");
-        definition.setVersion("11.0");
+        definition.setVersion("1.0");
 
         List<FlowNode> nodeList = new ArrayList<>();
         definition.setNodeList(nodeList);
@@ -98,6 +98,7 @@ public class FlowConfigUtil {
         start.setNodeName("待审批");
         List<FlowSkip> startSkipList = new ArrayList<>();
         FlowSkip startSkip = new FlowSkip();
+        startSkip.setConditionValue("审批通过");
         startSkip.setNextNodeCode("2");
         startSkipList.add(startSkip);
         start.setSkipList(startSkipList);

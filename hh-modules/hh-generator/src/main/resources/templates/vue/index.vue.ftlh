@@ -110,6 +110,11 @@
               @sort-change="handleSortChange"
               stripe border max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="序号" width="50" align="center" key="${pkColumn.javaField}" prop="${pkColumn.javaField}">
+          <template slot-scope="scope">
+              {{ scope.$index + 1 }}
+          </template>
+      </el-table-column>
 <#list columns as column>
     <#assign javaField = column.javaField>
     <#assign parentheseIndex = column.columnComment?indexOf("（")>

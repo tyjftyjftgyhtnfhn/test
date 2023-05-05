@@ -19,20 +19,4 @@ public interface FlowInstanceMapper extends BaseMapper<FlowInstance> {
 
     List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds);
 
-    /**
-     * 获取流程实例
-     * @param flowInstance
-     * @return
-     */
-    default List<FlowInstance> getList(FlowInstance flowInstance)
-    {
-        QueryWrapper queryWrapper = QueryWrapper.create()
-                .select(flow_instance.all_columns)
-                .select(flow_definition.flow_name)
-                .from(flow_instance).as("t")
-                .leftJoin(flow_definition).as("d")
-                .on(flow_instance.definition_id.eq(flow_definition.id))
-                .orderBy(flow_instance.create_time.desc());
-        return selectListByQuery(queryWrapper);
-    }
 }
