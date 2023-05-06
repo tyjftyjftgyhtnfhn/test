@@ -102,17 +102,18 @@ public class FlowManagerServiceImpl implements FlowManagerService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean removeTask(Long definitionId) {
-        return removeTasks(Arrays.asList(definitionId));
+    public boolean removeTask(Long instanceIds) {
+        return removeTasks(Arrays.asList(instanceIds));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean removeTasks(List<Long> definitionIds) {
-        boolean success = flowInsHisService.remove(flow_ins_his.instance_id.in(definitionIds));
+    public boolean removeTasks(List<Long> instanceIds) {
+        AssertUtil.isFalse(CollUtil.isEmpty(instanceIds), FlowConstant.NULL_INSTANCE_ID);
+        boolean success = flowInsHisService.remove(flow_ins_his.instance_id.in(instanceIds));
         if(success)
         {
-            return instanceService.removeByIds(definitionIds);
+            return instanceService.removeByIds(instanceIds);
         }
         return false;
     }
@@ -136,8 +137,8 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         // 把之前的流程全部关闭,为开启新的流程做准备
         definitionService.closeFlowByCodeList(flowCodeList);
         definitionService.save(definition);
-        nodeService.batchInsert(allNodes);
-        skipService.batchInsert(allSkips);
+        nodeService.saveBatch(allNodes);
+        skipService.saveBatch(allSkips);
     }
 
     /**
@@ -168,8 +169,8 @@ public class FlowManagerServiceImpl implements FlowManagerService {
             instances.add(instance);
             insHisList.add(insHis);
         }
-        instanceService.batchInsert(instances);
-        flowInsHisService.batchInsert(insHisList);
+        instanceService.saveBatch(instances);
+        flowInsHisService.saveBatch(insHisList);
         return instances;
     }
 
@@ -196,7 +197,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
             setSkipInstance(nextNode, instance);
         }
 
-        flowInsHisService.batchInsert(insHisList);
+        flowInsHisService.saveBatch(insHisList);
         instanceService.batchUpdate(instances);
         return instances;
     }

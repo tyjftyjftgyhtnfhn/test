@@ -1,7 +1,9 @@
 package com.hh.flow.service;
 
 import com.hh.flow.domain.FlowInstance;
+import com.hh.mybatis.domain.PageDomain;
 import com.hh.mybatis.service.IBaseService;
+import com.mybatisflex.core.paginate.Page;
 
 import java.util.List;
 
@@ -29,4 +31,20 @@ public interface IFlowInstanceService extends IBaseService<FlowInstance> {
      * @return
      */
     Object handle(Long id, String conditionValue, String message);
+
+    /**
+     * 分页查询代办任务
+     * @param pageDomain
+     * @param flowInstance
+     * @return
+     */
+    Page<FlowInstance> toDoList(PageDomain pageDomain, FlowInstance flowInstance);
+
+    /**
+     * 分页查询已办任务
+     * @param pageDomain
+     * @param flowInstance
+     * @return
+     */
+    Page<FlowInstance> doneList(PageDomain pageDomain, FlowInstance flowInstance);
 }

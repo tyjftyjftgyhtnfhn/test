@@ -85,16 +85,16 @@ public interface FlowManagerService {
 
     /**
      * 删除流程
-     * @param definitionId
+     * @param instanceIds
      * @return
      */
-    boolean removeTask(Long definitionId);
+    boolean removeTask(Long instanceIds);
 
     /**
      * 删除流程
-     * @param definitionIds
+     * @param instanceIds
      * @return
      */
-    boolean removeTasks(List<Long> definitionIds);
+    boolean removeTasks(List<Long> instanceIds);
 
 }

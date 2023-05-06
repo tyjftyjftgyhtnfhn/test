@@ -1,16 +1,22 @@
 package com.hh.flow.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
 import com.hh.common.utils.AssertUtil;
+import com.hh.common.utils.StringUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.dto.FlowParams;
+import com.hh.flow.enums.NodeType;
 import com.hh.flow.facade.FlowManagerService;
 import com.hh.flow.mapper.FlowInstanceMapper;
 import com.hh.flow.service.IFlowInstanceService;
+import com.hh.mybatis.domain.PageDomain;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
+import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
+import org.apache.poi.ss.formula.functions.T;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -77,4 +83,29 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
         return null;
     }
 
+    @Override
+    public Page<FlowInstance> toDoList(PageDomain pageDomain, FlowInstance flowInstance) {
+        QueryWrapper query = buildWrapper(flowInstance);
+        query.and(flow_instance.flow_status.eq(NodeType.start.getKey()));
+        return taskList(pageDomain, query);
+    }
+
+    @Override
+    public Page<FlowInstance> doneList(PageDomain pageDomain, FlowInstance flowInstance) {
+        QueryWrapper query = buildWrapper(flowInstance);
+        query.and(flow_instance.flow_status.ne(NodeType.start.getKey()));
+        return taskList(pageDomain, query);
+    }
+
+    private Page<FlowInstance> taskList(PageDomain pageDomain, QueryWrapper query) {
+        if (StringUtils.isNotBlank(pageDomain.getOrderBy())) {
+            query.orderBy(pageDomain.getOrderBy());
+        }
+        Page<FlowInstance> page = new Page<>(pageDomain.getPageNum(), pageDomain.getPageSize());
+        page = page(page, query);
+        if (CollUtil.isEmpty(page.getRecords())) {
+            page.setRecords(CollUtil.newArrayList());
+        }
+        return page;
+    }
 }

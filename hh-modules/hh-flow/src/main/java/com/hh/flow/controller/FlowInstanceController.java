@@ -10,8 +10,10 @@ import com.hh.mybatis.controller.BaseController;
 import com.hh.mybatis.domain.PageDomain;
 import com.hh.mybatis.domain.R;
 import com.hh.mybatis.domain.TableDataInfo;
+import com.mybatisflex.core.paginate.Page;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.apache.poi.ss.formula.functions.T;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -43,11 +45,35 @@ public class FlowInstanceController extends BaseController<FlowInstance>
     /**
      * 分页查询流程实例列表
      */
-    @PreAuthorize("@ss.hasPermi('flow:instance:list')")
-    @GetMapping("/list")
+    @PreAuthorize("@ss.hasPermi('flow:instance:toDoList')")
+    @GetMapping("/toDoList")
     public TableDataInfo<FlowInstance> toDoList(PageDomain pageDomain,  FlowInstance flowInstance)
     {
-        return basePage(pageDomain, flowInstance);
+        try {
+            Page<FlowInstance> page = flowInstanceService.toDoList(pageDomain, flowInstance);
+            return getFlexTable(page);
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.page");
+            logger.error(msg, e);
+            return TableDataInfo.fail(ExceptionUtil.handleMsg(msg, e));
+        }
+    }
+
+    /**
+     * 分页查询流程实例列表
+     */
+    @PreAuthorize("@ss.hasPermi('flow:instance:doneList')")
+    @GetMapping("/doneList")
+    public TableDataInfo<FlowInstance> doneList(PageDomain pageDomain,  FlowInstance flowInstance)
+    {
+        try {
+            Page<FlowInstance> page = flowInstanceService.doneList(pageDomain, flowInstance);
+            return getFlexTable(page);
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.page");
+            logger.error(msg, e);
+            return TableDataInfo.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**

@@ -1,9 +1,18 @@
 import request from '@/utils/request'
 
-// 查询流程实例列表
-export function listInstance(query) {
+// 查询代办任务列表
+export function toDoList(query) {
   return request({
-    url: '/flow/instance/list',
+    url: '/flow/instance/toDoList',
+    method: 'get',
+    params: query
+  })
+}
+
+// 查询已办任务列表
+export function doneList(query) {
+  return request({
+    url: '/flow/instance/doneList',
     method: 'get',
     params: query
   })

@@ -54,32 +54,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     }
 
     /**
-     * 批量新增
-     *
-     * @param list
-     */
-    @Override
-    public void batchInsert(final List<T> list) {
-        if (CollUtil.isEmpty(list)) {
-            return;
-        }
-        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false)) {
-            BaseMapper mapper = session.getMapper(currentMapperClass());
-            int batch = 0;
-            for (T record : list) {
-                mapper.insertSelective(record);
-                batch++;
-                if (batch == 800) {
-                    session.commit();
-                    session.clearCache();
-                    batch = 0;
-                }
-            }
-            session.commit();
-        }
-    }
-
-    /**
      * TODO min 批量更新性能提升不大，待跟进处理
      * 批量更新
      *
@@ -95,32 +69,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
             int batch = 0;
             for (T record : list) {
                 mapper.update(record);
-                batch++;
-                if (batch == 800) {
-                    session.commit();
-                    session.clearCache();
-                    batch = 0;
-                }
-            }
-            session.commit();
-        }
-    }
-
-    /**
-     * 批量更新删除 此方法防止用deleteByIds时候，in中id集合超长
-     *
-     * @param ids
-     */
-    @Override
-    public void batchDelete(final Collection<? extends Serializable> ids) {
-        if (CollUtil.isEmpty(ids)) {
-            return;
-        }
-        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false)) {
-            BaseMapper mapper = session.getMapper(currentMapperClass());
-            int batch = 0;
-            for (Serializable record : ids) {
-                mapper.deleteById(record);
                 batch++;
                 if (batch == 800) {
                     session.commit();

@@ -57,14 +57,14 @@ public interface IBaseService<T extends BaseEntity>
     }
 
     /**
-     * 批量保存实体类对象数据。
+     * 批量保存实体类对象数据。默认1000条
      *
      * @param entities 实体类对象
      * @return {@code true} 保存成功，{@code false} 保存失败。
      */
     @Transactional(rollbackFor = Exception.class)
     default boolean saveBatch(Collection<T> entities) {
-        return SqlHelper.retBool(getBaseMapper().insertBatch(new ArrayList<>(entities)));
+        return SqlHelper.retBool(getBaseMapper().insertBatch(new ArrayList<>(entities), 1000));
     }
 
     /**
@@ -118,11 +118,11 @@ public interface IBaseService<T extends BaseEntity>
      * @return {@code true} 删除成功，{@code false} 删除失败。
      */
     @Transactional(rollbackFor = Exception.class)
-    default boolean removeByIds(Collection<? extends Serializable> ids) {
+    default boolean removeByIds(List<? extends Serializable> ids) {
         if (CollUtil.isEmpty(ids)) {
             return false;
         }
-        return SqlHelper.retBool(getBaseMapper().deleteBatchByIds(ids));
+        return SqlHelper.retBool(getBaseMapper().deleteBatchByIds(ids, 1000));
     }
 
     /**
@@ -428,23 +428,10 @@ public interface IBaseService<T extends BaseEntity>
     boolean edit(T entity);
 
     /**
-     * 批量新增
-     * @param list
-     */
-    void batchInsert(List<T> list);
-
-    /**
      * 批量更新
      * @param list
      */
     void batchUpdate(List<T> list);
-
-    /**
-     *
-     * 批量更新
-     * @param ids
-     */
-    void batchDelete(Collection<? extends Serializable> ids);
 
     /** hh系统业务封装 --------------------------------------------------------- */
 

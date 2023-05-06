@@ -173,7 +173,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         }
 
         if (CollUtil.isNotEmpty(nodesAdd)) {
-            nodeService.batchInsert(nodesAdd);
+            nodeService.saveBatch(nodesAdd);
         }
 
         // 执行更新
@@ -228,7 +228,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
             skip.setNowNodeCode(node.getNodeCode());
         }
         skipService.deleteByNodeId(nodeId);
-        skipService.batchInsert(skipList);
+        skipService.saveBatch(skipList);
     }
 
 

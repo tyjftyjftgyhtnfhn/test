@@ -187,7 +187,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
                 ${subclassName}.set${subTable.pkColumn.capJavaField}(null);
                 ${subclassName}.set${subTableFkClassName}(${pkColumn.javaField});
             }
-            ${subclassName}Service.batchInsert(${subclassName}List);
+            ${subclassName}Service.saveBatch(${subclassName}List);
         }
     }
 </#if>

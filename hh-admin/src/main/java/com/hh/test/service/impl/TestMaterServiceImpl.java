@@ -107,7 +107,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean removeByIds(Collection<? extends Serializable> ids)
+    public boolean removeByIds(List<? extends Serializable> ids)
     {
         testSubService.remove(test_sub.legal_id.in(ids));
         return super.removeByIds(ids);
@@ -143,7 +143,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
                 testSub.setId(null);
                 testSub.setLegalId(id);
             }
-            testSubService.batchInsert(testSubList);
+            testSubService.saveBatch(testSubList);
         }
     }
 }

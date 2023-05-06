@@ -60,6 +60,7 @@ public class FlowInstance extends BaseEntity {
 
 
     /** 流程名称 */
+    @Column(ignore = true)
     private String flowName;
 
     /**

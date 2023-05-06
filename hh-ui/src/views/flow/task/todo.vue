@@ -108,7 +108,7 @@
 </template>
 
 <script>
-import { listInstance } from "@/api/flow/instance";
+import { toDoList } from "@/api/flow/instance";
 import Dialog from "@/views/flow/task/dialog";
 
 
@@ -155,7 +155,7 @@ export default {
     /** 查询流程实例列表 */
     getList() {
       this.loading = true;
-      listInstance(this.queryParams).then(response => {
+      toDoList(this.queryParams).then(response => {
         this.instanceList = response.rows;
         this.total = response.total;
         this.loading = false;

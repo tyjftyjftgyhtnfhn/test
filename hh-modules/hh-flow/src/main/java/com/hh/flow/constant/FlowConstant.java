@@ -58,6 +58,8 @@ public class FlowConstant {
 
     public static final String NOT_FOUNT_INSTANCE = "流程实例获取失败!";
 
+    public static final String NULL_INSTANCE_ID = "流程实例id不能为空!";
+
     public static final String NOT_ROLE_PERMISSIONS = "当前账号无角色权限!";
 
     public static final String NOT_DEFINITION_ID = "流程定义id不能为空!";
