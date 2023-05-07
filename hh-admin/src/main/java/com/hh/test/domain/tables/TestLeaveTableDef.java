@@ -21,6 +21,7 @@ public class TestLeaveTableDef extends TableDef {
     public QueryColumn day = new QueryColumn(this, "day");
     public QueryColumn instance_id = new QueryColumn(this, "instance_id");
     public QueryColumn flow_status = new QueryColumn(this, "flow_status");
+    public QueryColumn node_type = new QueryColumn(this, "node_type");
     public QueryColumn create_by = new QueryColumn(this, "create_by");
     public QueryColumn create_time = new QueryColumn(this, "create_time");
     public QueryColumn update_by = new QueryColumn(this, "update_by");

@@ -5,6 +5,7 @@ import com.hh.common.utils.uuid.IdUtils;
 import com.hh.enums.FlowType;
 import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.dto.FlowParams;
+import com.hh.flow.enums.ApprovalAction;
 import com.hh.flow.facade.FlowManagerService;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
@@ -73,8 +74,9 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
             flowParams.setRoles(roleList);
         }
         FlowInstance flowInstance = flowManagerService.startFlow(String.valueOf(id), flowParams);
-        testLeave.setFlowStatus(flowInstance.getFlowStatus());
         testLeave.setInstanceId(flowInstance.getId());
+        testLeave.setNodeType(flowInstance.getNodeType());
+        testLeave.setFlowStatus(flowInstance.getFlowStatus());
         return save(testLeave);
     }
 
@@ -90,7 +92,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
     }
 
     @Override
-    public boolean approve(Long id) {
+    public boolean submit(Long id) {
         TestLeave testLeave = getById(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = new FlowParams();
@@ -102,8 +104,9 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
             List<String> roleList = Arrays.stream(roleIds).map(roleId -> String.valueOf(roleId)).collect(Collectors.toList());
             flowParams.setRoles(roleList);
         }
-        FlowInstance flowInstance = flowManagerService.skipFlow(testLeave.getInstanceId(), "提交", flowParams);
+        FlowInstance flowInstance = flowManagerService.skipFlow(testLeave.getInstanceId(), ApprovalAction.SUBMIT.getKey(), flowParams);
         testLeave.setFlowStatus(flowInstance.getFlowStatus());
+        testLeave.setNodeType(flowInstance.getNodeType());
         return updateById(testLeave);
     }
 

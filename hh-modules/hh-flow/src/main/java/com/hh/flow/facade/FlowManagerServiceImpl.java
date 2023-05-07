@@ -1,13 +1,14 @@
 package com.hh.flow.facade;
 
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.AssertUtil;
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.*;
 import com.hh.flow.dto.FlowParams;
+import com.hh.flow.enums.ApprovalAction;
+import com.hh.flow.enums.FlowStatus;
 import com.hh.flow.enums.NodeType;
 import com.hh.flow.service.*;
 import com.hh.flow.utils.FlowConfigUtil;
@@ -22,7 +23,6 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.hh.flow.domain.tables.FlowInsHisTableDef.flow_ins_his;
-import static com.hh.flow.domain.tables.FlowInstanceTableDef.flow_instance;
 import static com.hh.flow.domain.tables.FlowNodeTableDef.flow_node;
 import static com.hh.flow.domain.tables.FlowSkipTableDef.flow_skip;
 
@@ -194,7 +194,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
             insHisList.add(insHis);
 
             // 设置流程实例信息
-            setSkipInstance(nextNode, instance);
+            setSkipInstance(nextNode, instance, conditionValue);
         }
 
         flowInsHisService.saveBatch(insHisList);
@@ -207,11 +207,20 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      * @param nextNode
      * @param instance
      */
-    private void setSkipInstance(FlowNode nextNode, FlowInstance instance) {
+    private void setSkipInstance(FlowNode nextNode, FlowInstance instance, String conditionValue) {
         instance.setUpdateTime(new Date());
         instance.setNodeCode(nextNode.getNodeCode());
         instance.setNodeName(nextNode.getNodeName());
-        instance.setFlowStatus(nextNode.getNodeType());
+        instance.setNodeType(nextNode.getNodeType());
+        // 根据审批动作确定流程状态
+        if (NodeType.END.getKey().equals(nextNode.getNodeType()))
+        {
+            instance.setFlowStatus(FlowStatus.FINISHED.getKey());
+        } else if (ApprovalAction.REJECT.getKey().equals(conditionValue) ) {
+            instance.setFlowStatus(FlowStatus.REJECT.getKey());
+        } else {
+            instance.setFlowStatus(FlowStatus.APPROVAL.getKey());
+        }
     }
 
     /**
@@ -258,7 +267,8 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         // 关联业务id,起始后面可以不用到业务id,传业务id目前来看只是为了批量创建流程的时候能创建出有区别化的流程,也是为了后期需要用到businessId。
         instance.setNodeCode(startNode.getNodeCode());
         instance.setNodeName(startNode.getNodeName());
-        instance.setFlowStatus(startNode.getNodeType());
+        instance.setNodeType(startNode.getNodeType());
+        instance.setFlowStatus(FlowStatus.TOBESUBMIT.getKey());
         instance.setFlowVersion(startNode.getVersion());
         instance.setCreateTime(now);
         instance.setUpdateTime(now);
@@ -321,14 +331,13 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         AssertUtil.isFalse(StringUtils.isNotBlank(node.getRoleCode()) && (CollUtil.isEmpty(roleList)
                 || !roleList.contains(node.getRoleCode())), FlowConstant.NULL_ROLE_NODE);
 
-        if (StringUtils.isBlank(conditionValue)) {
-            skips = skips.stream().filter(t -> StringUtils.isBlank(t.getConditionValue())).collect(Collectors.toList());
-        } else {
-            skips = skips.stream().filter(t -> conditionValue.equals(t.getConditionValue())).collect(Collectors.toList());
+        if (!NodeType.START.getKey().equals(instance.getFlowStatus())) {
+            if (StringUtils.isBlank(conditionValue)) {
+                skips = skips.stream().filter(t -> StringUtils.isBlank(t.getConditionValue())).collect(Collectors.toList());
+            } else {
+                skips = skips.stream().filter(t -> conditionValue.equals(t.getConditionValue())).collect(Collectors.toList());
+            }
         }
-        // 第一个结点禁止跳转
-        AssertUtil.isFalse(NodeType.start.getKey().equals(instance.getFlowStatus())
-                && skips.size() == 0, FlowConstant.FRIST_FORBID_BACK);
         AssertUtil.isFalse(skips.size() == 0, FlowConstant.NULL_CONDITIONVALUE_NODE);
         // 第一个结点
         return skips.get(0);
@@ -369,7 +378,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      */
     private FlowNode getFirstNode(List<FlowNode> nodes) {
         for (int i = 0; i < nodes.size(); i++) {
-            if (NodeType.start.getKey().equals(nodes.get(i).getNodeType())) {
+            if (NodeType.START.getKey().equals(nodes.get(i).getNodeType())) {
                 return nodes.get(i);
             }
         }

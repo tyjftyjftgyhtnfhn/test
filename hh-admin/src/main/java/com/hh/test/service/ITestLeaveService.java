@@ -34,5 +34,5 @@ public interface ITestLeaveService extends IBaseService<TestLeave>
      * @param id
      * @return
      */
-    boolean approve(Long id);
+    boolean submit(Long id);
 }

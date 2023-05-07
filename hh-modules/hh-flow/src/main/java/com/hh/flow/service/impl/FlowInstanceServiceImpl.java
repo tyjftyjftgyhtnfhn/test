@@ -16,7 +16,6 @@ import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
 import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
-import org.apache.poi.ss.formula.functions.T;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -86,14 +85,14 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
     @Override
     public Page<FlowInstance> toDoList(PageDomain pageDomain, FlowInstance flowInstance) {
         QueryWrapper query = buildWrapper(flowInstance);
-        query.and(flow_instance.flow_status.eq(NodeType.start.getKey()));
+        query.and(flow_instance.node_type.eq(NodeType.BETWEEN.getKey()));
         return taskList(pageDomain, query);
     }
 
     @Override
     public Page<FlowInstance> doneList(PageDomain pageDomain, FlowInstance flowInstance) {
         QueryWrapper query = buildWrapper(flowInstance);
-        query.and(flow_instance.flow_status.ne(NodeType.start.getKey()));
+        // query.and(flow_instance.flow_status.ne(NodeType.START.getKey()));
         return taskList(pageDomain, query);
     }
 

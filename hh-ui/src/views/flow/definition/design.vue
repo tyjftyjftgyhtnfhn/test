@@ -60,7 +60,7 @@
                 size="mini"
                 type="text"
                 icon="el-icon-setting"
-                @click="skipRules(scope.row.id)"
+                @click="skipRules(scope.row.id, scope.row.nodeType)"
                 v-hasPermi="['flow:definition:skip']"
               ></el-button>
             </template>
@@ -177,8 +177,8 @@ export default {
       this.checkedFlowNode = selection.map(item => item.index)
     },
 
-    skipRules(id) {
-      this.$refs.dialog.show(id);
+    skipRules(id, nodeType) {
+      this.$refs.dialog.show(id, nodeType);
     }
   },
 }

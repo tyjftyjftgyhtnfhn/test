@@ -52,11 +52,14 @@ public class TestLeave extends BaseEntity
     /** 流程实例的编号 */
     private Long instanceId;
 
-    /** 流程状态（0待审批 1审批中 2审批结束） */
-    @Excel(name = "流程状态（0待审批 1审批中 2审批结束）")
+    /** 流程状态（0待提交 1审批中 2已完成 9已驳回） */
+    @Excel(name = "流程状态（0待提交 1审批中 2已完成 9已驳回）")
     private Integer flowStatus;
+    /**
+     * 结点类型,0开始结点,1中间结点,2结束结点
+     */
+    private Integer nodeType;
 
-    /** 删除标志（0代表存在 2代表删除） */
     /** 删除标志（0代表存在 2代表删除） */
     @Column(isLogicDelete = true)
     private String delFlag;

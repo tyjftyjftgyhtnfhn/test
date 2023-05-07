@@ -39,6 +39,11 @@ public class FlowInstance extends BaseEntity {
     private String nodeName;
 
     /**
+     * 结点类型,0开始结点,1中间结点,2结束结点
+     */
+    private Integer nodeType;
+
+    /**
      * 流程状态
      */
     private Integer flowStatus;

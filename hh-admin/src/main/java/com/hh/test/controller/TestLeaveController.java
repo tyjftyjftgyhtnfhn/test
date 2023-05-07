@@ -126,13 +126,13 @@ public class TestLeaveController extends BaseController<TestLeave>
     /**
      * 提交审批
      */
-    @PreAuthorize("@ss.hasPermi('test:leave:approve')")
+    @PreAuthorize("@ss.hasPermi('test:leave:submit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
-    @GetMapping(value = "/approve/{id}")
-    public R approve(@PathVariable("id") Long id)
+    @GetMapping(value = "/submit/{id}")
+    public R submit(@PathVariable("id") Long id)
     {
         try {
-            testLeaveService.approve(id);
+            testLeaveService.submit(id);
             return R.ok();
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.approve");

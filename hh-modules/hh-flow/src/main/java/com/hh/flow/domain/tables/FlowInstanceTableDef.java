@@ -17,6 +17,7 @@ public class FlowInstanceTableDef extends TableDef {
     public QueryColumn business_id = new QueryColumn(this, "business_id");
     public QueryColumn node_code = new QueryColumn(this, "node_code");
     public QueryColumn node_name = new QueryColumn(this, "node_name");
+    public QueryColumn node_type = new QueryColumn(this, "node_type");
     public QueryColumn flow_status = new QueryColumn(this, "flow_status");
     public QueryColumn flow_version = new QueryColumn(this, "flow_version");
     public QueryColumn user_code = new QueryColumn(this, "user_code");

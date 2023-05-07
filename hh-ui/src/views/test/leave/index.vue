@@ -22,7 +22,7 @@
       <el-form-item label="流程状态" prop="flowStatus">
         <el-select v-model="queryParams.flowStatus" placeholder="请选择流程状态" clearable>
           <el-option
-            v-for="dict in dict.type.leave_status"
+            v-for="dict in dict.type.flow_status"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -100,41 +100,36 @@
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="leaveList"
-              :row-style="{ height:'0px' }"
-              :cell-style="{ padding:'0px' }"
-              :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-              @sort-change="handleSortChange"
-              stripe border max-height="560" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="leaveList" max-height="560" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
       <el-table-column label="序号" width="55" align="center" key="id" prop="id">
         <template slot-scope="scope">
           {{ scope.$index + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="请假类型" align="center" prop="type" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="请假类型" align="center" prop="type"  :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_type" :value="scope.row.type"/>
         </template>
       </el-table-column>
-      <el-table-column label="开始时间" align="center" prop="startTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="开始时间" align="center" prop="startTime" width="160"  :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.startTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="结束时间" align="center" prop="endTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="结束时间" align="center" prop="endTime" width="160"  :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.endTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="请假天数" align="center" prop="day" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="流程状态" align="center" prop="flowStatus" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="请假天数" align="center" prop="day"  :show-overflow-tooltip="true"/>
+      <el-table-column label="流程状态" align="center" prop="flowStatus"  :show-overflow-tooltip="true">
         <template slot-scope="scope">
-          <dict-tag :options="dict.type.leave_status" :value="scope.row.flowStatus"/>
+          <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
         </template>
       </el-table-column>
-      <el-table-column label="创建者" align="center" prop="createBy" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="创建时间" align="center" prop="createTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="创建者" align="center" prop="createBy"  :show-overflow-tooltip="true"/>
+      <el-table-column label="创建时间" align="center" prop="createTime" width="160"  :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
@@ -150,19 +145,21 @@
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.nodeType === 0"
             @click="handleUpdate(scope.row.id)"
             v-hasPermi="['test:leave:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.flowStatus === 0"
-            @click="handleApprove(scope.row.id)"
-            v-hasPermi="['test:leave:approve']"
+            v-if="scope.row.nodeType === 0"
+            @click="handleSubmit(scope.row.id)"
+            v-hasPermi="['test:leave:submit']"
           >提交审批</el-button>
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.nodeType === 0"
             @click="handleDelete(scope.row)"
             v-hasPermi="['test:leave:remove']"
           >删除</el-button>
@@ -182,12 +179,12 @@
 </template>
 
 <script>
-import {listLeave, delLeave, approve} from "@/api/test/leave";
+import {listLeave, delLeave, submit} from "@/api/test/leave";
 import Dialog from "@/views/test/leave/dialog";
 
 export default {
   name: "Leave",
-  dicts: ['leave_type','leave_status'],
+  dicts: ['leave_type','flow_status'],
   components: {
     Dialog
   },
@@ -269,9 +266,9 @@ export default {
       this.$refs.dialog.show(id);
     },
     /** 提交审批按钮操作 */
-    handleApprove(id){
+    handleSubmit(id){
       this.$modal.confirm('你确定提交审批吗').then(function() {
-        return approve(id);
+        return submit(id);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("提交审批成功");

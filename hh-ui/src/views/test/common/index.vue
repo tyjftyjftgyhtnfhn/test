@@ -113,37 +113,32 @@
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="commonList"
-              :row-style="{ height:'0px' }"
-              :cell-style="{ padding:'0px' }"
-              :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-              @sort-change="handleSortChange"
-              stripe border max-height="560" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="commonList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
       <el-table-column label="序号" width="55" align="center" key="id" prop="id">
         <template slot-scope="scope">
           {{ scope.$index + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="标题" align="center" prop="title" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="级别" align="center" prop="level" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="发文字号" align="center" prop="sendDocNo" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="发文单位" align="center" prop="sendDocUnit" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="发布时间" align="center" prop="publishTime" width="100" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="标题" align="center" prop="title"  :show-overflow-tooltip="true"/>
+      <el-table-column label="级别" align="center" prop="level"  :show-overflow-tooltip="true"/>
+      <el-table-column label="发文字号" align="center" prop="sendDocNo"  :show-overflow-tooltip="true"/>
+      <el-table-column label="发文单位" align="center" prop="sendDocUnit"  :show-overflow-tooltip="true"/>
+      <el-table-column label="发布时间" align="center" prop="publishTime" width="100"  :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.publishTime, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="截至日期" align="center" prop="deadline" width="160" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="截至日期" align="center" prop="deadline" width="160"  :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.deadline) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="标签" align="center" prop="label" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="金额" align="center" prop="money" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="阅读次数" align="center" prop="views" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="附件" align="center" prop="newfileId" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="图片" align="center" prop="imageId" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="标签" align="center" prop="label"  :show-overflow-tooltip="true"/>
+      <el-table-column label="金额" align="center" prop="money"  :show-overflow-tooltip="true"/>
+      <el-table-column label="阅读次数" align="center" prop="views"  :show-overflow-tooltip="true"/>
+      <el-table-column label="附件" align="center" prop="newfileId"  :show-overflow-tooltip="true"/>
+      <el-table-column label="图片" align="center" prop="imageId"  :show-overflow-tooltip="true"/>
       <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -286,11 +281,6 @@ export default {
       this.download('test/common/export', {
         ...this.queryParams
       }, `常规演示_${new Date().getTime()}.xlsx`)
-    },
-    handleSortChange(column) {
-      this.queryParams.orderByColumn = column.prop;
-      this.queryParams.isAsc = column.order;
-      this.getList();
     },
   }
 };

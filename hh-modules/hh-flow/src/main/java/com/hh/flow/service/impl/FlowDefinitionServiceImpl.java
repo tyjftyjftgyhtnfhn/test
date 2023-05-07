@@ -10,11 +10,10 @@ import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
-import com.hh.flow.domain.tables.FlowDefinitionTableDef;
+import com.hh.flow.enums.ApprovalAction;
 import com.hh.flow.enums.NodeType;
 import com.hh.flow.enums.PublishStatus;
 import com.hh.flow.mapper.FlowDefinitionMapper;
-import com.hh.flow.mapper.FlowNodeMapper;
 import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;
@@ -102,7 +101,8 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
             QueryWrapper wrapper = query().where(flow_skip.node_id.eq(node.getId()));
             List<FlowSkip> skips = skipService.list(wrapper);
             for (FlowSkip flowSkip : skips) {
-                skipDescribe.append("【").append(flowSkip.getConditionValue()).append("】").append("后跳转到").append("【")
+                skipDescribe.append("【").append(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))
+                        .append("】").append("后流转到").append("【")
                         .append(nodeMap.get(flowSkip.getNextNodeCode())).append("】;  ");
             }
             if (StringUtils.isEmpty(skipDescribe.toString())) {
@@ -120,8 +120,8 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
     public void saveNode(@RequestBody List<FlowNode> flowNodeList, Long definitionId)
     {
         List<Integer> nodeTypes = flowNodeList.stream().map(FlowNode::getNodeType).collect(Collectors.toList());
-        AssertUtil.isTrue(nodeTypes.contains(NodeType.start.getKey())
-                && nodeTypes.contains(NodeType.end.getKey()), "必须有开始结点和结束结点");
+        AssertUtil.isTrue(nodeTypes.contains(NodeType.START.getKey())
+                && nodeTypes.contains(NodeType.END.getKey()), "必须有开始结点和结束结点");
 
         // 校验
         //每一个流程的开始结点个数
@@ -129,7 +129,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         for (FlowNode flowNode : flowNodeList) {
             AssertUtil.isTrue(StrUtil.isAllNotBlank(flowNode.getNodeCode(), flowNode.getNodeName()), "结点编码和结点名称不能为空");
             AssertUtil.isFalse(ObjectUtil.isNull(flowNode.getNodeType()), "结点类型不能为空");
-            if (NodeType.start.getKey().equals(flowNode.getNodeType())) {
+            if (NodeType.START.getKey().equals(flowNode.getNodeType())) {
                 startNum++;
                 AssertUtil.isFalse(startNum > 1, FlowConstant.MUL_START_NODE);
             }
@@ -204,7 +204,7 @@ public class FlowDefinitionServiceImpl extends BaseServiceImpl<FlowDefinition> i
         }
 
         FlowNode node = nodeService.getById(nodeId);
-        if (!NodeType.end.getKey().equals(node.getNodeType())) {
+        if (!NodeType.END.getKey().equals(node.getNodeType())) {
             AssertUtil.isFalse(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
         }
         //跳转条件的集合
