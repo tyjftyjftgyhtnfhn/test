@@ -1,6 +1,7 @@
 package com.hh.flow.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hh.flow.dto.PageDto;
 
 import java.util.Date;
 
@@ -10,7 +11,7 @@ import java.util.Date;
  * @author hh
  * @date 2023-03-29
  */
-public class FlowInstance {
+public class FlowInstance extends PageDto{
     private static final long serialVersionUID = 1L;
 
     /** 主键 */

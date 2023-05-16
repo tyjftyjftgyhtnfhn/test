@@ -15,6 +15,8 @@ import java.util.List;
  */
 public interface FlowDefinitionMapper extends FlowBaseMapper<FlowDefinition> {
 
+
+
     List<FlowDefinition> queryByCodeList(List<String> flowCodeList);
 
     void closeFlowByCodeList(List<String> flowCodeList);

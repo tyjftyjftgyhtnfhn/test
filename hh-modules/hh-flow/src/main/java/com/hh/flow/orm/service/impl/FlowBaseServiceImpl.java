@@ -3,9 +3,12 @@ package com.hh.flow.orm.service.impl;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.utils.spring.SpringUtils;
+import com.hh.flow.dto.PageDto;
+import com.hh.flow.dto.PageResult;
 import com.hh.flow.handler.DataFillHandler;
 import com.hh.flow.orm.mapper.FlowBaseMapper;
 import com.hh.flow.orm.service.IFlowBaseService;
+import com.hh.flow.utils.PageUtils;
 import com.hh.flow.utils.SqlHelper;
 import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSession;
@@ -62,6 +65,22 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
     @Override
     public List<T> selectByIds(Collection<? extends Serializable> ids) {
         return getBaseMapper().selectByIds(ids);
+    }
+
+    /**
+     * 查询列表
+     *
+     * @param entity 实体列表
+     * @return 集合
+     */
+    @Override
+    public PageResult<T> selectPage(T entity) {
+        long total = getBaseMapper().selectCount(entity);
+        if (total > 0) {
+            List<T> list = getBaseMapper().selectPage(entity);
+            return new PageResult<>(list, total);
+        }
+        return PageResult.empty();
     }
 
     /**

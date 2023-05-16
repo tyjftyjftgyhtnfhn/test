@@ -103,7 +103,7 @@
 </template>
 
 <script>
-import { doneList } from "@/api/flow/instance";
+import { donePage } from "@/api/flow/instance";
 import Dialog from "@/views/flow/task/dialog";
 
 
@@ -150,7 +150,7 @@ export default {
     /** 查询流程实例列表 */
     getList() {
       this.loading = true;
-      doneList(this.queryParams).then(response => {
+      donePage(this.queryParams).then(response => {
         this.instanceList = response.rows;
         this.total = response.total;
         this.loading = false;

@@ -3,6 +3,7 @@ package com.hh.flow.service.impl;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.dto.FlowParams;
+import com.hh.flow.dto.PageResult;
 import com.hh.flow.enums.NodeType;
 import com.hh.flow.facade.FlowManagerService;
 import com.hh.flow.mapper.FlowInstanceMapper;
@@ -11,6 +12,7 @@ import com.hh.flow.service.IFlowInstanceService;
 import com.hh.flow.utils.AssertUtil;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
+import org.apache.poi.ss.formula.functions.T;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -63,13 +65,23 @@ public class FlowInstanceServiceImpl extends FlowBaseServiceImpl<FlowInstance> i
     }
 
     @Override
-    public List<FlowInstance> toDoList(FlowInstance flowInstance) {
-        flowInstance.setNodeType(NodeType.BETWEEN.getKey());
-        return instanceMapper.toDoList(flowInstance);
+    public PageResult<FlowInstance> toDoPage(FlowInstance flowInstance) {
+        long total = instanceMapper.selectToDoCount(flowInstance);
+        if (total > 0) {
+            flowInstance.setNodeType(NodeType.BETWEEN.getKey());
+            List<FlowInstance> list = instanceMapper.toDoPage(flowInstance);
+            return new PageResult<>(list, total);
+        }
+        return PageResult.empty();
     }
 
     @Override
-    public List<FlowInstance> doneList(FlowInstance flowInstance) {
-        return instanceMapper.doneList(flowInstance);
+    public PageResult<FlowInstance> donePage(FlowInstance flowInstance) {
+        long total = instanceMapper.selectDoneCount(flowInstance);
+        if (total > 0) {
+            List<FlowInstance> list = instanceMapper.donePage(flowInstance);
+            return new PageResult<>(list, total);
+        }
+        return PageResult.empty();
     }
 }

@@ -1,6 +1,7 @@
 package com.hh.flow.service;
 
 import com.hh.flow.domain.FlowInstance;
+import com.hh.flow.dto.PageResult;
 import com.hh.flow.orm.service.IFlowBaseService;
 
 import java.util.List;
@@ -35,12 +36,12 @@ public interface IFlowInstanceService extends IFlowBaseService<FlowInstance> {
      * @param flowInstance
      * @return
      */
-    List<FlowInstance> toDoList(FlowInstance flowInstance);
+    PageResult<FlowInstance> toDoPage(FlowInstance flowInstance);
 
     /**
      * 分页查询已办任务
      * @param flowInstance
      * @return
      */
-    List<FlowInstance> doneList(FlowInstance flowInstance);
+    PageResult<FlowInstance> donePage(FlowInstance flowInstance);
 }

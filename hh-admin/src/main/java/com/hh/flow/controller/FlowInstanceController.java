@@ -1,21 +1,25 @@
 package com.hh.flow.controller;
 
+import com.hh.common.constant.HttpStatus;
+import com.hh.common.core.domain.R;
+import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.orm.controller.FlowBaseController;
-import com.hh.flow.orm.dto.PageDomain;
-import com.hh.flow.orm.dto.R;
-import com.hh.flow.orm.dto.TableDataInfo;
+import com.hh.flow.dto.PageResult;
 import com.hh.flow.service.IFlowInstanceService;
+import com.hh.flow.utils.PageUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
-import java.util.List;
 
 /**
  * 流程实例Controller
@@ -26,28 +30,29 @@ import java.util.List;
 @Validated
 @RestController
 @RequestMapping("/flow/instance")
-public class FlowInstanceController extends FlowBaseController<FlowInstance>
+public class FlowInstanceController
 {
+    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     @Resource
     private IFlowInstanceService flowInstanceService;
-
-    @Override
-    public IFlowInstanceService getBaseService()
-    {
-        return flowInstanceService;
-    }
 
     /**
      * 分页查询流程实例列表
      */
-    @PreAuthorize("@ss.hasPermi('flow:instance:toDoList')")
-    @GetMapping("/toDoList")
-    public TableDataInfo<FlowInstance> toDoList(FlowInstance flowInstance)
+    @PreAuthorize("@ss.hasPermi('flow:instance:toDoPage')")
+    @GetMapping("/toDoPage")
+    public TableDataInfo<FlowInstance> toDoPage(FlowInstance flowInstance)
     {
         try {
-            startPage();
-            List<FlowInstance> list = flowInstanceService.toDoList(flowInstance);
-            return getDataTable(list);
+            PageUtils.setStart(flowInstance);
+            PageResult<FlowInstance> pageResult = flowInstanceService.toDoPage(flowInstance);
+            TableDataInfo rspData = new TableDataInfo();
+            rspData.setCode(HttpStatus.SUCCESS);
+            rspData.setMsg("查询成功");
+            rspData.setRows(pageResult.getList());
+            rspData.setTotal(pageResult.getTotal());
+            return rspData;
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);
@@ -58,14 +63,19 @@ public class FlowInstanceController extends FlowBaseController<FlowInstance>
     /**
      * 分页查询流程实例列表
      */
-    @PreAuthorize("@ss.hasPermi('flow:instance:doneList')")
-    @GetMapping("/doneList")
-    public TableDataInfo<FlowInstance> doneList(PageDomain pageDomain, FlowInstance flowInstance)
+    @PreAuthorize("@ss.hasPermi('flow:instance:donePage')")
+    @GetMapping("/donePage")
+    public TableDataInfo<FlowInstance> donePage(FlowInstance flowInstance)
     {
         try {
-            startPage();
-            List<FlowInstance> list = flowInstanceService.doneList(flowInstance);
-            return getDataTable(list);
+            PageUtils.setStart(flowInstance);
+            PageResult<FlowInstance> pageResult = flowInstanceService.donePage(flowInstance);
+            TableDataInfo rspData = new TableDataInfo();
+            rspData.setCode(HttpStatus.SUCCESS);
+            rspData.setMsg("查询成功");
+            rspData.setRows(pageResult.getList());
+            rspData.setTotal(pageResult.getTotal());
+            return rspData;
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);
@@ -89,49 +99,5 @@ public class FlowInstanceController extends FlowBaseController<FlowInstance>
             logger.error(msg, e);
             return R.fail(ExceptionUtil.handleMsg(msg, e));
         }
-    }
-
-
-    /**
-     * 获取流程实例详细信息
-     */
-    @PreAuthorize("@ss.hasPermi('flow:instance:query')")
-    @GetMapping(value = "/{id}")
-    public R<FlowInstance> getInfo(@PathVariable("id") Long id)
-    {
-        return getBaseInfo(id);
-    }
-
-    /**
-     * 新增流程实例
-     */
-    @PreAuthorize("@ss.hasPermi('flow:instance:add')")
-    @Log(title = "流程实例", businessType = BusinessType.INSERT)
-    @PostMapping
-    public R add(@RequestBody FlowInstance flowInstance)
-    {
-        return baseAdd(flowInstance);
-    }
-
-    /**
-     * 修改流程实例
-     */
-    @PreAuthorize("@ss.hasPermi('flow:instance:edit')")
-    @Log(title = "流程实例", businessType = BusinessType.UPDATE)
-    @PutMapping
-    public R edit(@RequestBody FlowInstance flowInstance)
-    {
-        return baseEdit(flowInstance);
-    }
-
-    /**
-     * 删除流程实例
-     */
-    @PreAuthorize("@ss.hasPermi('flow:instance:remove')")
-    @Log(title = "流程实例", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public R remove(@PathVariable List<Long> ids)
-    {
-        return baserRemove(ids);
     }
 }

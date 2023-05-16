@@ -1,6 +1,7 @@
 package com.hh.flow.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hh.flow.dto.PageDto;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -14,7 +15,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public class FlowDefinition {
+public class FlowDefinition extends PageDto {
     private static final long serialVersionUID = 1L;
 
     /** 主键 */

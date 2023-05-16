@@ -24,14 +24,36 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         t.update_by, t.update_time, t.del_flag from flow_definition t
     </sql>
 
-    <select id="selectList" parameterType="FlowDefinition" resultMap="FlowDefinitionResult">
-        <include refid="selectVo"/>
+    <sql id="paging_end">
+        <![CDATA[
+       	  LIMIT #{pageNum},#{pageSize}
+       	]]>
+    </sql>
+
+    <sql id="select_parameter">
         <where>
             <if test="flowCode != null  and flowCode != ''"> and t.flow_code = #{flowCode}</if>
             <if test="flowName != null  and flowName != ''"> and t.flow_name like concat('%', #{flowName}, '%')</if>
             <if test="version != null  and version != ''"> and t.version = #{version}</if>
             <if test="isPublish != null "> and t.is_publish = #{isPublish}</if>
         </where>
+    </sql>
+
+    <select id="selectPage" parameterType="FlowDefinition" resultMap="FlowDefinitionResult">
+        <include refid="selectVo"/>
+        <include refid="select_parameter"/>
+        order by t.create_time desc
+        <include refid="paging_end"/>
+    </select>
+
+    <select id="selectCount" parameterType="FlowDefinition" resultType="java.lang.Long">
+        select count(*) from flow_definition t
+        <include refid="select_parameter"/>
+    </select>
+
+    <select id="selectList" parameterType="FlowDefinition" resultMap="FlowDefinitionResult">
+        <include refid="selectVo"/>
+        <include refid="select_parameter"/>
     </select>
 
     <select id="selectById" parameterType="Long" resultMap="FlowDefinitionResult">

@@ -1,5 +1,8 @@
 package com.hh.flow.orm.service;
 
+import com.hh.flow.dto.PageDto;
+import com.hh.flow.dto.PageResult;
+
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
@@ -28,6 +31,14 @@ public interface IFlowBaseService<T>
      * @return 实体
      */
     List<T> selectByIds(Collection<? extends Serializable> ids);
+
+    /**
+     * 分页查询
+     *
+     * @param entity 实体
+     * @return 集合
+     */
+    PageResult<T> selectPage(T entity);
 
     /**
      * 查询列表

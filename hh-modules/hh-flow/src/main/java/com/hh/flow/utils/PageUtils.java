@@ -1,35 +1,21 @@
 package com.hh.flow.utils;
 
-import com.github.pagehelper.PageHelper;
-import com.hh.common.utils.sql.SqlUtil;
-import com.hh.flow.orm.dto.PageDomain;
-import com.hh.flow.orm.dto.TableSupport;
+import com.hh.flow.dto.PageDto;
 
 /**
- * 分页工具类
- *
- * @author hh
+ * @description:  分页工具类
+ * @author minliuhua
+ * @date: 2023/5/17 2:26
  */
-public class PageUtils extends PageHelper
-{
-    /**
-     * 设置请求分页数据
-     */
-    public static void startPage()
-    {
-        PageDomain pageDomain = TableSupport.buildPageRequest();
-        Integer pageNum = pageDomain.getPageNum();
-        Integer pageSize = pageDomain.getPageSize();
-        String orderBy = SqlUtil.escapeOrderBySql(pageDomain.getOrderBy());
-        Boolean reasonable = pageDomain.getReasonable();
-        PageHelper.startPage(pageNum, pageSize, orderBy).setReasonable(reasonable);
-    }
+public class PageUtils {
 
     /**
-     * 清理分页的线程变量
+     * 计算分页起始页
+     * @param pageDto
+     * @return
      */
-    public static void clearPage()
-    {
-        PageHelper.clearPage();
+    public static void setStart(PageDto pageDto) {
+        pageDto.setPageNum((pageDto.getPageNum() - 1) * pageDto.getPageSize());
     }
+
 }

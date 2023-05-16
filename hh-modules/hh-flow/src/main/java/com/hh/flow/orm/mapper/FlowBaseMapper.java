@@ -1,5 +1,9 @@
 package com.hh.flow.orm.mapper;
 
+import com.hh.flow.dto.PageDto;
+import com.hh.flow.dto.PageResult;
+import org.apache.ibatis.annotations.Param;
+
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
@@ -29,12 +33,28 @@ public interface FlowBaseMapper<T>
     List<T> selectByIds(Collection<? extends Serializable> ids);
 
     /**
+     * 分页查询
+     *
+     * @param entity 实体列表
+     * @return 集合
+     */
+    List<T> selectPage(T entity);
+
+    /**
      * 查询列表
      *
      * @param entity 实体列表
      * @return 集合
      */
     List<T> selectList(T entity);
+
+    /**
+     * 查询数量
+     *
+     * @param entity 实体列表
+     * @return 集合
+     */
+    Long selectCount(T entity);
 
     /**
      * 新增

@@ -1,17 +1,21 @@
 package com.hh.flow.controller;
 
+import com.hh.common.constant.HttpStatus;
+import com.hh.common.core.domain.R;
+import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
-import com.hh.flow.orm.controller.FlowBaseController;
-import com.hh.flow.orm.dto.R;
-import com.hh.flow.orm.dto.TableDataInfo;
+import com.hh.flow.dto.PageResult;
 import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowSkipService;
+import com.hh.flow.utils.PageUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -28,19 +32,15 @@ import java.util.List;
 @Validated
 @RestController
 @RequestMapping("/flow/definition")
-public class FlowDefinitionController extends FlowBaseController<FlowDefinition>
+public class FlowDefinitionController
 {
+    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     @Resource
     private IFlowDefinitionService definitionService;
 
     @Resource
     private IFlowSkipService skipService;
-
-    @Override
-    public IFlowDefinitionService getBaseService()
-    {
-        return definitionService;
-    }
 
     /**
      * 分页查询流程定义列表
@@ -48,7 +48,20 @@ public class FlowDefinitionController extends FlowBaseController<FlowDefinition>
     @GetMapping("/list")
     public TableDataInfo<FlowDefinition> list(FlowDefinition flowDefinition)
     {
-        return basePage(flowDefinition);
+        try {
+            PageUtils.setStart(flowDefinition);
+            PageResult<FlowDefinition> pageResult = definitionService.selectPage(flowDefinition);
+            TableDataInfo rspData = new TableDataInfo();
+            rspData.setCode(HttpStatus.SUCCESS);
+            rspData.setMsg("查询成功");
+            rspData.setRows(pageResult.getList());
+            rspData.setTotal(pageResult.getTotal());
+            return rspData;
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.page");
+            logger.error(msg, e);
+            return TableDataInfo.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
 
@@ -59,7 +72,13 @@ public class FlowDefinitionController extends FlowBaseController<FlowDefinition>
     @GetMapping(value = "/{id}")
     public R<FlowDefinition> getInfo(@PathVariable("id") Long id)
     {
-        return getBaseInfo(id);
+        try {
+            return R.ok(definitionService.selectById(id));
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.detail");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**
@@ -92,7 +111,13 @@ public class FlowDefinitionController extends FlowBaseController<FlowDefinition>
     @PostMapping
     public R add(@RequestBody FlowDefinition flowDefinition)
     {
-        return baseAdd(flowDefinition);
+        try {
+            return R.ok(definitionService.save(flowDefinition));
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.add");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**
@@ -161,7 +186,13 @@ public class FlowDefinitionController extends FlowBaseController<FlowDefinition>
     @PutMapping
     public R edit(@RequestBody FlowDefinition flowDefinition)
     {
-        return baseEdit(flowDefinition);
+        try {
+            return R.ok(definitionService.edit(flowDefinition));
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.update");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**
