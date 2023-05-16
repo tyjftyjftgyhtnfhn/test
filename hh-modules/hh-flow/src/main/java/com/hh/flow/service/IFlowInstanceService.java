@@ -1,9 +1,7 @@
 package com.hh.flow.service;
 
 import com.hh.flow.domain.FlowInstance;
-import com.hh.mybatis.domain.PageDomain;
-import com.hh.mybatis.service.IBaseService;
-import com.mybatisflex.core.paginate.Page;
+import com.hh.flow.orm.service.IFlowBaseService;
 
 import java.util.List;
 
@@ -13,7 +11,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowInstanceService extends IBaseService<FlowInstance> {
+public interface IFlowInstanceService extends IFlowBaseService<FlowInstance> {
 
     /**
      * 根据id集合进行查询 行锁
@@ -34,17 +32,15 @@ public interface IFlowInstanceService extends IBaseService<FlowInstance> {
 
     /**
      * 分页查询代办任务
-     * @param pageDomain
      * @param flowInstance
      * @return
      */
-    Page<FlowInstance> toDoList(PageDomain pageDomain, FlowInstance flowInstance);
+    List<FlowInstance> toDoList(FlowInstance flowInstance);
 
     /**
      * 分页查询已办任务
-     * @param pageDomain
      * @param flowInstance
      * @return
      */
-    Page<FlowInstance> doneList(PageDomain pageDomain, FlowInstance flowInstance);
+    List<FlowInstance> doneList(FlowInstance flowInstance);
 }

@@ -40,7 +40,11 @@
 
         <dependency>
             <groupId>com.hh</groupId>
-            <artifactId>hh-mybatis</artifactId>
+            <artifactId>hh-mybatis-flex</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-operatelog</artifactId>
         </dependency>
     </dependencies>
 </project>

@@ -1,10 +1,10 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="mini" :inline="true" v-show="showSearch" label-width="100px">
-      <el-form-item label="结点名称" prop="nodeName">
+      <el-form-item label="任务名称" prop="nodeName">
         <el-input
           v-model="queryParams.nodeName"
-          placeholder="请输入结点名称"
+          placeholder="请输入任务名称"
           clearable
           @keyup.enter.native="handleQuery"
         />

@@ -16,12 +16,6 @@
     </description>
 
     <dependencies>
-        <!-- 日志记录-->
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-system-api</artifactId>
-        </dependency>
-
         <dependency>
             <groupId>com.hh</groupId>
             <artifactId>hh-security</artifactId>

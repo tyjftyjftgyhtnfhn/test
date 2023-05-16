@@ -2,7 +2,7 @@ package com.hh.test.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 import com.hh.test.domain.TestSub;
@@ -38,7 +38,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
     private ITestSubService testSubService;
 
     @Override
-    public TestMaterMapper getBaseMapper() {
+    public TestMaterMapper getMapper() {
         return testMaterMapper;
     }
 
@@ -107,7 +107,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements 
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean removeByIds(List<? extends Serializable> ids)
+    public boolean removeByIds(Collection<? extends Serializable> ids)
     {
         testSubService.remove(test_sub.legal_id.in(ids));
         return super.removeByIds(ids);

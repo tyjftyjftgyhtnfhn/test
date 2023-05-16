@@ -1,6 +1,6 @@
 package com.hh.test.service.impl;
 
-import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.test.domain.TestTree;
 import com.hh.test.mapper.TestTreeMapper;
 import com.hh.test.service.ITestTreeService;
@@ -24,7 +24,7 @@ public class TestTreeServiceImpl extends BaseServiceImpl<TestTree> implements IT
     private TestTreeMapper testTreeMapper;
 
     @Override
-    public TestTreeMapper getBaseMapper() {
+    public TestTreeMapper getMapper() {
         return testTreeMapper;
     }
 

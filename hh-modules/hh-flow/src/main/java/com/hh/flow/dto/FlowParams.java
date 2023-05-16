@@ -1,8 +1,5 @@
 package com.hh.flow.dto;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-
 import java.util.List;
 
 /**
@@ -10,8 +7,6 @@ import java.util.List;
  * @author minliuhua
  * @date: 2023/3/31 17:18
  */
-@Data
-@EqualsAndHashCode
 public class FlowParams
 {
     private static final long serialVersionUID = 1L;
@@ -29,4 +24,35 @@ public class FlowParams
     /** 角色对象 */
     private List<String> roles;
 
+    public String getFlowCode() {
+        return flowCode;
+    }
+
+    public void setFlowCode(String flowCode) {
+        this.flowCode = flowCode;
+    }
+
+    public String getCreateBy() {
+        return createBy;
+    }
+
+    public void setCreateBy(String createBy) {
+        this.createBy = createBy;
+    }
+
+    public String getNickName() {
+        return nickName;
+    }
+
+    public void setNickName(String nickName) {
+        this.nickName = nickName;
+    }
+
+    public List<String> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(List<String> roles) {
+        this.roles = roles;
+    }
 }

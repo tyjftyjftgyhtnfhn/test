@@ -2,15 +2,13 @@ package com.hh.flow.service.impl;
 
 import com.hh.flow.domain.FlowInsHis;
 import com.hh.flow.mapper.FlowInsHisMapper;
+import com.hh.flow.orm.service.impl.FlowBaseServiceImpl;
 import com.hh.flow.service.IFlowInsHisService;
-import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.mybatisflex.core.query.QueryWrapper;
+import com.hh.flow.utils.SqlHelper;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.List;
-
-import static com.hh.flow.domain.tables.FlowInsHisTableDef.flow_ins_his;
 
 /**
  * 实例历史记录Service业务层处理
@@ -19,7 +17,7 @@ import static com.hh.flow.domain.tables.FlowInsHisTableDef.flow_ins_his;
  * @date 2023-03-29
  */
 @Service
-public class FlowInsHisServiceImpl extends BaseServiceImpl<FlowInsHis> implements IFlowInsHisService {
+public class FlowInsHisServiceImpl extends FlowBaseServiceImpl<FlowInsHis> implements IFlowInsHisService {
     @Resource
     private FlowInsHisMapper insHisMapper;
 
@@ -29,23 +27,18 @@ public class FlowInsHisServiceImpl extends BaseServiceImpl<FlowInsHis> implement
     }
 
     @Override
-    public QueryWrapper buildWrapper(FlowInsHis flowInsHis) {
-        QueryWrapper query = QueryWrapper.create()
-                .where(flow_ins_his.node_from.eq(flowInsHis.getNodeFrom()))
-                .and(flow_ins_his.node_from_name.like(flowInsHis.getNodeFromName()))
-                .and(flow_ins_his.node_to.eq(flowInsHis.getNodeTo()))
-                .and(flow_ins_his.node_to_name.like(flowInsHis.getNodeToName()))
-                .and(flow_ins_his.user_code.eq(flowInsHis.getUserCode()))
-                .and(flow_ins_his.user_name.like(flowInsHis.getUserName()))
-                .and(flow_ins_his.instance_id.eq(flowInsHis.getInstanceId()))
-                .and(flow_ins_his.message.eq(flowInsHis.getMessage()))
-                .and(flow_ins_his.condition_value.eq(flowInsHis.getConditionValue()));
-        return query;
+    public List<FlowInsHis> queryByNewInstanceId(List<Long> instanceIds) {
+        return insHisMapper.queryByNewInstanceId(instanceIds);
     }
 
     @Override
     public List<FlowInsHis> queryByInstanceId(List<Long> instanceIds) {
-        return list(flow_ins_his.instance_id.in(instanceIds));
+        return insHisMapper.queryByInstanceId(instanceIds);
+    }
+
+    @Override
+    public boolean deleteByInstanceIds(List<Long> instanceIds) {
+        return SqlHelper.retBool(insHisMapper.deleteByInstanceIds(instanceIds));
     }
 
 }

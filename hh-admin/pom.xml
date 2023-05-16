@@ -45,6 +45,12 @@
         <dependency>
             <groupId>com.hh</groupId>
             <artifactId>hh-system-biz</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>servlet-api</artifactId>
+                    <groupId>javax.servlet</groupId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>

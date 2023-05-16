@@ -1,7 +1,7 @@
 package com.hh.test.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.test.domain.TestCommon;
 import com.hh.test.mapper.TestCommonMapper;
 import com.hh.test.service.ITestCommonService;
@@ -26,7 +26,7 @@ public class TestCommonServiceImpl extends BaseServiceImpl<TestCommon> implement
     private TestCommonMapper testCommonMapper;
 
     @Override
-    public TestCommonMapper getBaseMapper() {
+    public TestCommonMapper getMapper() {
         return testCommonMapper;
     }
 

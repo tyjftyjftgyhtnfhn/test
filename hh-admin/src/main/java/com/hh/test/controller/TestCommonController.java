@@ -19,13 +19,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
-import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.PageDomain;
-import com.hh.mybatis.domain.R;
+import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.domain.R;
 import com.hh.log.enums.BusinessType;
 import com.hh.test.domain.TestCommon;
 import com.hh.test.service.ITestCommonService;
-import com.hh.mybatis.domain.TableDataInfo;
+import com.hh.common.core.page.TableDataInfo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 

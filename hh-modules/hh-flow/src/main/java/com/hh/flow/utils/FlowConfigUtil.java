@@ -6,8 +6,8 @@ import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
-import com.hh.flow.enums.NodeType;
 import com.hh.flow.dto.FlowCombine;
+import com.hh.flow.enums.NodeType;
 import org.springframework.util.CollectionUtils;
 
 import java.util.*;

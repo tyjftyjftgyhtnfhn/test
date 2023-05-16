@@ -1,21 +1,16 @@
 package com.hh.flow.service.impl;
 
-import cn.hutool.core.collection.CollUtil;
-import com.hh.common.utils.AssertUtil;
-import com.hh.common.utils.StringUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.dto.FlowParams;
 import com.hh.flow.enums.NodeType;
 import com.hh.flow.facade.FlowManagerService;
 import com.hh.flow.mapper.FlowInstanceMapper;
+import com.hh.flow.orm.service.impl.FlowBaseServiceImpl;
 import com.hh.flow.service.IFlowInstanceService;
-import com.hh.mybatis.domain.PageDomain;
-import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.flow.utils.AssertUtil;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
-import com.mybatisflex.core.paginate.Page;
-import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -24,9 +19,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static com.hh.flow.domain.tables.FlowDefinitionTableDef.flow_definition;
-import static com.hh.flow.domain.tables.FlowInstanceTableDef.flow_instance;
-
 /**
  * 流程实例Service业务层处理
  *
@@ -34,7 +26,7 @@ import static com.hh.flow.domain.tables.FlowInstanceTableDef.flow_instance;
  * @date 2023-03-29
  */
 @Service
-public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> implements IFlowInstanceService {
+public class FlowInstanceServiceImpl extends FlowBaseServiceImpl<FlowInstance> implements IFlowInstanceService {
     @Resource
     private FlowInstanceMapper instanceMapper;
 
@@ -44,18 +36,6 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
     @Override
     public FlowInstanceMapper getBaseMapper() {
         return instanceMapper;
-    }
-
-    @Override
-    public QueryWrapper buildWrapper(FlowInstance flowInstance) {
-        QueryWrapper queryWrapper = QueryWrapper.create()
-                .select(flow_instance.all_columns)
-                .select(flow_definition.flow_name)
-                .from(flow_instance).as("t")
-                .leftJoin(flow_definition).as("d")
-                .on(flow_instance.definition_id.eq(flow_definition.id))
-                .orderBy(flow_instance.create_time.desc());
-        return queryWrapper;
     }
 
     @Override
@@ -83,28 +63,13 @@ public class FlowInstanceServiceImpl extends BaseServiceImpl<FlowInstance> imple
     }
 
     @Override
-    public Page<FlowInstance> toDoList(PageDomain pageDomain, FlowInstance flowInstance) {
-        QueryWrapper query = buildWrapper(flowInstance);
-        query.and(flow_instance.node_type.eq(NodeType.BETWEEN.getKey()));
-        return taskList(pageDomain, query);
+    public List<FlowInstance> toDoList(FlowInstance flowInstance) {
+        flowInstance.setNodeType(NodeType.BETWEEN.getKey());
+        return instanceMapper.toDoList(flowInstance);
     }
 
     @Override
-    public Page<FlowInstance> doneList(PageDomain pageDomain, FlowInstance flowInstance) {
-        QueryWrapper query = buildWrapper(flowInstance);
-        // query.and(flow_instance.flow_status.ne(NodeType.START.getKey()));
-        return taskList(pageDomain, query);
-    }
-
-    private Page<FlowInstance> taskList(PageDomain pageDomain, QueryWrapper query) {
-        if (StringUtils.isNotBlank(pageDomain.getOrderBy())) {
-            query.orderBy(pageDomain.getOrderBy());
-        }
-        Page<FlowInstance> page = new Page<>(pageDomain.getPageNum(), pageDomain.getPageSize());
-        page = page(page, query);
-        if (CollUtil.isEmpty(page.getRecords())) {
-            page.setRecords(CollUtil.newArrayList());
-        }
-        return page;
+    public List<FlowInstance> doneList(FlowInstance flowInstance) {
+        return instanceMapper.doneList(flowInstance);
     }
 }

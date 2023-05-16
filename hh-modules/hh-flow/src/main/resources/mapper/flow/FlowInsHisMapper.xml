@@ -26,4 +26,140 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select t.id, t.node_from, t.node_from_name, t.node_to, t.node_to_name, t.user_code, t.user_name,
                t.instance_id, t.message, t.condition_value, t.create_by, t.create_time, t.update_by, t.update_time, t.del_flag from flow_ins_his t
     </sql>
+
+    <select id="selectList" parameterType="FlowInsHis" resultMap="FlowInsHisResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="nodeFrom != null  and nodeFrom != ''"> and t.node_from = #{nodeFrom}</if>
+            <if test="nodeFromName != null  and nodeFromName != ''"> and t.node_from_name like concat('%', #{nodeFromName}, '%')</if>
+            <if test="nodeTo != null  and nodeTo != ''"> and t.node_to = #{nodeTo}</if>
+            <if test="nodeToName != null  and nodeToName != ''"> and t.node_to_name like concat('%', #{nodeToName}, '%')</if>
+            <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
+            <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>
+            <if test="instanceId != null "> and instance_id = #{instanceId}</if>
+            <if test="message != null  and message != ''"> and t.message = #{message}</if>
+            <if test="conditionValue != null  and conditionValue != ''"> and t.condition_value = #{conditionValue}</if>
+        </where>
+    </select>
+
+    <select id="selectById" parameterType="Long" resultMap="FlowInsHisResult">
+        <include refid="selectVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="queryByNewInstanceId" resultMap="FlowInsHisResult">
+        <include refid="selectVo"/>
+        left join flow_ins_his r on t.instance_id in
+        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        and t.instance_id = r.instance_id
+        and t.create_time &lt; r.create_time
+        where r.create_time is null
+    </select>
+
+    <select id="queryByInstanceId" resultMap="FlowInsHisResult">
+        <include refid="selectVo"/>
+        where t.instance_id in
+        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <insert id="insert" parameterType="FlowInsHis">
+        insert into flow_ins_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="nodeFrom != null and nodeFrom != ''">node_from,</if>
+            <if test="nodeFromName != null and nodeFromName != ''">node_from_name,</if>
+            <if test="nodeTo != null and nodeTo != ''">node_to,</if>
+            <if test="nodeToName != null and nodeToName != ''">node_to_name,</if>
+            <if test="userCode != null and userCode != ''">user_code,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="instanceId != null">instance_id,</if>
+            <if test="message != null">message,</if>
+            <if test="conditionValue != null">condition_value,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="nodeFrom != null and nodeFrom != ''">#{nodeFrom},</if>
+            <if test="nodeFromName != null and nodeFromName != ''">#{nodeFromName},</if>
+            <if test="nodeTo != null and nodeTo != ''">#{nodeTo},</if>
+            <if test="nodeToName != null and nodeToName != ''">#{nodeToName},</if>
+            <if test="userCode != null and userCode != ''">#{userCode},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="instanceId != null">#{instanceId},</if>
+            <if test="message != null">#{message},</if>
+            <if test="conditionValue != null">#{conditionValue},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="FlowInsHis">
+        update flow_ins_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nodeFrom != null and nodeFrom != ''">node_from = #{nodeFrom},</if>
+            <if test="nodeFromName != null and nodeFromName != ''">node_from_name = #{nodeFromName},</if>
+            <if test="nodeTo != null and nodeTo != ''">node_to = #{nodeTo},</if>
+            <if test="nodeToName != null and nodeToName != ''">node_to_name = #{nodeToName},</if>
+            <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="instanceId != null">instance_id = #{instanceId},</if>
+            <if test="message != null">message = #{message},</if>
+            <if test="conditionValue != null">condition_value = #{conditionValue},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="update" parameterType="FlowInsHis">
+        update flow_ins_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nodeFrom != null and nodeFrom != ''">node_from = #{nodeFrom},</if>
+            <if test="nodeFromName != null and nodeFromName != ''">node_from_name = #{nodeFromName},</if>
+            <if test="nodeTo != null and nodeTo != ''">node_to = #{nodeTo},</if>
+            <if test="nodeToName != null and nodeToName != ''">node_to_name = #{nodeToName},</if>
+            <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="instanceId != null">instance_id = #{instanceId},</if>
+            <if test="message != null">message = #{message},</if>
+            <if test="conditionValue != null">condition_value = #{conditionValue},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        delete from flow_ins_his where id = #{id}
+    </delete>
+
+    <delete id="deleteByInstanceIds" parameterType="Long">
+        delete from flow_ins_his instance_id in
+        <foreach item="instanceId" collection="list" open="(" separator="," close=")">
+            #{instanceId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByIds" parameterType="Long">
+        delete from flow_ins_his where id in
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
 </mapper>

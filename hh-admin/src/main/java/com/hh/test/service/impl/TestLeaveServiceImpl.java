@@ -7,7 +7,7 @@ import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.dto.FlowParams;
 import com.hh.flow.enums.ApprovalAction;
 import com.hh.flow.facade.FlowManagerService;
-import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
 import com.hh.test.domain.TestLeave;
@@ -42,7 +42,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements 
     private FlowManagerService flowManagerService;
 
     @Override
-    public TestLeaveMapper getBaseMapper() {
+    public TestLeaveMapper getMapper() {
         return testLeaveMapper;
     }
 

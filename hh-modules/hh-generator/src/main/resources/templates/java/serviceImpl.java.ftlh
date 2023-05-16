@@ -56,7 +56,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> imple
 
 </#if>
     @Override
-    public ${ClassName}Mapper getBaseMapper() {
+    public ${ClassName}Mapper getMapper() {
         return ${className}Mapper;
     }
 
