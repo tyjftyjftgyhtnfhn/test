@@ -39,7 +39,7 @@
         <hutool.version>5.8.15</hutool.version>
         <flatten-version>1.2.7</flatten-version>
         <lombok.version>1.18.24</lombok.version>
-        <mybatis-flex.version>1.2.4</mybatis-flex.version>
+        <mybatis-flex.version>1.2.5</mybatis-flex.version>
     </properties>
 
     <!-- 依赖声明 -->

@@ -86,7 +86,8 @@ public interface IBaseService<T extends BaseEntity> extends IService<T>
     /**
      * 批量更新
      * @param list
+     * @return 更新数量
      */
-    void batchUpdate(List<T> list);
+    int batchUpdate(List<T> list);
 
 }

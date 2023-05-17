@@ -4,7 +4,7 @@ package ${packageName}.service.impl;
 import cn.hutool.core.collection.CollUtil;
 </#if>
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 <#if table.sub>
@@ -19,8 +19,6 @@ import ${packageName}.service.I${subClassName}Service;
 <#if table.sub>
 import org.springframework.transaction.annotation.Transactional;
 </#if>
-
-import javax.annotation.Resource;
 
 <#if table.sub>
 import java.io.Serializable;
@@ -45,20 +43,13 @@ import static ${packageName}.domain.tables.${subClassName}TableDef.${subTableNam
  * @date ${datetime}
  */
 @Service
-public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}> implements I${ClassName}Service
+public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service
 {
-    @Resource
-    private ${ClassName}Mapper ${className}Mapper;
-
 <#if table.sub>
     @Resource
     private I${subClassName}Service ${subclassName}Service;
 
 </#if>
-    @Override
-    public ${ClassName}Mapper getMapper() {
-        return ${className}Mapper;
-    }
 
     @Override
     public QueryWrapper buildWrapper(${ClassName} ${className}) {

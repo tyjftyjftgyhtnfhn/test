@@ -13,7 +13,6 @@ import com.hh.test.service.ITestSubService;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
@@ -26,21 +25,14 @@ import static com.hh.test.domain.tables.TestSubTableDef.test_sub;
  * 主子演示Service业务层处理
  *
  * @author hh
- * @date 2023-05-03
+ * @date 2023-05-17
  */
 @Service
-public class TestMaterServiceImpl extends BaseServiceImpl<TestMater> implements ITestMaterService
+public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestMater> implements ITestMaterService
 {
-    @Resource
-    private TestMaterMapper testMaterMapper;
-
     @Resource
     private ITestSubService testSubService;
 
-    @Override
-    public TestMaterMapper getMapper() {
-        return testMaterMapper;
-    }
 
     @Override
     public QueryWrapper buildWrapper(TestMater testMater) {

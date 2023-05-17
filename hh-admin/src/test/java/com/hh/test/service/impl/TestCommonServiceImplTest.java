@@ -59,15 +59,17 @@ public class TestCommonServiceImplTest {
     {
         long start = System.currentTimeMillis();
         List<TestCommon> list = testCommonService.selectList(new TestCommon());
+        log.info("更新前条数：{}", list.size());
         for (TestCommon testCommon : list) {
-            testCommon.setTitle("312");
+            testCommon.setTitle("测试");
             testCommon.setDeadline(new Date());
             testCommon.setLabel("323");
             testCommon.setLevel(1L);
             testCommon.setImageId("132131");
             testCommon.setPublishTime(new Date());
         }
-        testCommonService.batchUpdate(list);
+        int i = testCommonService.batchUpdate(list);
+        log.info("更新条数：{}", i);
         long end = System.currentTimeMillis();
         log.info("耗时：{}", end - start);
     }

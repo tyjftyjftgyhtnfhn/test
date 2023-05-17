@@ -33,18 +33,11 @@ import static com.hh.test.domain.tables.TestLeaveTableDef.test_leave;
  * @date 2023-04-07
  */
 @Service
-public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeave> implements ITestLeaveService
+public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestLeave> implements ITestLeaveService
 {
-    @Resource
-    private TestLeaveMapper testLeaveMapper;
 
     @Resource
     private FlowManagerService flowManagerService;
-
-    @Override
-    public TestLeaveMapper getMapper() {
-        return testLeaveMapper;
-    }
 
     @Override
     public QueryWrapper buildWrapper(TestLeave testLeave) {

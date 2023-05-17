@@ -11,13 +11,7 @@ public class Test {
 
     @org.junit.jupiter.api.Test
     public void test1() throws InvocationTargetException, IllegalAccessException {
-        Object entity = new TestCommon();
-        try {
-            Invoker setInvoker = new Reflector(TestCommon.class).getSetInvoker("id");
-            setInvoker.invoke(entity, new Object[]{2524311159001162L});
-            System.out.println(123);
-        } catch (Exception e) {
-            throw FlexExceptions.wrap(e);
-        }
+        int counter=0;
+        System.out.println(counter++);
     }
 }

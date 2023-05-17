@@ -7,8 +7,6 @@ import com.hh.test.service.ITestTreeService;
 import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
-
 import static com.hh.test.domain.tables.TestTreeTableDef.test_tree;
 
 /**
@@ -18,16 +16,8 @@ import static com.hh.test.domain.tables.TestTreeTableDef.test_tree;
  * @date 2023-05-02
  */
 @Service
-public class TestTreeServiceImpl extends BaseServiceImpl<TestTree> implements ITestTreeService
+public class TestTreeServiceImpl extends BaseServiceImpl<TestTreeMapper, TestTree> implements ITestTreeService
 {
-    @Resource
-    private TestTreeMapper testTreeMapper;
-
-    @Override
-    public TestTreeMapper getMapper() {
-        return testTreeMapper;
-    }
-
     @Override
     public QueryWrapper buildWrapper(TestTree testTree) {
         QueryWrapper query = QueryWrapper.create()
