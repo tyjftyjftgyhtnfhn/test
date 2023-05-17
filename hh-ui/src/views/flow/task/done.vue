@@ -35,14 +35,6 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="创建者" prop="createBy">
-        <el-input
-          v-model="queryParams.createBy"
-          placeholder="请输入创建者"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           clearable size="small"
@@ -73,7 +65,6 @@
         </template>
       </el-table-column>
       <el-table-column label="流程版本" align="center" prop="flowVersion" :show-overflow-tooltip="true"/>
-      <el-table-column label="创建者" align="center" prop="createBy" :show-overflow-tooltip="true"/>
       <el-table-column label="创建时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
@@ -138,7 +129,6 @@ export default {
         flowStatus: null,
         flowVersion: null,
         userName: null,
-        createBy: null,
         createTime: null,
       }
     };

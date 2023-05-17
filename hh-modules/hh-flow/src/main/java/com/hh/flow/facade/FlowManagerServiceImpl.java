@@ -1,9 +1,6 @@
 package com.hh.flow.facade;
 
 import cn.hutool.core.collection.CollUtil;
-import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.AssertUtil;
-import com.hh.common.utils.uuid.IdUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.*;
 import com.hh.flow.dto.FlowCombine;
@@ -11,8 +8,11 @@ import com.hh.flow.dto.FlowParams;
 import com.hh.flow.enums.ApprovalAction;
 import com.hh.flow.enums.FlowStatus;
 import com.hh.flow.enums.NodeType;
+import com.hh.flow.exception.FlowException;
 import com.hh.flow.service.*;
+import com.hh.flow.utils.AssertUtil;
 import com.hh.flow.utils.FlowConfigUtil;
+import com.hh.flow.utils.IdUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -126,7 +126,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         for (int j = 0; j < flowDefinitions.size(); j++) {
             FlowDefinition beforeDefinition = flowDefinitions.get(j);
             if (definition.getFlowCode().equals(beforeDefinition.getFlowCode()) && definition.getVersion().equals(beforeDefinition.getVersion())) {
-                throw new ServiceException(definition.getFlowCode() + "(" + definition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
+                throw new FlowException(definition.getFlowCode() + "(" + definition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
             }
         }
         // 把之前的流程全部关闭,为开启新的流程做准备
@@ -230,7 +230,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
             , FlowNode nextNode, FlowParams flowUser) {
         // TODO min 后续抽取用户角色
         FlowInsHis insHis = new FlowInsHis();
-        insHis.setId(IdUtils.snowflakeId());
+        insHis.setId(IdUtils.nextId());
         insHis.setInstanceId(instance.getId());
         insHis.setNodeFrom(instance.getNodeCode());
         insHis.setNodeFromName(instance.getNodeName());
@@ -239,7 +239,6 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         insHis.setConditionValue(conditionValue);
         insHis.setMessage(message);
         insHis.setCreateTime(new Date());
-        insHis.setCreateBy(flowUser.getCreateBy());
         insHis.setUserName(flowUser.getNickName());
         return insHis;
     }
@@ -255,7 +254,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         // TODO min 后续抽取用户角色
         FlowInstance instance = new FlowInstance();
         Date now = new Date();
-        Long id = IdUtils.snowflakeId();
+        Long id = IdUtils.nextId();
         instance.setId(id);
         instance.setDefinitionId(startNode.getDefinitionId());
         instance.setBusinessId(businessId);
@@ -267,7 +266,6 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         instance.setFlowVersion(startNode.getVersion());
         instance.setCreateTime(now);
         instance.setUpdateTime(now);
-        instance.setCreateBy(flowUser.getCreateBy());
         instance.setUserName(flowUser.getNickName());
         return instance;
     }
@@ -282,12 +280,11 @@ public class FlowManagerServiceImpl implements FlowManagerService {
             , FlowParams flowUser) {
         // TODO min 后续抽取用户角色
         FlowInsHis insHis = new FlowInsHis();
-        insHis.setId(IdUtils.snowflakeId());
+        insHis.setId(IdUtils.nextId());
         insHis.setInstanceId(instance.getId());
         insHis.setNodeTo(startNode.getNodeCode());
         insHis.setNodeToName(startNode.getNodeName());
         insHis.setCreateTime(new Date());
-        insHis.setCreateBy(flowUser.getCreateBy());
         insHis.setUserName(flowUser.getNickName());
         return insHis;
     }
@@ -301,7 +298,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     private void checkSameStatus(List<FlowInstance> instances) {
         Map<String, List<FlowInstance>> groupMap = instances.stream().collect(Collectors.groupingBy(t -> t.getDefinitionId() + "_" + t.getNodeCode()));
         if (groupMap.size() > 1) {
-            throw new ServiceException(FlowConstant.MUL_FROM_STATUS);
+            throw new FlowException(FlowConstant.MUL_FROM_STATUS);
         }
     }
 
@@ -380,6 +377,6 @@ public class FlowManagerServiceImpl implements FlowManagerService {
                 return nodes.get(i);
             }
         }
-        throw new ServiceException(FlowConstant.LOST_START_NODE);
+        throw new FlowException(FlowConstant.LOST_START_NODE);
     }
 }

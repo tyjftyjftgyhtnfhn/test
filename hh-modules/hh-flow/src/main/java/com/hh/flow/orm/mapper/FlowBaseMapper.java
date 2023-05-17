@@ -1,9 +1,5 @@
 package com.hh.flow.orm.mapper;
 
-import com.hh.flow.dto.PageDto;
-import com.hh.flow.dto.PageResult;
-import org.apache.ibatis.annotations.Param;
-
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;

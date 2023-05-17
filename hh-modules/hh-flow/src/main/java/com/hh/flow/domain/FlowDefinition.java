@@ -2,6 +2,7 @@ package com.hh.flow.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hh.flow.dto.PageDto;
+import com.hh.flow.orm.entity.FlowEntity;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -15,7 +16,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public class FlowDefinition extends PageDto {
+public class FlowDefinition extends PageDto implements FlowEntity {
     private static final long serialVersionUID = 1L;
 
     /** 主键 */
@@ -50,18 +51,9 @@ public class FlowDefinition extends PageDto {
     @Size(max = 100, message = "审批表单是否自定义（Y是 2否）长度不能超过100")
     private String fromPath;
 
-    /** 删除标志（0代表存在 2代表删除） */
-    private String delFlag;
-
-    /** 创建者 */
-    private String createBy;
-
     /** 创建时间 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
-
-    /** 更新者 */
-    private String updateBy;
 
     /** 更新时间 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -126,36 +118,12 @@ public class FlowDefinition extends PageDto {
         this.fromPath = fromPath;
     }
 
-    public String getDelFlag() {
-        return delFlag;
-    }
-
-    public void setDelFlag(String delFlag) {
-        this.delFlag = delFlag;
-    }
-
-    public String getCreateBy() {
-        return createBy;
-    }
-
-    public void setCreateBy(String createBy) {
-        this.createBy = createBy;
-    }
-
     public Date getCreateTime() {
         return createTime;
     }
 
     public void setCreateTime(Date createTime) {
         this.createTime = createTime;
-    }
-
-    public String getUpdateBy() {
-        return updateBy;
-    }
-
-    public void setUpdateBy(String updateBy) {
-        this.updateBy = updateBy;
     }
 
     public Date getUpdateTime() {

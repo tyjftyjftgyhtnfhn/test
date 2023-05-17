@@ -2,11 +2,9 @@ package com.hh.flow.handler;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.http.HttpStatus;
-import com.hh.common.core.domain.BaseEntity;
-import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.StringUtils;
-import com.hh.common.utils.uuid.IdUtils;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.flow.exception.FlowException;
+import com.hh.flow.orm.entity.FlowEntity;
+import com.hh.flow.utils.IdUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
@@ -23,24 +21,18 @@ public class DataFillHandlerImpl implements DataFillHandler {
     public void insertFill(Object object) {
         try {
             if (ObjectUtil.isNotNull(object)) {
-                BaseEntity entity = (BaseEntity) object;
+                FlowEntity entity = (FlowEntity) object;
                 if (Objects.isNull(entity.getId()))
                 {
-                    entity.setId(IdUtils.snowflakeId());
+                    entity.setId(IdUtils.nextId());
                 }
                 Date date = ObjectUtil.isNotNull(entity.getCreateTime())
                         ? entity.getCreateTime() : new Date();
                 entity.setCreateTime(date);
                 entity.setUpdateTime(date);
-
-                String username = StringUtils.isNotBlank(entity.getCreateBy())
-                        ? entity.getCreateBy() : SecurityUtils.getUsernameNe();
-                entity.setCreateBy(username);
-                entity.setUpdateBy(username);
-
             }
         } catch (Exception e) {
-            throw new ServiceException("新增自动注入异常 => " + e.getMessage(), HttpStatus.HTTP_UNAUTHORIZED);
+            throw new FlowException("新增自动注入异常 => " + e.getMessage(), HttpStatus.HTTP_UNAUTHORIZED);
         }
     }
 
@@ -48,12 +40,11 @@ public class DataFillHandlerImpl implements DataFillHandler {
     public void updateFill(Object object) {
         try {
             if (ObjectUtil.isNotNull(object)) {
-                BaseEntity entity = (BaseEntity) object;
-                entity.setUpdateBy(SecurityUtils.getUsernameNe());
+                FlowEntity entity = (FlowEntity) object;
                 entity.setUpdateTime(new Date());
             }
         } catch (Exception e) {
-            throw new ServiceException("修改自动注入异常 => " + e.getMessage(), HttpStatus.HTTP_UNAUTHORIZED);
+            throw new FlowException("修改自动注入异常 => " + e.getMessage(), HttpStatus.HTTP_UNAUTHORIZED);
         }
     }
 }

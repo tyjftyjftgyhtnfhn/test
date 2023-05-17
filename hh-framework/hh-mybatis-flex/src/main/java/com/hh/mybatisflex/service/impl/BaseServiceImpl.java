@@ -1,15 +1,10 @@
 package com.hh.mybatisflex.service.impl;
 
-import cn.hutool.core.collection.CollUtil;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.mybatisflex.service.IBaseService;
-import com.hh.mybatisflex.utils.ReflectUtil;
 import com.mybatisflex.core.BaseMapper;
-import org.apache.ibatis.session.ExecutorType;
-import org.apache.ibatis.session.SqlSession;
-import org.apache.ibatis.session.SqlSessionFactory;
-
-import javax.annotation.Resource;
+import com.mybatisflex.core.row.Db;
+import com.mybatisflex.spring.service.impl.ServiceImpl;
 import java.util.List;
 
 /**
@@ -18,13 +13,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseService<T> {
-    @Resource
-    private SqlSessionFactory sqlSessionFactory;
-
-    private Class<BaseMapper<T>> currentMapperClass() {
-        return ReflectUtil.getMapperTarget(getMapper());
-    }
+public abstract class BaseServiceImpl<M extends BaseMapper<T>, T extends BaseEntity> extends ServiceImpl<M , T> implements IBaseService<T> {
 
     /**
      * 先校验后修改
@@ -58,24 +47,8 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @param list
      */
     @Override
-    public void batchUpdate(final List<T> list) {
-        if (CollUtil.isEmpty(list)) {
-            return;
-        }
-        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false)) {
-            BaseMapper mapper = session.getMapper(currentMapperClass());
-            int batch = 0;
-            for (T record : list) {
-                mapper.update(record);
-                batch++;
-                if (batch == 800) {
-                    session.commit();
-                    session.clearCache();
-                    batch = 0;
-                }
-            }
-            session.commit();
-        }
+    public int batchUpdate(List<T> list) {
+        return Db.updateBatchEntity(list);
     }
 
     /**

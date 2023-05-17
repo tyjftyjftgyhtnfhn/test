@@ -11,16 +11,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="nowNodeCode"    column="now_node_code"    />
         <result property="nextNodeCode"    column="next_node_code"    />
         <result property="conditionValue"    column="condition_value"    />
-        <result property="createBy"    column="create_by"    />
         <result property="createTime"    column="create_time"    />
-        <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
-        <result property="delFlag"    column="del_flag"    />
     </resultMap>
 
     <sql id="selectVo">
-        select t.id, t.definition_id, t.node_id, t.now_node_code, t.next_node_code, t.condition_value, t.create_by, t.create_time,
-               t.update_by, t.update_time, t.del_flag from flow_skip t
+        select t.id, t.definition_id, t.node_id, t.now_node_code, t.next_node_code, t.condition_value, t.create_time,
+               t.update_time from flow_skip t
     </sql>
 
     <select id="selectList" parameterType="FlowSkip" resultMap="FlowLineResult">
@@ -58,11 +55,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code,</if>
             <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code,</if>
             <if test="conditionValue != null">condition_value,</if>
-            <if test="createBy != null">create_by,</if>
             <if test="createTime != null">create_time,</if>
-            <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
-            <if test="delFlag != null">del_flag,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -71,11 +65,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nowNodeCode != null and nowNodeCode != ''">#{nowNodeCode},</if>
             <if test="nextNodeCode != null and nextNodeCode != ''">#{nextNodeCode},</if>
             <if test="conditionValue != null">#{conditionValue},</if>
-            <if test="createBy != null">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
-            <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
-            <if test="delFlag != null">#{delFlag},</if>
         </trim>
     </insert>
 
@@ -87,11 +78,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code = #{nowNodeCode},</if>
             <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code = #{nextNodeCode},</if>
             <if test="conditionValue != null">condition_value = #{conditionValue},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
         where id = #{id}
     </update>
@@ -104,11 +92,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code = #{nowNodeCode},</if>
             <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code = #{nextNodeCode},</if>
             <if test="conditionValue != null">condition_value = #{conditionValue},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
         where id = #{id}
     </update>

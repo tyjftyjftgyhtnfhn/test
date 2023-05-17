@@ -3,9 +3,6 @@ package com.hh.flow.service.impl;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
-import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.AssertUtil;
-import com.hh.common.utils.StringUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
@@ -13,15 +10,16 @@ import com.hh.flow.domain.FlowSkip;
 import com.hh.flow.enums.ApprovalAction;
 import com.hh.flow.enums.NodeType;
 import com.hh.flow.enums.PublishStatus;
+import com.hh.flow.exception.FlowException;
 import com.hh.flow.mapper.FlowDefinitionMapper;
 import com.hh.flow.orm.service.impl.FlowBaseServiceImpl;
 import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;
+import com.hh.flow.utils.AssertUtil;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.annotation.Resource;
 import java.util.*;
@@ -66,7 +64,7 @@ public class FlowDefinitionServiceImpl extends FlowBaseServiceImpl<FlowDefinitio
         List<FlowDefinition> flowDefinitions = queryByCodeList(flowCodeList);
         for (FlowDefinition beforeDefinition : flowDefinitions) {
             if (flowDefinition.getFlowCode().equals(beforeDefinition.getFlowCode()) && flowDefinition.getVersion().equals(beforeDefinition.getVersion())) {
-                throw new ServiceException(flowDefinition.getFlowCode() + "(" + flowDefinition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
+                throw new FlowException(flowDefinition.getFlowCode() + "(" + flowDefinition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
             }
         }
     }
@@ -89,7 +87,7 @@ public class FlowDefinitionServiceImpl extends FlowBaseServiceImpl<FlowDefinitio
                         .append("】").append("后流转到").append("【")
                         .append(nodeMap.get(flowSkip.getNextNodeCode())).append("】;  ");
             }
-            if (StringUtils.isEmpty(skipDescribe.toString())) {
+            if (StrUtil.isEmpty(skipDescribe.toString())) {
                 node.setSkipDescribe("无");
             } else {
                 node.setSkipDescribe(skipDescribe.toString());
@@ -101,7 +99,7 @@ public class FlowDefinitionServiceImpl extends FlowBaseServiceImpl<FlowDefinitio
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void saveNode(@RequestBody List<FlowNode> flowNodeList, Long definitionId)
+    public void saveNode(List<FlowNode> flowNodeList, Long definitionId)
     {
         List<Integer> nodeTypes = flowNodeList.stream().map(FlowNode::getNodeType).collect(Collectors.toList());
         AssertUtil.isTrue(nodeTypes.contains(NodeType.START.getKey())
@@ -167,7 +165,7 @@ public class FlowDefinitionServiceImpl extends FlowBaseServiceImpl<FlowDefinitio
         // 执行删除
         if (CollUtil.isNotEmpty(nodesDelete)) {
             skipService.deleteByNodeIds(nodesDelete);
-            nodeService.batchDelete(nodesDelete);
+            nodeService.deleteByIds(nodesDelete);
         }
     }
 

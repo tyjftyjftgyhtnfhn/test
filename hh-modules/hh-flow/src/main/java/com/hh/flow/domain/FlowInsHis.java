@@ -1,6 +1,7 @@
 package com.hh.flow.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hh.flow.orm.entity.FlowEntity;
 
 import java.util.Date;
 
@@ -10,7 +11,7 @@ import java.util.Date;
  * @author hh
  * @date 2023-03-29
  */
-public class FlowInsHis {
+public class FlowInsHis implements FlowEntity {
     private static final long serialVersionUID = 1L;
 
     /** 主键 */
@@ -61,20 +62,9 @@ public class FlowInsHis {
      */
     private String conditionValue;
 
-    /**
-     * 删除标志（0代表存在 2代表删除）
-     */
-    private String delFlag;
-
-    /** 创建者 */
-    private String createBy;
-
     /** 创建时间 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
-
-    /** 更新者 */
-    private String updateBy;
 
     /** 更新时间 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -160,36 +150,12 @@ public class FlowInsHis {
         this.conditionValue = conditionValue;
     }
 
-    public String getDelFlag() {
-        return delFlag;
-    }
-
-    public void setDelFlag(String delFlag) {
-        this.delFlag = delFlag;
-    }
-
-    public String getCreateBy() {
-        return createBy;
-    }
-
-    public void setCreateBy(String createBy) {
-        this.createBy = createBy;
-    }
-
     public Date getCreateTime() {
         return createTime;
     }
 
     public void setCreateTime(Date createTime) {
         this.createTime = createTime;
-    }
-
-    public String getUpdateBy() {
-        return updateBy;
-    }
-
-    public void setUpdateBy(String updateBy) {
-        this.updateBy = updateBy;
     }
 
     public Date getUpdateTime() {

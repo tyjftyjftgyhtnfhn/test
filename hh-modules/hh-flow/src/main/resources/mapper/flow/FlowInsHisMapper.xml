@@ -15,16 +15,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="instanceId"    column="instance_id"    />
         <result property="message"    column="message"    />
         <result property="conditionValue"    column="condition_value"    />
-        <result property="createBy"    column="create_by"    />
         <result property="createTime"    column="create_time"    />
-        <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
-        <result property="delFlag"    column="del_flag"    />
     </resultMap>
 
     <sql id="selectVo">
         select t.id, t.node_from, t.node_from_name, t.node_to, t.node_to_name, t.user_code, t.user_name,
-               t.instance_id, t.message, t.condition_value, t.create_by, t.create_time, t.update_by, t.update_time, t.del_flag from flow_ins_his t
+               t.instance_id, t.message, t.condition_value, t.create_time, t.update_time from flow_ins_his t
     </sql>
 
     <select id="selectList" parameterType="FlowInsHis" resultMap="FlowInsHisResult">
@@ -79,11 +76,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="instanceId != null">instance_id,</if>
             <if test="message != null">message,</if>
             <if test="conditionValue != null">condition_value,</if>
-            <if test="createBy != null">create_by,</if>
             <if test="createTime != null">create_time,</if>
-            <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
-            <if test="delFlag != null">del_flag,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -96,11 +90,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="instanceId != null">#{instanceId},</if>
             <if test="message != null">#{message},</if>
             <if test="conditionValue != null">#{conditionValue},</if>
-            <if test="createBy != null">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
-            <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
-            <if test="delFlag != null">#{delFlag},</if>
         </trim>
     </insert>
 
@@ -116,11 +107,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="instanceId != null">instance_id = #{instanceId},</if>
             <if test="message != null">message = #{message},</if>
             <if test="conditionValue != null">condition_value = #{conditionValue},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
         where id = #{id}
     </update>
@@ -137,11 +125,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="instanceId != null">instance_id = #{instanceId},</if>
             <if test="message != null">message = #{message},</if>
             <if test="conditionValue != null">condition_value = #{conditionValue},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
     </update>
 

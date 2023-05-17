@@ -2,20 +2,13 @@ package com.hh.flow.orm.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.common.utils.spring.SpringUtils;
-import com.hh.flow.dto.PageDto;
 import com.hh.flow.dto.PageResult;
 import com.hh.flow.handler.DataFillHandler;
 import com.hh.flow.orm.mapper.FlowBaseMapper;
 import com.hh.flow.orm.service.IFlowBaseService;
-import com.hh.flow.utils.PageUtils;
+import com.hh.flow.utils.FlowSpringUtil;
 import com.hh.flow.utils.SqlHelper;
-import org.apache.ibatis.session.ExecutorType;
-import org.apache.ibatis.session.SqlSession;
-import org.apache.ibatis.session.SqlSessionFactory;
-import org.springframework.aop.framework.AopProxyUtils;
 
-import javax.annotation.Resource;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
@@ -27,23 +20,8 @@ import java.util.List;
  * @date 2023-03-17
  */
 public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
-    @Resource
-    private SqlSessionFactory sqlSessionFactory;
-
-    public static <T, M extends FlowBaseMapper<T>> Class<M> getMapperTarget(M mapper) {
-        Class<M> mapperClass = null;
-        Class<?>[] classes = AopProxyUtils.proxiedUserInterfaces(mapper);
-        if (classes.length > 0) {
-            mapperClass = (Class<M>) classes[0];
-        }
-        return mapperClass;
-    }
 
     protected abstract FlowBaseMapper<T> getBaseMapper();
-
-    private Class<FlowBaseMapper<T>> currentMapperClass() {
-        return getMapperTarget(getBaseMapper());
-    }
 
     /**
      * 根据id查询
@@ -115,7 +93,7 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
     @Override
     public boolean insert(T entity) {
 
-        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
+        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
         if (ObjectUtil.isNotNull(dataFillHandler)) {
             dataFillHandler.insertFill(entity);
         }
@@ -152,7 +130,7 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
      */
     @Override
     public boolean updateById(T entity) {
-        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
+        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
         if (ObjectUtil.isNotNull(dataFillHandler)) {
             dataFillHandler.updateFill(entity);
         }
@@ -167,7 +145,7 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
      */
     @Override
     public boolean update(T entity) {
-        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
+        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
         if (ObjectUtil.isNotNull(dataFillHandler)) {
             dataFillHandler.updateFill(entity);
         }
@@ -224,7 +202,7 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
         if (CollUtil.isEmpty(list)) {
             return;
         }
-        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
+        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
         for (T record : list) {
             if (ObjectUtil.isNotNull(dataFillHandler)) {
                 dataFillHandler.insertFill(record);
@@ -234,7 +212,6 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
     }
 
     /**
-     * TODO min 批量更新性能提升不大，待跟进处理
      * 批量更新
      *
      * @param list
@@ -244,7 +221,7 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
         if (CollUtil.isEmpty(list)) {
             return;
         }
-        DataFillHandler dataFillHandler = SpringUtils.getBeanNoException(DataFillHandler.class);
+        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
         for (T record : list) {
             if (ObjectUtil.isNotNull(dataFillHandler)) {
                 dataFillHandler.updateFill(record);
@@ -253,29 +230,4 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
         }
     }
 
-    /**
-     * 批量更新删除 此方法防止用deleteByIds时候，in中id集合超长
-     *
-     * @param ids
-     */
-    @Override
-    public void batchDelete(final Collection<? extends Serializable> ids) {
-        if (CollUtil.isEmpty(ids)) {
-            return;
-        }
-        try (SqlSession session = sqlSessionFactory.openSession(ExecutorType.BATCH, false)) {
-            FlowBaseMapper mapper = session.getMapper(currentMapperClass());
-            int batch = 0;
-            for (Serializable record : ids) {
-                mapper.deleteById(record);
-                batch++;
-                if (batch == 800) {
-                    session.commit();
-                    session.clearCache();
-                    batch = 0;
-                }
-            }
-            session.commit();
-        }
-    }
 }

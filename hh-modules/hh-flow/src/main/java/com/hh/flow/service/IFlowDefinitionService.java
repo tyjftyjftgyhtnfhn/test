@@ -4,7 +4,6 @@ import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
 import com.hh.flow.orm.service.IFlowBaseService;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -31,7 +30,7 @@ public interface IFlowDefinitionService extends IFlowBaseService<FlowDefinition>
      * @param flowNodeList
      * @param definitionId
      */
-    void saveNode(@RequestBody List<FlowNode> flowNodeList, Long definitionId);
+    void saveNode(List<FlowNode> flowNodeList, Long definitionId);
 
     /**
      * 保存流程跳转

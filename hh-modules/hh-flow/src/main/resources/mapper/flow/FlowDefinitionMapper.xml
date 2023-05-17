@@ -12,16 +12,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="isPublish"    column="is_publish"    />
         <result property="fromCustom"    column="from_custom"    />
         <result property="fromPath"    column="from_path"    />
-        <result property="createBy"    column="create_by"    />
         <result property="createTime"    column="create_time"    />
-        <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
-        <result property="delFlag"    column="del_flag"    />
     </resultMap>
 
     <sql id="selectVo">
-        select t.id, t.flow_code, t.flow_name, t.version, t.is_publish, t.from_custom, t.from_path, t.create_by, t.create_time,
-        t.update_by, t.update_time, t.del_flag from flow_definition t
+        select t.id, t.flow_code, t.flow_name, t.version, t.is_publish, t.from_custom, t.from_path, t.create_time,
+        t.update_time from flow_definition t
     </sql>
 
     <sql id="paging_end">
@@ -87,11 +84,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="isPublish != null">is_publish,</if>
             <if test="fromCustom != null">from_custom,</if>
             <if test="fromPath != null">from_path,</if>
-            <if test="createBy != null">create_by,</if>
             <if test="createTime != null">create_time,</if>
-            <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
-            <if test="delFlag != null">del_flag,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -101,11 +95,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="isPublish != null">#{isPublish},</if>
             <if test="fromCustom != null">#{fromCustom},</if>
             <if test="fromPath != null">#{fromPath},</if>
-            <if test="createBy != null">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
-            <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
-            <if test="delFlag != null">#{delFlag},</if>
         </trim>
     </insert>
 
@@ -118,11 +109,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="isPublish != null">is_publish = #{isPublish},</if>
             <if test="fromCustom != null">from_custom = #{fromCustom},</if>
             <if test="fromPath != null">from_path = #{fromPath},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
         where id = #{id}
     </update>
@@ -136,11 +124,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="fromCustom != null">from_custom = #{fromCustom},</if>
             <if test="fromPath != null">from_path = #{fromPath},</if>
             <if test="isPublish != null">is_publish = #{isPublish},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="delFlag != null">del_flag = #{delFlag},</if>
         </trim>
     </update>
 

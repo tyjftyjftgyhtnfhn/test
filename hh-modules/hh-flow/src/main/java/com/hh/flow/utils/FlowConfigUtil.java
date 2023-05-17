@@ -1,7 +1,5 @@
 package com.hh.flow.utils;
 
-import com.hh.common.utils.AssertUtil;
-import com.hh.common.utils.uuid.IdUtils;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
@@ -50,7 +48,7 @@ public class FlowConfigUtil {
         String flowName = definition.getFlowName();
         AssertUtil.isBlank(definition.getFlowCode(), "【" + flowName + "】流程flowCode为空!");
         AssertUtil.isBlank(definition.getVersion(), "【" + flowName + "】流程version为空!");
-        Long id = IdUtils.snowflakeId();
+        Long id = IdUtils.nextId();
         //发布
         definition.setIsPublish(1);
         definition.setUpdateTime(new Date());
@@ -201,7 +199,7 @@ public class FlowConfigUtil {
         }
         AssertUtil.isBlank(nodeCode, "[" + nodeName + "]" + FlowConstant.LOST_NODE_CODE);
 
-        node.setId(IdUtils.snowflakeId());
+        node.setId(IdUtils.nextId());
         node.setVersion(version);
         node.setDefinitionId(definitionId);
         node.setUpdateTime(new Date());
@@ -213,7 +211,7 @@ public class FlowConfigUtil {
         //遍历结点下的跳转条件
         for (int i = 0; i < skipList.size(); i++) {
             FlowSkip skip = skipList.get(i);
-            skip.setId(IdUtils.snowflakeId());
+            skip.setId(IdUtils.nextId());
             //流程id
             skip.setDefinitionId(definitionId);
             //结点id
