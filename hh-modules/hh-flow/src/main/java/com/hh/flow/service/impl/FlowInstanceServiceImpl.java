@@ -10,15 +10,10 @@ import com.hh.flow.mapper.FlowInstanceMapper;
 import com.hh.flow.orm.service.impl.FlowBaseServiceImpl;
 import com.hh.flow.service.IFlowInstanceService;
 import com.hh.flow.utils.AssertUtil;
-// import com.hh.security.utils.SecurityUtils;
-// import com.hh.system.api.LoginUser;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 /**
  * 流程实例Service业务层处理

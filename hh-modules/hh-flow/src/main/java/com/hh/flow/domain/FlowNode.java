@@ -1,9 +1,7 @@
 package com.hh.flow.domain;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hh.flow.orm.entity.FlowEntity;
 
-import javax.validation.constraints.NotBlank;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -35,7 +33,6 @@ public class FlowNode implements FlowEntity {
     /**
      * 流程结点编码   每个流程的nodeCode是唯一的,即definitionId+nodeCode唯一,在数据库层面做了控制
      */
-    @NotBlank(message = "流程结点编码不能为空")
     private String nodeCode;
 
     /**
@@ -59,11 +56,9 @@ public class FlowNode implements FlowEntity {
     private String skipDescribe;
 
     /** 创建时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     /** 更新时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
 
     /**
@@ -71,10 +66,12 @@ public class FlowNode implements FlowEntity {
      */
     List<FlowSkip> skipList = new ArrayList<>();
 
+    @Override
     public Long getId() {
         return id;
     }
 
+    @Override
     public void setId(Long id) {
         this.id = id;
     }
@@ -143,18 +140,22 @@ public class FlowNode implements FlowEntity {
         this.skipDescribe = skipDescribe;
     }
 
+    @Override
     public Date getCreateTime() {
         return createTime;
     }
 
+    @Override
     public void setCreateTime(Date createTime) {
         this.createTime = createTime;
     }
 
+    @Override
     public Date getUpdateTime() {
         return updateTime;
     }
 
+    @Override
     public void setUpdateTime(Date updateTime) {
         this.updateTime = updateTime;
     }

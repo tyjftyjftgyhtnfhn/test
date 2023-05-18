@@ -1,5 +1,6 @@
 package com.hh.flow.orm.entity;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 /**
@@ -8,6 +9,10 @@ import java.util.Date;
  * @date: 2023/5/17 17:23
  */
 public interface FlowEntity {
+
+    public static final String YYYY_MM_DD_HH_MM_SS = "yyyy-MM-dd HH:mm:ss";
+
+    public static final SimpleDateFormat dateFormat = new SimpleDateFormat(YYYY_MM_DD_HH_MM_SS);
 
     public Long getId();
 

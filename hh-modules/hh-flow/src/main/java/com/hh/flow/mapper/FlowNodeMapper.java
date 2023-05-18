@@ -3,7 +3,6 @@ package com.hh.flow.mapper;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.orm.mapper.FlowBaseMapper;
 
-import javax.validation.constraints.NotBlank;
 import java.util.List;
 
 
@@ -16,7 +15,7 @@ import java.util.List;
 public interface FlowNodeMapper extends FlowBaseMapper<FlowNode> {
     List<FlowNode> queryNewVersionFlowNodeByFlowCode(String flowCode);
 
-    List<FlowNode> queryFlowNodeByFlowCodeAndVersion(@NotBlank String flowCode, @NotBlank String version);
+    List<FlowNode> queryFlowNodeByFlowCodeAndVersion(String flowCode, String version);
 
     /**
      * 根据ids批量删除

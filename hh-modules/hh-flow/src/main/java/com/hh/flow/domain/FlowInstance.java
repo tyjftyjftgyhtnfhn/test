@@ -1,6 +1,5 @@
 package com.hh.flow.domain;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hh.flow.dto.PageDto;
 import com.hh.flow.orm.entity.FlowEntity;
 
@@ -68,17 +67,17 @@ public class FlowInstance extends PageDto implements FlowEntity {
     private String flowName;
 
     /** 创建时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     /** 更新时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
 
+    @Override
     public Long getId() {
         return id;
     }
 
+    @Override
     public void setId(Long id) {
         this.id = id;
     }
@@ -163,18 +162,22 @@ public class FlowInstance extends PageDto implements FlowEntity {
         this.flowName = flowName;
     }
 
+    @Override
     public Date getCreateTime() {
         return createTime;
     }
 
+    @Override
     public void setCreateTime(Date createTime) {
         this.createTime = createTime;
     }
 
+    @Override
     public Date getUpdateTime() {
         return updateTime;
     }
 
+    @Override
     public void setUpdateTime(Date updateTime) {
         this.updateTime = updateTime;
     }

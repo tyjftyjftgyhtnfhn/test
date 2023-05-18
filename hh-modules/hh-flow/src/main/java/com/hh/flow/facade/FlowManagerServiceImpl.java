@@ -1,6 +1,5 @@
 package com.hh.flow.facade;
 
-import cn.hutool.core.collection.CollUtil;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.*;
 import com.hh.flow.dto.FlowCombine;
@@ -10,10 +9,7 @@ import com.hh.flow.enums.FlowStatus;
 import com.hh.flow.enums.NodeType;
 import com.hh.flow.exception.FlowException;
 import com.hh.flow.service.*;
-import com.hh.flow.utils.AssertUtil;
-import com.hh.flow.utils.FlowConfigUtil;
-import com.hh.flow.utils.IdUtils;
-import org.apache.commons.lang3.StringUtils;
+import com.hh.flow.utils.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -321,12 +317,12 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         flowNode.setDefinitionId(instance.getDefinitionId());
         flowNode.setNodeCode(instance.getNodeCode());
         FlowNode node = nodeService.selectOne(flowNode);
-        AssertUtil.isFalse(StringUtils.isNotBlank(node.getRoleCode()) && (CollUtil.isEmpty(roleList)
+        AssertUtil.isFalse(StringUtils.isNotEmpty(node.getRoleCode()) && (CollUtil.isEmpty(roleList)
                 || !roleList.contains(node.getRoleCode())), FlowConstant.NULL_ROLE_NODE);
 
         if (!NodeType.START.getKey().equals(instance.getFlowStatus())) {
-            if (StringUtils.isBlank(conditionValue)) {
-                skips = skips.stream().filter(t -> StringUtils.isBlank(t.getConditionValue())).collect(Collectors.toList());
+            if (StringUtils.isEmpty(conditionValue)) {
+                skips = skips.stream().filter(t -> StringUtils.isEmpty(t.getConditionValue())).collect(Collectors.toList());
             } else {
                 skips = skips.stream().filter(t -> conditionValue.equals(t.getConditionValue())).collect(Collectors.toList());
             }

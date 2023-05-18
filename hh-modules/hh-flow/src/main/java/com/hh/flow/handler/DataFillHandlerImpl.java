@@ -1,10 +1,10 @@
 package com.hh.flow.handler;
 
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.http.HttpStatus;
 import com.hh.flow.exception.FlowException;
 import com.hh.flow.orm.entity.FlowEntity;
+import com.hh.flow.utils.HttpStatus;
 import com.hh.flow.utils.IdUtils;
+import com.hh.flow.utils.ObjectUtil;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
@@ -32,7 +32,7 @@ public class DataFillHandlerImpl implements DataFillHandler {
                 entity.setUpdateTime(date);
             }
         } catch (Exception e) {
-            throw new FlowException("新增自动注入异常 => " + e.getMessage(), HttpStatus.HTTP_UNAUTHORIZED);
+            throw new FlowException("新增自动注入异常 => " + e.getMessage(), HttpStatus.UNAUTHORIZED);
         }
     }
 
@@ -44,7 +44,7 @@ public class DataFillHandlerImpl implements DataFillHandler {
                 entity.setUpdateTime(new Date());
             }
         } catch (Exception e) {
-            throw new FlowException("修改自动注入异常 => " + e.getMessage(), HttpStatus.HTTP_UNAUTHORIZED);
+            throw new FlowException("修改自动注入异常 => " + e.getMessage(), HttpStatus.UNAUTHORIZED);
         }
     }
 }

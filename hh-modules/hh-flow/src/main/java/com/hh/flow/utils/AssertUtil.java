@@ -1,7 +1,6 @@
 package com.hh.flow.utils;
 
 import com.hh.flow.exception.FlowException;
-import org.apache.commons.lang3.StringUtils;
 
 import java.util.Collection;
 
@@ -22,7 +21,7 @@ public class AssertUtil {
     }
 
     public static void isBlank(String obj, String errorMsg) {
-        if (StringUtils.isBlank(obj)) {
+        if (StringUtils.isEmpty(obj)) {
             throw new FlowException(errorMsg);
         }
     }

@@ -3,7 +3,6 @@ package com.hh.flow.service;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.orm.service.IFlowBaseService;
 
-import javax.validation.constraints.NotBlank;
 import java.util.List;
 
 /**
@@ -19,6 +18,6 @@ public interface IFlowNodeService extends IFlowBaseService<FlowNode> {
      * @param flowCode
      * @return
      */
-    List<FlowNode> queryNewVersionFlowNodeByFlowCode(@NotBlank String flowCode);
+    List<FlowNode> queryNewVersionFlowNodeByFlowCode(String flowCode);
 
 }

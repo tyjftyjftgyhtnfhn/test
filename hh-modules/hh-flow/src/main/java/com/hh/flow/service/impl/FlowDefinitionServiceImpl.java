@@ -1,8 +1,5 @@
 package com.hh.flow.service.impl;
 
-import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.StrUtil;
 import com.hh.flow.constant.FlowConstant;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
@@ -17,6 +14,9 @@ import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;
 import com.hh.flow.utils.AssertUtil;
+import com.hh.flow.utils.CollUtil;
+import com.hh.flow.utils.ObjectUtil;
+import com.hh.flow.utils.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -87,7 +87,7 @@ public class FlowDefinitionServiceImpl extends FlowBaseServiceImpl<FlowDefinitio
                         .append("】").append("后流转到").append("【")
                         .append(nodeMap.get(flowSkip.getNextNodeCode())).append("】;  ");
             }
-            if (StrUtil.isEmpty(skipDescribe.toString())) {
+            if (StringUtils.isEmpty(skipDescribe.toString())) {
                 node.setSkipDescribe("无");
             } else {
                 node.setSkipDescribe(skipDescribe.toString());
@@ -109,7 +109,7 @@ public class FlowDefinitionServiceImpl extends FlowBaseServiceImpl<FlowDefinitio
         //每一个流程的开始结点个数
         int startNum = 0;
         for (FlowNode flowNode : flowNodeList) {
-            AssertUtil.isTrue(StrUtil.isAllNotBlank(flowNode.getNodeCode(), flowNode.getNodeName()), "结点编码和结点名称不能为空");
+            AssertUtil.isTrue(StringUtils.isAllNotEmpty(flowNode.getNodeCode(), flowNode.getNodeName()), "结点编码和结点名称不能为空");
             AssertUtil.isFalse(ObjectUtil.isNull(flowNode.getNodeType()), "结点类型不能为空");
             if (NodeType.START.getKey().equals(flowNode.getNodeType())) {
                 startNum++;
@@ -180,7 +180,7 @@ public class FlowDefinitionServiceImpl extends FlowBaseServiceImpl<FlowDefinitio
     {
         // 校验
         for (FlowSkip flowSkip : skipList) {
-            AssertUtil.isTrue(StrUtil.isAllNotBlank(flowSkip.getNextNodeCode(), flowSkip.getConditionValue())
+            AssertUtil.isTrue(StringUtils.isAllNotEmpty(flowSkip.getNextNodeCode(), flowSkip.getConditionValue())
                     , "下一个流程结点编码和跳转不能为空");
         }
 

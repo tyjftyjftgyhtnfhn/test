@@ -1,12 +1,12 @@
 package com.hh.flow.orm.service.impl;
 
-import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.ObjectUtil;
 import com.hh.flow.dto.PageResult;
 import com.hh.flow.handler.DataFillHandler;
 import com.hh.flow.orm.mapper.FlowBaseMapper;
 import com.hh.flow.orm.service.IFlowBaseService;
+import com.hh.flow.utils.CollUtil;
 import com.hh.flow.utils.FlowSpringUtil;
+import com.hh.flow.utils.ObjectUtil;
 import com.hh.flow.utils.SqlHelper;
 
 import java.io.Serializable;

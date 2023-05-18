@@ -1,7 +1,6 @@
 package com.hh.flow.domain;
 
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hh.flow.orm.entity.FlowEntity;
 
 import java.util.Date;
@@ -44,17 +43,17 @@ public class FlowSkip implements FlowEntity {
     private String conditionValue;
 
     /** 创建时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     /** 更新时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
 
+    @Override
     public Long getId() {
         return id;
     }
 
+    @Override
     public void setId(Long id) {
         this.id = id;
     }
@@ -99,18 +98,22 @@ public class FlowSkip implements FlowEntity {
         this.conditionValue = conditionValue;
     }
 
+    @Override
     public Date getCreateTime() {
         return createTime;
     }
 
+    @Override
     public void setCreateTime(Date createTime) {
         this.createTime = createTime;
     }
 
+    @Override
     public Date getUpdateTime() {
         return updateTime;
     }
 
+    @Override
     public void setUpdateTime(Date updateTime) {
         this.updateTime = updateTime;
     }

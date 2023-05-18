@@ -1,7 +1,5 @@
 package com.hh.flow.utils;
 
-import cn.hutool.core.util.IdUtil;
-
 /**
  * @description:  唯一id
  * @author minliuhua
@@ -9,8 +7,28 @@ import cn.hutool.core.util.IdUtil;
  */
 public class IdUtils {
 
-	public static Long nextId()
-	{
-		return IdUtil.getSnowflake(1, 1).nextId();
+	private volatile static SnowFlake instance;
+
+	public static Long nextId() {
+		if (instance == null) {
+			synchronized (SnowFlake.class) {
+				if (instance == null) {
+					instance = new SnowFlake(1, 1);
+				}
+			}
+		}
+		return instance.nextId();
 	}
+
+	public static Long nextId(long workerId, long datacenterId) {
+		if (instance == null) {
+			synchronized (SnowFlake.class) {
+				if (instance == null) {
+					instance = new SnowFlake(workerId, datacenterId);
+				}
+			}
+		}
+		return instance.nextId();
+	}
+
 }
