@@ -36,14 +36,9 @@ public class FlowNode implements FlowEntity {
     private String nodeCode;
 
     /**
-     * 角色编码(该结点能被哪些角色审核)
+     * 权限标识（权限类型:权限标识，可以多个，如role:leader
      */
-    private String roleCode;
-
-    /**
-     * 角色名称
-     */
-    private String roleName;
+    private String permissionFlag;
 
     /**
      * 版本
@@ -108,20 +103,12 @@ public class FlowNode implements FlowEntity {
         this.nodeCode = nodeCode;
     }
 
-    public String getRoleCode() {
-        return roleCode;
+    public String getPermissionFlag() {
+        return permissionFlag;
     }
 
-    public void setRoleCode(String roleCode) {
-        this.roleCode = roleCode;
-    }
-
-    public String getRoleName() {
-        return roleName;
-    }
-
-    public void setRoleName(String roleName) {
-        this.roleName = roleName;
+    public void setPermissionFlag(String permissionFlag) {
+        this.permissionFlag = permissionFlag;
     }
 
     public String getVersion() {

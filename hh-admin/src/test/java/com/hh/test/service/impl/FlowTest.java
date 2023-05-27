@@ -22,7 +22,7 @@ public class FlowTest {
         flowParams.setFlowCode("leaveFlow");
         flowParams.setCreateBy("zhangshan");
         flowParams.setNickName("张三");
-        flowParams.setRoles(Arrays.asList("xianren"));
+        flowParams.setPermissionFlag(Arrays.asList("xianren"));
         return flowParams;
     }
 

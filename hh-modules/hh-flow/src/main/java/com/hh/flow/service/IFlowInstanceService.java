@@ -1,6 +1,7 @@
 package com.hh.flow.service;
 
 import com.hh.flow.domain.FlowInstance;
+import com.hh.flow.dto.FlowParams;
 import com.hh.flow.dto.PageResult;
 import com.hh.flow.orm.service.IFlowBaseService;
 
@@ -21,15 +22,6 @@ public interface IFlowInstanceService extends IFlowBaseService<FlowInstance> {
      * @return
      */
     List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds);
-
-    /**
-     * 办理流程
-     * @param id
-     * @param conditionValue
-     * @param message
-     * @return
-     */
-    Object handle(Long id, String conditionValue, String message);
 
     /**
      * 分页查询代办任务

@@ -68,8 +68,7 @@ public class TestCommonServiceImplTest {
             testCommon.setImageId("132131");
             testCommon.setPublishTime(new Date());
         }
-        int i = testCommonService.batchUpdate(list);
-        log.info("更新条数：{}", i);
+        testCommonService.batchUpdate(list);
         long end = System.currentTimeMillis();
         log.info("耗时：{}", end - start);
     }

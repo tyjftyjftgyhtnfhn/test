@@ -20,9 +20,31 @@ public class FlowParams
     /** 用户昵称 */
     private String nickName;
 
+    /** 权限标识 例如：role:admin,user:2 */
+    private List<String> permissionFlag;
 
-    /** 角色对象 */
-    private List<String> roles;
+    public static FlowParams build() {
+        return new FlowParams();
+    }
+    public FlowParams flowCode(String flowCode) {
+        this.flowCode = flowCode;
+        return this;
+    }
+
+    public FlowParams createBy(String createBy) {
+        this.createBy = createBy;
+        return this;
+    }
+
+    public FlowParams nickName(String nickName) {
+        this.nickName = nickName;
+        return this;
+    }
+
+    public FlowParams permissionFlag(List<String> permissionFlag) {
+        this.permissionFlag = permissionFlag;
+        return this;
+    }
 
     public String getFlowCode() {
         return flowCode;
@@ -48,11 +70,11 @@ public class FlowParams
         this.nickName = nickName;
     }
 
-    public List<String> getRoles() {
-        return roles;
+    public List<String> getPermissionFlag() {
+        return permissionFlag;
     }
 
-    public void setRoles(List<String> roles) {
-        this.roles = roles;
+    public void setPermissionFlag(List<String> permissionFlag) {
+        this.permissionFlag = permissionFlag;
     }
 }

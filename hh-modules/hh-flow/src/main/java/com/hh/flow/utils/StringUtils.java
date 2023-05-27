@@ -2,10 +2,7 @@ package com.hh.flow.utils;
 
 import org.springframework.util.AntPathMatcher;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 /**
  * 字符串工具类
@@ -72,6 +69,17 @@ public class StringUtils
     }
 
     /**
+     * 字符串转数组
+     *
+     * @param str 字符串
+     * @param sep 分隔符
+     * @return
+     */
+    public static String[] strToArrAy(String str, String sep) {
+        return isEmpty(str) ? null : str.split(sep);
+    }
+
+    /**
      * 是否存都不为null或空对象或空白符的对象
      * @param args
      * @return
@@ -86,6 +94,32 @@ public class StringUtils
     public static String trim(String str)
     {
         return (str == null ? "" : str.trim());
+    }
+
+    /**
+     * 判断给定的collection列表中是否包含数组array 判断给定的数组array中是否包含给定的元素value
+     *
+     * @param collection 给定的集合
+     * @param array 给定的数组
+     * @return boolean 结果
+     */
+    public static boolean containsAny(Collection<String> collection, String... array)
+    {
+        if (CollUtil.isEmpty(collection) || ArrayUtil.isEmpty(array))
+        {
+            return false;
+        }
+        else
+        {
+            for (String str : array)
+            {
+                if (collection.contains(str))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 
     /**

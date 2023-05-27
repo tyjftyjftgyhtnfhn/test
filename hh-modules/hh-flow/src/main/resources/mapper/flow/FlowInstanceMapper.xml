@@ -21,7 +21,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select t.id, t.business_id, t.node_code, t.node_name, t.node_type, t.flow_status,  t.flow_version, t.user_code, t.user_name, t.definition_id, t.flow_name, t.create_time,
+        select t.id, t.business_id, t.node_code, t.node_name, t.node_type, t.flow_status,  t.flow_version, t.user_code, t.user_name, t.definition_id, t.create_time,
         t.update_time from flow_instance t
     </sql>
 

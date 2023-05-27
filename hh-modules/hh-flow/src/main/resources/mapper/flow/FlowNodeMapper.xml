@@ -10,15 +10,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="definitionId"    column="definition_id"    />
         <result property="nodeName"    column="node_name"    />
         <result property="nodeCode"    column="node_code"    />
-        <result property="roleCode"    column="role_code"    />
-        <result property="roleName"    column="role_name"    />
+        <result property="permissionFlag"    column="permission_flag"    />
         <result property="version"    column="version"    />
         <result property="createTime"    column="create_time"    />
         <result property="updateTime"    column="update_time"    />
     </resultMap>
 
     <sql id="selectVo">
-        select t.id, t.node_type, t.definition_id, t.node_name, t.node_code, t.role_code, role_name, t.version, t.create_time,
+        select t.id, t.node_type, t.definition_id, t.node_name, t.node_code, t.permission_flag, t.version, t.create_time,
                t.update_time from flow_node t
     </sql>
 
@@ -37,11 +36,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nodeCode != null and nodeCode != ''">
                 and t.node_code = #{nodeCode}
             </if>
-            <if test="roleCode != null and roleCode != ''">
-                and t.role_code = #{roleCode}
-            </if>
-            <if test="roleName != null and roleName != ''">
-                and t.role_name like concat('%',#{roleName}, '%')
+            <if test="permissionFlag != null and permissionFlag != ''">
+                and t.permission_flag = #{permissionFlag}
             </if>
             <if test="version != null and version != ''">
                 and t.version = #{version}
@@ -84,8 +80,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="definitionId != null">definition_id,</if>
             <if test="nodeName != null and nodeName != ''">node_name,</if>
             <if test="nodeCode != null and nodeCode != ''">node_code,</if>
-            <if test="roleCode != null">role_code,</if>
-            <if test="roleName != null">role_name,</if>
+            <if test="permissionFlag != null">permission_flag,</if>
             <if test="version != null and version != ''">version,</if>
             <if test="createTime != null">create_time,</if>
             <if test="updateTime != null">update_time,</if>
@@ -96,8 +91,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="definitionId != null">#{definitionId},</if>
             <if test="nodeName != null and nodeName != ''">#{nodeName},</if>
             <if test="nodeCode != null and nodeCode != ''">#{nodeCode},</if>
-            <if test="roleCode != null">#{roleCode},</if>
-            <if test="roleName != null">#{roleName},</if>
+            <if test="permissionFlag != null">#{permissionFlag},</if>
             <if test="version != null and version != ''">#{version},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="updateTime != null">#{updateTime},</if>
@@ -111,8 +105,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="definitionId != null">definition_id = #{definitionId},</if>
             <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
             <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
-            <if test="roleCode != null">role_code = #{roleCode},</if>
-            <if test="roleName != null">role_name = #{roleName},</if>
+            <if test="permissionFlag != null">permission_flag = #{permissionFlag},</if>
             <if test="version != null and version != ''">version = #{version},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
@@ -127,8 +120,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="definitionId != null">definition_id = #{definitionId},</if>
             <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
             <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
-            <if test="roleCode != null">role_code = #{roleCode},</if>
-            <if test="roleName != null">role_name = #{roleName},</if>
+            <if test="permissionFlag != null">permission_flag = #{permissionFlag},</if>
             <if test="version != null and version != ''">version = #{version},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>

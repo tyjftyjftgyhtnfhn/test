@@ -77,7 +77,7 @@
             size="mini"
             type="text"
             @click="handle(scope.row.id)"
-            v-hasPermi="['flow:instance:hand']"
+            v-hasPermi="['flow:instance:handle']"
           >办理</el-button>
         </template>
       </el-table-column>

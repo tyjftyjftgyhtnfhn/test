@@ -10,6 +10,7 @@ import com.hh.flow.facade.FlowManagerService;
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
+import com.hh.system.api.domain.SysRole;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.mapper.TestLeaveMapper;
 import com.hh.test.service.ITestLeaveService;
@@ -57,15 +58,9 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
 
         Long id = IdUtils.snowflakeId();
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = new FlowParams();
-        flowParams.setFlowCode(FlowType.leaveFlow.getKey());
-        flowParams.setCreateBy(user.getUser().getCreateBy());
-        flowParams.setNickName(user.getUser().getNickName());
-        Long[] roleIds = user.getUser().getRoleIds();
-        if (Objects.nonNull(roleIds)) {
-            List<String> roleList = Arrays.stream(roleIds).map(roleId -> String.valueOf(roleId)).collect(Collectors.toList());
-            flowParams.setRoles(roleList);
-        }
+        FlowParams flowParams = FlowParams.build().flowCode(FlowType.leaveFlow.getKey())
+                .createBy(user.getUser().getUserId().toString())
+                .nickName(user.getUser().getNickName());
         FlowInstance flowInstance = flowManagerService.startFlow(String.valueOf(id), flowParams);
         testLeave.setInstanceId(flowInstance.getId());
         testLeave.setNodeType(flowInstance.getNodeType());
@@ -88,14 +83,13 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     public boolean submit(Long id) {
         TestLeave testLeave = getById(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = new FlowParams();
-        flowParams.setFlowCode(FlowType.leaveFlow.getKey());
-        flowParams.setCreateBy(user.getUser().getCreateBy());
-        flowParams.setNickName(user.getUser().getNickName());
-        Long[] roleIds = user.getUser().getRoleIds();
-        if (Objects.nonNull(roleIds)) {
-            List<String> roleList = Arrays.stream(roleIds).map(roleId -> String.valueOf(roleId)).collect(Collectors.toList());
-            flowParams.setRoles(roleList);
+        FlowParams flowParams = FlowParams.build().flowCode(FlowType.leaveFlow.getKey())
+                .createBy(user.getUser().getUserId().toString())
+                .nickName(user.getUser().getNickName());
+        List<SysRole> roles = user.getUser().getRoles();
+        if (Objects.nonNull(roles)) {
+            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+            flowParams.setPermissionFlag(roleList);
         }
         FlowInstance flowInstance = flowManagerService.skipFlow(testLeave.getInstanceId(), ApprovalAction.SUBMIT.getKey(), flowParams);
         testLeave.setFlowStatus(flowInstance.getFlowStatus());

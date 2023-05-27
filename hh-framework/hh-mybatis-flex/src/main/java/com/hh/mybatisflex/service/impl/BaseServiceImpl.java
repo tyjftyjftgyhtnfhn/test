@@ -47,8 +47,8 @@ public abstract class BaseServiceImpl<M extends BaseMapper<T>, T extends BaseEnt
      * @param list
      */
     @Override
-    public int batchUpdate(List<T> list) {
-        return Db.updateBatchEntity(list);
+    public boolean batchUpdate(List<T> list) {
+        return updateBatch(list);
     }
 
     /**

@@ -135,9 +135,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteByInstanceIds" parameterType="Long">
-        delete from flow_ins_his instance_id in
-        <foreach item="instanceId" collection="list" open="(" separator="," close=")">
-            #{instanceId}
+        delete from flow_ins_his where instance_id in
+        <foreach item="instanceIds" collection="list" open="(" separator="," close=")">
+            #{instanceIds}
         </foreach>
     </delete>
 

@@ -44,22 +44,6 @@ public class FlowInstanceServiceImpl extends FlowBaseServiceImpl<FlowInstance> i
     }
 
     @Override
-    public Object handle(Long id, String conditionValue, String message) {
-        // TODO min 抽出角色权限
-        // LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = new FlowParams();
-        // flowParams.setCreateBy(user.getUser().getCreateBy());
-        // flowParams.setNickName(user.getUser().getNickName());
-        // Long[] roleIds = user.getUser().getRoleIds();
-        // if (Objects.nonNull(roleIds)) {
-        //     List<String> roleList = Arrays.stream(roleIds).map(roleId -> String.valueOf(roleId)).collect(Collectors.toList());
-        //     flowParams.setRoles(roleList);
-        // }
-        flowManagerService.skipFlow(id, conditionValue, message, flowParams);
-        return null;
-    }
-
-    @Override
     public PageResult<FlowInstance> toDoPage(FlowInstance flowInstance) {
         long total = instanceMapper.selectToDoCount(flowInstance);
         if (total > 0) {

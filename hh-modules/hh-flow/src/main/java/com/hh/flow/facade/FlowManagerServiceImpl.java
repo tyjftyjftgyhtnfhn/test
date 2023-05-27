@@ -156,7 +156,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
             // 设置流程实例对象
             FlowInstance instance = setStartInstance(startNode, businessId, flowUser);
             // 设置流程实例历史记录对象
-            FlowInsHis insHis = setStartInsHis(startNode, instance, flowUser);
+            FlowInsHis insHis = setStartInsHis(startNode, instance);
             instances.add(instance);
             insHisList.add(insHis);
         }
@@ -224,7 +224,6 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      */
     private FlowInsHis setSkipInsHis(String conditionValue, String message, FlowInstance instance
             , FlowNode nextNode, FlowParams flowUser) {
-        // TODO min 后续抽取用户角色
         FlowInsHis insHis = new FlowInsHis();
         insHis.setId(IdUtils.nextId());
         insHis.setInstanceId(instance.getId());
@@ -235,6 +234,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         insHis.setConditionValue(conditionValue);
         insHis.setMessage(message);
         insHis.setCreateTime(new Date());
+        insHis.setUserCode(flowUser.getCreateBy());
         insHis.setUserName(flowUser.getNickName());
         return insHis;
     }
@@ -247,7 +247,6 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      */
     private FlowInstance setStartInstance(FlowNode startNode, String businessId
             , FlowParams flowUser) {
-        // TODO min 后续抽取用户角色
         FlowInstance instance = new FlowInstance();
         Date now = new Date();
         Long id = IdUtils.nextId();
@@ -262,6 +261,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         instance.setFlowVersion(startNode.getVersion());
         instance.setCreateTime(now);
         instance.setUpdateTime(now);
+        instance.setUserCode(flowUser.getCreateBy());
         instance.setUserName(flowUser.getNickName());
         return instance;
     }
@@ -272,16 +272,13 @@ public class FlowManagerServiceImpl implements FlowManagerService {
      * @param instance
      * @return
      */
-    private FlowInsHis setStartInsHis(FlowNode startNode, FlowInstance instance
-            , FlowParams flowUser) {
-        // TODO min 后续抽取用户角色
+    private FlowInsHis setStartInsHis(FlowNode startNode, FlowInstance instance) {
         FlowInsHis insHis = new FlowInsHis();
         insHis.setId(IdUtils.nextId());
         insHis.setInstanceId(instance.getId());
         insHis.setNodeTo(startNode.getNodeCode());
         insHis.setNodeToName(startNode.getNodeName());
         insHis.setCreateTime(new Date());
-        insHis.setUserName(flowUser.getNickName());
         return insHis;
     }
 
@@ -310,15 +307,15 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         if (skips == null || skips.size() == 0) {
             return null;
         }
-        // TODO min 后续抽取用户角色
-        List<String> roleList = flowUser.getRoles();
+        List<String> roleList = flowUser.getPermissionFlag();
         // AssertUtil.isFalse(roleList == null || roleList.size() == 0, FlowConstant.NOT_ROLE_PERMISSIONS);
         FlowNode flowNode = new FlowNode();
         flowNode.setDefinitionId(instance.getDefinitionId());
         flowNode.setNodeCode(instance.getNodeCode());
         FlowNode node = nodeService.selectOne(flowNode);
-        AssertUtil.isFalse(StringUtils.isNotEmpty(node.getRoleCode()) && (CollUtil.isEmpty(roleList)
-                || !roleList.contains(node.getRoleCode())), FlowConstant.NULL_ROLE_NODE);
+
+        AssertUtil.isFalse(StringUtils.isNotEmpty(node.getPermissionFlag()) && (CollUtil.isEmpty(roleList)
+                || !CollUtil.containsAny(roleList, StringUtils.strToArrAy(node.getPermissionFlag(), ","))), FlowConstant.NULL_ROLE_NODE);
 
         if (!NodeType.START.getKey().equals(instance.getFlowStatus())) {
             if (StringUtils.isEmpty(conditionValue)) {
@@ -326,6 +323,9 @@ public class FlowManagerServiceImpl implements FlowManagerService {
             } else {
                 skips = skips.stream().filter(t -> conditionValue.equals(t.getConditionValue())).collect(Collectors.toList());
             }
+        }
+        if (!NodeType.START.getKey().equals(instance.getFlowStatus())) {
+
         }
         AssertUtil.isFalse(skips.size() == 0, FlowConstant.NULL_CONDITIONVALUE_NODE);
         // 第一个结点

@@ -6,7 +6,7 @@ import com.hh.common.core.page.PageDomain;
 import com.hh.common.utils.StringUtils;
 import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
-import com.mybatisflex.spring.service.IService;
+import com.mybatisflex.core.service.IService;
 
 import java.util.List;
 
@@ -88,6 +88,6 @@ public interface IBaseService<T extends BaseEntity> extends IService<T>
      * @param list
      * @return 更新数量
      */
-    int batchUpdate(List<T> list);
+    boolean batchUpdate(List<T> list);
 
 }
