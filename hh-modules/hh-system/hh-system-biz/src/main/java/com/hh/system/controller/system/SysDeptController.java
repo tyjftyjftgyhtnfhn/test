@@ -1,7 +1,7 @@
 package com.hh.system.controller.system;
 
 import com.hh.common.constant.UserConstants;
-import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatisflex.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.system.api.domain.SysDept;
 import com.hh.common.utils.StringUtils;

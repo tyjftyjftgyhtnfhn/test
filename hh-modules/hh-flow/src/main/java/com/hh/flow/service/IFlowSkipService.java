@@ -1,8 +1,7 @@
 package com.hh.flow.service;
 
 import com.hh.flow.domain.FlowSkip;
-import com.hh.mybatis.service.IBaseService;
-import org.springframework.transaction.annotation.Transactional;
+import com.hh.flow.orm.service.IFlowBaseService;
 
 import java.util.List;
 
@@ -12,7 +11,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowSkipService extends IBaseService<FlowSkip> {
+public interface IFlowSkipService extends IFlowBaseService<FlowSkip> {
 
     /**
      * 根据nodeId删除

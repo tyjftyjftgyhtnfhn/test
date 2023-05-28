@@ -1,11 +1,8 @@
 package com.hh.flow.service;
 
 import com.hh.flow.domain.FlowNode;
-import com.hh.mybatis.service.IBaseService;
+import com.hh.flow.orm.service.IFlowBaseService;
 
-import javax.validation.constraints.NotBlank;
-import java.io.Serializable;
-import java.util.Collection;
 import java.util.List;
 
 /**
@@ -14,13 +11,13 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowNodeService extends IBaseService<FlowNode> {
+public interface IFlowNodeService extends IFlowBaseService<FlowNode> {
     /**
      * 根据流程编码获取开启的唯一流程的流程结点集合
      *
      * @param flowCode
      * @return
      */
-    List<FlowNode> queryNewVersionFlowNodeByFlowCode(@NotBlank String flowCode);
+    List<FlowNode> queryNewVersionFlowNodeByFlowCode(String flowCode);
 
 }

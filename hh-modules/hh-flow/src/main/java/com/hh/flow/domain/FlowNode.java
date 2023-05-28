@@ -1,13 +1,9 @@
 package com.hh.flow.domain;
 
-import com.hh.common.core.domain.BaseEntity;
-import com.mybatisflex.annotation.Column;
-import com.mybatisflex.annotation.Table;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import com.hh.flow.orm.entity.FlowEntity;
 
-import javax.validation.constraints.NotBlank;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -16,11 +12,11 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-@Data
-@EqualsAndHashCode(callSuper = true)
-@Table(value = "flow_node")
-public class FlowNode extends BaseEntity {
+public class FlowNode implements FlowEntity {
     private static final long serialVersionUID = 1L;
+
+    /** 主键 */
+    private Long id;
 
     /**
      * 结点类型,0开始结点,1中间结点,2结束结点
@@ -37,18 +33,12 @@ public class FlowNode extends BaseEntity {
     /**
      * 流程结点编码   每个流程的nodeCode是唯一的,即definitionId+nodeCode唯一,在数据库层面做了控制
      */
-    @NotBlank(message = "流程结点编码不能为空")
     private String nodeCode;
 
     /**
-     * 角色编码(该结点能被哪些角色审核)
+     * 权限标识（权限类型:权限标识，可以多个，如role:leader
      */
-    private String roleCode;
-
-    /**
-     * 角色名称
-     */
-    private String roleName;
+    private String permissionFlag;
 
     /**
      * 版本
@@ -56,21 +46,112 @@ public class FlowNode extends BaseEntity {
     private String version;
 
     /**
-     * 删除标志（0代表存在 2代表删除）
-     */
-    @Column(isLogicDelete = true)
-    private String delFlag;
-
-    /**
      * 跳转规则描述
      */
-    @Column(ignore = true)
     private String skipDescribe;
+
+    /** 创建时间 */
+    private Date createTime;
+
+    /** 更新时间 */
+    private Date updateTime;
 
     /**
      * 跳转条件
      */
-    @Column(ignore = true)
     List<FlowSkip> skipList = new ArrayList<>();
 
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    @Override
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Integer getNodeType() {
+        return nodeType;
+    }
+
+    public void setNodeType(Integer nodeType) {
+        this.nodeType = nodeType;
+    }
+
+    public Long getDefinitionId() {
+        return definitionId;
+    }
+
+    public void setDefinitionId(Long definitionId) {
+        this.definitionId = definitionId;
+    }
+
+    public String getNodeName() {
+        return nodeName;
+    }
+
+    public void setNodeName(String nodeName) {
+        this.nodeName = nodeName;
+    }
+
+    public String getNodeCode() {
+        return nodeCode;
+    }
+
+    public void setNodeCode(String nodeCode) {
+        this.nodeCode = nodeCode;
+    }
+
+    public String getPermissionFlag() {
+        return permissionFlag;
+    }
+
+    public void setPermissionFlag(String permissionFlag) {
+        this.permissionFlag = permissionFlag;
+    }
+
+    public String getVersion() {
+        return version;
+    }
+
+    public void setVersion(String version) {
+        this.version = version;
+    }
+
+    public String getSkipDescribe() {
+        return skipDescribe;
+    }
+
+    public void setSkipDescribe(String skipDescribe) {
+        this.skipDescribe = skipDescribe;
+    }
+
+    @Override
+    public Date getCreateTime() {
+        return createTime;
+    }
+
+    @Override
+    public void setCreateTime(Date createTime) {
+        this.createTime = createTime;
+    }
+
+    @Override
+    public Date getUpdateTime() {
+        return updateTime;
+    }
+
+    @Override
+    public void setUpdateTime(Date updateTime) {
+        this.updateTime = updateTime;
+    }
+
+    public List<FlowSkip> getSkipList() {
+        return skipList;
+    }
+
+    public void setSkipList(List<FlowSkip> skipList) {
+        this.skipList = skipList;
+    }
 }

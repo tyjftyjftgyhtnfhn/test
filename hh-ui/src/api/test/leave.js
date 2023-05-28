@@ -36,9 +36,9 @@ export function updateLeave(data) {
 }
 
 // 提交审批OA 请假申请
-export function approve(id) {
+export function submit(id) {
   return request({
-    url: '/test/leave/approve/' + id,
+    url: '/test/leave/submit/' + id,
     method: 'get'
   })
 }

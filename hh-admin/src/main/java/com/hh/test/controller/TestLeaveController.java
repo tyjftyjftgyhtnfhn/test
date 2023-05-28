@@ -6,10 +6,10 @@ import com.hh.common.utils.MessageUtils;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.PageDomain;
-import com.hh.mybatis.domain.R;
-import com.hh.mybatis.domain.TableDataInfo;
+import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.domain.R;
+import com.hh.common.core.page.TableDataInfo;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.service.ITestLeaveService;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -85,8 +85,14 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PostMapping
     public R add(@RequestBody TestLeave testLeave)
     {
-        testLeave.setFlowStatus(0);
-        return baseAdd(testLeave);
+        try {
+            testLeaveService.startFlow(testLeave);
+            return R.ok();
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.approve");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**
@@ -108,19 +114,25 @@ public class TestLeaveController extends BaseController<TestLeave>
 	@DeleteMapping("/{ids}")
     public R remove(@PathVariable List<Long> ids)
     {
-        return baserRemove(ids);
+        try {
+            return toR(testLeaveService.deleteLeave(ids));
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.delete");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
     }
 
     /**
      * 提交审批
      */
-    @PreAuthorize("@ss.hasPermi('test:leave:approve')")
+    @PreAuthorize("@ss.hasPermi('test:leave:submit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
-    @GetMapping(value = "/approve/{id}")
-    public R approve(@PathVariable("id") Long id)
+    @GetMapping(value = "/submit/{id}")
+    public R submit(@PathVariable("id") Long id)
     {
         try {
-            testLeaveService.approve(id);
+            testLeaveService.submit(id);
             return R.ok();
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.approve");

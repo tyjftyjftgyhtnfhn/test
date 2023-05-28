@@ -1,6 +1,6 @@
 <template>
 <div class="app-container">
-  <el-form ref="form" :model="form" :rules="rules" label-width="110px" :disabled="disabled">
+  <el-form ref="form" :model="form" :rules="rules" label-width="110px">
     <el-row :gutter="10" class="mb8" v-if="!disabled">
       <el-col :span="1.5">
         <el-button type="primary" icon="el-icon-plus" size="mini" @click="handleAddFlowNode">添加</el-button>
@@ -18,7 +18,7 @@
       <el-table-column label="序号" align="center" prop="index" width="50"/>
       <el-table-column label="结点类型" prop="nodeType" width="130">
         <template slot-scope="scope">
-          <el-select v-model="scope.row.nodeType" placeholder="请选择结点类型">
+          <el-select v-model="scope.row.nodeType" placeholder="请选择结点类型"  :disabled="disabled">
             <el-option
               v-for="dict in dict.type.node_type"
               :key="parseInt(dict.value)"
@@ -30,25 +30,29 @@
       </el-table-column>
       <el-table-column label="结点名称" prop="nodeName" width="150">
         <template slot-scope="scope">
-          <el-input v-model="scope.row.nodeName"/>
+          <el-input v-model="scope.row.nodeName" :disabled="disabled"/>
         </template>
       </el-table-column>
       <el-table-column label="结点编码" prop="nodeCode" width="100">
         <template slot-scope="scope">
-          <el-input v-model="scope.row.nodeCode"/>
+          <el-input v-model="scope.row.nodeCode" :disabled="disabled"/>
         </template>
       </el-table-column>
-      <el-table-column label="权限类型" prop="roleCode" width="150">
+      <el-table-column label="权限标识" prop="permissionFlag" width="200">
         <template slot-scope="scope">
-          <el-select v-model="scope.row.roleCode">
-
-          </el-select>
-        </template>
-      </el-table-column>
-      <el-table-column label="权限范围" prop="roleCode" width="200">
-        <template slot-scope="scope">
-          <el-select v-model="scope.row.roleCode">
-
+          <el-select v-model="scope.row.permissionFlag" multiple :clearable="!disabled" filterable collapse-tags  @change='changeSelect'>
+            <el-option-group
+              v-for="groupOption in groupOptions"
+              :key="groupOption.label"
+              :label="groupOption.label"
+              :disabled="disabled">
+              <el-option
+                v-for="item in groupOption.options"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value">
+              </el-option>
+            </el-option-group>
           </el-select>
         </template>
       </el-table-column>
@@ -60,7 +64,7 @@
                 size="mini"
                 type="text"
                 icon="el-icon-setting"
-                @click="skipRules(scope.row.id)"
+                @click="skipRules(scope.row.id, scope.row.nodeType)"
                 v-hasPermi="['flow:definition:skip']"
               ></el-button>
             </template>
@@ -80,6 +84,9 @@
 
 import {getNodeList, saveNode} from "@/api/flow/definition";
 import SkipDialog from "@/views/flow/definition/skipDialog";
+import { listRole } from '@/api/system/role'
+import { listUser } from '@/api/system/user'
+import { listDept } from '@/api/system/dept'
 
 export default {
   name: "Design",
@@ -96,6 +103,9 @@ export default {
       // 流程结点表格数据
       nodeList: [],
       definitionId: null,
+      groupOptions: [],
+      // 权限标识选项
+      permissionOptions: [],
       // 表单参数
       form: {},
       // 表单校验
@@ -127,13 +137,22 @@ export default {
       // 获取表详细信息
       getNodeList(this.definitionId).then(res => {
         this.nodeList = res.data;
+        this.nodeList.map(item => {
+          if (item.permissionFlag) {
+            item.permissionFlag = item.permissionFlag.split(",")
+          }
+        })
       });
+      this.getPermissionFlag();
     },
     /** 提交按钮 */
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
           this.form.nodeList = this.nodeList;
+          this.form.nodeList.map(item => {
+            item.permissionFlag = item.permissionFlag.join()
+          })
           saveNode(this.form.nodeList, this.definitionId).then(response => {
             this.$modal.msgSuccess("保存成功");
             if (response.code === 200) {
@@ -177,9 +196,56 @@ export default {
       this.checkedFlowNode = selection.map(item => item.index)
     },
 
-    skipRules(id) {
-      this.$refs.dialog.show(id);
-    }
+    skipRules(id, nodeType) {
+      this.$refs.dialog.show(id, nodeType);
+    },
+
+    changeSelect(val){
+      console.log(val)
+    },
+
+    /** 选择角色权限范围触发 */
+    getPermissionFlag() {
+      listRole().then(response => {
+        let groupOption = {
+          label: '角色',
+          options: response.rows.map(item =>{
+              return {
+                value: 'role:' + item.roleId,
+                label: item.roleName
+              }
+            }
+          )
+        }
+        this.groupOptions.push(groupOption);
+      });
+      listUser().then(response => {
+        let groupOption = {
+          label: '用户',
+          options: response.rows.map(item =>{
+              return {
+                value: 'user:'+ item.userId,
+                label: item.nickName
+              }
+            }
+          )
+        }
+        this.groupOptions.push(groupOption);
+      });
+      listDept().then(response => {
+        let groupOption = {
+          label: '部门',
+          options: response.data.map(item =>{
+              return {
+                value: 'dept:' + item.deptId,
+                label: item.deptName
+              }
+            }
+          )
+        }
+        this.groupOptions.push(groupOption);
+      });
+    },
   },
 }
 </script>

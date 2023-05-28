@@ -30,15 +30,15 @@ public class FlowConstant {
 
     public static final String MUL_FROM_STATUS = "存在流程状态不同的流程,无法批量处理!";
 
-    public static final String NULL_DEST_NODE = "无法跳转到结点,请检查跳转条件和当前角色是否匹配!";
+    public static final String NULL_DEST_NODE = "无法跳转到结点,请检查跳转条件和当前用户权限是否匹配!";
 
     public static final String NULL_CONDITIONVALUE_NODE = "无法跳转到结点,请检查跳转条件是否匹配!";
 
-    public static final String FRIST_FORBID_SKIP = "第一个结点禁止跳转";
+    public static final String FRIST_FORBID_BACK = "第一个结点禁止驳回";
 
-    public static final String NULL_ROLE_NODE = "无法跳转到结点,请检查当前角色是否匹配!";
+    public static final String NULL_ROLE_NODE = "无法跳转到该结点,请检查当前用户是否有权限!";
 
-    public static final String MEANINGLESS_CONDITION = "开始结点不需要设置跳转条件和角色!";
+    public static final String MEANINGLESS_CONDITION = "开始结点不需要设置跳转条件和权限标识!";
 
     public static final String MUL_BUSINESS_ID = "当前业务id已经创建过流程!";
 
@@ -57,6 +57,8 @@ public class FlowConstant {
     public static final String LOST_FOUNT_FLOW = "流程定义缺失!";
 
     public static final String NOT_FOUNT_INSTANCE = "流程实例获取失败!";
+
+    public static final String NULL_INSTANCE_ID = "流程实例id不能为空!";
 
     public static final String NOT_ROLE_PERMISSIONS = "当前账号无角色权限!";
 

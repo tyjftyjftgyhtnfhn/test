@@ -4,8 +4,6 @@ package com.hh.flow.dto;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,8 +14,6 @@ import java.util.List;
  * @description: 流程初始化数据集合
  * @date: 2023/3/30 14:27
  */
-@Data
-@EqualsAndHashCode
 public class FlowCombine {
     /**
      * 所有的流程定义
@@ -34,4 +30,27 @@ public class FlowCombine {
      */
     private List<FlowSkip> allSkips = new ArrayList<>();
 
+    public FlowDefinition getAllDefinition() {
+        return allDefinition;
+    }
+
+    public void setAllDefinition(FlowDefinition allDefinition) {
+        this.allDefinition = allDefinition;
+    }
+
+    public List<FlowNode> getAllNodes() {
+        return allNodes;
+    }
+
+    public void setAllNodes(List<FlowNode> allNodes) {
+        this.allNodes = allNodes;
+    }
+
+    public List<FlowSkip> getAllSkips() {
+        return allSkips;
+    }
+
+    public void setAllSkips(List<FlowSkip> allSkips) {
+        this.allSkips = allSkips;
+    }
 }

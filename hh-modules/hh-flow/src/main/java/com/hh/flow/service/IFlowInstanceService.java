@@ -1,7 +1,9 @@
 package com.hh.flow.service;
 
 import com.hh.flow.domain.FlowInstance;
-import com.hh.mybatis.service.IBaseService;
+import com.hh.flow.dto.FlowParams;
+import com.hh.flow.dto.PageResult;
+import com.hh.flow.orm.service.IFlowBaseService;
 
 import java.util.List;
 
@@ -11,7 +13,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowInstanceService extends IBaseService<FlowInstance> {
+public interface IFlowInstanceService extends IFlowBaseService<FlowInstance> {
 
     /**
      * 根据id集合进行查询 行锁
@@ -22,18 +24,16 @@ public interface IFlowInstanceService extends IBaseService<FlowInstance> {
     List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds);
 
     /**
-     * 获取流程实例
+     * 分页查询代办任务
      * @param flowInstance
      * @return
      */
-    List<FlowInstance> getList(FlowInstance flowInstance);
+    PageResult<FlowInstance> toDoPage(FlowInstance flowInstance);
 
     /**
-     * 办理流程
-     * @param id
-     * @param conditionValue
-     * @param message
+     * 分页查询已办任务
+     * @param flowInstance
      * @return
      */
-    Object handle(Long id, String conditionValue, String message);
+    PageResult<FlowInstance> donePage(FlowInstance flowInstance);
 }

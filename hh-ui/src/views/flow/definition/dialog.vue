@@ -117,9 +117,7 @@ export default {
         isPublish: null,
         fromCustom: null,
         fromPath: null,
-        createBy: null,
         createTime: null,
-        updateBy: null,
         updateTime: null,
         delFlag: null
       };

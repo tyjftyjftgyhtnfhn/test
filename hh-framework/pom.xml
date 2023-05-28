@@ -5,7 +5,7 @@
     <parent>
         <artifactId>hh</artifactId>
         <groupId>com.hh</groupId>
-        <version>${revision}</version>
+        <version>1.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -26,7 +26,8 @@
         <module>hh-excel</module>
         <module>hh-web</module>
         <module>hh-captcha</module>
-        <module>hh-mybatis</module>
+<!--        <module>hh-mybatis</module>-->
+        <module>hh-mybatis-flex</module>
         <module>hh-thread</module>
         <module>hh-dict</module>
         <module>hh-banner</module>

@@ -1,8 +1,5 @@
 package com.hh.flow.dto;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-
 import java.util.List;
 
 /**
@@ -10,8 +7,6 @@ import java.util.List;
  * @author minliuhua
  * @date: 2023/3/31 17:18
  */
-@Data
-@EqualsAndHashCode
 public class FlowParams
 {
     private static final long serialVersionUID = 1L;
@@ -25,8 +20,61 @@ public class FlowParams
     /** 用户昵称 */
     private String nickName;
 
+    /** 权限标识 例如：role:admin,user:2 */
+    private List<String> permissionFlag;
 
-    /** 角色对象 */
-    private List<String> roles;
+    public static FlowParams build() {
+        return new FlowParams();
+    }
+    public FlowParams flowCode(String flowCode) {
+        this.flowCode = flowCode;
+        return this;
+    }
 
+    public FlowParams createBy(String createBy) {
+        this.createBy = createBy;
+        return this;
+    }
+
+    public FlowParams nickName(String nickName) {
+        this.nickName = nickName;
+        return this;
+    }
+
+    public FlowParams permissionFlag(List<String> permissionFlag) {
+        this.permissionFlag = permissionFlag;
+        return this;
+    }
+
+    public String getFlowCode() {
+        return flowCode;
+    }
+
+    public void setFlowCode(String flowCode) {
+        this.flowCode = flowCode;
+    }
+
+    public String getCreateBy() {
+        return createBy;
+    }
+
+    public void setCreateBy(String createBy) {
+        this.createBy = createBy;
+    }
+
+    public String getNickName() {
+        return nickName;
+    }
+
+    public void setNickName(String nickName) {
+        this.nickName = nickName;
+    }
+
+    public List<String> getPermissionFlag() {
+        return permissionFlag;
+    }
+
+    public void setPermissionFlag(List<String> permissionFlag) {
+        this.permissionFlag = permissionFlag;
+    }
 }

@@ -1,13 +1,9 @@
 package com.hh.flow.mapper;
 
 import com.hh.flow.domain.FlowInstance;
-import com.mybatisflex.core.BaseMapper;
-import com.mybatisflex.core.query.QueryWrapper;
+import com.hh.flow.orm.mapper.FlowBaseMapper;
 
 import java.util.List;
-
-import static com.hh.flow.domain.tables.FlowDefinitionTableDef.flow_definition;
-import static com.hh.flow.domain.tables.FlowInstanceTableDef.flow_instance;
 
 /**
  * 流程实例Mapper接口
@@ -15,24 +11,36 @@ import static com.hh.flow.domain.tables.FlowInstanceTableDef.flow_instance;
  * @author hh
  * @date 2023-03-29
  */
-public interface FlowInstanceMapper extends BaseMapper<FlowInstance> {
+public interface FlowInstanceMapper extends FlowBaseMapper<FlowInstance> {
 
     List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds);
 
     /**
-     * 获取流程实例
+     * 获取代办任务
      * @param flowInstance
      * @return
      */
-    default List<FlowInstance> getList(FlowInstance flowInstance)
-    {
-        QueryWrapper queryWrapper = QueryWrapper.create()
-                .select(flow_instance.all_columns)
-                .select(flow_definition.flow_name)
-                .from(flow_instance).as("t")
-                .leftJoin(flow_definition).as("d")
-                .on(flow_instance.definition_id.eq(flow_definition.id))
-                .orderBy(flow_instance.create_time.desc());
-        return selectListByQuery(queryWrapper);
-    }
+    List<FlowInstance> toDoPage(FlowInstance flowInstance);
+
+    /**
+     * 获取代办任务数量
+     * @param flowInstance
+     * @return
+     */
+    Long selectToDoCount(FlowInstance flowInstance);
+
+    /**
+     * 获取已办任务
+     * @param flowInstance
+     * @return
+     */
+    List<FlowInstance> donePage(FlowInstance flowInstance);
+
+    /**
+     * 获取已办任务数量
+     * @param flowInstance
+     * @return
+     */
+    Long selectDoneCount(FlowInstance flowInstance);
+
 }

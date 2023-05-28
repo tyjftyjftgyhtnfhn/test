@@ -5,7 +5,7 @@
     <parent>
         <groupId>com.hh</groupId>
         <artifactId>hh-modules</artifactId>
-        <version>${revision}</version>
+        <version>1.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -17,26 +17,12 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-mybatis</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-operatelog</artifactId>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-tx</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-swagger</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <scope>test</scope>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
         </dependency>
     </dependencies>
 
