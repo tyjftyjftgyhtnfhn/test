@@ -1,6 +1,6 @@
 <template>
 <div class="app-container">
-  <el-form ref="form" :model="form" :rules="rules" label-width="110px" :disabled="disabled">
+  <el-form ref="form" :model="form" :rules="rules" label-width="110px">
     <el-row :gutter="10" class="mb8" v-if="!disabled">
       <el-col :span="1.5">
         <el-button type="primary" icon="el-icon-plus" size="mini" @click="handleAddFlowNode">添加</el-button>
@@ -18,7 +18,7 @@
       <el-table-column label="序号" align="center" prop="index" width="50"/>
       <el-table-column label="结点类型" prop="nodeType" width="130">
         <template slot-scope="scope">
-          <el-select v-model="scope.row.nodeType" placeholder="请选择结点类型">
+          <el-select v-model="scope.row.nodeType" placeholder="请选择结点类型"  :disabled="disabled">
             <el-option
               v-for="dict in dict.type.node_type"
               :key="parseInt(dict.value)"
@@ -30,21 +30,22 @@
       </el-table-column>
       <el-table-column label="结点名称" prop="nodeName" width="150">
         <template slot-scope="scope">
-          <el-input v-model="scope.row.nodeName"/>
+          <el-input v-model="scope.row.nodeName" :disabled="disabled"/>
         </template>
       </el-table-column>
       <el-table-column label="结点编码" prop="nodeCode" width="100">
         <template slot-scope="scope">
-          <el-input v-model="scope.row.nodeCode"/>
+          <el-input v-model="scope.row.nodeCode" :disabled="disabled"/>
         </template>
       </el-table-column>
       <el-table-column label="权限标识" prop="permissionFlag" width="200">
         <template slot-scope="scope">
-          <el-select v-model="scope.row.permissionFlag" multiple collapse-tags  @change='changeSelect'>
+          <el-select v-model="scope.row.permissionFlag" multiple :clearable="!disabled" filterable collapse-tags  @change='changeSelect'>
             <el-option-group
               v-for="groupOption in groupOptions"
               :key="groupOption.label"
-              :label="groupOption.label">
+              :label="groupOption.label"
+              :disabled="disabled">
               <el-option
                 v-for="item in groupOption.options"
                 :key="item.value"
