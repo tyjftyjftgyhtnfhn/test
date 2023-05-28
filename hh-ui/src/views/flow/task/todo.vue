@@ -1,10 +1,10 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="mini" :inline="true" v-show="showSearch" label-width="100px">
-      <el-form-item label="结点名称" prop="nodeName">
+      <el-form-item label="任务名称" prop="nodeName">
         <el-input
           v-model="queryParams.nodeName"
-          placeholder="请输入结点名称"
+          placeholder="请输入任务名称"
           clearable
           @keyup.enter.native="handleQuery"
         />
@@ -12,7 +12,7 @@
       <el-form-item label="流程状态" prop="flowStatus">
         <el-select v-model="queryParams.flowStatus" placeholder="请选择流程状态" clearable>
           <el-option
-            v-for="dict in dict.type.node_type"
+            v-for="dict in dict.type.flow_status"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -35,14 +35,6 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="创建者" prop="createBy">
-        <el-input
-          v-model="queryParams.createBy"
-          placeholder="请输入创建者"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           clearable size="small"
@@ -57,24 +49,24 @@
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
-    <el-table v-loading="loading" :data="instanceList"
-              :row-style="{ height:'0px' }"
-              :cell-style="{ padding:'0px' }"
-              :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-              @sort-change="handleSortChange"
-              stripe border max-height="560" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="instanceList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="流程名称" align="center" prop="flowName" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="任务名称" align="center" prop="nodeName" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="流程发起人" align="center" prop="userName" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="结点类型" align="center" prop="flowStatus" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="序号" width="55" align="center" key="id" prop="id">
         <template slot-scope="scope">
-          <dict-tag :options="dict.type.node_type" :value="scope.row.flowStatus"/>
+          {{ scope.$index + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="流程版本" align="center" prop="flowVersion" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="创建者" align="center" prop="createBy" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="创建时间" align="center" prop="createTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="流程名称" align="center" prop="flowName" :show-overflow-tooltip="true"/>
+      <el-table-column label="任务名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程发起人" align="center" prop="userName" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
+        </template>
+      </el-table-column>
+      <el-table-column label="流程版本" align="center" prop="flowVersion" :show-overflow-tooltip="true"/>
+      <el-table-column label="创建者" align="center" prop="createBy" :show-overflow-tooltip="true"/>
+      <el-table-column label="创建时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
@@ -85,7 +77,7 @@
             size="mini"
             type="text"
             @click="handle(scope.row.id)"
-            v-hasPermi="['flow:instance:hand']"
+            v-hasPermi="['flow:instance:handle']"
           >办理</el-button>
         </template>
       </el-table-column>
@@ -103,13 +95,13 @@
 </template>
 
 <script>
-import { listInstance } from "@/api/flow/instance";
+import { toDoPage } from "@/api/flow/instance";
 import Dialog from "@/views/flow/task/dialog";
 
 
 export default {
   name: "Todo",
-  dicts: ['node_type'],
+  dicts: ['flow_status'],
   components: {
     Dialog
   },
@@ -150,7 +142,7 @@ export default {
     /** 查询流程实例列表 */
     getList() {
       this.loading = true;
-      listInstance(this.queryParams).then(response => {
+      toDoPage(this.queryParams).then(response => {
         this.instanceList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -181,11 +173,6 @@ export default {
       // console.log(this.$refs.detail, 'this.$refs.detail')
       // // return this.todoDetail
       // // this.$refs.detail.show(id, true);
-    },
-    handleSortChange(column) {
-      this.queryParams.orderByColumn = column.prop;
-      this.queryParams.isAsc = column.order;
-      this.getList();
     },
   }
 };

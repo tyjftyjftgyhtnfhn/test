@@ -84,10 +84,6 @@
       v-loading="loading"
       :data="${businessName}List"
       row-key="${treeCode}"
-      :row-style="{ height:'0px' }"
-      :cell-style="{ padding:'0px' }"
-      :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-      stripe border max-height="560"
       :default-expand-all="isExpandAll"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
     >

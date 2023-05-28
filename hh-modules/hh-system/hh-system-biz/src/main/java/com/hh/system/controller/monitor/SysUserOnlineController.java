@@ -2,11 +2,11 @@ package com.hh.system.controller.monitor;
 
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.mybatis.domain.TableDataInfo;
+import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.StringUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatisflex.controller.BaseController;
 import com.hh.redis.cache.RedisCache;
 import com.hh.system.api.LoginUser;
 import com.hh.system.domain.SysUserOnline;

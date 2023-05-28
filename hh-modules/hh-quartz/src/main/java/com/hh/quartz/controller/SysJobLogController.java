@@ -1,11 +1,11 @@
 package com.hh.quartz.controller;
 
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.mybatis.domain.TableDataInfo;
+import com.hh.common.core.page.TableDataInfo;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatis.controller.BaseController;
+import com.hh.mybatisflex.controller.BaseController;
 import com.hh.quartz.domain.SysJobLog;
 import com.hh.quartz.service.ISysJobLogService;
 import org.springframework.security.access.prepost.PreAuthorize;

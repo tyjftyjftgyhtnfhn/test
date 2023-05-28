@@ -44,17 +44,13 @@ public class ExceptionUtil
      */
     public static String handleMsg(String msg, Exception e)
     {
-        if (e instanceof ServiceException)
+        if (StringUtils.isEmpty(msg))
         {
-            if (StringUtils.isEmpty(msg))
-            {
-                return e.getMessage();
-            }
-            else
-            {
-                return msg + "：" + e.getMessage();
-            }
+            return e.getMessage();
         }
-        return msg;
+        else
+        {
+            return msg + "：" + e.getMessage();
+        }
     }
 }

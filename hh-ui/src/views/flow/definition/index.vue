@@ -45,13 +45,13 @@
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="definitionList"
-              :row-style="{ height:'0px' }"
-              :cell-style="{ padding:'0px' }"
-              :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-              @sort-change="handleSortChange"
-              stripe border max-height="560" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="definitionList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="序号" width="50" align="center" key="id" prop="id">
+        <template slot-scope="scope">
+          {{ scope.$index + 1 }}
+        </template>
+      </el-table-column>
       <el-table-column label="流程编码" align="center" prop="flowCode" width="100" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="流程名称" align="center" prop="flowName" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="流程版本" align="center" prop="version" width="100" sortable="custom" :show-overflow-tooltip="true"/>
@@ -60,7 +60,6 @@
           <dict-tag :options="dict.type.is_publish" :value="scope.row.isPublish"/>
         </template>
       </el-table-column>
-      <el-table-column label="创建者" align="center" prop="createBy" width="100" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="创建时间" align="center" prop="createTime" width="160" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>

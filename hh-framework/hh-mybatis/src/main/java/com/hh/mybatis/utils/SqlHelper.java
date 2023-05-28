@@ -1,8 +1,5 @@
 package com.hh.mybatis.utils;
 
-import org.apache.ibatis.logging.Log;
-import java.util.List;
-
 /**
  * @description:  SQL 辅助类
  * @author minliuhua

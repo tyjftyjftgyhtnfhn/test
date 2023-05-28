@@ -1,10 +1,9 @@
 package com.hh.flow.domain;
 
-import com.hh.common.core.domain.BaseEntity;
-import com.mybatisflex.annotation.Column;
-import com.mybatisflex.annotation.Table;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import com.hh.flow.dto.PageDto;
+import com.hh.flow.orm.entity.FlowEntity;
+
+import java.util.Date;
 
 /**
  * 流程实例对象 flow_instance
@@ -12,11 +11,16 @@ import lombok.EqualsAndHashCode;
  * @author hh
  * @date 2023-03-29
  */
-@Data
-@EqualsAndHashCode(callSuper = true)
-@Table(value = "flow_instance")
-public class FlowInstance extends BaseEntity {
+public class FlowInstance extends PageDto implements FlowEntity {
     private static final long serialVersionUID = 1L;
+
+    /** 主键 */
+    private Long id;
+
+    /**
+     * 对应flow_definition表的id
+     */
+    private Long definitionId;
 
     /**
      * 业务id
@@ -32,6 +36,11 @@ public class FlowInstance extends BaseEntity {
      * 结点编码
      */
     private String nodeName;
+
+    /**
+     * 结点类型,0开始结点,1中间结点,2结束结点
+     */
+    private Integer nodeType;
 
     /**
      * 流程状态
@@ -53,18 +62,123 @@ public class FlowInstance extends BaseEntity {
      */
     private String userName;
 
-    /**
-     * definitionId
-     */
-    private Long definitionId;
 
     /** 流程名称 */
     private String flowName;
 
-    /**
-     * 删除标志（0代表存在 2代表删除）
-     */
-    @Column(isLogicDelete = true)
-    private String delFlag;
+    /** 创建时间 */
+    private Date createTime;
 
+    /** 更新时间 */
+    private Date updateTime;
+
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    @Override
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getDefinitionId() {
+        return definitionId;
+    }
+
+    public void setDefinitionId(Long definitionId) {
+        this.definitionId = definitionId;
+    }
+
+    public String getBusinessId() {
+        return businessId;
+    }
+
+    public void setBusinessId(String businessId) {
+        this.businessId = businessId;
+    }
+
+    public String getNodeCode() {
+        return nodeCode;
+    }
+
+    public void setNodeCode(String nodeCode) {
+        this.nodeCode = nodeCode;
+    }
+
+    public String getNodeName() {
+        return nodeName;
+    }
+
+    public void setNodeName(String nodeName) {
+        this.nodeName = nodeName;
+    }
+
+    public Integer getNodeType() {
+        return nodeType;
+    }
+
+    public void setNodeType(Integer nodeType) {
+        this.nodeType = nodeType;
+    }
+
+    public Integer getFlowStatus() {
+        return flowStatus;
+    }
+
+    public void setFlowStatus(Integer flowStatus) {
+        this.flowStatus = flowStatus;
+    }
+
+    public String getFlowVersion() {
+        return flowVersion;
+    }
+
+    public void setFlowVersion(String flowVersion) {
+        this.flowVersion = flowVersion;
+    }
+
+    public String getUserCode() {
+        return userCode;
+    }
+
+    public void setUserCode(String userCode) {
+        this.userCode = userCode;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    public String getFlowName() {
+        return flowName;
+    }
+
+    public void setFlowName(String flowName) {
+        this.flowName = flowName;
+    }
+
+    @Override
+    public Date getCreateTime() {
+        return createTime;
+    }
+
+    @Override
+    public void setCreateTime(Date createTime) {
+        this.createTime = createTime;
+    }
+
+    @Override
+    public Date getUpdateTime() {
+        return updateTime;
+    }
+
+    @Override
+    public void setUpdateTime(Date updateTime) {
+        this.updateTime = updateTime;
+    }
 }

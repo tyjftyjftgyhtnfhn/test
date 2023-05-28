@@ -22,6 +22,14 @@
           <template slot-scope="scope">
             <el-input v-model="scope.row.conditionValue" placeholder="请输入跳转条件"/>
           </template>
+
+          <template slot-scope="scope">
+            <el-select v-model="scope.row.conditionValue">
+              <el-option label="提交" value="SUBMIT" v-if='nodeType === 0'/>
+              <el-option label="审批通过" value="PASS" v-if='nodeType !== 0'/>
+              <el-option label="驳回" value="REJECT" v-if='nodeType !== 0'/>
+            </el-select>
+          </template>
         </el-table-column>
       </el-table>
       <div slot="footer" class="dialog-footer">
@@ -46,15 +54,17 @@ export default {
       // 弹出层标题
       title: "",
       nodeId: null,
+      nodeType: null,
       // 是否显示弹出层
       open: false,
     };
   },
   methods: {
     /** 打开流程结点弹框 */
-    show(id) {
+    show(id, nodeType) {
       this.reset();
       this.nodeId = id
+      this.nodeType = nodeType
       getSkipList(id).then(response => {
         this.skipList = response.data;
         this.title = "跳转规则设置";

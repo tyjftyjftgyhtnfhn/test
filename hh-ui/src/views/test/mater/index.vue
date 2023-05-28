@@ -90,32 +90,32 @@
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="materList"
-              :row-style="{ height:'0px' }"
-              :cell-style="{ padding:'0px' }"
-              :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-              @sort-change="handleSortChange"
-              stripe border max-height="560" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="materList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="律师所名称" align="center" prop="lawFirmName" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="地址" align="center" prop="address" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="序号" width="55" align="center" key="id" prop="id">
+        <template slot-scope="scope">
+          {{ scope.$index + 1 }}
+        </template>
+      </el-table-column>
+      <el-table-column label="律师所名称" align="center" prop="lawFirmName" :show-overflow-tooltip="true"/>
+      <el-table-column label="地址" align="center" prop="address" :show-overflow-tooltip="true"/>
       <el-table-column label="logo图片id" align="center" prop="fileId" width="100">
         <template slot-scope="scope">
           <image-preview :src="scope.row.fileId" :width="50" :height="50"/>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="state" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="状态" align="center" prop="state" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_status" :value="scope.row.state"/>
         </template>
       </el-table-column>
-      <el-table-column label="发布时间" align="center" prop="publishTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="发布时间" align="center" prop="publishTime" width="160" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.publishTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="创建者" align="center" prop="createBy" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="创建时间" align="center" prop="createTime" width="160" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="创建者" align="center" prop="createBy" :show-overflow-tooltip="true"/>
+      <el-table-column label="创建时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
@@ -257,11 +257,6 @@ export default {
       this.download('test/mater/export', {
         ...this.queryParams
       }, `主子演示_${new Date().getTime()}.xlsx`)
-    },
-    handleSortChange(column) {
-      this.queryParams.orderByColumn = column.prop;
-      this.queryParams.isAsc = column.order;
-      this.getList();
     },
   }
 };

@@ -1,8 +1,8 @@
 package com.hh.mybatis.utils;
 
 import com.github.pagehelper.PageHelper;
-import com.hh.mybatis.domain.PageDomain;
-import com.hh.mybatis.domain.TableSupport;
+import com.hh.mybatis.core.dto.PageDomain;
+import com.hh.mybatis.core.dto.TableSupport;
 import com.hh.common.utils.sql.SqlUtil;
 
 /**

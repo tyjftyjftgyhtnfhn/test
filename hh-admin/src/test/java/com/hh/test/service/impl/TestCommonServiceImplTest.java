@@ -11,6 +11,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -34,16 +35,21 @@ public class TestCommonServiceImplTest {
     }
 
     @Test
-    public void batchInsert()
+    public void saveBatch()
     {
         long start = System.currentTimeMillis();
         List<TestCommon> list = new ArrayList<>();
         for (int i = 0; i < 10000; i++) {
             TestCommon testCommon = new TestCommon();
             testCommon.setTitle(String.valueOf(i));
+            testCommon.setDeadline(new Date());
+            testCommon.setLabel("323");
+            testCommon.setLevel(1L);
+            testCommon.setImageId("132131");
+            testCommon.setPublishTime(new Date());
             list.add(testCommon);
         }
-        testCommonService.batchInsert(list);
+        testCommonService.saveBatch(list);
         long end = System.currentTimeMillis();
         log.info("耗时：{}", end - start);
     }
@@ -53,10 +59,34 @@ public class TestCommonServiceImplTest {
     {
         long start = System.currentTimeMillis();
         List<TestCommon> list = testCommonService.selectList(new TestCommon());
+        log.info("更新前条数：{}", list.size());
         for (TestCommon testCommon : list) {
-            testCommon.setTitle("你好");
+            testCommon.setTitle("测试");
+            testCommon.setDeadline(new Date());
+            testCommon.setLabel("323");
+            testCommon.setLevel(1L);
+            testCommon.setImageId("132131");
+            testCommon.setPublishTime(new Date());
         }
         testCommonService.batchUpdate(list);
+        long end = System.currentTimeMillis();
+        log.info("耗时：{}", end - start);
+    }
+
+    @Test
+    public void updateBatch()
+    {
+        long start = System.currentTimeMillis();
+        List<TestCommon> list = testCommonService.selectList(new TestCommon());
+        for (TestCommon testCommon : list) {
+            testCommon.setTitle("312");
+            testCommon.setDeadline(new Date());
+            testCommon.setLabel("323");
+            testCommon.setLevel(1L);
+            testCommon.setImageId("132131");
+            testCommon.setPublishTime(new Date());
+            testCommonService.updateById(testCommon);
+        }
         long end = System.currentTimeMillis();
         log.info("耗时：{}", end - start);
     }
@@ -68,17 +98,6 @@ public class TestCommonServiceImplTest {
         List<TestCommon> list = testCommonService.selectList(new TestCommon());
         List<Long> ids = list.stream().map(TestCommon::getId).collect(Collectors.toList());
         testCommonService.removeByIds(ids);
-        long end = System.currentTimeMillis();
-        log.info("耗时：{}", end - start);
-    }
-
-    @Test
-    public void batchDelete()
-    {
-        long start = System.currentTimeMillis();
-        List<TestCommon> list = testCommonService.selectList(new TestCommon());
-        List<Long> ids = list.stream().map(TestCommon::getId).collect(Collectors.toList());
-        testCommonService.batchDelete(ids);
         long end = System.currentTimeMillis();
         log.info("耗时：{}", end - start);
     }

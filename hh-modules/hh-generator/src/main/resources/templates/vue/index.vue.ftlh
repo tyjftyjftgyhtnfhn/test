@@ -103,13 +103,13 @@
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="${businessName}List"
-              :row-style="{ height:'0px' }"
-              :cell-style="{ padding:'0px' }"
-              :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-              @sort-change="handleSortChange"
-              stripe border max-height="560" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="${businessName}List" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="序号" width="50" align="center" key="${pkColumn.javaField}" prop="${pkColumn.javaField}">
+          <template slot-scope="scope">
+              {{ scope.$index + 1 }}
+          </template>
+      </el-table-column>
 <#list columns as column>
     <#assign javaField = column.javaField>
     <#assign parentheseIndex = column.columnComment?indexOf("（")>
@@ -128,7 +128,7 @@
         </template>
       </el-table-column>
     <#elseIf column.list && "" != column.dictType>
-      <el-table-column label="${comment}" align="center" prop="${javaField}" sortable="custom" :show-overflow-tooltip="true">
+      <el-table-column label="${comment}" align="center" prop="${javaField}" :show-overflow-tooltip="true">
         <template slot-scope="scope">
         <#if column.htmlType == "checkbox">
           <dict-tag :options="dict.type.${column.dictType}" :value="scope.row.${javaField} ? scope.row.${javaField}.split(',') : []"/>
@@ -138,7 +138,7 @@
         </template>
       </el-table-column>
     <#elseIf column.list && "" != javaField>
-      <el-table-column label="${comment}" align="center" prop="${javaField}" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="${comment}" align="center" prop="${javaField}" :show-overflow-tooltip="true"/>
     </#if>
 </#list>
       <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
@@ -303,12 +303,6 @@ export default {
       }, `${functionName}_${r"${new Date().getTime()}"}.xlsx`)
     },
 </#if>
-    /** 列表字段排序 */
-    handleSortChange(column) {
-      this.queryParams.orderByColumn = column.prop;
-      this.queryParams.isAsc = column.order;
-      this.getList();
-    },
   }
 };
 </script>

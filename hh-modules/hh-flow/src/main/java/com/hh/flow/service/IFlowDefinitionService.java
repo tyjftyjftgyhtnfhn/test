@@ -3,8 +3,7 @@ package com.hh.flow.service;
 import com.hh.flow.domain.FlowDefinition;
 import com.hh.flow.domain.FlowNode;
 import com.hh.flow.domain.FlowSkip;
-import com.hh.mybatis.service.IBaseService;
-import org.springframework.web.bind.annotation.RequestBody;
+import com.hh.flow.orm.service.IFlowBaseService;
 
 import java.util.List;
 
@@ -14,7 +13,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowDefinitionService extends IBaseService<FlowDefinition> {
+public interface IFlowDefinitionService extends IFlowBaseService<FlowDefinition> {
     List<FlowDefinition> queryByCodeList(List<String> flowCodeList);
 
     void closeFlowByCodeList(List<String> flowCodeList);
@@ -31,7 +30,7 @@ public interface IFlowDefinitionService extends IBaseService<FlowDefinition> {
      * @param flowNodeList
      * @param definitionId
      */
-    void saveNode(@RequestBody List<FlowNode> flowNodeList, Long definitionId);
+    void saveNode(List<FlowNode> flowNodeList, Long definitionId);
 
     /**
      * 保存流程跳转

@@ -10,17 +10,18 @@ import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.sql.SqlUtil;
-import com.hh.mybatis.domain.*;
-import com.hh.mybatis.service.IBaseService;
+import com.hh.mybatis.core.dto.PageDomain;
+import com.hh.mybatis.core.dto.R;
+import com.hh.mybatis.core.dto.TableDataInfo;
+import com.hh.mybatis.core.dto.TableSupport;
+import com.hh.mybatis.core.service.IBaseService;
 import com.hh.mybatis.utils.PageUtils;
-import com.mybatisflex.core.paginate.Page;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
 
 import java.beans.PropertyEditorSupport;
-import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
@@ -37,11 +38,12 @@ public class BaseController<T extends BaseEntity>
         return null;
     }
 
-    public TableDataInfo<T> basePage(PageDomain pageDomain, T entity)
+    public TableDataInfo<T> basePage(T entity)
     {
         try {
-            Page<T> page = getBaseService().selectPage(pageDomain, entity);
-            return getFlexTable(page);
+            startPage();
+            List<T> list = getBaseService().selectList(entity);
+            return getDataTable(list);
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);
@@ -61,10 +63,10 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R<T> getBaseInfo(Serializable id)
+    public R<T> getBaseInfo(Long id)
     {
         try {
-            return R.ok(getBaseService().getById(id));
+            return R.ok(getBaseService().selectById(id));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.detail");
             logger.error(msg, e);
@@ -75,7 +77,7 @@ public class BaseController<T extends BaseEntity>
     public R baseAdd(T entity)
     {
         try {
-            return toR(getBaseService().add(entity));
+            return R.ok(getBaseService().save(entity));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.add");
             logger.error(msg, e);
@@ -86,7 +88,7 @@ public class BaseController<T extends BaseEntity>
     public R baseEdit(T entity)
     {
         try {
-            return toR(getBaseService().edit(entity));
+            return R.ok(getBaseService().edit(entity));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.update");
             logger.error(msg, e);
@@ -94,10 +96,10 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R baserRemove(List<? extends Serializable> ids)
+    public R baserRemove(List<Long> ids)
     {
         try {
-            return toR(getBaseService().removeByIds(ids));
+            return R.ok(getBaseService().deleteByIds(ids));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.delete");
             logger.error(msg, e);
@@ -163,19 +165,6 @@ public class BaseController<T extends BaseEntity>
         rspData.setMsg("查询成功");
         rspData.setRows(list);
         rspData.setTotal(new PageInfo(list).getTotal());
-        return rspData;
-    }
-
-    /**
-     * 响应请求分页数据
-     */
-    protected <T> TableDataInfo<T> getFlexTable(Page<T> page)
-    {
-        TableDataInfo rspData = new TableDataInfo();
-        rspData.setCode(HttpStatus.SUCCESS);
-        rspData.setMsg("查询成功");
-        rspData.setRows(page.getRecords());
-        rspData.setTotal(page.getTotalRow());
         return rspData;
     }
 
@@ -247,17 +236,6 @@ public class BaseController<T extends BaseEntity>
     protected R toR(int rows)
     {
         return rows > 0 ? R.ok() : R.fail();
-    }
-
-    /**
-     * 响应返回结果
-     *
-     * @param flag true/false
-     * @return 操作结果
-     */
-    protected R toR(boolean flag)
-    {
-        return flag ? R.ok() : R.fail();
     }
 
     /**
