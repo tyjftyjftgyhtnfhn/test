@@ -25,9 +25,8 @@
 
           <template slot-scope="scope">
             <el-select v-model="scope.row.conditionValue">
-              <el-option label="提交" value="SUBMIT" v-if='nodeType === 0'/>
-              <el-option label="审批通过" value="PASS" v-if='nodeType !== 0'/>
-              <el-option label="驳回" value="REJECT" v-if='nodeType !== 0'/>
+              <el-option label="审批通过" value="PASS" v-if='nodeType == 1'/>
+              <el-option label="驳回" value="REJECT" v-if='nodeType == 1'/>
             </el-select>
           </template>
         </el-table-column>

@@ -79,14 +79,6 @@ public interface IFlowBaseService<T>
     boolean updateById(T entity);
 
     /**
-     * 修改
-     *
-     * @param entity 实体
-     * @return 结果
-     */
-    boolean update(T entity);
-
-    /**
      * 先校验后修改
      *
      * @param entity 实体

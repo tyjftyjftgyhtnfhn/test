@@ -35,12 +35,12 @@ public class FlowInstanceServiceImpl extends FlowBaseServiceImpl<FlowInstance> i
     }
 
     @Override
-    public List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds) {
-        AssertUtil.isFalse(definitionIds == null || definitionIds.size() == 0, FlowConstant.NOT_FOUNT_FLOW);
-        for (int i = 0; i < definitionIds.size(); i++) {
-            AssertUtil.isNull(definitionIds.get(i), "流程定义id不能为空!");
+    public List<FlowInstance> queryByidWithUpdateLock(List<Long> instanceIds) {
+        AssertUtil.isFalse(instanceIds == null || instanceIds.size() == 0, FlowConstant.NOT_FOUNT_FLOW);
+        for (int i = 0; i < instanceIds.size(); i++) {
+            AssertUtil.isNull(instanceIds.get(i), "流程定义id不能为空!");
         }
-        return instanceMapper.queryByidWithUpdateLock(definitionIds);
+        return instanceMapper.queryByidWithUpdateLock(instanceIds);
     }
 
     @Override

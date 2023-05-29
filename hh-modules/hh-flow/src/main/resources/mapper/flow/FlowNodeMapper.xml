@@ -113,20 +113,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </update>
 
-    <update id="update" parameterType="FlowNode">
-        update flow_node
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="nodeType != null">node_type = #{nodeType},</if>
-            <if test="definitionId != null">definition_id = #{definitionId},</if>
-            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
-            <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
-            <if test="permissionFlag != null">permission_flag = #{permissionFlag},</if>
-            <if test="version != null and version != ''">version = #{version},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-        </trim>
-    </update>
-
     <delete id="deleteById" parameterType="Long">
         delete from flow_node where id = #{id}
     </delete>

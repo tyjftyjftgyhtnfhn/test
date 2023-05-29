@@ -84,7 +84,8 @@ public class FlowConfigUtil {
         FlowDefinition definition = new FlowDefinition();
         definition.setFlowCode("leaveFlow");
         definition.setFlowName("请假流程");
-        definition.setVersion("1.0");
+        definition.setVersion("3.0");
+        definition.setFromPath("test/leave/dialog");
 
         List<FlowNode> nodeList = new ArrayList<>();
         definition.setNodeList(nodeList);
@@ -94,6 +95,7 @@ public class FlowConfigUtil {
         start.setNodeType(NodeType.START.getKey());
         start.setNodeCode("1");
         start.setNodeName("待审批");
+        start.setPermissionFlag("role:3,role:1");
         List<FlowSkip> startSkipList = new ArrayList<>();
         FlowSkip startSkip = new FlowSkip();
         startSkip.setConditionValue("PASS");
@@ -113,6 +115,7 @@ public class FlowConfigUtil {
         betweenNode1.setNodeType(NodeType.BETWEEN.getKey());
         betweenNode1.setNodeCode("2");
         betweenNode1.setNodeName("组长审批");
+        betweenNode1.setPermissionFlag("role:3,role:1");
         List<FlowSkip> betweenSkipList1 = new ArrayList<>();
 
         FlowSkip between1StartSkip1 = new FlowSkip();
@@ -132,6 +135,7 @@ public class FlowConfigUtil {
         betweenNode2.setNodeType(NodeType.BETWEEN.getKey());
         betweenNode2.setNodeCode("3");
         betweenNode2.setNodeName("部门经理审批");
+        betweenNode2.setPermissionFlag("role:3,role:1");
         List<FlowSkip> betweenSkipList2 = new ArrayList<>();
 
         FlowSkip between2StartSkip1 = new FlowSkip();
@@ -151,6 +155,7 @@ public class FlowConfigUtil {
         betweenNode3.setNodeType(NodeType.BETWEEN.getKey());
         betweenNode3.setNodeCode("4");
         betweenNode3.setNodeName("hr审批");
+        betweenNode3.setPermissionFlag("role:3,role:1");
         List<FlowSkip> betweenSkipList3 = new ArrayList<>();
 
         FlowSkip between3StartSkip1 = new FlowSkip();

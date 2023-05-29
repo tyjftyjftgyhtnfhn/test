@@ -52,9 +52,9 @@ public class FlowConstant {
 
     public static final String NULL_FLOW_VERSION = "流程版本不能为空!";
 
-    public static final String NOT_FOUNT_FLOW = "流程定义id为空!";
+    public static final String NOT_FOUNT_FLOW = "流程实例id为空!";
 
-    public static final String LOST_FOUNT_FLOW = "流程定义缺失!";
+    public static final String LOST_FOUNT_FLOW = "流程实例缺失!";
 
     public static final String NOT_FOUNT_INSTANCE = "流程实例获取失败!";
 
@@ -68,7 +68,7 @@ public class FlowConstant {
 
     public static final String NOT_PUBLISH_NODE = "不存在已发布的流程定义!";
 
-    public static final String NOT_FOUNT_HIS = "实例历史记录缺失!";
+    public static final String NOT_FOUNT_HIS = "历史任务记录缺失!";
 
     public static final String MSG_OVER_LENGTH = "意见长度过长!";
 

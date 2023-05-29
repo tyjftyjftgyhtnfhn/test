@@ -1,10 +1,14 @@
 package com.hh.flex.config;
 
 import com.hh.common.core.domain.BaseEntity;
+import com.hh.flex.key.SnowId;
 import com.hh.flex.listener.HhInsertListener;
 import com.hh.flex.listener.HhUpdateListener;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.core.FlexGlobalConfig;
+import com.mybatisflex.core.keygen.KeyGeneratorFactory;
+import com.mybatisflex.core.keygen.KeyGenerators;
+import com.mybatisflex.core.keygen.impl.SnowFlakeIDKeyGenerator;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.context.annotation.Configuration;
 
@@ -32,10 +36,12 @@ public class MyBatisFlexConfig
         //设置数据已被删除时的值
         globalConfig.setDeletedValueOfLogicDelete("2");
 
+        KeyGeneratorFactory.register("snowId", new SnowId());
+
         //设置全局id
         FlexGlobalConfig.KeyConfig keyConfig = new FlexGlobalConfig.KeyConfig();
         keyConfig.setKeyType(KeyType.Generator);
-        keyConfig.setValue("snowFlakeId");
+        keyConfig.setValue("snowId");
         keyConfig.setBefore(true);
         globalConfig.setKeyConfig(keyConfig);
 

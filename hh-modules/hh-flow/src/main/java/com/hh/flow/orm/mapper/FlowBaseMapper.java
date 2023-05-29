@@ -69,14 +69,6 @@ public interface FlowBaseMapper<T>
     int updateById(T entity);
 
     /**
-     * 修改
-     *
-     * @param entity 实体
-     * @return 结果
-     */
-    int update(T entity);
-
-    /**
      * 根据id删除
      *
      * @param id 主键

@@ -1,4 +1,4 @@
-Application Version: ${revision}
+Application Version: ${hh.version}
 Spring Boot Version: ${spring-boot.version}
 
 ========================================================

@@ -84,20 +84,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </update>
 
-    <update id="update" parameterType="FlowSkip">
-        update flow_skip
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="definitionId != null">definition_id = #{definitionId},</if>
-            <if test="nodeId != null">node_id = #{nodeId},</if>
-            <if test="nowNodeCode != null and nowNodeCode != ''">now_node_code = #{nowNodeCode},</if>
-            <if test="nextNodeCode != null and nextNodeCode != ''">next_node_code = #{nextNodeCode},</if>
-            <if test="conditionValue != null">condition_value = #{conditionValue},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-        </trim>
-        where id = #{id}
-    </update>
-
     <delete id="deleteById" parameterType="Long">
         delete from flow_skip where id = #{id}
     </delete>

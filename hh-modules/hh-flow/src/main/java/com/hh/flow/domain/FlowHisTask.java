@@ -5,12 +5,12 @@ import com.hh.flow.orm.entity.FlowEntity;
 import java.util.Date;
 
 /**
- * 实例历史记录对象 flow_instance_his
+ * 历史任务记录对象 flow_his_task
  *
  * @author hh
  * @date 2023-03-29
  */
-public class FlowInsHis implements FlowEntity {
+public class FlowHisTask implements FlowEntity {
     private static final long serialVersionUID = 1L;
 
     /** 主键 */
