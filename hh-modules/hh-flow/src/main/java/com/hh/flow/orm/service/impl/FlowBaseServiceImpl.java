@@ -138,21 +138,6 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
     }
 
     /**
-     * 修改
-     *
-     * @param entity 实体
-     * @return 结果
-     */
-    @Override
-    public boolean update(T entity) {
-        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
-        if (ObjectUtil.isNotNull(dataFillHandler)) {
-            dataFillHandler.updateFill(entity);
-        }
-        return SqlHelper.retBool(getBaseMapper().update(entity));
-    }
-
-    /**
      * 先校验后修改
      *
      * @param entity 实体

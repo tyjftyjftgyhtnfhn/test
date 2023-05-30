@@ -13,7 +13,7 @@ import java.util.List;
  */
 public interface FlowInstanceMapper extends FlowBaseMapper<FlowInstance> {
 
-    List<FlowInstance> queryByidWithUpdateLock(List<Long> definitionIds);
+    List<FlowInstance> queryByidWithUpdateLock(List<Long> instanceIds);
 
     /**
      * 获取代办任务

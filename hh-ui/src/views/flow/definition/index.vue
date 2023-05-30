@@ -54,7 +54,11 @@
       </el-table-column>
       <el-table-column label="流程编码" align="center" prop="flowCode" width="100" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="流程名称" align="center" prop="flowName" sortable="custom" :show-overflow-tooltip="true"/>
-      <el-table-column label="流程版本" align="center" prop="version" width="100" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程版本" align="center" prop="version" width="100" sortable="custom" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <el-tag>{{scope.row.version}}</el-tag>
+        </template>
+      </el-table-column>
       <el-table-column label="是否发布" align="center" prop="isPublish" width="140" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.is_publish" :value="scope.row.isPublish"/>

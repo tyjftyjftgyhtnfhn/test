@@ -23,6 +23,9 @@ public class FlowParams
     /** 权限标识 例如：role:admin,user:2 */
     private List<String> permissionFlag;
 
+    /** 扩展字段 */
+    private String ext;
+
     public static FlowParams build() {
         return new FlowParams();
     }
@@ -43,6 +46,11 @@ public class FlowParams
 
     public FlowParams permissionFlag(List<String> permissionFlag) {
         this.permissionFlag = permissionFlag;
+        return this;
+    }
+
+    public FlowParams ext(String ext) {
+        this.ext = ext;
         return this;
     }
 
@@ -76,5 +84,13 @@ public class FlowParams
 
     public void setPermissionFlag(List<String> permissionFlag) {
         this.permissionFlag = permissionFlag;
+    }
+
+    public String getExt() {
+        return ext;
+    }
+
+    public void setExt(String ext) {
+        this.ext = ext;
     }
 }

@@ -115,20 +115,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </update>
 
-    <update id="update" parameterType="FlowDefinition">
-        update flow_definition
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="flowCode != null and flowCode != ''">flow_code = #{flowCode},</if>
-            <if test="flowName != null and flowName != ''">flow_name = #{flowName},</if>
-            <if test="version != null and version != ''">version = #{version},</if>
-            <if test="fromCustom != null">from_custom = #{fromCustom},</if>
-            <if test="fromPath != null">from_path = #{fromPath},</if>
-            <if test="isPublish != null">is_publish = #{isPublish},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-        </trim>
-    </update>
-
     <update id="closeFlowByCodeList"  parameterType="java.util.List">
         update flow_definition set is_publish = 9
         where flow_code in
