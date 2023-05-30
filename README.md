@@ -1,12 +1,12 @@
 ## 平台简介
 
- **这是基于ruoyi-vue改造的快速开发平台，对flex完整封装可以参考此项目， 欢迎pr** 
+**这是基于ruoyi-vue改造的快速开发平台，对flex完整封装可以参考此项目， 欢迎pr**
 
- **希望一键三连，你的⭐️ Star ⭐️是我最大的动力** 
+**希望一键三连，你的⭐️ Star ⭐️是我最大的动力**
 
 
- **以下是对ruoyi-vue的3.8.5版本简单集成，具体改动地方可以查看提交记录**
- 
+**以下是对ruoyi-vue的3.8.5版本简单集成，具体改动地方可以查看提交记录**
+
 > spring集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/
 > springboot集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-boot-flex/
 ## 
@@ -43,6 +43,9 @@ https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
 ![输入图片说明](https://foruda.gitee.com/images/1685245214449807999/5434fac5_2218307.png "屏幕截图")
 ![输入图片说明](https://foruda.gitee.com/images/1681544763299393774/a25d33ab_2218307.png "屏幕截图")
 ![输入图片说明](https://foruda.gitee.com/images/1685245304110972083/31a9105d_2218307.png "屏幕截图")
+![输入图片说明](https://foruda.gitee.com/images/1685418370349267839/f70e5589_2218307.png "屏幕截图")
+![输入图片说明](https://foruda.gitee.com/images/1685418217810487859/02883c8c_2218307.png "屏幕截图")
+![输入图片说明](https://foruda.gitee.com/images/1685418386450207624/90327020_2218307.png "屏幕截图")
 
 ## 集成mybaits-flex
 
