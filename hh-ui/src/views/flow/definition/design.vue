@@ -10,9 +10,6 @@
       </el-col>
     </el-row>
     <el-table :data="nodeList" :row-class-name="rowFlowNodeIndex"
-              :row-style="{ height:'50px' }"
-              :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-              stripe max-height="560"
               @selection-change="handleFlowNodeSelectionChange" ref="flowNode">
       <el-table-column type="selection" width="50" align="center" />
       <el-table-column label="序号" align="center" prop="index" width="50"/>
@@ -40,7 +37,8 @@
       </el-table-column>
       <el-table-column label="权限标识" prop="permissionFlag" width="200">
         <template slot-scope="scope">
-          <el-select v-model="scope.row.permissionFlag" multiple :clearable="!disabled" filterable collapse-tags  @change='changeSelect'>
+          <el-select v-model="scope.row.permissionFlag" multiple collapse-tags
+              :disabled="scope.row.nodeType == 2" :clearable="!disabled" filterable @change='changeSelect'>
             <el-option-group
               v-for="groupOption in groupOptions"
               :key="groupOption.label"
@@ -63,6 +61,7 @@
               <el-button
                 size="mini"
                 type="text"
+                :disabled="disabled"
                 icon="el-icon-setting"
                 @click="skipRules(scope.row.id, scope.row.nodeType)"
                 v-hasPermi="['flow:definition:skip']"

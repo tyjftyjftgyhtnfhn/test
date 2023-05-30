@@ -6,7 +6,6 @@ package com.hh.flow.enums;
  * @date: 2023/3/31 12:16
  */
 public enum ApprovalAction {
-	SUBMIT("SUBMIT","提交"),
 	PASS("PASS","审批通过"),
 	REJECT("REJECT","驳回");
 

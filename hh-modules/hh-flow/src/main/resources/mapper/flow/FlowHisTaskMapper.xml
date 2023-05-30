@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.hh.flow.mapper.FlowInsHisMapper">
+<mapper namespace="com.hh.flow.mapper.FlowHisTaskMapper">
 
-    <resultMap type="FlowInsHis" id="FlowInsHisResult">
+    <resultMap type="FlowHisTask" id="FlowHisTaskResult">
         <result property="id"    column="id"    />
         <result property="nodeFrom"    column="node_from"    />
         <result property="nodeFromName"    column="node_from_name"    />
@@ -21,10 +21,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <sql id="selectVo">
         select t.id, t.node_from, t.node_from_name, t.node_to, t.node_to_name, t.user_code, t.user_name,
-               t.instance_id, t.message, t.condition_value, t.create_time, t.update_time from flow_ins_his t
+               t.instance_id, t.message, t.condition_value, t.create_time, t.update_time from flow_his_task t
     </sql>
 
-    <select id="selectList" parameterType="FlowInsHis" resultMap="FlowInsHisResult">
+    <select id="selectList" parameterType="FlowHisTask" resultMap="FlowHisTaskResult">
         <include refid="selectVo"/>
         <where>
             <if test="nodeFrom != null  and nodeFrom != ''"> and t.node_from = #{nodeFrom}</if>
@@ -39,14 +39,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
 
-    <select id="selectById" parameterType="Long" resultMap="FlowInsHisResult">
+    <select id="selectById" parameterType="Long" resultMap="FlowHisTaskResult">
         <include refid="selectVo"/>
         where id = #{id}
     </select>
 
-    <select id="queryByNewInstanceId" resultMap="FlowInsHisResult">
+    <select id="queryByNewInstanceId" resultMap="FlowHisTaskResult">
         <include refid="selectVo"/>
-        left join flow_ins_his r on t.instance_id in
+        left join flow_his_task r on t.instance_id in
         <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
             #{item}
         </foreach>
@@ -55,7 +55,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where r.create_time is null
     </select>
 
-    <select id="queryByInstanceId" resultMap="FlowInsHisResult">
+    <select id="queryByInstanceId" resultMap="FlowHisTaskResult">
         <include refid="selectVo"/>
         where t.instance_id in
         <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
@@ -63,8 +63,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </foreach>
     </select>
 
-    <insert id="insert" parameterType="FlowInsHis">
-        insert into flow_ins_his
+    <insert id="insert" parameterType="FlowHisTask">
+        insert into flow_his_task
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">id,</if>
             <if test="nodeFrom != null and nodeFrom != ''">node_from,</if>
@@ -95,8 +95,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </trim>
     </insert>
 
-    <update id="updateById" parameterType="FlowInsHis">
-        update flow_ins_his
+    <update id="updateById" parameterType="FlowHisTask">
+        update flow_his_task
         <trim prefix="SET" suffixOverrides=",">
             <if test="nodeFrom != null and nodeFrom != ''">node_from = #{nodeFrom},</if>
             <if test="nodeFromName != null and nodeFromName != ''">node_from_name = #{nodeFromName},</if>
@@ -113,36 +113,19 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </update>
 
-    <update id="update" parameterType="FlowInsHis">
-        update flow_ins_his
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="nodeFrom != null and nodeFrom != ''">node_from = #{nodeFrom},</if>
-            <if test="nodeFromName != null and nodeFromName != ''">node_from_name = #{nodeFromName},</if>
-            <if test="nodeTo != null and nodeTo != ''">node_to = #{nodeTo},</if>
-            <if test="nodeToName != null and nodeToName != ''">node_to_name = #{nodeToName},</if>
-            <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
-            <if test="userName != null and userName != ''">user_name = #{userName},</if>
-            <if test="instanceId != null">instance_id = #{instanceId},</if>
-            <if test="message != null">message = #{message},</if>
-            <if test="conditionValue != null">condition_value = #{conditionValue},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-        </trim>
-    </update>
-
     <delete id="deleteById" parameterType="Long">
-        delete from flow_ins_his where id = #{id}
+        delete from flow_his_task where id = #{id}
     </delete>
 
     <delete id="deleteByInstanceIds" parameterType="Long">
-        delete from flow_ins_his where instance_id in
+        delete from flow_his_task where instance_id in
         <foreach item="instanceIds" collection="list" open="(" separator="," close=")">
             #{instanceIds}
         </foreach>
     </delete>
 
     <delete id="deleteByIds" parameterType="Long">
-        delete from flow_ins_his where id in
+        delete from flow_his_task where id in
         <foreach item="id" collection="list" open="(" separator="," close=")">
             #{id}
         </foreach>

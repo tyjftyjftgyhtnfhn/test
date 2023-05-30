@@ -5,7 +5,7 @@ import com.hh.common.utils.uuid.IdUtils;
 import com.hh.enums.FlowType;
 import com.hh.flow.domain.FlowInstance;
 import com.hh.flow.dto.FlowParams;
-import com.hh.flow.enums.ApprovalAction;
+import com.hh.flow.enums.BusinessTables;
 import com.hh.flow.facade.FlowManagerService;
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
@@ -19,7 +19,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -60,8 +59,10 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().flowCode(FlowType.leaveFlow.getKey())
                 .createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName());
+                .nickName(user.getUser().getNickName())
+                .ext(BusinessTables.TEST_LEAVE.name());
         FlowInstance flowInstance = flowManagerService.startFlow(String.valueOf(id), flowParams);
+        testLeave.setId(id);
         testLeave.setInstanceId(flowInstance.getId());
         testLeave.setNodeType(flowInstance.getNodeType());
         testLeave.setFlowStatus(flowInstance.getFlowStatus());
@@ -91,7 +92,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
             flowParams.setPermissionFlag(roleList);
         }
-        FlowInstance flowInstance = flowManagerService.skipFlow(testLeave.getInstanceId(), ApprovalAction.SUBMIT.getKey(), flowParams);
+        FlowInstance flowInstance = flowManagerService.skipFlow(testLeave.getInstanceId(), null, flowParams);
         testLeave.setFlowStatus(flowInstance.getFlowStatus());
         testLeave.setNodeType(flowInstance.getNodeType());
         return updateById(testLeave);

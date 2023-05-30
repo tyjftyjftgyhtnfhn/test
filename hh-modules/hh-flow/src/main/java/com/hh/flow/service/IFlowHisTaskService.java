@@ -1,17 +1,17 @@
 package com.hh.flow.service;
 
-import com.hh.flow.domain.FlowInsHis;
+import com.hh.flow.domain.FlowHisTask;
 import com.hh.flow.orm.service.IFlowBaseService;
 
 import java.util.List;
 
 /**
- * 实例历史记录Service接口
+ * 历史任务记录Service接口
  *
  * @author hh
  * @date 2023-03-29
  */
-public interface IFlowInsHisService extends IFlowBaseService<FlowInsHis> {
+public interface IFlowHisTaskService extends IFlowBaseService<FlowHisTask> {
     /**
      * 根据instanceIds查询出流程相关的记录(根据时间逆序)
      *
@@ -19,7 +19,7 @@ public interface IFlowInsHisService extends IFlowBaseService<FlowInsHis> {
      * @return
      */
     @Deprecated
-    List<FlowInsHis> queryByNewInstanceId(List<Long> instanceIds);
+    List<FlowHisTask> queryByNewInstanceId(List<Long> instanceIds);
 
     /**
      * 根据instanceIds查询出流程相关的记录(根据时间逆序)
@@ -27,7 +27,7 @@ public interface IFlowInsHisService extends IFlowBaseService<FlowInsHis> {
      * @param instanceIds
      * @return
      */
-    List<FlowInsHis> queryByInstanceId(List<Long> instanceIds);
+    List<FlowHisTask> queryByInstanceId(List<Long> instanceIds);
 
     /**
      * 根据instanceIds删除

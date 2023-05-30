@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 public class FlowManagerServiceImpl implements FlowManagerService {
 
     @Resource
-    private IFlowInsHisService flowInsHisService;
+    private IFlowHisTaskService hisTaskService;
 
     @Resource
     private IFlowNodeService nodeService;
@@ -69,26 +69,26 @@ public class FlowManagerServiceImpl implements FlowManagerService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public FlowInstance skipFlow(Long definitionId, String conditionValue, FlowParams flowUser) {
-        return skipFlowAct(Arrays.asList(definitionId), conditionValue, null, flowUser).get(0);
+    public FlowInstance skipFlow(Long instanceIds, String conditionValue, FlowParams flowUser) {
+        return skipFlowAct(Arrays.asList(instanceIds), conditionValue, null, flowUser).get(0);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, FlowParams flowUser) {
-        return skipFlowAct(definitionIds, conditionValue, null, flowUser);
+    public List<FlowInstance> skipFlow(List<Long> instanceIds, String conditionValue, FlowParams flowUser) {
+        return skipFlowAct(instanceIds, conditionValue, null, flowUser);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public FlowInstance skipFlow(Long definitionId, String conditionValue, String message, FlowParams flowUser) {
-        return skipFlowAct(Arrays.asList(definitionId), conditionValue, message, flowUser).get(0);
+    public FlowInstance skipFlow(Long instanceIds, String conditionValue, String message, FlowParams flowUser) {
+        return skipFlowAct(Arrays.asList(instanceIds), conditionValue, message, flowUser).get(0);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public List<FlowInstance> skipFlow(List<Long> definitionIds, String conditionValue, String message, FlowParams flowUser) {
-        return skipFlowAct(definitionIds, conditionValue, message, flowUser);
+    public List<FlowInstance> skipFlow(List<Long> instanceIds, String conditionValue, String message, FlowParams flowUser) {
+        return skipFlowAct(instanceIds, conditionValue, message, flowUser);
     }
 
     @Override
@@ -101,7 +101,7 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     @Transactional(rollbackFor = Exception.class)
     public boolean removeTasks(List<Long> instanceIds) {
         AssertUtil.isFalse(CollUtil.isEmpty(instanceIds), FlowConstant.NULL_INSTANCE_ID);
-        boolean success = flowInsHisService.deleteByInstanceIds(instanceIds);
+        boolean success = hisTaskService.deleteByInstanceIds(instanceIds);
         if(success)
         {
             return instanceService.deleteByIds(instanceIds);
@@ -149,46 +149,46 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         FlowNode startNode = getFirstNode(nodes);
 
         List<FlowInstance> instances = new ArrayList<>();
-        List<FlowInsHis> insHisList = new ArrayList<>();
+        List<FlowHisTask> insHisList = new ArrayList<>();
         for (int i = 0; i < businessIds.size(); i++) {
             String businessId = businessIds.get(i);
             AssertUtil.isBlank(businessId, FlowConstant.NULL_BUSINESS_ID);
             // 设置流程实例对象
             FlowInstance instance = setStartInstance(startNode, businessId, flowUser);
-            // 设置流程实例历史记录对象
-            FlowInsHis insHis = setStartInsHis(startNode, instance);
+            // 设置流程历史任务记录对象
+            FlowHisTask insHis = setStartInsHis(startNode, instance);
             instances.add(instance);
             insHisList.add(insHis);
         }
         instanceService.batchInsert(instances);
-        flowInsHisService.batchInsert(insHisList);
+        hisTaskService.batchInsert(insHisList);
         return instances;
     }
 
-    private List<FlowInstance> skipFlowAct(List<Long> definitionIds, String conditionValue, String message
+    private List<FlowInstance> skipFlowAct(List<Long> instanceIds, String conditionValue, String message
             , FlowParams flowUser) {
         AssertUtil.isFalse(message != null && message.length() > 500, FlowConstant.MSG_OVER_LENGTH);
         // 获取当前流程
-        List<FlowInstance> instances = instanceService.queryByidWithUpdateLock(definitionIds);
+        List<FlowInstance> instances = instanceService.queryByidWithUpdateLock(instanceIds);
         AssertUtil.isFalse(instances == null || instances.size() == 0, FlowConstant.NOT_FOUNT_INSTANCE);
-        AssertUtil.isFalse(instances.size() < definitionIds.size(), FlowConstant.LOST_FOUNT_FLOW);
+        AssertUtil.isFalse(instances.size() < instanceIds.size(), FlowConstant.LOST_FOUNT_FLOW);
         // 校验这些流程的流程状态是否相同，只有相同的情况下，下面才好做统一处理
         checkSameStatus(instances);
-        List<FlowInsHis> insHisList = new ArrayList<>();
+        List<FlowHisTask> insHisList = new ArrayList<>();
 
         // 获取关联的结点
         FlowNode nextNode = getNextNode(instances.get(0), conditionValue, flowUser);
         for (int i = 0; i < instances.size(); i++) {
             FlowInstance instance = instances.get(i);
-            // 设置流程实例历史信息
-            FlowInsHis insHis = setSkipInsHis(conditionValue, message, instance, nextNode, flowUser);
+            // 设置流程历史任务信息
+            FlowHisTask insHis = setSkipInsHis(conditionValue, message, instance, nextNode, flowUser);
             insHisList.add(insHis);
 
             // 设置流程实例信息
             setSkipInstance(nextNode, instance, conditionValue);
         }
 
-        flowInsHisService.batchInsert(insHisList);
+        hisTaskService.batchInsert(insHisList);
         instanceService.batchUpdate(instances);
         return instances;
     }
@@ -215,16 +215,16 @@ public class FlowManagerServiceImpl implements FlowManagerService {
     }
 
     /**
-     * 设置流程实例历史信息
+     * 设置流程历史任务信息
      * @param conditionValue
      * @param message
      * @param instance
      * @param nextNode
      * @return
      */
-    private FlowInsHis setSkipInsHis(String conditionValue, String message, FlowInstance instance
+    private FlowHisTask setSkipInsHis(String conditionValue, String message, FlowInstance instance
             , FlowNode nextNode, FlowParams flowUser) {
-        FlowInsHis insHis = new FlowInsHis();
+        FlowHisTask insHis = new FlowHisTask();
         insHis.setId(IdUtils.nextId());
         insHis.setInstanceId(instance.getId());
         insHis.setNodeFrom(instance.getNodeCode());
@@ -263,17 +263,18 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         instance.setUpdateTime(now);
         instance.setUserCode(flowUser.getCreateBy());
         instance.setUserName(flowUser.getNickName());
+        instance.setExt(flowUser.getExt());
         return instance;
     }
 
     /**
-     * 设置流程实例历史记录对象
+     * 设置流程历史任务记录对象
      * @param startNode
      * @param instance
      * @return
      */
-    private FlowInsHis setStartInsHis(FlowNode startNode, FlowInstance instance) {
-        FlowInsHis insHis = new FlowInsHis();
+    private FlowHisTask setStartInsHis(FlowNode startNode, FlowInstance instance) {
+        FlowHisTask insHis = new FlowHisTask();
         insHis.setId(IdUtils.nextId());
         insHis.setInstanceId(instance.getId());
         insHis.setNodeTo(startNode.getNodeCode());
@@ -317,15 +318,12 @@ public class FlowManagerServiceImpl implements FlowManagerService {
         AssertUtil.isFalse(StringUtils.isNotEmpty(node.getPermissionFlag()) && (CollUtil.isEmpty(roleList)
                 || !CollUtil.containsAny(roleList, StringUtils.strToArrAy(node.getPermissionFlag(), ","))), FlowConstant.NULL_ROLE_NODE);
 
-        if (!NodeType.START.getKey().equals(instance.getFlowStatus())) {
+        if (!NodeType.START.getKey().equals(instance.getNodeType())) {
             if (StringUtils.isEmpty(conditionValue)) {
                 skips = skips.stream().filter(t -> StringUtils.isEmpty(t.getConditionValue())).collect(Collectors.toList());
             } else {
                 skips = skips.stream().filter(t -> conditionValue.equals(t.getConditionValue())).collect(Collectors.toList());
             }
-        }
-        if (!NodeType.START.getKey().equals(instance.getFlowStatus())) {
-
         }
         AssertUtil.isFalse(skips.size() == 0, FlowConstant.NULL_CONDITIONVALUE_NODE);
         // 第一个结点

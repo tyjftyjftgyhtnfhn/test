@@ -76,7 +76,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="handle(scope.row.id)"
+            @click="handle(scope.row.id, scope.row.businessId)"
             v-hasPermi="['flow:instance:handle']"
           >办理</el-button>
         </template>
@@ -121,7 +121,6 @@ export default {
       total: 0,
       // 流程实例表格数据
       instanceList: [],
-      todoDetail: null,
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -165,14 +164,8 @@ export default {
       this.multiple = !selection.length
     },
     /** 办理按钮操作 */
-    handle(id) {
-      this.$refs.dialog.show(id);
-      // // 实际情况是，不同条件对应不同的页面，所以用动态组件
-      // let path = 'flow/task/dialog' ;
-      // this.todoDetail = (resolve) => require([`@/views/${path}`], resolve)
-      // console.log(this.$refs.detail, 'this.$refs.detail')
-      // // return this.todoDetail
-      // // this.$refs.detail.show(id, true);
+    handle(id, businessId) {
+      this.$refs.dialog.show(id, businessId);
     },
   }
 };

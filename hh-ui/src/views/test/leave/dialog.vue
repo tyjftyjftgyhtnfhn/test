@@ -51,7 +51,7 @@ import { getLeave, addLeave, updateLeave } from "@/api/test/leave";
 
 export default {
   name: "Dialog",
-  dicts: ['leave_type','leave_status'],
+  dicts: ['leave_type'],
   data() {
     return {
       // 是否禁用表单

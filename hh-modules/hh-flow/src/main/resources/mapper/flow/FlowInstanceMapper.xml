@@ -18,11 +18,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="flowName"    column="flow_name"    />
         <result property="createTime"    column="create_time"    />
         <result property="updateTime"    column="update_time"    />
+        <result property="ext"    column="ext"    />
     </resultMap>
 
     <sql id="selectVo">
         select t.id, t.business_id, t.node_code, t.node_name, t.node_type, t.flow_status,  t.flow_version, t.user_code, t.user_name, t.definition_id, t.create_time,
-        t.update_time from flow_instance t
+        t.update_time, t.ext from flow_instance t
     </sql>
 
     <sql id="paging_end">
@@ -134,6 +135,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="definitionId != null">definition_id,</if>
             <if test="createTime != null">create_time,</if>
             <if test="updateTime != null">update_time,</if>
+            <if test="ext != null">ext,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -148,6 +150,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="definitionId != null">#{definitionId},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="updateTime != null">#{updateTime},</if>
+            <if test="ext != null">#{ext},</if>
         </trim>
     </insert>
 
@@ -165,24 +168,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="definitionId != null">definition_id = #{definitionId},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
-        </trim>
-        where id = #{id}
-    </update>
-
-    <update id="update" parameterType="FlowInstance">
-        update flow_instance
-        <trim prefix="SET" suffixOverrides=",">
-            <if test="businessId != null and businessId != ''">business_id = #{businessId},</if>
-            <if test="nodeCode != null and nodeCode != ''">node_code = #{nodeCode},</if>
-            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
-            <if test="nodeType != null">node_type = #{nodeType},</if>
-            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
-            <if test="flowVersion != null and flowVersion != ''">flow_version = #{flowVersion},</if>
-            <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
-            <if test="userName != null and userName != ''">user_name = #{userName},</if>
-            <if test="definitionId != null">definition_id = #{definitionId},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="ext != null">ext = #{ext},</if>
         </trim>
         where id = #{id}
     </update>

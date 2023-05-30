@@ -72,6 +72,9 @@ public class FlowInstance extends PageDto implements FlowEntity {
     /** 更新时间 */
     private Date updateTime;
 
+    /** 扩展字段 */
+    private String ext;
+
     @Override
     public Long getId() {
         return id;
@@ -180,5 +183,13 @@ public class FlowInstance extends PageDto implements FlowEntity {
     @Override
     public void setUpdateTime(Date updateTime) {
         this.updateTime = updateTime;
+    }
+
+    public String getExt() {
+        return ext;
+    }
+
+    public void setExt(String ext) {
+        this.ext = ext;
     }
 }
