@@ -58,7 +58,7 @@ CREATE TABLE `flow_ins_his`  (
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '历史任务记录表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '实例历史记录表' ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of flow_ins_his
@@ -194,7 +194,7 @@ INSERT INTO `gen_table` VALUES (20, 'flow_definition', '流程定义表', '', ''
 INSERT INTO `gen_table` VALUES (21, 'flow_node', '流程结点表', 'flow_skip', 'node_id', 'FlowNode', 'sub', 'com.hh.flow', 'flow', 'node', '流程结点', 'hh', '0', 'Y', 'N', 'N', '/', '{\"parentMenuId\":\"1106\"}', 'admin', '2023-04-12 12:33:57', '', '2023-04-14 12:43:57', NULL);
 INSERT INTO `gen_table` VALUES (22, 'flow_skip', '结点跳转关联表', NULL, NULL, 'FlowSkip', 'crud', 'com.hh.flow', 'test', 'flow', '结点跳转关联', 'hh', '0', 'Y', 'N', 'N', '/', '{}', 'admin', '2023-04-14 12:43:06', '', '2023-04-14 12:43:29', NULL);
 INSERT INTO `gen_table` VALUES (23, 'flow_instance', '流程实例表', NULL, NULL, 'FlowInstance', 'crud', 'com.hh.flow', 'flow', 'instance', '流程实例', 'hh', '0', 'N', 'N', 'N', '/', '{\"parentMenuId\":\"1106\"}', 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04', NULL);
-INSERT INTO `gen_table` VALUES (24, 'flow_ins_his', '历史任务记录表', NULL, NULL, 'FlowHisTask', 'crud', 'com.hh.test', 'test', 'his', '历史任务记录', 'hh', '0', 'Y', 'N', 'Y', '/', NULL, 'admin', '2023-04-27 17:11:11', '', NULL, NULL);
+INSERT INTO `gen_table` VALUES (24, 'flow_ins_his', '实例历史记录表', NULL, NULL, 'FlowInsHis', 'crud', 'com.hh.test', 'test', 'his', '实例历史记录', 'hh', '0', 'Y', 'N', 'Y', '/', NULL, 'admin', '2023-04-27 17:11:11', '', NULL, NULL);
 INSERT INTO `gen_table` VALUES (26, 'test_common', '常规表演示', NULL, NULL, 'TestCommon', 'crud', 'com.hh.test', 'test', 'common', '常规演示', 'hh', '0', 'Y', 'N', 'Y', '/', NULL, 'admin', '2023-05-05 16:16:39', '', NULL, NULL);
 
 -- ----------------------------
