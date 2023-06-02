@@ -13,17 +13,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="flowStatus"    column="flow_status"    />
         <result property="flowVersion"    column="flow_version"    />
         <result property="userCode"    column="user_code"    />
-        <result property="userName"    column="user_name"    />
         <result property="definitionId"    column="definition_id"    />
         <result property="flowName"    column="flow_name"    />
+        <result property="createBy"    column="create_by"    />
         <result property="createTime"    column="create_time"    />
         <result property="updateTime"    column="update_time"    />
         <result property="ext"    column="ext"    />
     </resultMap>
 
     <sql id="selectVo">
-        select t.id, t.business_id, t.node_code, t.node_name, t.node_type, t.flow_status,  t.flow_version, t.user_code, t.user_name, t.definition_id, t.create_time,
-        t.update_time, t.ext from flow_instance t
+        select t.id, t.business_id, t.node_code, t.node_name, t.node_type, t.flow_status,  t.flow_version, t.user_code, t.definition_id, t.create_by
+        , t.create_time, t.update_time, t.ext from flow_instance t
     </sql>
 
     <sql id="paging_end">
@@ -42,8 +42,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowStatus != null"> and t.flow_status = #{flowStatus}</if>
             <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
             <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
-            <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>
             <if test="definitionId != null "> and t.definition_id = #{definitionId}</if>
+            <if test="createBy != null  and createBy != ''"> and t.create_by = #{createBy}</if>
         </where>
     </select>
 
@@ -79,14 +79,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowStatus != null"> and t.flow_status = #{flowStatus}</if>
             <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
             <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
-            <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>
             <if test="definitionId != null "> and t.definition_id = #{definitionId}</if>
+            <if test="createBy != null  and createBy != ''"> and t.create_by = #{createBy}</if>
         </where>
     </sql>
 
     <select id="toDoPage" resultMap="FlowInstanceResult">
-        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.user_name, t.definition_id, t.create_time,
-            t.update_time, d.flow_name from flow_instance t
+        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.definition_id, t.create_by
+            , t.create_time, t.update_time, d.flow_name from flow_instance t
         LEFT JOIN flow_definition d
             on t.definition_id = d.id
         <include refid="select_toDo_parameter"/>
@@ -108,14 +108,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowStatus != null"> and t.flow_status != #{flowStatus}</if>
             <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
             <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
-            <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>
             <if test="definitionId != null "> and t.definition_id = #{definitionId}</if>
+            <if test="createBy != null  and createBy != ''"> and t.create_by = #{createBy}</if>
         </where>
     </sql>
 
     <select id="donePage" resultMap="FlowInstanceResult">
-        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.user_name, t.definition_id, t.create_time,
-            t.update_time, d.flow_name from flow_instance t
+        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.definition_id, t.create_by
+        , t.create_time, t.update_time, d.flow_name from flow_instance t
         LEFT JOIN flow_definition d
             on t.definition_id = d.id
         <include refid="select_Done_parameter"/>
@@ -139,8 +139,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowStatus != null">flow_status,</if>
             <if test="flowVersion != null and flowVersion != ''">flow_version,</if>
             <if test="userCode != null and userCode != ''">user_code,</if>
-            <if test="userName != null and userName != ''">user_name,</if>
             <if test="definitionId != null">definition_id,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
             <if test="createTime != null">create_time,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="ext != null">ext,</if>
@@ -154,8 +154,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowStatus != null">#{flowStatus},</if>
             <if test="flowVersion != null and flowVersion != ''">#{flowVersion},</if>
             <if test="userCode != null and userCode != ''">#{userCode},</if>
-            <if test="userName != null and userName != ''">#{userName},</if>
             <if test="definitionId != null">#{definitionId},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="ext != null">#{ext},</if>
@@ -172,8 +172,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowStatus != null">flow_status = #{flowStatus},</if>
             <if test="flowVersion != null and flowVersion != ''">flow_version = #{flowVersion},</if>
             <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
-            <if test="userName != null and userName != ''">user_name = #{userName},</if>
             <if test="definitionId != null">definition_id = #{definitionId},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="ext != null">ext = #{ext},</if>

@@ -1,7 +1,6 @@
 <template>
   <div class="app-container">
     <el-table :data="taskList">
-      <el-table-column type="selection" width="55" align="center" fixed />
       <el-table-column label="序号" width="50" align="center" key="id" prop="id">
         <template slot-scope="scope">
           {{ scope.$index + 1 }}
@@ -9,7 +8,7 @@
       </el-table-column>
       <el-table-column label="开始结点名称" align="center" prop="nodeFromName" :show-overflow-tooltip="true"/>
       <el-table-column label="结束结点名称" align="center" prop="nodeToName" :show-overflow-tooltip="true"/>
-      <el-table-column label="账号名称" align="center" prop="userName" :show-overflow-tooltip="true"/>
+      <el-table-column label="办理人" align="center" prop="userCode" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>

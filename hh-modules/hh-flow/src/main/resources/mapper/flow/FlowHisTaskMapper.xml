@@ -12,7 +12,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="nodeTo"    column="node_to"    />
         <result property="nodeToName"    column="node_to_name"    />
         <result property="userCode"    column="user_code"    />
-        <result property="userName"    column="user_name"    />
         <result property="definitionId"    column="definition_id"    />
         <result property="instanceId"    column="instance_id"    />
         <result property="flowStatus"    column="flow_status"    />
@@ -23,7 +22,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select t.id, t.node_from, t.node_from_name, t.node_type, t.node_to, t.node_to_name, t.user_code, t.user_name, t.definition_id,
+        select t.id, t.node_from, t.node_from_name, t.node_type, t.node_to, t.node_to_name, t.user_code, t.definition_id,
                t.instance_id, t.flow_status, t.message, t.condition_value, t.create_time, t.update_time from flow_his_task t
     </sql>
 
@@ -35,7 +34,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nodeTo != null  and nodeTo != ''"> and t.node_to = #{nodeTo}</if>
             <if test="nodeToName != null  and nodeToName != ''"> and t.node_to_name like concat('%', #{nodeToName}, '%')</if>
             <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
-            <if test="userName != null  and userName != ''"> and t.user_name like concat('%', #{userName}, '%')</if>
             <if test="instanceId != null "> and instance_id = #{instanceId}</if>
             <if test="message != null  and message != ''"> and t.message = #{message}</if>
             <if test="conditionValue != null  and conditionValue != ''"> and t.condition_value = #{conditionValue}</if>
@@ -83,7 +81,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             a.node_to,
             a.node_to_name,
             a.user_code,
-            a.user_name,
             a.definition_id,
             a.instance_id,
             a.flow_status,
@@ -115,7 +112,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nodeTo != null and nodeTo != ''">node_to,</if>
             <if test="nodeToName != null and nodeToName != ''">node_to_name,</if>
             <if test="userCode != null and userCode != ''">user_code,</if>
-            <if test="userName != null and userName != ''">user_name,</if>
             <if test="definitionId != null">definition_id,</if>
             <if test="instanceId != null">instance_id,</if>
             <if test="flowStatus != null">flow_status,</if>
@@ -132,7 +128,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nodeTo != null and nodeTo != ''">#{nodeTo},</if>
             <if test="nodeToName != null and nodeToName != ''">#{nodeToName},</if>
             <if test="userCode != null and userCode != ''">#{userCode},</if>
-            <if test="userName != null and userName != ''">#{userName},</if>
             <if test="definitionId != null">#{definitionId},</if>
             <if test="instanceId != null">#{instanceId},</if>
             <if test="flowStatus != null">#{flowStatus},</if>
@@ -152,7 +147,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nodeTo != null and nodeTo != ''">node_to = #{nodeTo},</if>
             <if test="nodeToName != null and nodeToName != ''">node_to_name = #{nodeToName},</if>
             <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
-            <if test="userName != null and userName != ''">user_name = #{userName},</if>
             <if test="definitionId != null">definition_id = #{definitionId},</if>
             <if test="instanceId != null">instance_id = #{instanceId},</if>
             <if test="flowStatus != null">flow_status = #{flowStatus},</if>

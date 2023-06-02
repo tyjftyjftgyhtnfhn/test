@@ -60,10 +60,8 @@ public class FlowInstance extends PageDto implements FlowEntity {
      */
     private String userCode;
 
-    /**
-     * 流程创建者
-     */
-    private String userName;
+    /** 创建者 */
+    private String createBy;
 
     /** 创建时间 */
     private Date createTime;
@@ -148,20 +146,20 @@ public class FlowInstance extends PageDto implements FlowEntity {
         this.userCode = userCode;
     }
 
-    public String getUserName() {
-        return userName;
-    }
-
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
-
     public String getFlowName() {
         return flowName;
     }
 
     public void setFlowName(String flowName) {
         this.flowName = flowName;
+    }
+
+    public String getCreateBy() {
+        return createBy;
+    }
+
+    public void setCreateBy(String createBy) {
+        this.createBy = createBy;
     }
 
     @Override

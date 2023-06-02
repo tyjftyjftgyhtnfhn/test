@@ -1,5 +1,6 @@
 package com.hh.flow.base.service;
 
+import com.hh.flow.base.entity.FlowEntity;
 import com.hh.flow.domain.dto.PageResult;
 
 import java.io.Serializable;
@@ -12,7 +13,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public interface IFlowBaseService<T>
+public interface IFlowBaseService<T extends FlowEntity>
 {
 
     /**

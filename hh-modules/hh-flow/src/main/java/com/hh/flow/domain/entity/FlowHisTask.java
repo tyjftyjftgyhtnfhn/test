@@ -65,11 +65,6 @@ public class FlowHisTask implements FlowEntity {
     private String userCode;
 
     /**
-     * 账号名称
-     */
-    private String userName;
-
-    /**
      * 流程状态
      */
     private Integer flowStatus;
@@ -83,6 +78,9 @@ public class FlowHisTask implements FlowEntity {
      * 跳转条件
      */
     private String conditionValue;
+
+    /** 创建者 */
+    private String createBy;
 
     /** 创建时间 */
     private Date createTime;
@@ -172,13 +170,6 @@ public class FlowHisTask implements FlowEntity {
         this.userCode = userCode;
     }
 
-    public String getUserName() {
-        return userName;
-    }
-
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
     public Integer getFlowStatus() {
         return flowStatus;
     }
@@ -201,6 +192,14 @@ public class FlowHisTask implements FlowEntity {
 
     public void setConditionValue(String conditionValue) {
         this.conditionValue = conditionValue;
+    }
+
+    public String getCreateBy() {
+        return createBy;
+    }
+
+    public void setCreateBy(String createBy) {
+        this.createBy = createBy;
     }
 
     @Override

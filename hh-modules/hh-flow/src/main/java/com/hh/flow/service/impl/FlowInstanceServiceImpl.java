@@ -72,6 +72,7 @@ public class FlowInstanceServiceImpl extends FlowBaseServiceImpl<FlowInstance> i
                     .collect(Collectors.toMap(FlowInstance::getId, instance -> instance));
             flowHisTasks.forEach(flowHisTask -> {
                 flowHisTask.setBusinessId(flowInstanceMap.get(flowHisTask.getInstanceId()).getBusinessId());
+                flowHisTask.setCreateBy(flowInstanceMap.get(flowHisTask.getInstanceId()).getCreateBy());
             });
             return new PageResult<>(flowHisTasks, total);
         }

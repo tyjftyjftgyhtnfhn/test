@@ -19,9 +19,9 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="流程创建者" prop="userName">
+      <el-form-item label="流程创建者" prop="createBy">
         <el-input
-          v-model="queryParams.userName"
+          v-model="queryParams.createBy"
           placeholder="请输入流程创建者"
           clearable
           @keyup.enter.native="handleQuery"
@@ -50,7 +50,7 @@
       </el-table-column>
       <el-table-column label="流程名称" align="center" prop="flowName" :show-overflow-tooltip="true"/>
       <el-table-column label="任务名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
-      <el-table-column label="流程发起人" align="center" prop="userName" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程发起人" align="center" prop="createBy" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
@@ -117,7 +117,6 @@ export default {
         pageSize: 10,
         nodeName: null,
         flowStatus: null,
-        userName: null,
         createBy: null,
         createTime: null,
       }

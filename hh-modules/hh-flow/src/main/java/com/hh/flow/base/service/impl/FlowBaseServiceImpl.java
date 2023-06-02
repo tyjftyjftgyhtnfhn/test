@@ -1,17 +1,19 @@
 package com.hh.flow.base.service.impl;
 
-import com.hh.flow.domain.dto.PageResult;
-import com.hh.flow.handler.DataFillHandler;
+import com.hh.flow.base.entity.FlowEntity;
 import com.hh.flow.base.mapper.FlowBaseMapper;
 import com.hh.flow.base.service.IFlowBaseService;
+import com.hh.flow.domain.dto.PageResult;
 import com.hh.flow.utils.CollUtil;
-import com.hh.flow.utils.FlowSpringUtil;
+import com.hh.flow.utils.IdUtils;
 import com.hh.flow.utils.ObjectUtil;
 import com.hh.flow.utils.SqlHelper;
 
 import java.io.Serializable;
 import java.util.Collection;
+import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * BaseService层处理
@@ -19,7 +21,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
+public abstract class FlowBaseServiceImpl<T extends FlowEntity> implements IFlowBaseService<T> {
 
     protected abstract FlowBaseMapper<T> getBaseMapper();
 
@@ -92,11 +94,7 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
      */
     @Override
     public boolean insert(T entity) {
-
-        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
-        if (ObjectUtil.isNotNull(dataFillHandler)) {
-            dataFillHandler.insertFill(entity);
-        }
+        insertFill(entity);
         return SqlHelper.retBool(getBaseMapper().insert(entity));
     }
 
@@ -130,10 +128,7 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
      */
     @Override
     public boolean updateById(T entity) {
-        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
-        if (ObjectUtil.isNotNull(dataFillHandler)) {
-            dataFillHandler.updateFill(entity);
-        }
+        updateFill(entity);
         return SqlHelper.retBool(getBaseMapper().updateById(entity));
     }
 
@@ -187,11 +182,8 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
         if (CollUtil.isEmpty(list)) {
             return;
         }
-        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
         for (T record : list) {
-            if (ObjectUtil.isNotNull(dataFillHandler)) {
-                dataFillHandler.insertFill(record);
-            }
+            insertFill(record);
             getBaseMapper().insert(record);
         }
     }
@@ -206,12 +198,28 @@ public abstract class FlowBaseServiceImpl<T> implements IFlowBaseService<T> {
         if (CollUtil.isEmpty(list)) {
             return;
         }
-        DataFillHandler dataFillHandler = FlowSpringUtil.getBeanNoException(DataFillHandler.class);
         for (T record : list) {
-            if (ObjectUtil.isNotNull(dataFillHandler)) {
-                dataFillHandler.updateFill(record);
-            }
+            insertFill(record);
             getBaseMapper().updateById(record);
+        }
+    }
+
+    private void insertFill(T entity) {
+        if (ObjectUtil.isNotNull(entity)) {
+            if (Objects.isNull(entity.getId()))
+            {
+                entity.setId(IdUtils.nextId());
+            }
+            Date date = ObjectUtil.isNotNull(entity.getCreateTime())
+                    ? entity.getCreateTime() : new Date();
+            entity.setCreateTime(date);
+            entity.setUpdateTime(date);
+        }
+    }
+
+    private void updateFill(T entity) {
+        if (ObjectUtil.isNotNull(entity)) {
+            entity.setUpdateTime(new Date());
         }
     }
 

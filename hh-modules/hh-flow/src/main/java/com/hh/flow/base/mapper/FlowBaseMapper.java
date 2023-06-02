@@ -1,5 +1,7 @@
 package com.hh.flow.base.mapper;
 
+import com.hh.flow.base.entity.FlowEntity;
+
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
@@ -10,7 +12,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public interface FlowBaseMapper<T>
+public interface FlowBaseMapper<T extends FlowEntity>
 {
     /**
      * 根据id查询

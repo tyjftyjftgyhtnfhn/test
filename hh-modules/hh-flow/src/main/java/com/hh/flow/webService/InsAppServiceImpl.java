@@ -155,7 +155,7 @@ public class InsAppServiceImpl implements InsAppService {
             insHisList.add(insHis);
 
             // 设置流程实例信息
-            setSkipInstance(nextNode, instance, conditionValue);
+            setSkipInstance(nextNode, instance, conditionValue, flowUser);
         }
 
         hisTaskService.batchInsert(insHisList);
@@ -168,11 +168,12 @@ public class InsAppServiceImpl implements InsAppService {
      * @param nextNode
      * @param instance
      */
-    private void setSkipInstance(FlowNode nextNode, FlowInstance instance, String conditionValue) {
+    private void setSkipInstance(FlowNode nextNode, FlowInstance instance, String conditionValue, FlowParams flowUser) {
         instance.setUpdateTime(new Date());
         instance.setNodeCode(nextNode.getNodeCode());
         instance.setNodeName(nextNode.getNodeName());
         instance.setNodeType(nextNode.getNodeType());
+        instance.setUserCode(flowUser.getCreateBy());
         instance.setFlowStatus(setFlowStatus(nextNode.getNodeType(), conditionValue));
     }
 
@@ -212,7 +213,6 @@ public class InsAppServiceImpl implements InsAppService {
         insHis.setMessage(message);
         insHis.setCreateTime(new Date());
         insHis.setUserCode(flowUser.getCreateBy());
-        insHis.setUserName(flowUser.getNickName());
         return insHis;
     }
 
@@ -238,8 +238,8 @@ public class InsAppServiceImpl implements InsAppService {
         instance.setFlowVersion(startNode.getVersion());
         instance.setCreateTime(now);
         instance.setUpdateTime(now);
+        instance.setCreateBy(flowUser.getCreateBy());
         instance.setUserCode(flowUser.getCreateBy());
-        instance.setUserName(flowUser.getNickName());
         instance.setExt(flowUser.getExt());
         return instance;
     }
