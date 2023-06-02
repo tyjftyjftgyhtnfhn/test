@@ -1,8 +1,8 @@
 package com.hh.flow.service.impl;
 
-import com.hh.flow.domain.FlowHisTask;
+import com.hh.flow.base.service.impl.FlowBaseServiceImpl;
+import com.hh.flow.domain.entity.FlowHisTask;
 import com.hh.flow.mapper.FlowHisTaskMapper;
-import com.hh.flow.orm.service.impl.FlowBaseServiceImpl;
 import com.hh.flow.service.IFlowHisTaskService;
 import com.hh.flow.utils.SqlHelper;
 import org.springframework.stereotype.Service;
@@ -27,18 +27,23 @@ public class FlowHisTaskServiceImpl extends FlowBaseServiceImpl<FlowHisTask> imp
     }
 
     @Override
-    public List<FlowHisTask> queryByNewInstanceId(List<Long> instanceIds) {
-        return hisTaskMapper.queryByNewInstanceId(instanceIds);
+    public List<FlowHisTask> queryByNewInstanceIds(List<Long> instanceIds) {
+        return hisTaskMapper.queryByNewInstanceIds(instanceIds);
     }
 
     @Override
-    public List<FlowHisTask> queryByInstanceId(List<Long> instanceIds) {
-        return hisTaskMapper.queryByInstanceId(instanceIds);
+    public List<FlowHisTask> queryByInstanceIds(List<Long> instanceIds) {
+        return hisTaskMapper.queryByInstanceIds(instanceIds);
     }
 
     @Override
     public boolean deleteByInstanceIds(List<Long> instanceIds) {
         return SqlHelper.retBool(hisTaskMapper.deleteByInstanceIds(instanceIds));
+    }
+
+    @Override
+    public List<FlowHisTask> donePage(List<Long> instanceIds){
+        return hisTaskMapper.donePage(instanceIds);
     }
 
 }

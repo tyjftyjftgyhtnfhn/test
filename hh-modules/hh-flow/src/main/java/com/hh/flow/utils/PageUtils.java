@@ -1,6 +1,6 @@
 package com.hh.flow.utils;
 
-import com.hh.flow.dto.PageDto;
+import com.hh.flow.domain.dto.PageDto;
 
 /**
  * @description:  分页工具类

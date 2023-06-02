@@ -1,7 +1,7 @@
 package com.hh.flow.mapper;
 
-import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.orm.mapper.FlowBaseMapper;
+import com.hh.flow.domain.entity.FlowInstance;
+import com.hh.flow.base.mapper.FlowBaseMapper;
 
 import java.util.List;
 
@@ -30,14 +30,14 @@ public interface FlowInstanceMapper extends FlowBaseMapper<FlowInstance> {
     Long selectToDoCount(FlowInstance flowInstance);
 
     /**
-     * 获取已办任务
+     * 获取已办实例
      * @param flowInstance
      * @return
      */
     List<FlowInstance> donePage(FlowInstance flowInstance);
 
     /**
-     * 获取已办任务数量
+     * 获取已办实例数量
      * @param flowInstance
      * @return
      */

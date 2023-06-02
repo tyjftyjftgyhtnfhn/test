@@ -1,7 +1,7 @@
 package com.hh.flow.mapper;
 
-import com.hh.flow.domain.FlowSkip;
-import com.hh.flow.orm.mapper.FlowBaseMapper;
+import com.hh.flow.domain.entity.FlowSkip;
+import com.hh.flow.base.mapper.FlowBaseMapper;
 
 import java.util.List;
 

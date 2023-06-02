@@ -1,15 +1,15 @@
 package com.hh.flow.service.impl;
 
 import com.hh.flow.constant.FlowConstant;
-import com.hh.flow.domain.FlowDefinition;
-import com.hh.flow.domain.FlowNode;
-import com.hh.flow.domain.FlowSkip;
+import com.hh.flow.domain.entity.FlowDefinition;
+import com.hh.flow.domain.entity.FlowNode;
+import com.hh.flow.domain.entity.FlowSkip;
 import com.hh.flow.enums.ApprovalAction;
 import com.hh.flow.enums.NodeType;
 import com.hh.flow.enums.PublishStatus;
 import com.hh.flow.exception.FlowException;
 import com.hh.flow.mapper.FlowDefinitionMapper;
-import com.hh.flow.orm.service.impl.FlowBaseServiceImpl;
+import com.hh.flow.base.service.impl.FlowBaseServiceImpl;
 import com.hh.flow.service.IFlowDefinitionService;
 import com.hh.flow.service.IFlowNodeService;
 import com.hh.flow.service.IFlowSkipService;

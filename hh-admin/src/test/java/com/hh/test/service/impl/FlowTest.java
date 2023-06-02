@@ -1,11 +1,12 @@
 package com.hh.test.service.impl;
 
 
-import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.dto.FlowParams;
+import com.hh.flow.DefAppService;
+import com.hh.flow.InsAppService;
+import com.hh.flow.domain.entity.FlowInstance;
+import com.hh.flow.domain.dto.FlowParams;
 import com.hh.flow.enums.ApprovalAction;
 import com.hh.flow.enums.BusinessTables;
-import com.hh.flow.facade.FlowManagerService;
 import com.hh.flow.mapper.FlowInstanceMapper;
 import com.hh.flow.utils.IdUtils;
 import org.junit.jupiter.api.Test;
@@ -19,7 +20,10 @@ import java.util.Arrays;
 public class FlowTest {
 
     @Resource
-    private FlowManagerService flowManagerService;
+    private DefAppService defAppService;
+
+    @Resource
+    private InsAppService insAppService;
 
     public FlowParams getUser() {
         FlowParams flowParams = FlowParams.build().flowCode("leaveFlow")
@@ -32,21 +36,21 @@ public class FlowTest {
 
     @Test
     public void deployFlow() throws Exception {
-        flowManagerService.deployFlow();
+        defAppService.deployFlow();
     }
 
 
     @Test
     public void startFlow() {
-        flowManagerService.startFlow("1", getUser());
+        insAppService.startFlow("1", getUser());
     }
 
     @Test
     public void skipFlow() throws Exception {
         // flowManagerService.skipFlow(1642241652926058496L, "驳回", getUser());
         // flowManagerService.skipFlow(1642241652926058496L, null, getUser());
-        flowManagerService.skipFlow(1646900555861331968L, null, getUser());
-        flowManagerService.skipFlow(1646900555861331968L, ApprovalAction.PASS.getKey(), getUser());
+        insAppService.skipFlow(1646900555861331968L, null, getUser());
+        insAppService.skipFlow(1646900555861331968L, ApprovalAction.PASS.getKey(), getUser());
         // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
         // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
         // flowManagerService.skipFlow(1641692115014651904L, "审批通过", getUser());

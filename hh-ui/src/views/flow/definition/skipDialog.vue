@@ -18,15 +18,15 @@
             <el-input v-model="scope.row.nextNodeCode" placeholder="请输入下一个流程结点的编码"/>
           </template>
         </el-table-column>
-        <el-table-column label="跳转条件" prop="conditionValue">
+        <el-table-column label="跳转条件" prop="conditionValue" v-if='nodeType == 1'>
           <template slot-scope="scope">
             <el-input v-model="scope.row.conditionValue" placeholder="请输入跳转条件"/>
           </template>
 
           <template slot-scope="scope">
             <el-select v-model="scope.row.conditionValue">
-              <el-option label="审批通过" value="PASS" v-if='nodeType == 1'/>
-              <el-option label="驳回" value="REJECT" v-if='nodeType == 1'/>
+              <el-option label="审批通过" value="PASS"/>
+              <el-option label="驳回" value="REJECT"/>
             </el-select>
           </template>
         </el-table-column>

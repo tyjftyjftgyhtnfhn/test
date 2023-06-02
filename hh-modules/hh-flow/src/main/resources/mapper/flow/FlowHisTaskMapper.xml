@@ -8,11 +8,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="id"    column="id"    />
         <result property="nodeFrom"    column="node_from"    />
         <result property="nodeFromName"    column="node_from_name"    />
+        <result property="nodeType"    column="node_type"    />
         <result property="nodeTo"    column="node_to"    />
         <result property="nodeToName"    column="node_to_name"    />
         <result property="userCode"    column="user_code"    />
         <result property="userName"    column="user_name"    />
+        <result property="definitionId"    column="definition_id"    />
         <result property="instanceId"    column="instance_id"    />
+        <result property="flowStatus"    column="flow_status"    />
         <result property="message"    column="message"    />
         <result property="conditionValue"    column="condition_value"    />
         <result property="createTime"    column="create_time"    />
@@ -20,8 +23,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectVo">
-        select t.id, t.node_from, t.node_from_name, t.node_to, t.node_to_name, t.user_code, t.user_name,
-               t.instance_id, t.message, t.condition_value, t.create_time, t.update_time from flow_his_task t
+        select t.id, t.node_from, t.node_from_name, t.node_type, t.node_to, t.node_to_name, t.user_code, t.user_name, t.definition_id,
+               t.instance_id, t.flow_status, t.message, t.condition_value, t.create_time, t.update_time from flow_his_task t
     </sql>
 
     <select id="selectList" parameterType="FlowHisTask" resultMap="FlowHisTaskResult">
@@ -39,12 +42,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
 
+    <select id="selectByIds" parameterType="Long" resultMap="FlowHisTaskResult">
+        <include refid="selectVo"/>
+        where t.id in
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
     <select id="selectById" parameterType="Long" resultMap="FlowHisTaskResult">
         <include refid="selectVo"/>
         where id = #{id}
     </select>
 
-    <select id="queryByNewInstanceId" resultMap="FlowHisTaskResult">
+    <select id="queryByNewInstanceIds" resultMap="FlowHisTaskResult">
         <include refid="selectVo"/>
         left join flow_his_task r on t.instance_id in
         <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
@@ -55,12 +66,43 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where r.create_time is null
     </select>
 
-    <select id="queryByInstanceId" resultMap="FlowHisTaskResult">
+    <select id="queryByInstanceIds" resultMap="FlowHisTaskResult">
         <include refid="selectVo"/>
         where t.instance_id in
         <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
             #{item}
         </foreach>
+    </select>
+
+    <select id="donePage" resultMap="FlowHisTaskResult">
+        SELECT
+            a.id,
+            a.node_from,
+            a.node_from_name,
+            a.node_type,
+            a.node_to,
+            a.node_to_name,
+            a.user_code,
+            a.user_name,
+            a.definition_id,
+            a.instance_id,
+            a.flow_status,
+            a.message,
+            a.condition_value,
+            a.create_time,
+            a.update_time,
+            d.flow_name
+        FROM
+            flow_his_task a
+            LEFT JOIN ( SELECT instance_id, MAX( create_time ) create_time FROM flow_his_task WHERE
+                instance_id in
+                <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+                GROUP BY instance_id ) b ON a.instance_id = b.instance_id
+            LEFT JOIN flow_definition d ON a.definition_id = d.id
+        WHERE
+            a.create_time = b.create_time
     </select>
 
     <insert id="insert" parameterType="FlowHisTask">
@@ -69,11 +111,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="id != null">id,</if>
             <if test="nodeFrom != null and nodeFrom != ''">node_from,</if>
             <if test="nodeFromName != null and nodeFromName != ''">node_from_name,</if>
+            <if test="nodeType != null">node_type,</if>
             <if test="nodeTo != null and nodeTo != ''">node_to,</if>
             <if test="nodeToName != null and nodeToName != ''">node_to_name,</if>
             <if test="userCode != null and userCode != ''">user_code,</if>
             <if test="userName != null and userName != ''">user_name,</if>
+            <if test="definitionId != null">definition_id,</if>
             <if test="instanceId != null">instance_id,</if>
+            <if test="flowStatus != null">flow_status,</if>
             <if test="message != null">message,</if>
             <if test="conditionValue != null">condition_value,</if>
             <if test="createTime != null">create_time,</if>
@@ -83,11 +128,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="id != null">#{id},</if>
             <if test="nodeFrom != null and nodeFrom != ''">#{nodeFrom},</if>
             <if test="nodeFromName != null and nodeFromName != ''">#{nodeFromName},</if>
+            <if test="nodeType != null">#{nodeType},</if>
             <if test="nodeTo != null and nodeTo != ''">#{nodeTo},</if>
             <if test="nodeToName != null and nodeToName != ''">#{nodeToName},</if>
             <if test="userCode != null and userCode != ''">#{userCode},</if>
             <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="definitionId != null">#{definitionId},</if>
             <if test="instanceId != null">#{instanceId},</if>
+            <if test="flowStatus != null">#{flowStatus},</if>
             <if test="message != null">#{message},</if>
             <if test="conditionValue != null">#{conditionValue},</if>
             <if test="createTime != null">#{createTime},</if>
@@ -100,11 +148,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="SET" suffixOverrides=",">
             <if test="nodeFrom != null and nodeFrom != ''">node_from = #{nodeFrom},</if>
             <if test="nodeFromName != null and nodeFromName != ''">node_from_name = #{nodeFromName},</if>
+            <if test="nodeType != null">node_type = #{nodeType},</if>
             <if test="nodeTo != null and nodeTo != ''">node_to = #{nodeTo},</if>
             <if test="nodeToName != null and nodeToName != ''">node_to_name = #{nodeToName},</if>
             <if test="userCode != null and userCode != ''">user_code = #{userCode},</if>
             <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="definitionId != null">definition_id = #{definitionId},</if>
             <if test="instanceId != null">instance_id = #{instanceId},</if>
+            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
             <if test="message != null">message = #{message},</if>
             <if test="conditionValue != null">condition_value = #{conditionValue},</if>
             <if test="createTime != null">create_time = #{createTime},</if>

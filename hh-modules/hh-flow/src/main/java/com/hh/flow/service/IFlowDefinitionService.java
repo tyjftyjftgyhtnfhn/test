@@ -1,9 +1,9 @@
 package com.hh.flow.service;
 
-import com.hh.flow.domain.FlowDefinition;
-import com.hh.flow.domain.FlowNode;
-import com.hh.flow.domain.FlowSkip;
-import com.hh.flow.orm.service.IFlowBaseService;
+import com.hh.flow.domain.entity.FlowDefinition;
+import com.hh.flow.domain.entity.FlowNode;
+import com.hh.flow.domain.entity.FlowSkip;
+import com.hh.flow.base.service.IFlowBaseService;
 
 import java.util.List;
 

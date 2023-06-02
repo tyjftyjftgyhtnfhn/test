@@ -1,19 +1,22 @@
 package com.hh.flow.service.impl;
 
+import com.hh.flow.DefAppService;
 import com.hh.flow.constant.FlowConstant;
-import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.dto.FlowParams;
-import com.hh.flow.dto.PageResult;
+import com.hh.flow.domain.entity.FlowHisTask;
+import com.hh.flow.domain.entity.FlowInstance;
+import com.hh.flow.domain.dto.PageResult;
 import com.hh.flow.enums.NodeType;
-import com.hh.flow.facade.FlowManagerService;
 import com.hh.flow.mapper.FlowInstanceMapper;
-import com.hh.flow.orm.service.impl.FlowBaseServiceImpl;
+import com.hh.flow.base.service.impl.FlowBaseServiceImpl;
+import com.hh.flow.service.IFlowHisTaskService;
 import com.hh.flow.service.IFlowInstanceService;
 import com.hh.flow.utils.AssertUtil;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 流程实例Service业务层处理
@@ -27,7 +30,10 @@ public class FlowInstanceServiceImpl extends FlowBaseServiceImpl<FlowInstance> i
     private FlowInstanceMapper instanceMapper;
 
     @Resource
-    private FlowManagerService flowManagerService;
+    private DefAppService defAppService;
+
+    @Resource
+    private IFlowHisTaskService hisTaskService;
 
     @Override
     public FlowInstanceMapper getBaseMapper() {
@@ -45,9 +51,9 @@ public class FlowInstanceServiceImpl extends FlowBaseServiceImpl<FlowInstance> i
 
     @Override
     public PageResult<FlowInstance> toDoPage(FlowInstance flowInstance) {
+        flowInstance.setNodeType(NodeType.BETWEEN.getKey());
         long total = instanceMapper.selectToDoCount(flowInstance);
         if (total > 0) {
-            flowInstance.setNodeType(NodeType.BETWEEN.getKey());
             List<FlowInstance> list = instanceMapper.toDoPage(flowInstance);
             return new PageResult<>(list, total);
         }
@@ -55,11 +61,19 @@ public class FlowInstanceServiceImpl extends FlowBaseServiceImpl<FlowInstance> i
     }
 
     @Override
-    public PageResult<FlowInstance> donePage(FlowInstance flowInstance) {
+    public PageResult<FlowHisTask> donePage(FlowInstance flowInstance) {
+        flowInstance.setNodeType(NodeType.START.getKey());
         long total = instanceMapper.selectDoneCount(flowInstance);
         if (total > 0) {
-            List<FlowInstance> list = instanceMapper.donePage(flowInstance);
-            return new PageResult<>(list, total);
+            List<FlowInstance> flowInstances = instanceMapper.donePage(flowInstance);
+            List<Long> ids = flowInstances.stream().map(FlowInstance::getId).collect(Collectors.toList());
+            List<FlowHisTask> flowHisTasks = hisTaskService.donePage(ids);
+            Map<Long, FlowInstance> flowInstanceMap = flowInstances.stream()
+                    .collect(Collectors.toMap(FlowInstance::getId, instance -> instance));
+            flowHisTasks.forEach(flowHisTask -> {
+                flowHisTask.setBusinessId(flowInstanceMap.get(flowHisTask.getInstanceId()).getBusinessId());
+            });
+            return new PageResult<>(flowHisTasks, total);
         }
         return PageResult.empty();
     }

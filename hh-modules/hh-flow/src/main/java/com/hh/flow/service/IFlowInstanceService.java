@@ -1,9 +1,9 @@
 package com.hh.flow.service;
 
-import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.dto.FlowParams;
-import com.hh.flow.dto.PageResult;
-import com.hh.flow.orm.service.IFlowBaseService;
+import com.hh.flow.domain.entity.FlowHisTask;
+import com.hh.flow.domain.entity.FlowInstance;
+import com.hh.flow.domain.dto.PageResult;
+import com.hh.flow.base.service.IFlowBaseService;
 
 import java.util.List;
 
@@ -35,5 +35,5 @@ public interface IFlowInstanceService extends IFlowBaseService<FlowInstance> {
      * @param flowInstance
      * @return
      */
-    PageResult<FlowInstance> donePage(FlowInstance flowInstance);
+    PageResult<FlowHisTask> donePage(FlowInstance flowInstance);
 }

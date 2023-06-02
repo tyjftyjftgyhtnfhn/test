@@ -3,10 +3,11 @@ package com.hh.test.service.impl;
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.enums.FlowType;
-import com.hh.flow.domain.FlowInstance;
-import com.hh.flow.dto.FlowParams;
+import com.hh.flow.DefAppService;
+import com.hh.flow.InsAppService;
+import com.hh.flow.domain.entity.FlowInstance;
+import com.hh.flow.domain.dto.FlowParams;
 import com.hh.flow.enums.BusinessTables;
-import com.hh.flow.facade.FlowManagerService;
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
@@ -37,7 +38,10 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
 {
 
     @Resource
-    private FlowManagerService flowManagerService;
+    private DefAppService defAppService;
+
+    @Resource
+    private InsAppService insAppService;
 
     @Override
     public QueryWrapper buildWrapper(TestLeave testLeave) {
@@ -61,7 +65,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
                 .ext(BusinessTables.TEST_LEAVE.name());
-        FlowInstance flowInstance = flowManagerService.startFlow(String.valueOf(id), flowParams);
+        FlowInstance flowInstance = insAppService.startFlow(String.valueOf(id), flowParams);
         testLeave.setId(id);
         testLeave.setInstanceId(flowInstance.getId());
         testLeave.setNodeType(flowInstance.getNodeType());
@@ -75,7 +79,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
         List<TestLeave> leaveList = listByIds(ids);
         if (removeByIds(ids)) {
             List<Long> instanceIds = leaveList.stream().map(TestLeave::getInstanceId).collect(Collectors.toList());
-            return flowManagerService.removeTasks(instanceIds);
+            return insAppService.removeTask(instanceIds);
         }
         return false;
     }
@@ -92,7 +96,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
             flowParams.setPermissionFlag(roleList);
         }
-        FlowInstance flowInstance = flowManagerService.skipFlow(testLeave.getInstanceId(), null, flowParams);
+        FlowInstance flowInstance = insAppService.skipFlow(testLeave.getInstanceId(), null, flowParams);
         testLeave.setFlowStatus(flowInstance.getFlowStatus());
         testLeave.setNodeType(flowInstance.getNodeType());
         return updateById(testLeave);

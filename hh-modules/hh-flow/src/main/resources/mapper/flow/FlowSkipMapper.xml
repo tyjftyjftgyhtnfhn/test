@@ -41,6 +41,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
 
+    <select id="selectByIds" parameterType="Long" resultMap="FlowLineResult">
+        <include refid="selectVo"/>
+        where t.id in
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
     <select id="selectById" parameterType="Long" resultMap="FlowLineResult">
         <include refid="selectVo"/>
         where id = #{id}

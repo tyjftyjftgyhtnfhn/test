@@ -1,7 +1,7 @@
 package com.hh.flow.handler;
 
 import com.hh.flow.exception.FlowException;
-import com.hh.flow.orm.entity.FlowEntity;
+import com.hh.flow.base.entity.FlowEntity;
 import com.hh.flow.utils.HttpStatus;
 import com.hh.flow.utils.IdUtils;
 import com.hh.flow.utils.ObjectUtil;

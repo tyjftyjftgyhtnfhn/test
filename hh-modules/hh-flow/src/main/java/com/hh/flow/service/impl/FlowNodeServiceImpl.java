@@ -1,8 +1,8 @@
 package com.hh.flow.service.impl;
 
-import com.hh.flow.domain.FlowNode;
+import com.hh.flow.domain.entity.FlowNode;
 import com.hh.flow.mapper.FlowNodeMapper;
-import com.hh.flow.orm.service.impl.FlowBaseServiceImpl;
+import com.hh.flow.base.service.impl.FlowBaseServiceImpl;
 import com.hh.flow.service.IFlowNodeService;
 import org.springframework.stereotype.Service;
 

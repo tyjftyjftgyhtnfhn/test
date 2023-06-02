@@ -1,7 +1,7 @@
 package com.hh.flow.service;
 
-import com.hh.flow.domain.FlowHisTask;
-import com.hh.flow.orm.service.IFlowBaseService;
+import com.hh.flow.base.service.IFlowBaseService;
+import com.hh.flow.domain.entity.FlowHisTask;
 
 import java.util.List;
 
@@ -19,7 +19,7 @@ public interface IFlowHisTaskService extends IFlowBaseService<FlowHisTask> {
      * @return
      */
     @Deprecated
-    List<FlowHisTask> queryByNewInstanceId(List<Long> instanceIds);
+    List<FlowHisTask> queryByNewInstanceIds(List<Long> instanceIds);
 
     /**
      * 根据instanceIds查询出流程相关的记录(根据时间逆序)
@@ -27,7 +27,7 @@ public interface IFlowHisTaskService extends IFlowBaseService<FlowHisTask> {
      * @param instanceIds
      * @return
      */
-    List<FlowHisTask> queryByInstanceId(List<Long> instanceIds);
+    List<FlowHisTask> queryByInstanceIds(List<Long> instanceIds);
 
     /**
      * 根据instanceIds删除
@@ -35,4 +35,11 @@ public interface IFlowHisTaskService extends IFlowBaseService<FlowHisTask> {
      * @return
      */
     boolean deleteByInstanceIds(List<Long> instanceIds);
+
+    /**
+     * 获取已办最新任务
+     * @param instanceIds
+     * @return
+     */
+    List<FlowHisTask> donePage(List<Long> instanceIds);
 }

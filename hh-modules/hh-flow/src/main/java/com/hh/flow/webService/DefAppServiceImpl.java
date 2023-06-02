@@ -1,0 +1,78 @@
+package com.hh.flow.webService;
+
+import com.hh.flow.DefAppService;
+import com.hh.flow.constant.FlowConstant;
+import com.hh.flow.domain.entity.FlowDefinition;
+import com.hh.flow.domain.entity.FlowNode;
+import com.hh.flow.domain.entity.FlowSkip;
+import com.hh.flow.domain.dto.FlowCombine;
+import com.hh.flow.exception.FlowException;
+import com.hh.flow.service.IFlowDefinitionService;
+import com.hh.flow.service.IFlowNodeService;
+import com.hh.flow.service.IFlowSkipService;
+import com.hh.flow.utils.FlowConfigUtil;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.annotation.Resource;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * @author minliuhua
+ * @description: 流程定义对外提供
+ * @date: 2023/3/30 15:24
+ */
+@Service
+public class DefAppServiceImpl implements DefAppService {
+
+    @Resource
+    private IFlowNodeService nodeService;
+
+    @Resource
+    private IFlowSkipService skipService;
+
+    @Resource
+    private IFlowDefinitionService definitionService;
+
+    @Override
+    public IFlowDefinitionService getService(){
+        return definitionService;
+    }
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public void deployFlow() throws Exception {
+        FlowCombine combine = FlowConfigUtil.registerConfig();
+        // 流程定义
+        FlowDefinition definition = combine.getAllDefinition();
+        // 所有的流程结点
+        List<FlowNode> allNodes = combine.getAllNodes();
+        // 所有的流程连线
+        List<FlowSkip> allSkips = combine.getAllSkips();
+        // 根据不同策略进行新增或者更新
+        updateFlow(definition, allNodes, allSkips);
+    }
+
+    /**
+     * 每次只做新增操作,保证新增的flowCode+version是唯一的
+     *
+     * @param definition
+     * @param allNodes
+     * @param allSkips
+     */
+    private void updateFlow(FlowDefinition definition, List<FlowNode> allNodes, List<FlowSkip> allSkips) {
+        List<String> flowCodeList = Arrays.asList(definition.getFlowCode());
+        List<FlowDefinition> flowDefinitions = definitionService.queryByCodeList(flowCodeList);
+        for (int j = 0; j < flowDefinitions.size(); j++) {
+            FlowDefinition beforeDefinition = flowDefinitions.get(j);
+            if (definition.getFlowCode().equals(beforeDefinition.getFlowCode()) && definition.getVersion().equals(beforeDefinition.getVersion())) {
+                throw new FlowException(definition.getFlowCode() + "(" + definition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
+            }
+        }
+        // 把之前的流程全部关闭,为开启新的流程做准备
+        definitionService.closeFlowByCodeList(flowCodeList);
+        definitionService.insert(definition);
+        nodeService.batchInsert(allNodes);
+        skipService.batchInsert(allSkips);
+    }
+}

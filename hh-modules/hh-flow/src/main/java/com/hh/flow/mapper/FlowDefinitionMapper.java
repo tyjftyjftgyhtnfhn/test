@@ -1,7 +1,7 @@
 package com.hh.flow.mapper;
 
-import com.hh.flow.domain.FlowDefinition;
-import com.hh.flow.orm.mapper.FlowBaseMapper;
+import com.hh.flow.domain.entity.FlowDefinition;
+import com.hh.flow.base.mapper.FlowBaseMapper;
 
 import java.io.Serializable;
 import java.util.Collection;

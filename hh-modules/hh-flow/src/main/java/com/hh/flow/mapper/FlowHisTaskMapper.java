@@ -1,7 +1,7 @@
 package com.hh.flow.mapper;
 
-import com.hh.flow.domain.FlowHisTask;
-import com.hh.flow.orm.mapper.FlowBaseMapper;
+import com.hh.flow.base.mapper.FlowBaseMapper;
+import com.hh.flow.domain.entity.FlowHisTask;
 
 import java.util.List;
 
@@ -12,9 +12,9 @@ import java.util.List;
  * @date 2023-03-29
  */
 public interface FlowHisTaskMapper extends FlowBaseMapper<FlowHisTask> {
-    List<FlowHisTask> queryByNewInstanceId(List<Long> instanceIds);
+    List<FlowHisTask> queryByNewInstanceIds(List<Long> instanceIds);
 
-    List<FlowHisTask> queryByInstanceId(List<Long> instanceIds);
+    List<FlowHisTask> queryByInstanceIds(List<Long> instanceIds);
 
     /**
      * 根据instanceIds删除
@@ -23,4 +23,11 @@ public interface FlowHisTaskMapper extends FlowBaseMapper<FlowHisTask> {
      * @return 结果
      */
     int deleteByInstanceIds(List<Long> instanceIds);
+
+    /**
+     * 获取已办最新任务
+     * @param instanceIds
+     * @return
+     */
+    List<FlowHisTask> donePage(List<Long> instanceIds);
 }

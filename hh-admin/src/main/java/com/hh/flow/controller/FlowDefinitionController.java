@@ -5,12 +5,12 @@ import com.hh.common.core.domain.R;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
-import com.hh.flow.domain.FlowDefinition;
-import com.hh.flow.domain.FlowNode;
-import com.hh.flow.domain.FlowSkip;
-import com.hh.flow.dto.PageResult;
-import com.hh.flow.service.IFlowDefinitionService;
-import com.hh.flow.service.IFlowSkipService;
+import com.hh.flow.DefAppService;
+import com.hh.flow.SkipAppService;
+import com.hh.flow.domain.entity.FlowDefinition;
+import com.hh.flow.domain.entity.FlowNode;
+import com.hh.flow.domain.entity.FlowSkip;
+import com.hh.flow.domain.dto.PageResult;
 import com.hh.flow.utils.PageUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
@@ -37,10 +37,10 @@ public class FlowDefinitionController
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Resource
-    private IFlowDefinitionService definitionService;
+    private DefAppService defAppService;
 
     @Resource
-    private IFlowSkipService skipService;
+    private SkipAppService skipAppService;
 
     /**
      * 分页查询流程定义列表
@@ -50,7 +50,7 @@ public class FlowDefinitionController
     {
         try {
             PageUtils.setStart(flowDefinition);
-            PageResult<FlowDefinition> pageResult = definitionService.selectPage(flowDefinition);
+            PageResult<FlowDefinition> pageResult = defAppService.getService().selectPage(flowDefinition);
             TableDataInfo rspData = new TableDataInfo();
             rspData.setCode(HttpStatus.SUCCESS);
             rspData.setMsg("查询成功");
@@ -73,7 +73,7 @@ public class FlowDefinitionController
     public R<FlowDefinition> getInfo(@PathVariable("id") Long id)
     {
         try {
-            return R.ok(definitionService.selectById(id));
+            return R.ok(defAppService.getService().selectById(id));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.detail");
             logger.error(msg, e);
@@ -88,7 +88,7 @@ public class FlowDefinitionController
     @GetMapping(value = "/getNodeList/{definitionId}")
     public R<List<FlowNode>> getNodeList(@PathVariable("definitionId") Long definitionId)
     {
-        return R.ok(definitionService.getNodeList(definitionId));
+        return R.ok(defAppService.getService().getNodeList(definitionId));
     }
 
     /**
@@ -100,7 +100,7 @@ public class FlowDefinitionController
     {
         FlowSkip skip = new FlowSkip();
         skip.setNodeId(nodeId);
-        return R.ok(skipService.selectList(skip));
+        return R.ok(skipAppService.getService().selectList(skip));
     }
 
     /**
@@ -112,7 +112,7 @@ public class FlowDefinitionController
     public R add(@RequestBody FlowDefinition flowDefinition)
     {
         try {
-            return R.ok(definitionService.save(flowDefinition));
+            return R.ok(defAppService.getService().save(flowDefinition));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.add");
             logger.error(msg, e);
@@ -128,7 +128,7 @@ public class FlowDefinitionController
     @GetMapping("/publish/{id}")
     public R publish(@PathVariable("id") Long id)
     {
-        return R.ok(definitionService.publish(id));
+        return R.ok(defAppService.getService().publish(id));
     }
 
     /**
@@ -139,7 +139,7 @@ public class FlowDefinitionController
     @GetMapping("/unPublish/{id}")
     public R unPublish(@PathVariable("id") Long id)
     {
-        return R.ok(definitionService.unPublish(id));
+        return R.ok(defAppService.getService().unPublish(id));
     }
 
     /**
@@ -151,7 +151,7 @@ public class FlowDefinitionController
     public R saveNode(@RequestBody List<FlowNode> nodeList, Long definitionId)
     {
         try {
-            definitionService.saveNode(nodeList, definitionId);
+            defAppService.getService().saveNode(nodeList, definitionId);
             return R.ok();
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.save");
@@ -169,7 +169,7 @@ public class FlowDefinitionController
     public R saveSkip(@RequestBody List<FlowSkip> skipList, Long nodeId)
     {
         try {
-            definitionService.saveSkip(skipList, nodeId);
+            defAppService.getService().saveSkip(skipList, nodeId);
             return R.ok();
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.save");
@@ -187,7 +187,7 @@ public class FlowDefinitionController
     public R edit(@RequestBody FlowDefinition flowDefinition)
     {
         try {
-            return R.ok(definitionService.edit(flowDefinition));
+            return R.ok(defAppService.getService().edit(flowDefinition));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.update");
             logger.error(msg, e);
@@ -204,7 +204,7 @@ public class FlowDefinitionController
     public R remove(@PathVariable List<Long> ids)
     {
         try {
-            return R.ok(definitionService.remove(ids));
+            return R.ok(defAppService.getService().remove(ids));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.delete");
             logger.error(msg, e);
