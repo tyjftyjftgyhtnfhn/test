@@ -3,8 +3,10 @@ package com.hh.flow.service.impl;
 import com.hh.enums.FlowType;
 import com.hh.flow.DefAppService;
 import com.hh.flow.InsAppService;
-import com.hh.flow.domain.entity.FlowInstance;
 import com.hh.flow.domain.dto.FlowParams;
+import com.hh.flow.domain.entity.FlowHisTask;
+import com.hh.flow.domain.entity.FlowInstance;
+import com.hh.flow.enums.NodeType;
 import com.hh.flow.mapper.FlowExecuteMapper;
 import com.hh.flow.service.FlowExecuteService;
 import com.hh.security.utils.SecurityUtils;
@@ -15,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -28,13 +31,13 @@ import java.util.stream.Collectors;
 public class FlowExecuteServiceImpl implements FlowExecuteService {
 
     @Resource
+    private FlowExecuteMapper executeMapper;
+
+    @Resource
     private DefAppService defAppService;
 
     @Resource
     private InsAppService insAppService;
-
-    @Resource
-    private FlowExecuteMapper executeMapper;
 
     /**
      * 办理
@@ -59,5 +62,27 @@ public class FlowExecuteServiceImpl implements FlowExecuteService {
         FlowInstance flowInstance = insAppService.skipFlow(id, conditionValue, message, flowParams);
         executeMapper.updateStatus(flowInstance);
         return true;
+    }
+
+    @Override
+    public List<FlowInstance> toDoList(FlowInstance flowInstance) {
+        flowInstance.setNodeType(NodeType.BETWEEN.getKey());
+        List<FlowInstance> list = executeMapper.toDoList(flowInstance);
+        return list;
+    }
+
+    @Override
+    public List<FlowHisTask> doneList(FlowInstance flowInstance) {
+        flowInstance.setNodeType(NodeType.START.getKey());
+         List<FlowInstance> flowInstances = executeMapper.doneList(flowInstance);
+         List<Long> ids = flowInstances.stream().map(FlowInstance::getId).collect(Collectors.toList());
+         List<FlowHisTask> flowHisTasks = executeMapper.hisTaskList(ids);
+         Map<Long, FlowInstance> flowInstanceMap = flowInstances.stream()
+                 .collect(Collectors.toMap(FlowInstance::getId, instance -> instance));
+         flowHisTasks.forEach(flowHisTask -> {
+             flowHisTask.setBusinessId(flowInstanceMap.get(flowHisTask.getInstanceId()).getBusinessId());
+             flowHisTask.setCreateBy(flowInstanceMap.get(flowHisTask.getInstanceId()).getCreateBy());
+         });
+        return flowHisTasks;
     }
 }

@@ -1,6 +1,5 @@
 package com.hh.flow.controller;
 
-import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.domain.R;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.ExceptionUtil;
@@ -10,10 +9,9 @@ import com.hh.flow.SkipAppService;
 import com.hh.flow.domain.entity.FlowDefinition;
 import com.hh.flow.domain.entity.FlowNode;
 import com.hh.flow.domain.entity.FlowSkip;
-import com.hh.flow.domain.dto.PageResult;
-import com.hh.flow.utils.PageUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
+import com.hh.mybatisflex.controller.BaseController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -32,7 +30,7 @@ import java.util.List;
 @Validated
 @RestController
 @RequestMapping("/flow/definition")
-public class FlowDefinitionController
+public class FlowDefinitionController extends BaseController
 {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -49,14 +47,9 @@ public class FlowDefinitionController
     public TableDataInfo<FlowDefinition> list(FlowDefinition flowDefinition)
     {
         try {
-            PageUtils.setStart(flowDefinition);
-            PageResult<FlowDefinition> pageResult = defAppService.getService().selectPage(flowDefinition);
-            TableDataInfo rspData = new TableDataInfo();
-            rspData.setCode(HttpStatus.SUCCESS);
-            rspData.setMsg("查询成功");
-            rspData.setRows(pageResult.getList());
-            rspData.setTotal(pageResult.getTotal());
-            return rspData;
+            startPage();
+            List<FlowDefinition> list = defAppService.getService().selectList(flowDefinition);
+            return getDataTable(list);
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);

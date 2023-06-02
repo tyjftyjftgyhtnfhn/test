@@ -24,10 +24,4 @@ public interface FlowHisTaskMapper extends FlowBaseMapper<FlowHisTask> {
      */
     int deleteByInstanceIds(List<Long> instanceIds);
 
-    /**
-     * 获取已办最新任务
-     * @param instanceIds
-     * @return
-     */
-    List<FlowHisTask> donePage(List<Long> instanceIds);
 }

@@ -51,6 +51,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectList" parameterType="FlowDefinition" resultMap="FlowDefinitionResult">
         <include refid="selectVo"/>
         <include refid="select_parameter"/>
+        order by t.create_time desc
     </select>
 
     <select id="selectById" parameterType="Long" resultMap="FlowDefinitionResult">

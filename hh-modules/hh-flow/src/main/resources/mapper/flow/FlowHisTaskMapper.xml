@@ -72,36 +72,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </foreach>
     </select>
 
-    <select id="donePage" resultMap="FlowHisTaskResult">
-        SELECT
-            a.id,
-            a.node_from,
-            a.node_from_name,
-            a.node_type,
-            a.node_to,
-            a.node_to_name,
-            a.user_code,
-            a.definition_id,
-            a.instance_id,
-            a.flow_status,
-            a.message,
-            a.condition_value,
-            a.create_time,
-            a.update_time,
-            d.flow_name
-        FROM
-            flow_his_task a
-            LEFT JOIN ( SELECT instance_id, MAX( create_time ) create_time FROM flow_his_task WHERE
-                instance_id in
-                <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
-                    #{item}
-                </foreach>
-                GROUP BY instance_id ) b ON a.instance_id = b.instance_id
-            LEFT JOIN flow_definition d ON a.definition_id = d.id
-        WHERE
-            a.create_time = b.create_time
-    </select>
-
     <insert id="insert" parameterType="FlowHisTask">
         insert into flow_his_task
         <trim prefix="(" suffix=")" suffixOverrides=",">

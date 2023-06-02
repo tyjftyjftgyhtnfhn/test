@@ -26,12 +26,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         , t.create_time, t.update_time, t.ext from flow_instance t
     </sql>
 
-    <sql id="paging_end">
-        <![CDATA[
-       	  LIMIT #{pageNum},#{pageSize}
-       	]]>
-    </sql>
-
     <select id="selectList" parameterType="FlowInstance" resultMap="FlowInstanceResult">
         <include refid="selectVo"/>
         <where>
@@ -67,65 +61,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{item}
         </foreach>
         for update
-    </select>
-
-
-    <sql id="select_toDo_parameter">
-        <where>
-            <if test="businessId != null  and businessId != ''"> and t.business_id = #{businessId}</if>
-            <if test="nodeCode != null  and nodeCode != ''"> and t.node_code = #{nodeCode}</if>
-            <if test="nodeName != null  and nodeName != ''"> and t.node_name like concat('%', #{nodeName}, '%')</if>
-            <if test="nodeType != null"> and t.node_type = #{nodeType}</if>
-            <if test="flowStatus != null"> and t.flow_status = #{flowStatus}</if>
-            <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
-            <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
-            <if test="definitionId != null "> and t.definition_id = #{definitionId}</if>
-            <if test="createBy != null  and createBy != ''"> and t.create_by = #{createBy}</if>
-        </where>
-    </sql>
-
-    <select id="toDoPage" resultMap="FlowInstanceResult">
-        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.definition_id, t.create_by
-            , t.create_time, t.update_time, d.flow_name from flow_instance t
-        LEFT JOIN flow_definition d
-            on t.definition_id = d.id
-        <include refid="select_toDo_parameter"/>
-        order by t.create_time desc
-        <include refid="paging_end"/>
-    </select>
-
-    <select id="selectToDoCount" parameterType="FlowDefinition" resultType="java.lang.Long">
-        select count(*) from flow_instance t
-        <include refid="select_toDo_parameter"/>
-    </select>
-
-    <sql id="select_Done_parameter">
-        <where>
-            <if test="businessId != null  and businessId != ''"> and t.business_id = #{businessId}</if>
-            <if test="nodeCode != null  and nodeCode != ''"> and t.node_code = #{nodeCode}</if>
-            <if test="nodeName != null  and nodeName != ''"> and t.node_name like concat('%', #{nodeName}, '%')</if>
-            <if test="nodeType != null"> and t.node_type != #{nodeType}</if>
-            <if test="flowStatus != null"> and t.flow_status != #{flowStatus}</if>
-            <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
-            <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
-            <if test="definitionId != null "> and t.definition_id = #{definitionId}</if>
-            <if test="createBy != null  and createBy != ''"> and t.create_by = #{createBy}</if>
-        </where>
-    </sql>
-
-    <select id="donePage" resultMap="FlowInstanceResult">
-        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.definition_id, t.create_by
-        , t.create_time, t.update_time, d.flow_name from flow_instance t
-        LEFT JOIN flow_definition d
-            on t.definition_id = d.id
-        <include refid="select_Done_parameter"/>
-        order by t.create_time desc
-        <include refid="paging_end"/>
-    </select>
-
-    <select id="selectDoneCount" parameterType="FlowDefinition" resultType="java.lang.Long">
-        select count(*) from flow_instance t
-        <include refid="select_Done_parameter"/>
     </select>
 
     <insert id="insert" parameterType="FlowInstance">

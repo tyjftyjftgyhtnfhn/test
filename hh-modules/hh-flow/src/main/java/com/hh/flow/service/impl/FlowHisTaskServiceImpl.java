@@ -40,10 +40,4 @@ public class FlowHisTaskServiceImpl extends FlowBaseServiceImpl<FlowHisTask> imp
     public boolean deleteByInstanceIds(List<Long> instanceIds) {
         return SqlHelper.retBool(hisTaskMapper.deleteByInstanceIds(instanceIds));
     }
-
-    @Override
-    public List<FlowHisTask> donePage(List<Long> instanceIds){
-        return hisTaskMapper.donePage(instanceIds);
-    }
-
 }

@@ -1,7 +1,10 @@
 package com.hh.flow.mapper;
 
+import com.hh.flow.domain.entity.FlowHisTask;
 import com.hh.flow.domain.entity.FlowInstance;
 import org.apache.ibatis.annotations.Update;
+
+import java.util.List;
 
 /**
  * @description:  流程mapper
@@ -17,4 +20,25 @@ public interface FlowExecuteMapper {
      */
     @Update("update  ${ext} set flow_status=#{flowStatus}, node_type=#{nodeType} where id=#{businessId}")
     public int updateStatus(FlowInstance flowInstance);
+
+    /**
+     * 获取代办任务
+     * @param flowInstance
+     * @return
+     */
+    List<FlowInstance> toDoList(FlowInstance flowInstance);
+
+    /**
+     * 获取已办实例
+     * @param flowInstance
+     * @return
+     */
+    List<FlowInstance> doneList(FlowInstance flowInstance);
+
+    /**
+     * 获取已办最新任务
+     * @param instanceIds
+     * @return
+     */
+    List<FlowHisTask> hisTaskList(List<Long> instanceIds);
 }
