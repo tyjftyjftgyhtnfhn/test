@@ -4,7 +4,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.hh.flow.mapper.FlowExecuteMapper">
 
-    <resultMap type="FlowInstance" id="FlowInstanceResult">
+    <resultMap type="com.monkey.flow.domain.entity.FlowInstance" id="FlowInstanceResult">
         <result property="id"    column="id"    />
         <result property="businessId"    column="business_id"    />
         <result property="nodeCode"    column="node_code"    />
@@ -21,7 +21,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="ext"    column="ext"    />
     </resultMap>
 
-    <resultMap type="FlowHisTask" id="FlowHisTaskResult">
+    <resultMap type="com.monkey.flow.domain.entity.FlowHisTask" id="FlowHisTaskResult">
         <result property="id"    column="id"    />
         <result property="nodeFrom"    column="node_from"    />
         <result property="nodeFromName"    column="node_from_name"    />

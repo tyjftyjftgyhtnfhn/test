@@ -2,12 +2,7 @@ package com.hh.test.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.utils.uuid.IdUtils;
-import com.hh.enums.FlowType;
-import com.hh.flow.DefAppService;
-import com.hh.flow.InsAppService;
-import com.hh.flow.domain.entity.FlowInstance;
-import com.hh.flow.domain.dto.FlowParams;
-import com.hh.flow.enums.BusinessTables;
+import com.hh.flow.enums.FlowType;
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
@@ -15,6 +10,10 @@ import com.hh.system.api.domain.SysRole;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.mapper.TestLeaveMapper;
 import com.hh.test.service.ITestLeaveService;
+import com.monkey.flow.DefAppService;
+import com.monkey.flow.InsAppService;
+import com.monkey.flow.domain.dto.FlowParams;
+import com.monkey.flow.domain.entity.FlowInstance;
 import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -61,10 +60,10 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
 
         Long id = IdUtils.snowflakeId();
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().flowCode(FlowType.leaveFlow.getKey())
+        FlowParams flowParams = FlowParams.build().flowCode(FlowType.TEST_LEAVE.getKey())
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
-                .ext(BusinessTables.TEST_LEAVE.name());
+                .ext(FlowType.TEST_LEAVE.name());
         FlowInstance flowInstance = insAppService.startFlow(String.valueOf(id), flowParams);
         testLeave.setId(id);
         testLeave.setInstanceId(flowInstance.getId());
@@ -88,7 +87,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     public boolean submit(Long id) {
         TestLeave testLeave = getById(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().flowCode(FlowType.leaveFlow.getKey())
+        FlowParams flowParams = FlowParams.build().flowCode(FlowType.TEST_LEAVE.getKey())
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName());
         List<SysRole> roles = user.getUser().getRoles();

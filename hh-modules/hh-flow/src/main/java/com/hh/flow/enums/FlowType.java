@@ -1,18 +1,18 @@
 package com.hh.flow.enums;
 
 /**
- * @description:  审批动作
+ * @description:  流程类型枚举
  * @author minliuhua
  * @date: 2023/3/31 12:16
  */
-public enum ApprovalAction {
-	PASS("PASS","审批通过"),
-	REJECT("REJECT","驳回");
+public enum FlowType {
+	/** 请假流程 */
+	TEST_LEAVE("leaveFlow","请假流程");
 
 	private String key;
 	private String value;
 
-	private ApprovalAction(String key, String value)
+	FlowType(String key, String value)
 	{
 		this.key = key;
 		this.value = value;
@@ -30,7 +30,7 @@ public enum ApprovalAction {
 
 	public static String getKeyByValue(String value)
 	{
-		for (ApprovalAction item : ApprovalAction.values())
+		for (FlowType item : FlowType.values())
 		{
 			if (item.getValue().equals(value))
 			{
@@ -42,7 +42,7 @@ public enum ApprovalAction {
 
 	public static String getValueByKey(String key)
 	{
-		for (ApprovalAction item : ApprovalAction.values())
+		for (FlowType item : FlowType.values())
 		{
 			if (item.getKey().equals(key))
 			{

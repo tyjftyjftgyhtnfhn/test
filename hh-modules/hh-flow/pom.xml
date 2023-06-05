@@ -17,17 +17,16 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-tx</artifactId>
+            <groupId>com.monkey-flow</groupId>
+            <artifactId>monkey-flow-spring-boot-starter</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-context</artifactId>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-mybatis-flex</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.dom4j</groupId>
-            <artifactId>dom4j</artifactId>
-            <version>2.1.1</version>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-operatelog</artifactId>
         </dependency>
     </dependencies>
 

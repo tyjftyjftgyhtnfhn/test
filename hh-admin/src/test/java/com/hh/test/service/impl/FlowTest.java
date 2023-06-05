@@ -1,16 +1,16 @@
 package com.hh.test.service.impl;
 
 
-import com.hh.flow.DefAppService;
-import com.hh.flow.InsAppService;
-import com.hh.flow.domain.dto.FlowParams;
-import com.hh.flow.domain.entity.FlowDefinition;
-import com.hh.flow.domain.entity.FlowInstance;
-import com.hh.flow.enums.ApprovalAction;
-import com.hh.flow.enums.BusinessTables;
-import com.hh.flow.mapper.FlowInstanceMapper;
-import com.hh.flow.utils.FlowConfigUtil;
-import com.hh.flow.utils.IdUtils;
+import com.hh.flow.enums.FlowType;
+import com.monkey.flow.DefAppService;
+import com.monkey.flow.InsAppService;
+import com.monkey.flow.domain.dto.FlowParams;
+import com.monkey.flow.domain.entity.FlowDefinition;
+import com.monkey.flow.domain.entity.FlowInstance;
+import com.monkey.flow.enums.ApprovalAction;
+import com.monkey.flow.mapper.FlowInstanceMapper;
+import com.monkey.flow.utils.FlowConfigUtil;
+import com.monkey.flow.utils.IdUtils;
 import org.dom4j.Document;
 import org.dom4j.io.OutputFormat;
 import org.dom4j.io.XMLWriter;
@@ -38,7 +38,7 @@ public class FlowTest {
                 .createBy("zhangshan")
                 .nickName("张三")
                 .permissionFlag(Arrays.asList("xianren"))
-                .ext(BusinessTables.TEST_LEAVE.name());
+                .ext(FlowType.TEST_LEAVE.name());
         return flowParams;
     }
 

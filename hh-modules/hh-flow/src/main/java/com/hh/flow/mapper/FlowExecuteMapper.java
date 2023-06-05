@@ -1,7 +1,7 @@
 package com.hh.flow.mapper;
 
-import com.hh.flow.domain.entity.FlowHisTask;
-import com.hh.flow.domain.entity.FlowInstance;
+import com.monkey.flow.domain.entity.FlowHisTask;
+import com.monkey.flow.domain.entity.FlowInstance;
 import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
