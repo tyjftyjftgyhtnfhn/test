@@ -40,6 +40,7 @@
         <flatten-version>1.2.7</flatten-version>
         <lombok.version>1.18.24</lombok.version>
         <mybatis-flex.version>1.3.2</mybatis-flex.version>
+        <monkey-flow>1.0-SNAPSHOT</monkey-flow>
     </properties>
 
     <!-- 依赖声明 -->
@@ -148,6 +149,12 @@
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.monkey-flow</groupId>
+                <artifactId>monkey-flow-spring-boot-starter</artifactId>
+                <version>${monkey-flow}</version>
             </dependency>
 
             <!-- 通用工具-->
