@@ -5,10 +5,12 @@
 **希望一键三连，你的⭐️ Star ⭐️是我最大的动力**
 
 
-**以下是对ruoyi-vue的3.8.5版本简单集成，具体改动地方可以查看提交记录**
+**以下是mybatis-flex对ruoyi-vue的3.8.5版本简单集成，具体改动地方可以查看提交记录**
 
 > spring集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/
 > springboot集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-boot-flex/
+
+**工作流项目：https://gitee.com/min290/monkey-flow.git**
 ## 
 
 ## 平台特色
