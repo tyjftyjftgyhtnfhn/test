@@ -1,6 +1,9 @@
 package com.hh.flow;
 
+import com.hh.flow.domain.entity.FlowDefinition;
 import com.hh.flow.service.IFlowDefinitionService;
+
+import java.io.InputStream;
 
 /**
  * @author minliuhua
@@ -10,6 +13,13 @@ import com.hh.flow.service.IFlowDefinitionService;
 public interface DefAppService {
 
     /**
+     * 查询流程定义所以信息
+     * @param id
+     * @return
+     */
+    FlowDefinition getAllDataDefinition(Long id);
+
+    /**
      * 获取流程定义服务
      * @return
      */
@@ -17,8 +27,8 @@ public interface DefAppService {
 
     /**
      * 部署新的流程定义
+     * @param is
      * @throws Exception
      */
-    public void deployFlow() throws Exception;
-
+    public void deployFlow(InputStream is) throws Exception;
 }

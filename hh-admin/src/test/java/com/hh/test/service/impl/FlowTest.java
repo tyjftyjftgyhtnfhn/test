@@ -3,16 +3,24 @@ package com.hh.test.service.impl;
 
 import com.hh.flow.DefAppService;
 import com.hh.flow.InsAppService;
-import com.hh.flow.domain.entity.FlowInstance;
 import com.hh.flow.domain.dto.FlowParams;
+import com.hh.flow.domain.entity.FlowDefinition;
+import com.hh.flow.domain.entity.FlowInstance;
 import com.hh.flow.enums.ApprovalAction;
 import com.hh.flow.enums.BusinessTables;
 import com.hh.flow.mapper.FlowInstanceMapper;
+import com.hh.flow.utils.FlowConfigUtil;
 import com.hh.flow.utils.IdUtils;
+import org.dom4j.Document;
+import org.dom4j.io.OutputFormat;
+import org.dom4j.io.XMLWriter;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.annotation.Resource;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.util.Arrays;
 
 
@@ -36,7 +44,28 @@ public class FlowTest {
 
     @Test
     public void deployFlow() throws Exception {
-        defAppService.deployFlow();
+        defAppService.deployFlow(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig1.xml"));
+    }
+
+    @Test
+    public void creatFlowConfig() throws Exception {
+        FlowDefinition definition = FlowConfigUtil.readDocument(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig.xml"));
+        Document document = FlowConfigUtil.createDocument(definition);
+        // 设置生成xml的格式
+        OutputFormat of = OutputFormat.createPrettyPrint();
+        // 设置编码格式
+        of.setEncoding("UTF-8");
+
+        // 生成xml文件
+        File file = new File("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig1.xml");
+        if (file.exists()){
+            file.delete();
+        }
+        //创建一个xml文档编辑器
+        XMLWriter writer = new XMLWriter(new FileOutputStream(file), of);
+        //把刚刚创建的document放到文档编辑器中
+        writer.write(document);
+        writer.close();
     }
 
 

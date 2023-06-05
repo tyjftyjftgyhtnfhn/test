@@ -54,7 +54,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="toDoList" resultMap="FlowInstanceResult">
         select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.definition_id, t.create_by
-            , t.create_time, t.update_time, d.flow_name from flow_instance t
+            , t.create_time, t.update_time, d.flow_name, d.from_custom, d.from_path from flow_instance t
         LEFT JOIN flow_definition d
             on t.definition_id = d.id
         <include refid="select_toDo_parameter"/>

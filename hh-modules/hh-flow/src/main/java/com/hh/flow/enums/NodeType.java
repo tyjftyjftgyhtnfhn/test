@@ -6,9 +6,12 @@ package com.hh.flow.enums;
  * @date: 2023/3/31 12:16
  */
 public enum NodeType {
-	START(0,"开始结点"),
-	BETWEEN(1,"中间结点"),
-	END(2,"结束结点");
+	/** 开始结点*/
+	START(0,"start"),
+	/** 中间结点*/
+	BETWEEN(1,"between"),
+	/** 结束结点*/
+	END(2,"end");
 
 	private Integer key;
 	private String value;
@@ -36,6 +39,18 @@ public enum NodeType {
 			if (item.getValue().equals(value))
 			{
 				return item.getKey();
+			}
+		}
+		return null;
+	}
+
+	public static String getValueByKey(Integer Key)
+	{
+		for (NodeType item : NodeType.values())
+		{
+			if (item.getKey().equals(Key))
+			{
+				return item.getValue();
 			}
 		}
 		return null;

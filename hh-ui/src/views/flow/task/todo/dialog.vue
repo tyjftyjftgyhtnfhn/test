@@ -45,19 +45,16 @@ export default {
   },
   methods: {
     /** 打开办理弹框 */
-    show(id, businessId) {
+    show(row) {
       this.reset();
-      this.id = id
-      this.businessId = businessId
+      this.id = row.id
+      this.businessId = row.businessId
       this.title = "办理"
-      // 实际情况是，不同条件对应不同的页面，所以用动态组件
-      let path = 'test/leave/approve' ;
-      this.approve = (resolve) => require([`@/views/${path}`], resolve)
-      // this.approve.show(this.id, true)
-      // this.$refs.approve.show(id, true);
+      if (row.fromCustom == 'N' && row.fromPath) {
+        // 实际情况是，不同条件对应不同的页面，所以用动态组件
+        this.approve = (resolve) => require([`@/views/${row.fromPath}`], resolve)
+      }
       this.open = true
-      // console.log(this.$refs.detail, 'this.$refs.detail')
-      // return this.todoDetail
 
     },
     // 取消按钮

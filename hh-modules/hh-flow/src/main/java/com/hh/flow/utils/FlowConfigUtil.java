@@ -1,14 +1,23 @@
 package com.hh.flow.utils;
 
 import com.hh.flow.constant.FlowConstant;
+import com.hh.flow.domain.dto.FlowCombine;
 import com.hh.flow.domain.entity.FlowDefinition;
 import com.hh.flow.domain.entity.FlowNode;
 import com.hh.flow.domain.entity.FlowSkip;
-import com.hh.flow.domain.dto.FlowCombine;
 import com.hh.flow.enums.NodeType;
+import org.dom4j.Document;
+import org.dom4j.DocumentHelper;
+import org.dom4j.Element;
+import org.dom4j.io.SAXReader;
 import org.springframework.util.CollectionUtils;
 
-import java.util.*;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  * 流程配置帮助类
@@ -23,23 +32,125 @@ public class FlowConfigUtil {
 
     }
 
-
     /**
      * 读取配置
      *
+     * @param is
      * @throws Exception
      */
-    public static FlowCombine registerConfig() throws Exception {
-        FlowCombine combine = readFlowJson();
+    public static FlowCombine readConfig(InputStream is) throws Exception {
+        FlowDefinition definition = readDocument(is);
+        FlowCombine combine = structureFlow(definition);
         return combine;
     }
 
-    private static FlowCombine readFlowJson() {
+    @SuppressWarnings("unchecked")
+    public static FlowDefinition readDocument(InputStream is) throws Exception {
+        AssertUtil.isNull(is, "文件不存在！");
+        // 获取流程结点
+        List<Element> flowElements = new SAXReader().read(is).getRootElement().elements();
+        AssertUtil.isTrue(CollUtil.isNotEmpty(flowElements) && flowElements.size() ==1,
+                "流程为空，或者一次只能导入一条流程定义！");
+
+        Element definitionElement = flowElements.get(0);
+        //读取流程定义
+        FlowDefinition definition = new FlowDefinition();;
+        definition.setFlowCode(definitionElement.attributeValue("flowCode"));
+        definition.setFlowName(definitionElement.attributeValue("flowName"));
+        definition.setVersion(definitionElement.attributeValue("version"));
+        definition.setFromCustom(definitionElement.attributeValue("fromCustom"));
+        definition.setFromPath(definitionElement.attributeValue("fromPath"));
+
+        List<Element> nodesElement = definitionElement.elements();
+        //遍历一个流程中的各个结点
+        List<FlowNode> nodeList = definition.getNodeList();
+        for (Element nodeElement : nodesElement)
+        {
+            FlowNode node = initNodeAndCondition(nodeElement);
+            nodeList.add(node);
+        }
+        try {
+            if (is != null) {
+                is.close();
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+        return definition;
+    }
+
+    /**
+     * 读取工作结点和跳转条件
+     *
+     * @param nodeElement
+     * @return
+     */
+    private static FlowNode initNodeAndCondition(Element nodeElement) {
+        FlowNode node = new FlowNode();
+        node.setNodeType(NodeType.getKeyByValue(nodeElement.attributeValue("nodeType")));
+        node.setNodeCode(nodeElement.attributeValue("nodeCode"));
+        node.setNodeName(nodeElement.attributeValue("nodeName"));
+        node.setPermissionFlag(nodeElement.attributeValue("permissionFlag"));
+
+        List<Element> skipsElement = nodeElement.elements();
+        List<FlowSkip> skips = node.getSkipList();
+        //遍历结点下的跳转条件
+        for (Element skipElement: skipsElement) {
+            FlowSkip skip = new FlowSkip();
+            if ("skip".equals(skipElement.getName())) {
+                skip.setNextNodeCode(skipElement.getText());
+                //条件约束
+                skip.setConditionValue(skipElement.attributeValue("conditionValue"));
+                skips.add(skip);
+            }
+        }
+        return node;
+    }
+
+    @SuppressWarnings("unchecked")
+    public static Document createDocument(FlowDefinition definition) throws Exception {
+        // 创建document对象
+        Document document = DocumentHelper.createDocument();
+        // 创建根节点bookRoot
+        Element root = document.addElement("definitionConfig");
+        // 向根节点中添加第一个节点
+        Element definitionElement = root.addElement("definition");
+        // 向子节点中添加属性
+        definitionElement.addAttribute("flowCode",definition.getFlowCode());
+        definitionElement.addAttribute("flowName",definition.getFlowName());
+        definitionElement.addAttribute("version",definition.getVersion());
+        definitionElement.addAttribute("fromCustom",definition.getFromCustom());
+        definitionElement.addAttribute("fromPath",definition.getFromPath());
+
+        List<FlowNode> nodeList = definition.getNodeList();
+        for (FlowNode node : nodeList) {
+            // 向节点中添加子节点
+            Element nodeElement = definitionElement.addElement("node");
+            nodeElement.addAttribute("nodeType", NodeType.getValueByKey(node.getNodeType()));
+            nodeElement.addAttribute("nodeCode", node.getNodeCode());
+            nodeElement.addAttribute("nodeName", node.getNodeName());
+            nodeElement.addAttribute("permissionFlag", node.getPermissionFlag());
+
+            List<FlowSkip> skipList = node.getSkipList();
+            if (CollUtil.isNotEmpty(skipList)) {
+                for (FlowSkip skip : skipList) {
+                    Element skipElement = nodeElement.addElement("skip");
+                    if (StringUtils.isNotEmpty(skip.getConditionValue())) {
+                        skipElement.addAttribute("conditionValue", skip.getConditionValue());
+                    }
+                    skipElement.addText(skip.getNextNodeCode());
+                }
+            }
+        }
+        return document;
+    }
+
+
+    private static FlowCombine structureFlow(FlowDefinition definition) {
         // 获取流程
-        FlowDefinition definition = getFlowJson();
         FlowCombine combine = new FlowCombine();
         //流程定义
-        combine.setAllDefinition(definition);
+        combine.setDefinition(definition);
         //所有的流程结点
         List<FlowNode> allNodes = combine.getAllNodes();
         //所有的流程连线
@@ -50,7 +161,7 @@ public class FlowConfigUtil {
         AssertUtil.isBlank(definition.getVersion(), "【" + flowName + "】流程version为空!");
         Long id = IdUtils.nextId();
         //发布
-        definition.setIsPublish(1);
+        definition.setIsPublish(0);
         definition.setUpdateTime(new Date());
         definition.setId(id);
 
@@ -78,99 +189,6 @@ public class FlowConfigUtil {
         //校验所有目标结点是否都存在
         validaIsExistDestNode(allSkips, nodeCodeSet);
         return combine;
-    }
-
-    private static FlowDefinition getFlowJson() {
-        FlowDefinition definition = new FlowDefinition();
-        definition.setFlowCode("leaveFlow");
-        definition.setFlowName("请假流程");
-        definition.setVersion("3.0");
-        definition.setFromPath("test/leave/dialog");
-
-        List<FlowNode> nodeList = new ArrayList<>();
-        definition.setNodeList(nodeList);
-
-        FlowNode start = new FlowNode();
-        nodeList.add(start);
-        start.setNodeType(NodeType.START.getKey());
-        start.setNodeCode("1");
-        start.setNodeName("待审批");
-        start.setPermissionFlag("role:3,role:1");
-        List<FlowSkip> startSkipList = new ArrayList<>();
-        FlowSkip startSkip = new FlowSkip();
-        startSkip.setConditionValue("PASS");
-        startSkip.setNextNodeCode("2");
-        startSkipList.add(startSkip);
-        start.setSkipList(startSkipList);
-
-        FlowNode end = new FlowNode();
-        nodeList.add(end);
-        end.setNodeType(NodeType.END.getKey());
-        end.setNodeCode("5");
-        end.setNodeName("审批完成");
-        end.setSkipList(new ArrayList<>());
-
-        FlowNode betweenNode1 = new FlowNode();
-        nodeList.add(betweenNode1);
-        betweenNode1.setNodeType(NodeType.BETWEEN.getKey());
-        betweenNode1.setNodeCode("2");
-        betweenNode1.setNodeName("组长审批");
-        betweenNode1.setPermissionFlag("role:3,role:1");
-        List<FlowSkip> betweenSkipList1 = new ArrayList<>();
-
-        FlowSkip between1StartSkip1 = new FlowSkip();
-        between1StartSkip1.setConditionValue("PASS");
-        between1StartSkip1.setNextNodeCode("3");
-        betweenSkipList1.add(between1StartSkip1);
-
-        FlowSkip between1StartSkip2 = new FlowSkip();
-        between1StartSkip2.setConditionValue("REJECT");
-        between1StartSkip2.setNextNodeCode("1");
-        betweenSkipList1.add(between1StartSkip2);
-
-        betweenNode1.setSkipList(betweenSkipList1);
-
-        FlowNode betweenNode2 = new FlowNode();
-        nodeList.add(betweenNode2);
-        betweenNode2.setNodeType(NodeType.BETWEEN.getKey());
-        betweenNode2.setNodeCode("3");
-        betweenNode2.setNodeName("部门经理审批");
-        betweenNode2.setPermissionFlag("role:3,role:1");
-        List<FlowSkip> betweenSkipList2 = new ArrayList<>();
-
-        FlowSkip between2StartSkip1 = new FlowSkip();
-        between2StartSkip1.setConditionValue("PASS");
-        between2StartSkip1.setNextNodeCode("4");
-        betweenSkipList2.add(between2StartSkip1);
-
-        FlowSkip between2StartSkip2 = new FlowSkip();
-        between2StartSkip2.setConditionValue("REJECT");
-        between2StartSkip2.setNextNodeCode("1");
-        betweenSkipList2.add(between2StartSkip2);
-
-        betweenNode2.setSkipList(betweenSkipList2);
-
-        FlowNode betweenNode3 = new FlowNode();
-        nodeList.add(betweenNode3);
-        betweenNode3.setNodeType(NodeType.BETWEEN.getKey());
-        betweenNode3.setNodeCode("4");
-        betweenNode3.setNodeName("hr审批");
-        betweenNode3.setPermissionFlag("role:3,role:1");
-        List<FlowSkip> betweenSkipList3 = new ArrayList<>();
-
-        FlowSkip between3StartSkip1 = new FlowSkip();
-        between3StartSkip1.setConditionValue("PASS");
-        between3StartSkip1.setNextNodeCode("5");
-        betweenSkipList3.add(between3StartSkip1);
-
-        FlowSkip between3StartSkip2 = new FlowSkip();
-        between3StartSkip2.setConditionValue("REJECT");
-        between3StartSkip2.setNextNodeCode("1");
-        betweenSkipList3.add(between3StartSkip2);
-
-        betweenNode3.setSkipList(betweenSkipList3);
-
-        return definition;
     }
 
     /**

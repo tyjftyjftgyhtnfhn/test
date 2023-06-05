@@ -9,16 +9,22 @@ import com.hh.flow.SkipAppService;
 import com.hh.flow.domain.entity.FlowDefinition;
 import com.hh.flow.domain.entity.FlowNode;
 import com.hh.flow.domain.entity.FlowSkip;
+import com.hh.flow.utils.FlowConfigUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatisflex.controller.BaseController;
+import org.dom4j.Document;
+import org.dom4j.io.OutputFormat;
+import org.dom4j.io.XMLWriter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
 /**
@@ -203,5 +209,38 @@ public class FlowDefinitionController extends BaseController
             logger.error(msg, e);
             return R.fail(ExceptionUtil.handleMsg(msg, e));
         }
+    }
+
+    @Log(title = "流程定义", businessType = BusinessType.IMPORT)
+    @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
+    @PostMapping("/importDefinition")
+    public R importDefinition(MultipartFile file) throws Exception {
+        defAppService.deployFlow(file.getInputStream());
+        return R.ok();
+    }
+
+    @Log(title = "流程定义", businessType = BusinessType.EXPORT)
+    @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
+    @PostMapping("/exportDefinition/{id}")
+    public void exportDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
+        FlowDefinition definition = defAppService.getAllDataDefinition(id);
+        Document document = FlowConfigUtil.createDocument(definition);
+        // 设置生成xml的格式
+        OutputFormat of = OutputFormat.createPrettyPrint();
+        // 设置编码格式
+        of.setEncoding("UTF-8");
+        of.setIndent(true);
+        of.setIndent("    ");
+        of.setNewlines(true);
+
+        //创建一个xml文档编辑器
+        XMLWriter writer = new XMLWriter(response.getOutputStream(), of);
+        writer.setEscapeText(false);
+        response.reset();
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("application/x-msdownload");
+        response.setHeader("Content-Disposition", "attachment;filename=" + definition.getFlowName() + ".xml");
+        writer.write(document);
+        writer.close();
     }
 }

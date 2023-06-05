@@ -15,8 +15,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * @author minliuhua
@@ -39,12 +42,13 @@ public class DefAppServiceImpl implements DefAppService {
     public IFlowDefinitionService getService(){
         return definitionService;
     }
+
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public void deployFlow() throws Exception {
-        FlowCombine combine = FlowConfigUtil.registerConfig();
+    public void deployFlow(InputStream is) throws Exception {
+        FlowCombine combine = FlowConfigUtil.readConfig(is);
         // 流程定义
-        FlowDefinition definition = combine.getAllDefinition();
+        FlowDefinition definition = combine.getDefinition();
         // 所有的流程结点
         List<FlowNode> allNodes = combine.getAllNodes();
         // 所有的流程连线
@@ -69,10 +73,25 @@ public class DefAppServiceImpl implements DefAppService {
                 throw new FlowException(definition.getFlowCode() + "(" + definition.getVersion() + ")" + FlowConstant.ALREADY_EXIST);
             }
         }
-        // 把之前的流程全部关闭,为开启新的流程做准备
-        definitionService.closeFlowByCodeList(flowCodeList);
         definitionService.insert(definition);
         nodeService.batchInsert(allNodes);
         skipService.batchInsert(allSkips);
+    }
+
+    @Override
+    public FlowDefinition getAllDataDefinition(Long id) {
+        FlowDefinition definition = definitionService.selectById(id);
+        FlowNode node = new FlowNode();
+        node.setDefinitionId(id);
+        List<FlowNode> nodeList = nodeService.selectList(node);
+        definition.setNodeList(nodeList);
+        FlowSkip flowSkip = new FlowSkip();
+        flowSkip.setDefinitionId(id);
+        List<FlowSkip> flowSkips = skipService.selectList(flowSkip);
+        Map<Long, List<FlowSkip>> flowSkipMap = flowSkips.stream()
+                .collect(Collectors.groupingBy(FlowSkip::getNodeId));
+        nodeList.forEach(flowNode -> flowNode.setSkipList(flowSkipMap.get(flowNode.getId())));
+
+        return definition;
     }
 }

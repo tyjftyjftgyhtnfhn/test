@@ -17,6 +17,14 @@ export function getDefinition(id) {
   })
 }
 
+// 查询流程定义详细
+export function exportDefinition(id) {
+  return request({
+    url: '/flow/definition/exportDefinition/' + id,
+    method: 'get'
+  })
+}
+
 // 新增流程定义
 export function addDefinition(data) {
   return request({

@@ -83,8 +83,11 @@ public class FlowDefinitionServiceImpl extends FlowBaseServiceImpl<FlowDefinitio
             skip.setNodeId(node.getId());
             List<FlowSkip> skips = skipService.selectList(skip);
             for (FlowSkip flowSkip : skips) {
-                skipDescribe.append("【").append(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))
-                        .append("】").append("后流转到").append("【")
+                if(StringUtils.isNotEmpty(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))){
+                    skipDescribe.append("【").append(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))
+                            .append("】");
+                }
+                skipDescribe.append("流转到").append("【")
                         .append(nodeMap.get(flowSkip.getNextNodeCode())).append("】;  ");
             }
             if (StringUtils.isEmpty(skipDescribe.toString())) {

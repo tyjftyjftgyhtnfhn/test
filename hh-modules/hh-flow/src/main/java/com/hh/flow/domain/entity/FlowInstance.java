@@ -1,6 +1,5 @@
 package com.hh.flow.domain.entity;
 
-import com.hh.flow.domain.dto.PageDto;
 import com.hh.flow.base.entity.FlowEntity;
 
 import java.util.Date;
@@ -11,7 +10,7 @@ import java.util.Date;
  * @author hh
  * @date 2023-03-29
  */
-public class FlowInstance extends PageDto implements FlowEntity {
+public class FlowInstance implements FlowEntity {
     private static final long serialVersionUID = 1L;
 
     /** 主键 */
@@ -68,6 +67,12 @@ public class FlowInstance extends PageDto implements FlowEntity {
 
     /** 更新时间 */
     private Date updateTime;
+
+    /** 审批表单是否自定义（Y是 2否） */
+    private String fromCustom;
+
+    /** 审批表单是否自定义（Y是 2否） */
+    private String fromPath;
 
     /** 扩展字段 */
     private String ext;
@@ -180,6 +185,22 @@ public class FlowInstance extends PageDto implements FlowEntity {
     @Override
     public void setUpdateTime(Date updateTime) {
         this.updateTime = updateTime;
+    }
+
+    public String getFromCustom() {
+        return fromCustom;
+    }
+
+    public void setFromCustom(String fromCustom) {
+        this.fromCustom = fromCustom;
+    }
+
+    public String getFromPath() {
+        return fromPath;
+    }
+
+    public void setFromPath(String fromPath) {
+        this.fromPath = fromPath;
     }
 
     public String getExt() {

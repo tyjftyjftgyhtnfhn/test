@@ -1,8 +1,8 @@
 package com.hh.flow.domain.entity;
 
-import com.hh.flow.domain.dto.PageDto;
 import com.hh.flow.base.entity.FlowEntity;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -12,7 +12,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-29
  */
-public class FlowDefinition extends PageDto implements FlowEntity {
+public class FlowDefinition implements FlowEntity {
     private static final long serialVersionUID = 1L;
 
     /** 主键 */
@@ -42,7 +42,7 @@ public class FlowDefinition extends PageDto implements FlowEntity {
     /** 更新时间 */
     private Date updateTime;
 
-    private List<FlowNode> nodeList;
+    private List<FlowNode> nodeList = new ArrayList<>();
 
 
     @Override

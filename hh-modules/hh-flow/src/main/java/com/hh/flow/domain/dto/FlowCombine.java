@@ -18,7 +18,7 @@ public class FlowCombine {
     /**
      * 所有的流程定义
      */
-    private FlowDefinition allDefinition = new FlowDefinition();
+    private FlowDefinition definition = new FlowDefinition();
 
     /**
      * 所有的流程结点
@@ -30,12 +30,12 @@ public class FlowCombine {
      */
     private List<FlowSkip> allSkips = new ArrayList<>();
 
-    public FlowDefinition getAllDefinition() {
-        return allDefinition;
+    public FlowDefinition getDefinition() {
+        return definition;
     }
 
-    public void setAllDefinition(FlowDefinition allDefinition) {
-        this.allDefinition = allDefinition;
+    public void setDefinition(FlowDefinition definition) {
+        this.definition = definition;
     }
 
     public List<FlowNode> getAllNodes() {

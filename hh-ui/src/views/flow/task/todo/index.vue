@@ -66,7 +66,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="handle(scope.row.id, scope.row.businessId)"
+            @click="handle(scope.row)"
             v-hasPermi="['flow:execute:handle']"
           >办理</el-button>
         </template>
@@ -152,8 +152,8 @@ export default {
       this.multiple = !selection.length
     },
     /** 办理按钮操作 */
-    handle(id, businessId) {
-      this.$refs.dialog.show(id, businessId);
+    handle(row) {
+      this.$refs.dialog.show(row);
     },
   }
 };
