@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hh.flow.mapper.FlowExecuteMapper">
+
+    <resultMap type="com.monkey.flow.domain.entity.FlowInstance" id="FlowInstanceResult">
+        <result property="id"    column="id"    />
+        <result property="businessId"    column="business_id"    />
+        <result property="nodeCode"    column="node_code"    />
+        <result property="nodeName"    column="node_name"    />
+        <result property="nodeType"    column="node_type"    />
+        <result property="flowStatus"    column="flow_status"    />
+        <result property="flowVersion"    column="flow_version"    />
+        <result property="userCode"    column="user_code"    />
+        <result property="definitionId"    column="definition_id"    />
+        <result property="flowName"    column="flow_name"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="ext"    column="ext"    />
+    </resultMap>
+
+    <resultMap type="com.monkey.flow.domain.entity.FlowHisTask" id="FlowHisTaskResult">
+        <result property="id"    column="id"    />
+        <result property="nodeFrom"    column="node_from"    />
+        <result property="nodeFromName"    column="node_from_name"    />
+        <result property="nodeType"    column="node_type"    />
+        <result property="nodeTo"    column="node_to"    />
+        <result property="nodeToName"    column="node_to_name"    />
+        <result property="userCode"    column="user_code"    />
+        <result property="definitionId"    column="definition_id"    />
+        <result property="instanceId"    column="instance_id"    />
+        <result property="flowStatus"    column="flow_status"    />
+        <result property="message"    column="message"    />
+        <result property="conditionValue"    column="condition_value"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="select_toDo_parameter">
+        <where>
+            <if test="businessId != null  and businessId != ''"> and t.business_id = #{businessId}</if>
+            <if test="nodeCode != null  and nodeCode != ''"> and t.node_code = #{nodeCode}</if>
+            <if test="nodeName != null  and nodeName != ''"> and t.node_name like concat('%', #{nodeName}, '%')</if>
+            <if test="nodeType != null"> and t.node_type = #{nodeType}</if>
+            <if test="flowStatus != null"> and t.flow_status = #{flowStatus}</if>
+            <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
+            <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
+            <if test="definitionId != null "> and t.definition_id = #{definitionId}</if>
+            <if test="createBy != null  and createBy != ''"> and t.create_by = #{createBy}</if>
+        </where>
+    </sql>
+
+    <select id="toDoList" resultMap="FlowInstanceResult">
+        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.definition_id, t.create_by
+            , t.create_time, t.update_time, d.flow_name, d.from_custom, d.from_path from flow_instance t
+        LEFT JOIN flow_definition d
+            on t.definition_id = d.id
+        <include refid="select_toDo_parameter"/>
+        order by t.create_time desc
+    </select>
+
+    <sql id="select_Done_parameter">
+        <where>
+            <if test="businessId != null  and businessId != ''"> and t.business_id = #{businessId}</if>
+            <if test="nodeCode != null  and nodeCode != ''"> and t.node_code = #{nodeCode}</if>
+            <if test="nodeName != null  and nodeName != ''"> and t.node_name like concat('%', #{nodeName}, '%')</if>
+            <if test="nodeType != null"> and t.node_type != #{nodeType}</if>
+            <if test="flowStatus != null"> and t.flow_status != #{flowStatus}</if>
+            <if test="flowVersion != null  and flowVersion != ''"> and t.flow_version = #{flowVersion}</if>
+            <if test="userCode != null  and userCode != ''"> and t.user_code = #{userCode}</if>
+            <if test="definitionId != null "> and t.definition_id = #{definitionId}</if>
+            <if test="createBy != null  and createBy != ''"> and t.create_by = #{createBy}</if>
+        </where>
+    </sql>
+
+    <select id="doneList" resultMap="FlowInstanceResult">
+        select t.id, t.business_id, t.node_code, t.node_name, t.flow_status,  t.flow_version, t.user_code, t.definition_id, t.create_by
+        , t.create_time, t.update_time, d.flow_name from flow_instance t
+        LEFT JOIN flow_definition d
+            on t.definition_id = d.id
+        <include refid="select_Done_parameter"/>
+        order by t.create_time desc
+    </select>
+
+    <select id="hisTaskList" resultMap="FlowHisTaskResult">
+        SELECT
+        a.id,
+        a.node_from,
+        a.node_from_name,
+        a.node_type,
+        a.node_to,
+        a.node_to_name,
+        a.user_code,
+        a.definition_id,
+        a.instance_id,
+        a.flow_status,
+        a.message,
+        a.condition_value,
+        a.create_time,
+        a.update_time,
+        d.flow_name
+        FROM
+        flow_his_task a
+        LEFT JOIN ( SELECT instance_id, MAX( create_time ) create_time FROM flow_his_task WHERE
+        instance_id in
+        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        GROUP BY instance_id ) b ON a.instance_id = b.instance_id
+        LEFT JOIN flow_definition d ON a.definition_id = d.id
+        WHERE
+        a.create_time = b.create_time
+    </select>
+
+</mapper>

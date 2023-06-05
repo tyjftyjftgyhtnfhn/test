@@ -38,7 +38,7 @@
       <el-table-column label="权限标识" prop="permissionFlag" width="200">
         <template slot-scope="scope">
           <el-select v-model="scope.row.permissionFlag" multiple collapse-tags
-              :disabled="scope.row.nodeType == 2" :clearable="!disabled" filterable @change='changeSelect'>
+              :disabled="scope.row.nodeType == 2" :clearable="!disabled" filterable>
             <el-option-group
               v-for="groupOption in groupOptions"
               :key="groupOption.label"
@@ -130,6 +130,7 @@ export default {
       // 获取表详细信息
       this.getList()
     }
+    this.getPermissionFlag();
   },
   methods: {
     getList() {
@@ -142,17 +143,15 @@ export default {
           }
         })
       });
-      this.getPermissionFlag();
     },
     /** 提交按钮 */
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          this.form.nodeList = this.nodeList;
-          this.form.nodeList.map(item => {
+          this.nodeList.map(item => {
             item.permissionFlag = item.permissionFlag.join()
           })
-          saveNode(this.form.nodeList, this.definitionId).then(response => {
+          saveNode(this.nodeList, this.definitionId).then(response => {
             this.$modal.msgSuccess("保存成功");
             if (response.code === 200) {
               this.close();
@@ -197,10 +196,6 @@ export default {
 
     skipRules(id, nodeType) {
       this.$refs.dialog.show(id, nodeType);
-    },
-
-    changeSelect(val){
-      console.log(val)
     },
 
     /** 选择角色权限范围触发 */
@@ -248,7 +243,3 @@ export default {
   },
 }
 </script>
-
-<style scoped>
-
-</style>

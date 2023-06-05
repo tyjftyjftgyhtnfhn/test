@@ -41,6 +41,14 @@
           @click="handleAdd"
           v-hasPermi="['flow:definition:add']"
         >新增</el-button>
+        <el-button
+          type="primary"
+          plain
+          icon="el-icon-plus"
+          size="mini"
+          @click="handleImport"
+          v-hasPermi="['flow:definition:importDefinition']"
+        >导入流程定义</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
@@ -109,6 +117,12 @@
           <el-button
             size="mini"
             type="text"
+            @click="handleExport(scope.row)"
+            v-hasPermi="['flow:definition:exportDefinition']"
+          >导出流程</el-button>
+          <el-button
+            size="mini"
+            type="text"
             v-if="scope.row.isPublish === 0"
             @click="handleDelete(scope.row)"
             v-hasPermi="['flow:definition:remove']"
@@ -125,12 +139,39 @@
       @pagination="getList"
     />
     <Dialog ref="dialog" @refresh="getList"></Dialog>
+
+    <!-- 用户导入对话框 -->
+    <el-dialog :title="upload.title" :visible.sync="upload.open" width="400px" append-to-body>
+      <el-upload
+        ref="upload"
+        :limit="1"
+        accept=".xml"
+        :headers="upload.headers"
+        :action="upload.url"
+        :disabled="upload.isUploading"
+        :on-progress="handleFileUploadProgress"
+        :on-success="handleFileSuccess"
+        :auto-upload="false"
+        drag
+      >
+        <i class="el-icon-upload"></i>
+        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+        <div class="el-upload__tip text-center" slot="tip">
+          <span>仅允许导入xml格式文件。</span>
+        </div>
+      </el-upload>
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="submitFileForm">确 定</el-button>
+        <el-button @click="upload.open = false">取 消</el-button>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
 <script>
-import {listDefinition, delDefinition, publish, unPublish} from "@/api/flow/definition";
+import { listDefinition, delDefinition, publish, unPublish, exportDefinition } from '@/api/flow/definition'
 import Dialog from "@/views/flow/definition/dialog";
+import { getToken } from '@/utils/auth'
 
 export default {
   name: "Definition",
@@ -163,7 +204,20 @@ export default {
         flowCode: null,
         flowName: null,
         version: null,
-      }
+      },
+      // 用户导入参数
+      upload: {
+        // 是否显示弹出层（用户导入）
+        open: false,
+        // 弹出层标题（用户导入）
+        title: "",
+        // 是否禁用上传
+        isUploading: false,
+        // 设置上传的请求头部
+        headers: { Authorization: "Bearer " + getToken() },
+        // 上传的地址
+        url: process.env.VUE_APP_BASE_API + "/flow/definition/importDefinition"
+      },
     };
   },
   created() {
@@ -255,12 +309,35 @@ export default {
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
     },
-    /** 排序触发事件 */
-    handleSortChange(column) {
-      this.queryParams.orderByColumn = column.prop;
-      this.queryParams.isAsc = column.order;
+
+    /** 导入按钮操作 */
+    handleImport() {
+      this.upload.title = "用户导入";
+      this.upload.open = true;
+    },
+
+    handleExport(row) {
+      this.download('/flow/definition/exportDefinition/' + row.id, {
+        ...this.queryParams
+      }, row.flowCode + '_' + row.version + '.xml')
+    },
+
+    // 文件上传中处理
+    handleFileUploadProgress(event, file, fileList) {
+      this.upload.isUploading = true;
+    },
+    // 文件上传成功处理
+    handleFileSuccess(response, file, fileList) {
+      this.upload.open = false;
+      this.upload.isUploading = false;
+      this.$refs.upload.clearFiles();
+      this.$alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + "</div>", "导入结果", { dangerouslyUseHTMLString: true });
       this.getList();
     },
+    // 提交上传文件
+    submitFileForm() {
+      this.$refs.upload.submit();
+    }
   }
 };
 </script>

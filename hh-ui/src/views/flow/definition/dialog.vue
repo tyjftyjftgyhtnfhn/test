@@ -74,12 +74,6 @@ export default {
         isPublish: [
           { required: true, message: "是否开启流程不能为空", trigger: "change" }
         ],
-        fromCustom: [
-          { required: true, message: "审批表单是否自定义不能为空", trigger: "change" }
-        ],
-        fromPath: [
-          { required: true, message: "审批表单是否自定义不能为空", trigger: "blur" }
-        ],
       }
     };
   },
