@@ -1,5 +1,6 @@
 package com.hh.flex.config;
 
+import com.github.pagehelper.PageInterceptor;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.flex.key.SnowId;
 import com.hh.flex.listener.HhInsertListener;
@@ -7,9 +8,8 @@ import com.hh.flex.listener.HhUpdateListener;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.core.FlexGlobalConfig;
 import com.mybatisflex.core.keygen.KeyGeneratorFactory;
-import com.mybatisflex.core.keygen.KeyGenerators;
-import com.mybatisflex.core.keygen.impl.SnowFlakeIDKeyGenerator;
 import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import javax.annotation.PostConstruct;
@@ -23,6 +23,14 @@ import javax.annotation.PostConstruct;
 @MapperScan("com.hh.**.mapper")
 public class MyBatisFlexConfig
 {
+
+    @Bean
+    public PageInterceptor pageInterceptor(){
+        PageInterceptor pageInterceptor = new PageInterceptor();
+        //转小驼峰用 var i = new MyPageInterceptor();
+        //i.setProperties(null);
+        return pageInterceptor;
+    }
     @PostConstruct
     public void setFlexConfig()
     {
