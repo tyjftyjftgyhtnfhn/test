@@ -27,8 +27,6 @@ public class MyBatisFlexConfig
     @Bean
     public PageInterceptor pageInterceptor(){
         PageInterceptor pageInterceptor = new PageInterceptor();
-        //转小驼峰用 var i = new MyPageInterceptor();
-        //i.setProperties(null);
         return pageInterceptor;
     }
     @PostConstruct
