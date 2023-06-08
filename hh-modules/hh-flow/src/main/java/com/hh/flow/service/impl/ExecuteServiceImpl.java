@@ -1,8 +1,8 @@
 package com.hh.flow.service.impl;
 
 import com.hh.flow.enums.FlowType;
-import com.hh.flow.mapper.FlowExecuteMapper;
-import com.hh.flow.service.FlowExecuteService;
+import com.hh.flow.mapper.ExecuteMapper;
+import com.hh.flow.service.ExecuteService;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysRole;
@@ -28,10 +28,10 @@ import java.util.stream.Collectors;
  */
 
 @Service
-public class FlowExecuteServiceImpl implements FlowExecuteService {
+public class ExecuteServiceImpl implements ExecuteService {
 
     @Resource
-    private FlowExecuteMapper executeMapper;
+    private ExecuteMapper executeMapper;
 
     @Resource
     private DefAppService defAppService;
