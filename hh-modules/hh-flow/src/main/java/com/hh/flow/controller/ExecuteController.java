@@ -5,7 +5,7 @@ import com.hh.common.core.domain.R;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
-import com.hh.flow.service.FlowExecuteService;
+import com.hh.flow.service.ExecuteService;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatisflex.controller.BaseController;
@@ -34,10 +34,10 @@ import java.util.List;
 @Validated
 @RestController
 @RequestMapping("/flow/execute")
-public class FlowExecuteController extends BaseController
+public class ExecuteController extends BaseController
 {
     @Resource
-    private FlowExecuteService executeService;
+    private ExecuteService executeService;
 
     @Resource
     private InsAppService insAppService;

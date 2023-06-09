@@ -4,6 +4,7 @@ import com.hh.common.core.domain.R;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
+import com.hh.flow.service.DefService;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatisflex.controller.BaseController;
@@ -12,7 +13,6 @@ import com.monkey.flow.SkipAppService;
 import com.monkey.flow.domain.entity.FlowDefinition;
 import com.monkey.flow.domain.entity.FlowNode;
 import com.monkey.flow.domain.entity.FlowSkip;
-import com.monkey.flow.utils.FlowConfigUtil;
 import org.dom4j.Document;
 import org.dom4j.io.OutputFormat;
 import org.dom4j.io.XMLWriter;
@@ -36,7 +36,7 @@ import java.util.List;
 @Validated
 @RestController
 @RequestMapping("/flow/definition")
-public class FlowDefinitionController extends BaseController
+public class DefController extends BaseController
 {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -45,6 +45,9 @@ public class FlowDefinitionController extends BaseController
 
     @Resource
     private SkipAppService skipAppService;
+
+    @Resource
+    private DefService defService;
 
     /**
      * 分页查询流程定义列表
@@ -87,7 +90,7 @@ public class FlowDefinitionController extends BaseController
     @GetMapping(value = "/getNodeList/{definitionId}")
     public R<List<FlowNode>> getNodeList(@PathVariable("definitionId") Long definitionId)
     {
-        return R.ok(defAppService.getService().getNodeList(definitionId));
+        return R.ok(defService.getNodeList(definitionId));
     }
 
     /**
@@ -150,7 +153,7 @@ public class FlowDefinitionController extends BaseController
     public R saveNode(@RequestBody List<FlowNode> nodeList, Long definitionId)
     {
         try {
-            defAppService.getService().saveNode(nodeList, definitionId);
+            defService.saveNode(nodeList, definitionId);
             return R.ok();
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.save");
@@ -168,7 +171,7 @@ public class FlowDefinitionController extends BaseController
     public R saveSkip(@RequestBody List<FlowSkip> skipList, Long nodeId)
     {
         try {
-            defAppService.getService().saveSkip(skipList, nodeId);
+            defService.saveSkip(skipList, nodeId);
             return R.ok();
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.save");
@@ -215,7 +218,7 @@ public class FlowDefinitionController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
     @PostMapping("/importDefinition")
     public R importDefinition(MultipartFile file) throws Exception {
-        defAppService.deployFlow(file.getInputStream());
+        defAppService.importXml(file.getInputStream());
         return R.ok();
     }
 
@@ -223,8 +226,7 @@ public class FlowDefinitionController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
     @PostMapping("/exportDefinition/{id}")
     public void exportDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
-        FlowDefinition definition = defAppService.getAllDataDefinition(id);
-        Document document = FlowConfigUtil.createDocument(definition);
+        Document document = defAppService.exportXml(id);
         // 设置生成xml的格式
         OutputFormat of = OutputFormat.createPrettyPrint();
         // 设置编码格式
@@ -239,7 +241,7 @@ public class FlowDefinitionController extends BaseController
         response.reset();
         response.setCharacterEncoding("UTF-8");
         response.setContentType("application/x-msdownload");
-        response.setHeader("Content-Disposition", "attachment;filename=" + definition.getFlowName() + ".xml");
+        response.setHeader("Content-Disposition", "attachment;");
         writer.write(document);
         writer.close();
     }
