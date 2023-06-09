@@ -10,7 +10,7 @@ import java.util.List;
  * @author minliuhua
  * @date: 2023/5/29 13:09
  */
-public interface FlowExecuteService {
+public interface ExecuteService {
 
     /**
      * 办理

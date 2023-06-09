@@ -11,7 +11,7 @@ import java.util.List;
  * @author minliuhua
  * @date: 2023/5/29 13:45
  */
-public interface FlowExecuteMapper {
+public interface ExecuteMapper {
 
     /**
      * 更新业务表状态
