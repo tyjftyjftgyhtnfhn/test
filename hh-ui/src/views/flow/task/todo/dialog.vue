@@ -25,7 +25,7 @@ export default {
   name: "Dialog",
   data() {
     return {
-      id: "",
+      instanceId: "",
       businessId: "",
       // 弹出层标题
       title: "",
@@ -47,7 +47,7 @@ export default {
     /** 打开办理弹框 */
     show(row) {
       this.reset();
-      this.id = row.id
+      this.instanceId = row.instanceId
       this.businessId = row.businessId
       this.title = "办理"
       if (row.fromCustom == 'N' && row.fromPath) {
@@ -73,7 +73,7 @@ export default {
     handleBtn(conditionValue) {
       this.$refs["todoForm"].validate(valid => {
         if (valid) {
-          handle(this.id, conditionValue, this.todoForm.message).then(response => {
+          handle(this.instanceId, conditionValue, this.todoForm.message).then(response => {
             this.$modal.msgSuccess("办理成功");
             this.open = false;
             this.$emit('refresh');

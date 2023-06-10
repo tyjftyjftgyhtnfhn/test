@@ -10,21 +10,21 @@
 
 -->
 <definitionConfig>
-    <definition flowCode="leaveFlow" flowName="请假流程" version="3.0" fromCustom="N" fromPath="test/leave/dialog">
+    <definition flowCode="leaveFlow" flowName="请假流程" version="4.0" fromCustom="N" fromPath="test/leave/approve">
         <node nodeType="start" nodeCode="1" nodeName="待审批" permissionFlag="role:3,role:1">
             <skip>2</skip>
         </node>
         <node nodeType="between" nodeCode="2" nodeName="组长审批" permissionFlag="role:3,role:1">
             <skip conditionValue="PASS">3</skip>
-            <skip conditionValue="REJECT">1</skip>
+            <skip conditionValue="REJECT">2</skip>
         </node>
         <node nodeType="between" nodeCode="3" nodeName="部门经理审批" permissionFlag="role:3,role:1">
             <skip conditionValue="PASS">4</skip>
-            <skip conditionValue="REJECT">1</skip>
+            <skip conditionValue="REJECT">3</skip>
         </node>
         <node nodeType="between" nodeCode="4" nodeName="hr审批" permissionFlag="role:3,role:1">
             <skip conditionValue="PASS">5</skip>
-            <skip conditionValue="REJECT">1</skip>
+            <skip conditionValue="REJECT">4</skip>
         </node>
         <node nodeType="end" nodeCode="5" nodeName="审批完成" ></node>
     </definition>
