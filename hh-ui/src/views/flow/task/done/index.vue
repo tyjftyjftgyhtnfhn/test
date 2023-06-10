@@ -1,9 +1,9 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="mini" :inline="true" v-show="showSearch" label-width="100px">
-      <el-form-item label="任务名称" prop="nodeFromName">
+      <el-form-item label="任务名称" prop="nodeName">
         <el-input
-          v-model="queryParams.nodeFromName"
+          v-model="queryParams.nodeName"
           placeholder="请输入任务名称"
           clearable
           @keyup.enter.native="handleQuery"
@@ -19,10 +19,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="流程创建者" prop="createBy">
+      <el-form-item label="审批人" prop="createBy">
         <el-input
           v-model="queryParams.createBy"
-          placeholder="请输入流程创建者"
+          placeholder="请输入审批人"
           clearable
           @keyup.enter.native="handleQuery"
         />
@@ -49,8 +49,8 @@
         </template>
       </el-table-column>
       <el-table-column label="流程名称" align="center" prop="flowName" :show-overflow-tooltip="true"/>
-      <el-table-column label="任务名称" align="center" prop="nodeFromName" :show-overflow-tooltip="true"/>
-      <el-table-column label="流程发起人" align="center" prop="createBy" :show-overflow-tooltip="true"/>
+      <el-table-column label="任务名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
@@ -106,7 +106,7 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-        nodeFromName: null,
+        nodeName: null,
         flowStatus: null,
         createBy: null,
         createTime: null,
