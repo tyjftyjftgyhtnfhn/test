@@ -10,7 +10,7 @@
 > spring集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/
 > springboot集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-boot-flex/
 
-**工作流项目：https://gitee.com/min290/monkey-flow.git**
+**工作流项目(monkey-flow)：https://gitee.com/min290/monkey-freemarker.git**
 ## 
 
 ## 平台特色
