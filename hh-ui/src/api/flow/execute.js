@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询代办任务列表
+// 查询待办任务列表
 export function toDoPage(query) {
   return request({
     url: '/flow/execute/toDoPage',

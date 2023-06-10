@@ -6,9 +6,9 @@
           {{ scope.$index + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="开始结点名称" align="center" prop="nodeFromName" :show-overflow-tooltip="true"/>
-      <el-table-column label="结束结点名称" align="center" prop="nodeToName" :show-overflow-tooltip="true"/>
-      <el-table-column label="办理人" align="center" prop="userCode" :show-overflow-tooltip="true"/>
+      <el-table-column label="开始结点名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="结束结点名称" align="center" prop="targetNodeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>

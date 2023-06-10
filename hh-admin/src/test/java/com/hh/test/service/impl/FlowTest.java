@@ -2,15 +2,15 @@ package com.hh.test.service.impl;
 
 
 import com.hh.flow.enums.FlowType;
-import com.monkey.flow.DefAppService;
-import com.monkey.flow.InsAppService;
-import com.monkey.flow.domain.dto.FlowParams;
-import com.monkey.flow.domain.entity.FlowDefinition;
-import com.monkey.flow.domain.entity.FlowInstance;
-import com.monkey.flow.enums.ApprovalAction;
-import com.monkey.flow.mapper.FlowInstanceMapper;
-import com.monkey.flow.utils.FlowConfigUtil;
-import com.monkey.flow.utils.IdUtils;
+import com.monkey.flow.core.DefAppService;
+import com.monkey.flow.core.InsAppService;
+import com.monkey.flow.core.domain.dto.FlowParams;
+import com.monkey.flow.core.domain.entity.FlowDefinition;
+import com.monkey.flow.core.domain.entity.FlowInstance;
+import com.monkey.flow.core.enums.ApprovalAction;
+import com.monkey.flow.core.mapper.FlowInstanceMapper;
+import com.monkey.flow.core.utils.FlowConfigUtil;
+import com.monkey.tools.utils.IdUtils;
 import org.dom4j.Document;
 import org.dom4j.io.OutputFormat;
 import org.dom4j.io.XMLWriter;
@@ -44,7 +44,7 @@ public class FlowTest {
 
     @Test
     public void deployFlow() throws Exception {
-        defAppService.deployFlow(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig1.xml"));
+        defAppService.importXml(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig.xml"));
     }
 
     @Test

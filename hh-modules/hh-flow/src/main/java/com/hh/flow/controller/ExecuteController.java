@@ -11,10 +11,11 @@ import com.hh.log.enums.BusinessType;
 import com.hh.mybatisflex.controller.BaseController;
 import com.hh.system.api.ISysUserService;
 import com.hh.system.api.domain.SysUser;
-import com.monkey.flow.HisTaskAppService;
-import com.monkey.flow.InsAppService;
-import com.monkey.flow.domain.entity.FlowHisTask;
-import com.monkey.flow.domain.entity.FlowInstance;
+import com.monkey.flow.core.HisTaskAppService;
+import com.monkey.flow.core.InsAppService;
+import com.monkey.flow.core.TaskAppService;
+import com.monkey.flow.core.domain.entity.FlowHisTask;
+import com.monkey.flow.core.domain.entity.FlowTask;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -46,22 +47,25 @@ public class ExecuteController extends BaseController
     private HisTaskAppService hisTaskAppService;
 
     @Resource
+    private TaskAppService taskAppService;
+
+    @Resource
     private ISysUserService userService;
 
     /**
-     * 分页代办任务列表
+     * 分页待办任务列表
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:toDoPage')")
     @GetMapping("/toDoPage")
-    public TableDataInfo<FlowInstance> toDoPage(FlowInstance flowInstance)
+    public TableDataInfo<FlowTask> toDoPage(FlowTask flowTask)
     {
         try {
             startPage();
-            List<FlowInstance> list = executeService.toDoList(flowInstance);
+            List<FlowTask> list = taskAppService.getService().toDoList(flowTask);
             list.forEach(instance -> {
-                if (StrUtil.isNotBlank(instance.getCreateBy())){
-                    SysUser sysUser = userService.selectUserById(Long.valueOf(instance.getCreateBy()));
-                    instance.setCreateBy(sysUser.getNickName());
+                if (StrUtil.isNotBlank(instance.getApprover())){
+                    SysUser sysUser = userService.selectUserById(Long.valueOf(instance.getApprover()));
+                    instance.setApprover(sysUser.getNickName());
                 }
             });
             return getDataTable(list);
@@ -77,15 +81,15 @@ public class ExecuteController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:donePage')")
     @GetMapping("/donePage")
-    public TableDataInfo<FlowHisTask> donePage(FlowInstance flowInstance)
+    public TableDataInfo<FlowHisTask> donePage(FlowHisTask flowHisTask)
     {
         try {
             startPage();
-            List<FlowHisTask> list = executeService.doneList(flowInstance);
+            List<FlowHisTask> list = hisTaskAppService.getService().doneList(flowHisTask);
             list.forEach(hisTask -> {
-                if (StrUtil.isNotBlank(hisTask.getCreateBy())){
-                    SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getCreateBy()));
-                    hisTask.setCreateBy(sysUser.getNickName());
+                if (StrUtil.isNotBlank(hisTask.getApprover())){
+                    SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
+                    hisTask.setApprover(sysUser.getNickName());
                 }
             });
             return getDataTable(list);
@@ -108,9 +112,9 @@ public class ExecuteController extends BaseController
         try {
             List<FlowHisTask> flowHisTasks = hisTaskAppService.getService().selectList(flowHisTask);
             flowHisTasks.forEach(hisTask -> {
-                if (StrUtil.isNotBlank(hisTask.getUserCode())){
-                    SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getUserCode()));
-                    hisTask.setUserCode(sysUser.getNickName());
+                if (StrUtil.isNotBlank(hisTask.getApprover())){
+                    SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
+                    hisTask.setApprover(sysUser.getNickName());
                 }
             });
             return R.ok(flowHisTasks);
