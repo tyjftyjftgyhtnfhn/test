@@ -110,7 +110,7 @@ public class ExecuteController extends BaseController
         FlowHisTask flowHisTask = new FlowHisTask();
         flowHisTask.setInstanceId(instanceId);
         try {
-            List<FlowHisTask> flowHisTasks = hisTaskAppService.getService().selectList(flowHisTask);
+            List<FlowHisTask> flowHisTasks = hisTaskAppService.getService().list(flowHisTask);
             flowHisTasks.forEach(hisTask -> {
                 if (StrUtil.isNotBlank(hisTask.getApprover())){
                     SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));

@@ -57,7 +57,7 @@ public class DefController extends BaseController
     {
         try {
             startPage();
-            List<FlowDefinition> list = defAppService.getService().selectList(flowDefinition);
+            List<FlowDefinition> list = defAppService.getService().list(flowDefinition);
             return getDataTable(list);
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
@@ -75,7 +75,7 @@ public class DefController extends BaseController
     public R<FlowDefinition> getInfo(@PathVariable("id") Long id)
     {
         try {
-            return R.ok(defAppService.getService().selectById(id));
+            return R.ok(defAppService.getService().getById(id));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.detail");
             logger.error(msg, e);
@@ -102,7 +102,7 @@ public class DefController extends BaseController
     {
         FlowSkip skip = new FlowSkip();
         skip.setNodeId(nodeId);
-        return R.ok(skipAppService.getService().selectList(skip));
+        return R.ok(skipAppService.getService().list(skip));
     }
 
     /**
@@ -114,7 +114,7 @@ public class DefController extends BaseController
     public R add(@RequestBody FlowDefinition flowDefinition)
     {
         try {
-            return R.ok(defAppService.getService().save(flowDefinition));
+            return R.ok(defAppService.getService().checkAndSave(flowDefinition));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.add");
             logger.error(msg, e);
@@ -189,7 +189,7 @@ public class DefController extends BaseController
     public R edit(@RequestBody FlowDefinition flowDefinition)
     {
         try {
-            return R.ok(defAppService.getService().edit(flowDefinition));
+            return R.ok(defAppService.getService().updateById(flowDefinition));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.update");
             logger.error(msg, e);
@@ -206,7 +206,7 @@ public class DefController extends BaseController
     public R remove(@PathVariable List<Long> ids)
     {
         try {
-            return R.ok(defAppService.getService().remove(ids));
+            return R.ok(defAppService.getService().removeDef(ids));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.delete");
             logger.error(msg, e);
