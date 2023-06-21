@@ -43,14 +43,14 @@ public class DefServiceImpl implements DefService {
     {
         FlowNode flowNode = new FlowNode();
         flowNode.setDefinitionId(definitionId);
-        List<FlowNode> flowNodes = nodeAppService.getService().selectList(flowNode);
+        List<FlowNode> flowNodes = nodeAppService.getService().list(flowNode);
         StringBuffer skipDescribe;
         Map<String, String> nodeMap = flowNodes.stream().collect(Collectors.toMap(FlowNode::getNodeCode, FlowNode::getNodeName));
         for (FlowNode node : flowNodes) {
             skipDescribe = new StringBuffer();
             FlowSkip skip = new FlowSkip();
             skip.setNodeId(node.getId());
-            List<FlowSkip> skips = skipAppService.getService().selectList(skip);
+            List<FlowSkip> skips = skipAppService.getService().list(skip);
             for (FlowSkip flowSkip : skips) {
                 if(StringUtils.isNotEmpty(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))){
                     skipDescribe.append("【").append(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))
@@ -90,7 +90,7 @@ public class DefServiceImpl implements DefService {
         FlowNode nodeQuery = new FlowNode();
         nodeQuery.setDefinitionId(definitionId);
         // 获取原始结点
-        List<FlowNode> flowNodesOrig = nodeAppService.getService().selectList(nodeQuery);
+        List<FlowNode> flowNodesOrig = nodeAppService.getService().list(nodeQuery);
 
         Set<Long> origNodeIds = flowNodesOrig.stream().map(FlowNode::getId).collect(Collectors.toSet());
         Set<Long> tarNodeIds = flowNodeList.stream().map(FlowNode::getId).collect(Collectors.toSet());
@@ -117,25 +117,25 @@ public class DefServiceImpl implements DefService {
         }
 
         //  执行新增
-        FlowDefinition flowDefinition = defAppService.getService().selectById(definitionId);
+        FlowDefinition flowDefinition = defAppService.getService().getById(definitionId);
         for (FlowNode flowNode : nodesAdd) {
             flowNode.setDefinitionId(definitionId);
             flowNode.setVersion(flowDefinition.getVersion());
         }
 
         if (CollUtil.isNotEmpty(nodesAdd)) {
-            nodeAppService.getService().batchInsert(nodesAdd);
+            nodeAppService.getService().saveBatch(nodesAdd);
         }
 
         // 执行更新
         if (CollUtil.isNotEmpty(nodesUpdate)) {
-            nodeAppService.getService().batchUpdate(nodesUpdate);
+            nodeAppService.getService().updateBatch(nodesUpdate);
         }
 
         // 执行删除
         if (CollUtil.isNotEmpty(nodesDelete)) {
             skipAppService.getService().deleteByNodeIds(nodesDelete);
-            nodeAppService.getService().deleteByIds(nodesDelete);
+            nodeAppService.getService().removeByIds(nodesDelete);
         }
     }
 
@@ -154,7 +154,7 @@ public class DefServiceImpl implements DefService {
                     , "下一个流程结点编码和跳转不能为空");
         }
 
-        FlowNode node = nodeAppService.getService().selectById(nodeId);
+        FlowNode node = nodeAppService.getService().getById(nodeId);
         if (!NodeType.END.getKey().equals(node.getNodeType())) {
             AssertUtil.isFalse(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
         }
@@ -179,7 +179,7 @@ public class DefServiceImpl implements DefService {
             skip.setNowNodeCode(node.getNodeCode());
         }
         skipAppService.getService().deleteByNodeId(nodeId);
-        skipAppService.getService().batchInsert(skipList);
+        skipAppService.getService().saveBatch(skipList);
     }
 
 }

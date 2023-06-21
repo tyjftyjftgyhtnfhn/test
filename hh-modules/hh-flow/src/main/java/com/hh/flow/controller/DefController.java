@@ -1,7 +1,10 @@
 package com.hh.flow.controller;
 
+import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.domain.R;
+import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.common.core.page.TableSupport;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.flow.service.DefService;
@@ -13,6 +16,8 @@ import com.monkey.flow.core.SkipAppService;
 import com.monkey.flow.core.domain.entity.FlowDefinition;
 import com.monkey.flow.core.domain.entity.FlowNode;
 import com.monkey.flow.core.domain.entity.FlowSkip;
+import com.monkey.mybatis.core.page.Page;
+import com.monkey.mybatis.core.utils.PageUtil;
 import org.dom4j.Document;
 import org.dom4j.io.OutputFormat;
 import org.dom4j.io.XMLWriter;
@@ -56,9 +61,21 @@ public class DefController extends BaseController
     public TableDataInfo<FlowDefinition> list(FlowDefinition flowDefinition)
     {
         try {
-            startPage();
-            List<FlowDefinition> list = defAppService.getService().selectList(flowDefinition);
-            return getDataTable(list);
+            // pagehelper方式分页
+            // startPage();
+            // List<FlowDefinition> list = defAppService.getService().list(flowDefinition);
+            // return getDataTable(list);
+
+            // flow组件自带分页功能
+            PageDomain pageDomain = TableSupport.buildPageRequest();
+            Page<FlowDefinition> page = PageUtil.getPage(pageDomain.getPageNum(), pageDomain.getPageSize());
+            page = defAppService.getService().listPage(flowDefinition, page);
+            TableDataInfo rspData = new TableDataInfo();
+            rspData.setCode(HttpStatus.SUCCESS);
+            rspData.setMsg("查询成功");
+            rspData.setRows(page.getList());
+            rspData.setTotal(page.getTotal());
+            return rspData;
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);
@@ -75,7 +92,7 @@ public class DefController extends BaseController
     public R<FlowDefinition> getInfo(@PathVariable("id") Long id)
     {
         try {
-            return R.ok(defAppService.getService().selectById(id));
+            return R.ok(defAppService.getService().getById(id));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.detail");
             logger.error(msg, e);
@@ -102,7 +119,7 @@ public class DefController extends BaseController
     {
         FlowSkip skip = new FlowSkip();
         skip.setNodeId(nodeId);
-        return R.ok(skipAppService.getService().selectList(skip));
+        return R.ok(skipAppService.getService().list(skip));
     }
 
     /**
@@ -114,7 +131,7 @@ public class DefController extends BaseController
     public R add(@RequestBody FlowDefinition flowDefinition)
     {
         try {
-            return R.ok(defAppService.getService().save(flowDefinition));
+            return R.ok(defAppService.getService().checkAndSave(flowDefinition));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.add");
             logger.error(msg, e);
@@ -189,7 +206,7 @@ public class DefController extends BaseController
     public R edit(@RequestBody FlowDefinition flowDefinition)
     {
         try {
-            return R.ok(defAppService.getService().edit(flowDefinition));
+            return R.ok(defAppService.getService().updateById(flowDefinition));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.update");
             logger.error(msg, e);
@@ -206,7 +223,7 @@ public class DefController extends BaseController
     public R remove(@PathVariable List<Long> ids)
     {
         try {
-            return R.ok(defAppService.getService().remove(ids));
+            return R.ok(defAppService.getService().removeDef(ids));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.delete");
             logger.error(msg, e);
