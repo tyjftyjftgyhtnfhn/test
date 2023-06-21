@@ -1,8 +1,11 @@
 package com.hh.flow.controller;
 
 import cn.hutool.core.util.StrUtil;
+import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.domain.R;
+import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.common.core.page.TableSupport;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.flow.service.ExecuteService;
@@ -16,6 +19,8 @@ import com.monkey.flow.core.InsAppService;
 import com.monkey.flow.core.TaskAppService;
 import com.monkey.flow.core.domain.entity.FlowHisTask;
 import com.monkey.flow.core.domain.entity.FlowTask;
+import com.monkey.mybatis.core.page.Page;
+import com.monkey.mybatis.core.utils.PageUtil;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -60,15 +65,21 @@ public class ExecuteController extends BaseController
     public TableDataInfo<FlowTask> toDoPage(FlowTask flowTask)
     {
         try {
-            startPage();
-            List<FlowTask> list = taskAppService.getService().toDoList(flowTask);
-            list.forEach(instance -> {
+            PageDomain pageDomain = TableSupport.buildPageRequest();
+            Page<FlowTask> page = PageUtil.getPage(pageDomain.getPageNum(), pageDomain.getPageSize());
+            page = taskAppService.getService().toDoPage(flowTask, page);
+            page.getList().forEach(instance -> {
                 if (StrUtil.isNotBlank(instance.getApprover())){
                     SysUser sysUser = userService.selectUserById(Long.valueOf(instance.getApprover()));
                     instance.setApprover(sysUser.getNickName());
                 }
             });
-            return getDataTable(list);
+            TableDataInfo rspData = new TableDataInfo();
+            rspData.setCode(HttpStatus.SUCCESS);
+            rspData.setMsg("查询成功");
+            rspData.setRows(page.getList());
+            rspData.setTotal(page.getTotal());
+            return rspData;
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);
@@ -84,15 +95,21 @@ public class ExecuteController extends BaseController
     public TableDataInfo<FlowHisTask> donePage(FlowHisTask flowHisTask)
     {
         try {
-            startPage();
-            List<FlowHisTask> list = hisTaskAppService.getService().doneList(flowHisTask);
-            list.forEach(hisTask -> {
+            PageDomain pageDomain = TableSupport.buildPageRequest();
+            Page<FlowHisTask> page = PageUtil.getPage(pageDomain.getPageNum(), pageDomain.getPageSize());
+            page = hisTaskAppService.getService().donePage(flowHisTask, page);
+            page.getList().forEach(hisTask -> {
                 if (StrUtil.isNotBlank(hisTask.getApprover())){
                     SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
                     hisTask.setApprover(sysUser.getNickName());
                 }
             });
-            return getDataTable(list);
+            TableDataInfo rspData = new TableDataInfo();
+            rspData.setCode(HttpStatus.SUCCESS);
+            rspData.setMsg("查询成功");
+            rspData.setRows(page.getList());
+            rspData.setTotal(page.getTotal());
+            return rspData;
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.page");
             logger.error(msg, e);
