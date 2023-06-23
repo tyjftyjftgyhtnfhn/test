@@ -69,7 +69,7 @@ public class DefController extends BaseController
             // flow组件自带分页功能
             PageDomain pageDomain = TableSupport.buildPageRequest();
             Page<FlowDefinition> page = PageUtil.getPage(pageDomain.getPageNum(), pageDomain.getPageSize());
-            page = defAppService.getService().listPage(flowDefinition, page);
+            page = defAppService.getService().page(flowDefinition, page, "create_time desc");
             TableDataInfo rspData = new TableDataInfo();
             rspData.setCode(HttpStatus.SUCCESS);
             rspData.setMsg("查询成功");
