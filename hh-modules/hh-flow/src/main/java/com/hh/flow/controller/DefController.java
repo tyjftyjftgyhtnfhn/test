@@ -11,11 +11,11 @@ import com.hh.flow.service.DefService;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatisflex.controller.BaseController;
-import com.monkey.flow.core.DefAppService;
-import com.monkey.flow.core.SkipAppService;
 import com.monkey.flow.core.domain.entity.FlowDefinition;
 import com.monkey.flow.core.domain.entity.FlowNode;
 import com.monkey.flow.core.domain.entity.FlowSkip;
+import com.monkey.flow.core.webService.DefAppService;
+import com.monkey.flow.core.webService.SkipAppService;
 import com.monkey.mybatis.core.page.Page;
 import com.monkey.mybatis.core.utils.PageUtil;
 import org.dom4j.Document;
@@ -61,15 +61,15 @@ public class DefController extends BaseController
     public TableDataInfo<FlowDefinition> list(FlowDefinition flowDefinition)
     {
         try {
-            // pagehelper方式分页
+            // // pagehelper方式分页
             // startPage();
-            // List<FlowDefinition> list = defAppService.getService().list(flowDefinition);
+            // List<FlowDefinition> list = defAppService.getService().orderByCreateTime().desc().list(flowDefinition);
             // return getDataTable(list);
 
             // flow组件自带分页功能
             PageDomain pageDomain = TableSupport.buildPageRequest();
             Page<FlowDefinition> page = PageUtil.getPage(pageDomain.getPageNum(), pageDomain.getPageSize());
-            page = defAppService.getService().page(flowDefinition, page, "create_time desc");
+            page = defAppService.getService().orderByCreateTime().desc().page(flowDefinition, page);
             TableDataInfo rspData = new TableDataInfo();
             rspData.setCode(HttpStatus.SUCCESS);
             rspData.setMsg("查询成功");

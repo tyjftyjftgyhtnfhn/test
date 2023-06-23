@@ -1,9 +1,9 @@
 package com.hh.flow.service.impl;
 
 import com.hh.flow.service.DefService;
-import com.monkey.flow.core.DefAppService;
-import com.monkey.flow.core.NodeAppService;
-import com.monkey.flow.core.SkipAppService;
+import com.monkey.flow.core.webService.DefAppService;
+import com.monkey.flow.core.webService.NodeAppService;
+import com.monkey.flow.core.webService.SkipAppService;
 import com.monkey.flow.core.constant.FlowConstant;
 import com.monkey.flow.core.domain.entity.FlowDefinition;
 import com.monkey.flow.core.domain.entity.FlowNode;
