@@ -146,7 +146,7 @@
             size="mini"
             type="text"
             v-if="scope.row.nodeType === 0"
-            @click="handleUpdate(scope.row.id)"
+            @click="handleUpdate(scope.row)"
             v-hasPermi="['test:leave:edit']"
           >修改</el-button>
           <el-button
@@ -262,7 +262,8 @@ export default {
       this.$refs.dialog.show(id, true);
     },
     /** 修改按钮操作 */
-    handleUpdate(id) {
+    handleUpdate(row) {
+      const id = row.id || this.ids
       this.$refs.dialog.show(id);
     },
     /** 提交审批按钮操作 */
