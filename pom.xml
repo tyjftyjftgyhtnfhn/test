@@ -41,7 +41,7 @@
         <flatten-version>1.2.7</flatten-version>
         <lombok.version>1.18.24</lombok.version>
         <mybatis-flex.version>1.4.1</mybatis-flex.version>
-        <monkey-flow>1.1.1</monkey-flow>
+        <monkey-flow>1.1.2</monkey-flow>
     </properties>
 
     <!-- 依赖声明 -->
