@@ -152,7 +152,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="handleUpdate(scope.row.${pkColumn.javaField})"
+            @click="handleUpdate(scope.row)"
             v-hasPermi="['${moduleName}:${businessName}:edit']"
           >修改</el-button>
           <el-button
@@ -278,12 +278,13 @@ export default {
       this.$refs.dialog.show();
     },
     /** 详情按钮操作 */
-    handleDetail(id) {
-      this.$refs.dialog.show(id, true);
+    handleDetail(${pkColumn.javaField}) {
+      this.$refs.dialog.show(${pkColumn.javaField}, true);
     },
     /** 修改按钮操作 */
-    handleUpdate(id) {
-      this.$refs.dialog.show(id);
+    handleUpdate(row) {
+      const ${pkColumn.javaField} = row.${pkColumn.javaField} || this.ids
+      this.$refs.dialog.show(${pkColumn.javaField});
     },
     /** 删除按钮操作 */
     handleDelete(row) {

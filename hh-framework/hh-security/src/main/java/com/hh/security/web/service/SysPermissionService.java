@@ -1,12 +1,13 @@
 package com.hh.security.web.service;
 
-import com.hh.system.api.domain.SysRole;
-import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.ISysMenuService;
 import com.hh.system.api.ISysRoleService;
-import javax.annotation.Resource;
+import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.domain.SysUser;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 
+import javax.annotation.Resource;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -63,7 +64,7 @@ public class SysPermissionService
         else
         {
             List<SysRole> roles = user.getRoles();
-            if (!roles.isEmpty() && roles.size() > 1)
+            if (!CollectionUtils.isEmpty(roles))
             {
                 // 多角色设置permissions属性，以便数据权限匹配权限
                 for (SysRole role : roles)
