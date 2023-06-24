@@ -2,8 +2,8 @@ package com.hh.test.service.impl;
 
 
 import com.hh.flow.enums.FlowType;
-import com.monkey.flow.core.DefAppService;
-import com.monkey.flow.core.InsAppService;
+import com.monkey.flow.core.webService.DefAppService;
+import com.monkey.flow.core.webService.InsAppService;
 import com.monkey.flow.core.domain.dto.FlowParams;
 import com.monkey.flow.core.domain.entity.FlowDefinition;
 import com.monkey.flow.core.domain.entity.FlowInstance;
