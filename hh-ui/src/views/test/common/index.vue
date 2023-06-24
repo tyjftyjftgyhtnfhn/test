@@ -26,32 +26,22 @@
         />
       </el-form-item>
       <el-form-item label="发布时间" prop="publishTime">
-        <el-date-picker
-          clearable size="small"
-          v-model="queryParams.publishTime"
-          type="date"
-          value-format="yyyy-MM-dd"
-          placeholder="选择发布时间">
-        </el-date-picker>
+              <el-date-picker
+                 clearable size="small"
+                 v-model="queryParams.publishTime"
+                 type="date"
+                 value-format="yyyy-MM-dd"
+                 placeholder="选择发布时间">
+              </el-date-picker>
       </el-form-item>
-      <el-form-item label="截至日期">
-        <el-date-picker
-          v-model="daterangeDeadline"
-          size="small"
-          value-format="yyyy-MM-dd HH:mm:ss"
-          type="datetimerange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-        ></el-date-picker>
-      </el-form-item>
-      <el-form-item label="附件" prop="newfileId">
-        <el-input
-          v-model="queryParams.newfileId"
-          placeholder="请输入附件"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+      <el-form-item label="截至日期" prop="deadline">
+              <el-date-picker
+                 clearable size="small"
+                 v-model="queryParams.deadline"
+                 type="datetime"
+                 value-format="yyyy-MM-dd HH:mm:ss"
+                 placeholder="选择截至日期">
+              </el-date-picker>
       </el-form-item>
       <el-form-item label="图片" prop="imageId">
         <el-input
@@ -115,42 +105,43 @@
 
     <el-table v-loading="loading" :data="commonList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="序号" width="55" align="center" key="id" prop="id">
-        <template slot-scope="scope">
-          {{ scope.$index + 1 }}
-        </template>
+      <el-table-column label="序号" width="50" align="center" key="id" prop="id">
+          <template slot-scope="scope">
+              {{ scope.$index + 1 }}
+          </template>
       </el-table-column>
-      <el-table-column label="标题" align="center" prop="title"  :show-overflow-tooltip="true"/>
-      <el-table-column label="级别" align="center" prop="level"  :show-overflow-tooltip="true"/>
-      <el-table-column label="发文字号" align="center" prop="sendDocNo"  :show-overflow-tooltip="true"/>
-      <el-table-column label="发文单位" align="center" prop="sendDocUnit"  :show-overflow-tooltip="true"/>
-      <el-table-column label="发布时间" align="center" prop="publishTime" width="100"  :show-overflow-tooltip="true">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.publishTime, '{y}-{m}-{d}') }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column label="截至日期" align="center" prop="deadline" width="160"  :show-overflow-tooltip="true">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.deadline) }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column label="标签" align="center" prop="label"  :show-overflow-tooltip="true"/>
-      <el-table-column label="金额" align="center" prop="money"  :show-overflow-tooltip="true"/>
-      <el-table-column label="阅读次数" align="center" prop="views"  :show-overflow-tooltip="true"/>
-      <el-table-column label="附件" align="center" prop="newfileId"  :show-overflow-tooltip="true"/>
-      <el-table-column label="图片" align="center" prop="imageId"  :show-overflow-tooltip="true"/>
+      <el-table-column label="标题" align="center" prop="title" :show-overflow-tooltip="true"/>
+      <el-table-column label="级别" align="center" prop="level" :show-overflow-tooltip="true"/>
+      <el-table-column label="发文字号" align="center" prop="sendDocNo" :show-overflow-tooltip="true"/>
+      <el-table-column label="发文单位" align="center" prop="sendDocUnit" :show-overflow-tooltip="true"/>
+        <el-table-column label="发布时间" align="center" prop="publishTime" width="100" sortable="custom" :show-overflow-tooltip="true">
+            <template slot-scope="scope">
+                <span>{{ parseTime(scope.row.publishTime, '{y}-{m}-{d}') }}</span>
+            </template>
+        </el-table-column>
+        <el-table-column label="截至日期" align="center" prop="deadline" width="160" sortable="custom" :show-overflow-tooltip="true">
+            <template slot-scope="scope">
+                <span>{{ parseTime(scope.row.deadline) }}</span>
+            </template>
+        </el-table-column>
+      <el-table-column label="标签" align="center" prop="label" :show-overflow-tooltip="true"/>
+      <el-table-column label="文章内容" align="center" prop="content" :show-overflow-tooltip="true"/>
+      <el-table-column label="金额" align="center" prop="money" :show-overflow-tooltip="true"/>
+      <el-table-column label="阅读次数" align="center" prop="views" :show-overflow-tooltip="true"/>
+      <el-table-column label="附件" align="center" prop="newfileId" :show-overflow-tooltip="true"/>
+      <el-table-column label="图片" align="center" prop="imageId" :show-overflow-tooltip="true"/>
       <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
-            size="mini"
-            type="text"
-            @click="handleDetail(scope.row.id)"
-            v-hasPermi="['test:common:detail']"
+              size="mini"
+              type="text"
+              @click="handleDetail(scope.row.id)"
+              v-hasPermi="['test:common:detail']"
           >详情</el-button>
           <el-button
             size="mini"
             type="text"
-            @click="handleUpdate(scope.row.id)"
+            @click="handleUpdate(scope.row)"
             v-hasPermi="['test:common:edit']"
           >修改</el-button>
           <el-button
@@ -199,8 +190,6 @@ export default {
       total: 0,
       // 常规演示表格数据
       commonList: [],
-      // 图片时间范围
-      daterangeDeadline: [],
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -212,6 +201,7 @@ export default {
         publishTime: null,
         deadline: null,
         label: null,
+        content: null,
         money: null,
         views: null,
         newfileId: null,
@@ -226,11 +216,6 @@ export default {
     /** 查询常规演示列表 */
     getList() {
       this.loading = true;
-      this.queryParams.params = {};
-      if (null != this.daterangeDeadline && '' != this.daterangeDeadline) {
-        this.queryParams.params["beginDeadline"] = this.daterangeDeadline[0];
-        this.queryParams.params["endDeadline"] = this.daterangeDeadline[1];
-      }
       listCommon(this.queryParams).then(response => {
         this.commonList = response.rows;
         this.total = response.total;
@@ -244,7 +229,6 @@ export default {
     },
     /** 重置按钮操作 */
     resetQuery() {
-      this.daterangeDeadline = [];
       this.resetForm("queryForm");
       this.handleQuery();
     },
@@ -263,7 +247,8 @@ export default {
       this.$refs.dialog.show(id, true);
     },
     /** 修改按钮操作 */
-    handleUpdate(id) {
+    handleUpdate(row) {
+      const id = row.id || this.ids
       this.$refs.dialog.show(id);
     },
     /** 删除按钮操作 */

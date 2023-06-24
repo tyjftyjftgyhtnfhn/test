@@ -271,7 +271,7 @@ export default {
   },
   methods: {
     /** 打开${functionName}弹框 */
-    async show(id, disabled) {
+    async show(${pkColumn.javaField}, disabled) {
       this.reset();
       this.disabled = disabled
       if (${pkColumn.javaField}) {
