@@ -13,6 +13,8 @@
 **工作流项目(monkey-flow)：https://gitee.com/min290/monkey-freemarker.git**
 ## 
 
+ **qq群：778470567** 
+
 ## 平台特色
 
 1、页面table固定表头列、斑马纹，调整行高，内容过长隐藏
