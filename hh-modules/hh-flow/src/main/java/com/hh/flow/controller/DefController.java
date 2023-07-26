@@ -29,8 +29,14 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+import javax.imageio.ImageIO;
 import javax.servlet.http.HttpServletResponse;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.List;
+import java.util.Random;
 
 /**
  * 流程定义Controller
@@ -262,4 +268,218 @@ public class DefController extends BaseController
         writer.write(document);
         writer.close();
     }
+
+    @GetMapping("/graphics")
+    public void graphics(HttpServletResponse response) throws IOException {
+        response.setContentType("image/jpeg");//声明文件格式
+        //绘制宽=480，长=640的图板
+        int width=720,hight=720;
+        BufferedImage image = new BufferedImage(width,hight,BufferedImage.TYPE_INT_RGB);
+        //获取图形上下文,graphics想象成一个画笔
+        Graphics2D graphics = (Graphics2D)image.getGraphics();
+
+        //消除线条锯齿
+        graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        //对指定的矩形区域填充颜色
+        graphics.setColor(Color.WHITE);	//GREEN:绿色；  红色：RED;   灰色：GRAY
+        graphics.fillRect(0, 0, 720, 720);
+
+        /*
+         *绘制一个开始圆形
+         */
+        graphics.setColor(Color.GREEN);
+        int xStartOval=100,yStartOval=560;
+        graphics.drawOval(xStartOval, yStartOval, 25, 25);
+
+        /*
+         * 画线 x,y是坐标，定义线段的两个坐标点
+         */
+        graphics.setColor(Color.BLACK);
+        int x=125,y=572;
+        graphics.drawLine(x,y,200,y);
+
+        /*
+         * 画出一个闭合多边形(三角形)
+         */
+        int[] xPoints1 = {200,200,210};
+        int[] yPoints1 = {577,567,572};
+        graphics.drawPolygon(xPoints1, yPoints1, 3);
+
+        /*
+         *绘制一个矩形
+         */
+        //graphics.setColor(Color.GRAY);//--设置矩形边框颜色 。GREEN:绿色；  红色：RED;   灰色：GRAY
+        int xRect=210,yRect=542;
+        graphics.drawRoundRect(xRect, yRect, 80, 60, 20, 20);
+
+        /*
+         * 画线 x,y是坐标，定义线段的两个坐标点
+         */
+        graphics.setColor(Color.BLACK);
+        int x1=290,y1=572;
+        graphics.drawLine(x1,y1,365,y);
+
+        /*
+         * 画出一个闭合多边形(三角形)
+         */
+        int[] xPoints2 = {365,365,375};
+        int[] yPoints2 = {577,567,572};
+        graphics.drawPolygon(xPoints2, yPoints2, 3);
+
+        /*
+         *画出一个折线
+         */
+        int[] xPoints = {250,250,415,415};
+        int[] yPoints = {532,512,512,532};
+        graphics.drawPolyline(xPoints, yPoints, 4);
+
+        /*
+         * 画出一个闭合多边形(三角形)
+         */
+        int[] xPoints3 = {245,250,255};
+        int[] yPoints3 = {532,542,532};
+        graphics.drawPolygon(xPoints3, yPoints3, 3);
+
+        /*
+         * 画出一个闭合多边形(三角形)
+         */
+        int[] xPoints4 = {410,415,420};
+        int[] yPoints4 = {532,542,532};
+        graphics.drawPolygon(xPoints4, yPoints4, 3);
+
+        /*
+         *绘制一个矩形
+         */
+        //graphics.setColor(Color.GRAY);//--设置矩形边框颜色 。GREEN:绿色；  红色：RED;   灰色：GRAY
+        int xRect1=375,yRect1=542;
+        graphics.drawRoundRect(xRect1, yRect1, 80, 60, 20, 20);
+
+        /*
+         * 画线 x,y是坐标，定义线段的两个坐标点
+         */
+        graphics.setColor(Color.BLACK);
+        int x2=455,y2=572;
+        graphics.drawLine(x2,y2,550,y);
+
+        /*
+         * 画出一个闭合多边形(三角形)
+         */
+        int[] xPoints5 = {550,550,560};
+        int[] yPoints5 = {577,567,572};
+        graphics.drawPolygon(xPoints5, yPoints5, 3);
+
+        /*
+         *绘制一个结束圆形
+         */
+        graphics.setColor(Color.RED);
+        int xEndOval1=560,yEndOval1=560;
+        graphics.fillOval(xEndOval1, yEndOval1, 25, 25);
+
+
+
+        //生成随机数
+        Random random = new Random();
+
+        //设置文字颜色
+        graphics.setColor(new Color( 20+random.nextInt(100),  20+random.nextInt(100),  20+random.nextInt(100) ));
+        //设置文字内容、位置
+        graphics.drawString("直线",100+50,100-5);
+        graphics.drawString("折线", 200, 150-5);
+        graphics.drawString("空心三角形", 110, 280);
+        graphics.drawString("实心菱形", 500-20, 280);
+        graphics.drawString("椭圆形", 100+50, 360+50);
+        graphics.drawString("矩形", 440+50, 360+50);
+        //graphics.drawString("错误的背景颜色", 100, 540);
+
+        //graphics.setPaintMode();
+        //graphics.translate(400, 600);
+
+        graphics.dispose();//释放此图形的上下文并释放它所使用的所有系统资源
+
+        ImageIO.write(image,"JPEG",response.getOutputStream());
+        PrintWriter out = response.getWriter();
+        out.flush();
+        out.close();
+    }
+
+    // @GetMapping("/graphics")
+    // public void graphics(HttpServletResponse response) throws IOException {
+    //     response.setContentType("image/jpeg");//声明文件格式
+    //     //绘制宽=480，长=640的图板
+    //     int width=720,hight=480;
+    //     BufferedImage image = new BufferedImage(width,hight,BufferedImage.TYPE_INT_RGB);
+    //     //获取图形上下文,graphics想象成一个画笔
+    //     Graphics2D graphics = (Graphics2D)image.getGraphics();
+    //
+    //     //消除线条锯齿
+    //     graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    //
+    //     //对指定的矩形区域填充颜色
+    //     graphics.setColor(Color.WHITE);	//GREEN:绿色；  红色：RED;   灰色：GRAY
+    //     graphics.fillRect(0, 0, 720, 480);
+    //
+    //     //生成随机数
+    //     Random random = new Random();
+    //     /*
+    //      * 画线 x,y是坐标，定义线段的两个坐标点
+    //      */
+    //     graphics.setColor(Color.BLACK);
+    //     int x=100,y=100,x1=100,y1=y;
+    //     graphics.drawLine(x,y,x+x1,y1);
+    //     /*
+    //      *画出一个折线
+    //      */
+    //     int[] xPoints = {100,100,250,250};
+    //     int[] yPoints = {180,150,150,180};
+    //     graphics.drawPolyline(xPoints, yPoints, 4);
+    //     /*
+    //      * 画出一个闭合多边形(三角形)
+    //      */
+    //     int[] xPoints1 = {100,100,200};
+    //     int[] yPoints1 = {240,320,280};
+    //     graphics.drawPolygon(xPoints1, yPoints1, 3);
+    //     /*
+    //      * 画出一个闭合多边形(菱形)
+    //      */
+    //     int[] xPoints2 = {440,500,560,500};
+    //     int[] yPoints2 = {280,240,280,320};
+    //     graphics.drawPolygon(xPoints2, yPoints2, 4);
+    //     graphics.setColor(Color.ORANGE);
+    //     graphics.fillPolygon(xPoints2, yPoints2, 4);
+    //     /*
+    //      *绘制一个椭圆形
+    //      */
+    //     graphics.setColor(Color.GREEN);
+    //     int xOval=100,yOval=360;
+    //     graphics.drawOval(xOval, yOval, 100, 100);
+    //
+    //     /*
+    //      *绘制一个矩形
+    //      */
+    //     //graphics.setColor(Color.GRAY);//--设置矩形边框颜色 。GREEN:绿色；  红色：RED;   灰色：GRAY
+    //     int xRect=440,yRect=360;
+    //     graphics.drawRoundRect(xRect, yRect, 200, 100, 40, 40);
+    //
+    //     //设置文字颜色
+    //     graphics.setColor(new Color( 20+random.nextInt(100),  20+random.nextInt(100),  20+random.nextInt(100) ));
+    //     //设置文字内容、位置
+    //     graphics.drawString("直线",100+50,100-5);
+    //     graphics.drawString("折线", 200, 150-5);
+    //     graphics.drawString("空心三角形", 110, 280);
+    //     graphics.drawString("实心菱形", 500-20, 280);
+    //     graphics.drawString("椭圆形", 100+50, 360+50);
+    //     graphics.drawString("矩形", 440+50, 360+50);
+    //     //graphics.drawString("错误的背景颜色", 100, 540);
+    //
+    //     //graphics.setPaintMode();
+    //     //graphics.translate(400, 600);
+    //
+    //     graphics.dispose();//释放此图形的上下文并释放它所使用的所有系统资源
+    //
+    //     ImageIO.write(image,"JPEG",response.getOutputStream());
+    //     PrintWriter out = response.getWriter();
+    //     out.flush();
+    //     out.close();
+    // }
 }
