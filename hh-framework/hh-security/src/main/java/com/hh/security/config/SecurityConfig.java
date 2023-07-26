@@ -1,6 +1,9 @@
 package com.hh.security.config;
 
-import javax.annotation.Resource;
+import com.hh.security.config.properties.PermitAllUrlProperties;
+import com.hh.security.security.filter.JwtAuthenticationTokenFilter;
+import com.hh.security.security.handle.AuthenticationEntryPointImpl;
+import com.hh.security.security.handle.LogoutSuccessHandlerImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -15,10 +18,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.logout.LogoutFilter;
 import org.springframework.web.filter.CorsFilter;
-import com.hh.security.config.properties.PermitAllUrlProperties;
-import com.hh.security.security.filter.JwtAuthenticationTokenFilter;
-import com.hh.security.security.handle.AuthenticationEntryPointImpl;
-import com.hh.security.security.handle.LogoutSuccessHandlerImpl;
+
+import javax.annotation.Resource;
 
 /**
  * spring security配置
@@ -111,7 +112,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
                 // 过滤请求
                 .authorizeRequests()
                 // 对于登录login 注册register 验证码captchaImage 允许匿名访问
-                .antMatchers("/login", "/register", "/captchaImage").permitAll()
+                .antMatchers("/login", "/register", "/captchaImage", "/flow/definition/graphics").permitAll()
                 // 静态资源，可匿名访问
                 .antMatchers(HttpMethod.GET, "/", "/*.html", "/**/*.html", "/**/*.css", "/**/*.js", "/profile/**").permitAll()
                 .antMatchers("/swagger-ui.html", "/swagger-resources/**", "/webjars/**", "/*/api-docs", "/druid/**").permitAll()
