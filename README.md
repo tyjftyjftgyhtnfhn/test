@@ -5,7 +5,7 @@
 **希望一键三连，你的⭐️ Star ⭐️是我最大的动力**
 
 ```
- **> 如果要看mybatis-flex对ruoyi-vue的3.8.6原生版本简单集成，看以下链接，具体改动地方可以查看提交记录
+> 如果要看mybatis-flex对ruoyi-vue的3.8.6原生版本简单集成，看以下链接，具体改动地方可以查看提交记录
 > 或者直接获取代码，代码会同步更新，不做任何多余的改动**
 
 
@@ -14,7 +14,7 @@
 > spring集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/
 > springboot集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-boot-flex/
 
-> 工作流项目(monkey-flow)：https://gitee.com/min290/monkey-freemarker.git** 
+> 工作流项目(monkey-flow)：https://gitee.com/min290/monkey-freemarker.git
 ```
 
 
