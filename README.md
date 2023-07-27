@@ -6,6 +6,7 @@
 
 
 **以下是mybatis-flex对ruoyi-vue的3.8.5原生版本简单集成，具体改动地方可以查看提交记录**
+> 目前准备改造代码生成工具，支持mybatit-flex
 
 > spring集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/
 > springboot集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-boot-flex/
