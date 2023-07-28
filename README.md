@@ -4,18 +4,24 @@
 
 **希望一键三连，你的⭐️ Star ⭐️是我最大的动力**
 
-```
-> 如果要看mybatis-flex对ruoyi-vue的3.8.6原生版本简单集成，看以下链接，具体改动地方可以查看提交记录
-> 或者直接获取代码，代码会同步更新，不做任何多余的改动**
 
 
-> 目前准备改造原生版本代码生成工具，支持mybatit-flex
+本项目分为两个版本：
 
-> spring集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/
-> springboot集成方式：https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-boot-flex/
+一、基于ruoyi-vue原版完整集成mybatis-flex，做到最小改动，会同步更新ruoyi，可放心食用
 
-> 工作流项目(monkey-flow)：https://gitee.com/min290/monkey-freemarker.git
-```
+   代码生成已经提供flex版本，需要导入test.sql
+
+> springboot集成方式：[https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-boot-flex/]()
+> 
+> spring集成方式：[https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/]()
+
+
+
+二、基于ruoyi-vue改造升级版本，也已经集成mybatis-flex，不建议生产使用，没测试过，用来学习。
+
+以下是改动描述
+
 
 
  **qq群：778470567** 
@@ -60,7 +66,6 @@ https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
 
 提供基础方法，如果改表字段方便，通过idea可以一键改，还有可以代码检测，不会写错字段名，包括以后兼容其他数据库类型也方便
 
-
 ![输入图片说明](https://foruda.gitee.com/images/1683209886627978281/85b093d8_2218307.png "屏幕截图")
 ![输入图片说明](https://foruda.gitee.com/images/1683209841668921762/69a193f3_2218307.jpeg "QQ图片20230504221654.jpg")
 
@@ -73,3 +78,5 @@ https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
 ![输入图片说明](https://foruda.gitee.com/images/1681225261917276567/d6fd942b_2218307.png "屏幕截图")
 ![输入图片说明](https://foruda.gitee.com/images/1681102859360937109/0465d830_2218307.png "屏幕截图")
 ![输入图片说明](https://foruda.gitee.com/images/1681102932043274496/34292667_2218307.png "屏幕截图")
+
+
