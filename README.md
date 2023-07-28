@@ -19,7 +19,7 @@
 
 
 二、基于ruoyi-vue改造升级版本，也已经集成mybatis-flex，不建议生产使用，没测试过，用来学习。
-> hh-vue: [https://gitee.com/min290/hh-vue.git](http://)
+> [hh-vue](https://gitee.com/min290/hh-vue.git)
 
 以下是改动描述
 
