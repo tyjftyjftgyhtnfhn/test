@@ -12,13 +12,14 @@
 
    代码生成已经提供flex版本，需要导入test.sql
 
-> springboot集成方式：[https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-boot-flex/]()
+> springboot集成方式：[https://gitee.com/min290/RuoYi-Vue.git]()
 > 
 > spring集成方式：[https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/]()
 
 
 
 二、基于ruoyi-vue改造升级版本，也已经集成mybatis-flex，不建议生产使用，没测试过，用来学习。
+> hh-vue: [https://gitee.com/min290/hh-vue.git](http://)
 
 以下是改动描述
 
