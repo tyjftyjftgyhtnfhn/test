@@ -10,7 +10,7 @@
 
 一、基于ruoyi-vue原版完整集成mybatis-flex，做到最小改动，会同步更新ruoyi，可放心食用
 
-   代码生成已经提供flex版本，需要导入test.sql
+    **代码生成已经提供flex版本** ，需要导入test.sql
 
 > [springboot集成方式](https://gitee.com/min290/RuoYi-Vue.git)
 > 
