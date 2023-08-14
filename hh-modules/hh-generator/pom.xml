@@ -37,6 +37,12 @@
         <dependency>
             <groupId>com.hh</groupId>
             <artifactId>hh-mybatis-flex</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>fastjson2</artifactId>
+                    <groupId>com.alibaba.fastjson2</groupId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>com.hh</groupId>

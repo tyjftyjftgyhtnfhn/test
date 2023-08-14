@@ -25,14 +25,14 @@ import org.springframework.web.bind.annotation.RestController;
 import com.hh.excel.poi.utils.ExcelUtil;
 </#if>
 import com.hh.log.annotaion.Log;
-import com.hh.mybatis.controller.BaseController;
-import com.hh.mybatis.domain.PageDomain;
-import com.hh.mybatis.domain.R;
+import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.domain.R;
 import com.hh.log.enums.BusinessType;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
 <#if table.crud || table.sub>
-import com.hh.mybatis.domain.TableDataInfo;
+import com.hh.common.core.page.TableDataInfo;
 <#elseif table.tree>
 </#if>
 <#if table.swaggerEnable == 'Y'>

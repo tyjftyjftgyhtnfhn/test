@@ -2,6 +2,8 @@ package com.hh.generator.service;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.hh.common.constant.Constants;
 import com.hh.common.core.text.CharsetKit;
 import com.hh.common.exception.ServiceException;
@@ -27,6 +29,7 @@ import javax.annotation.Resource;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -135,6 +138,18 @@ public class GenTableServiceImpl implements IGenTableService
                 genTableColumnMapper.updateGenTableColumn(cenTableColumn);
             }
         }
+    }
+
+    public static void main(String[] args) throws JsonProcessingException {
+        Map<String, Object> params = new HashMap<>();
+        params.put("sfs", 1);
+        params.put("nnn", "454");
+        String jsonString = JSON.toJSONString(params);
+        System.out.println(jsonString);
+
+        ObjectMapper objectMapper = new ObjectMapper();
+        String writeValueAsString = new ObjectMapper().writeValueAsString(params);
+        System.out.println(writeValueAsString);
     }
 
     /**

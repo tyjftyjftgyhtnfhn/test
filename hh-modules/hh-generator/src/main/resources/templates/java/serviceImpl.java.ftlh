@@ -52,10 +52,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
 </#if>
 
     @Override
-    public QueryWrapper buildWrapper(${ClassName} ${className}) {
+    public QueryWrapper buildWrapper(${ClassName} entity) {
 <#list columns as column>
     <#if  column.queryType == "BETWEEN">
-        Map<String, Object> params = ${className}.getParams();
+        Map<String, Object> params = entity.getParams();
         <#break/>
     </#if>
 </#list>
@@ -76,7 +76,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
         <#import "/templates/function/util.ftlh" as util>
         <#if  queryType != "BETWEEN">
-            .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}()))<#if queryNum == endNum>;</#if>
+            .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(entity.get${AttrName}()))<#if queryNum == endNum>;</#if>
         <#else>
             .${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
                 .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))))<#if queryNum == endNum>;</#if>
