@@ -21,9 +21,6 @@
 二、基于ruoyi-vue改造升级版本，也已经集成mybatis-flex。
 > [hh-vue](https://gitee.com/min290/hh-vue.git)
 
-以下是改动描述
-
-
 
  **qq群：778470567** 
 
