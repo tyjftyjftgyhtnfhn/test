@@ -22,7 +22,7 @@
 > [hh-vue](https://gitee.com/min290/hh-vue.git)
 
 
- **[加入QQ群:778470567][qq-url]** 
+ **加入QQ群:778470567** 
 
 
 ## 计划如下：
