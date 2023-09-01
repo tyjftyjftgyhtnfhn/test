@@ -6,7 +6,7 @@
 
 
 
-本项目分为两个版本：
+本项目分为三个版本：
 
 一、基于ruoyi-vue原版完整集成mybatis-flex，做到最小改动，会同步更新ruoyi，可放心食用
 
@@ -21,8 +21,12 @@
 二、基于ruoyi-vue改造升级版本，也已经集成mybatis-flex。
 > [hh-vue](https://gitee.com/min290/hh-vue.git)
 
+三、solon版本，也已经集成mybatis-flex
+参照ruoyi改造，jdk17+satoken+redisx/redisson+mybaits-flex+hutool+jackson+mapstruct+poi
+> [warm](https://gitee.com/min290/warm)
 
- **加入QQ群:778470567** 
+ 
+**加入QQ群:778470567** 
 
 
 ## 计划如下：
