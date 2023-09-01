@@ -15,7 +15,7 @@ public interface ExecuteMapper {
      * @param flowInstance
      * @return
      */
-    @Update("update  ${ext} set flow_status=#{flowStatus}, node_type=#{nodeType} where id=#{businessId}")
+    @Update("update  ${ext} set flow_status=#{flowStatus}, node_type=#{nodeType} where instance_id=#{id}")
     public int updateStatus(FlowInstance flowInstance);
 
 }
