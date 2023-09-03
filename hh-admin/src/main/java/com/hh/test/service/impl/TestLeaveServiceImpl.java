@@ -63,7 +63,8 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
         FlowParams flowParams = FlowParams.build().flowCode(FlowType.TEST_LEAVE.getKey())
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
-                .ext(FlowType.TEST_LEAVE.name());
+                .ext(FlowType.TEST_LEAVE.name())
+                .tenantId(SecurityUtils.getLoginUser().getDeptId());
         FlowInstance flowInstance = insAppService.startFlow(String.valueOf(id), flowParams);
         testLeave.setId(id);
         testLeave.setInstanceId(flowInstance.getId());

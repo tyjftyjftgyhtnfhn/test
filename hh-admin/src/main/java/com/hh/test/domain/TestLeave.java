@@ -52,7 +52,7 @@ public class TestLeave extends BaseEntity
     /** 流程实例的编号 */
     private Long instanceId;
 
-    /** 流程状态（0待提交 1审批中 2已完成 9已驳回） */
+    /** 流程状态（0待提交 1审批中 2 通过 8已完成 9已驳回） */
     @Excel(name = "流程状态（0待提交 1审批中 2已完成 9已驳回）")
     private Integer flowStatus;
     /**
