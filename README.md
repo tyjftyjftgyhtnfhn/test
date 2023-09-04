@@ -6,13 +6,13 @@
 
 
 
-本项目分为三个版本：
-一、重磅推出solon版本（去spring版本），也已经集成mybatis-flex
+本项目分为三个版本：  
+一、 **重磅推出solon版本（去spring版本）** ，也已经集成mybatis-flex
 参照ruoyi改造，jdk17+satoken+redisx/redisson+mybaits-flex+hutool+jackson+mapstruct+poi
 > [warm](https://gitee.com/min290/warm)
 
 
-二、基于ruoyi-vue原版完整集成mybatis-flex，做到最小改动，会同步更新ruoyi，可放心食用
+二、 **基于ruoyi-vue原版完整集成mybatis-flex** ，做到最小改动，会同步更新ruoyi，可放心食用
 
     **代码生成已经提供flex版本** ，需要导入test.sql
 
@@ -22,7 +22,7 @@
 
 
 
-三、基于ruoyi-vue改造升级版本，也已经集成mybatis-flex。
+三、 **基于ruoyi-vue改造升级版本** ，也已经集成mybatis-flex。
 > [hh-vue](https://gitee.com/min290/hh-vue.git)
 
 
