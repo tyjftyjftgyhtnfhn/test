@@ -6,8 +6,6 @@ import com.hh.flow.service.ExecuteService;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysRole;
-import com.warm.flow.core.webService.DefAppService;
-import com.warm.flow.core.webService.InsAppService;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import org.springframework.stereotype.Service;
@@ -17,6 +15,8 @@ import javax.annotation.Resource;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static com.warm.flow.core.FlowFactory.flowFactory;
 
 /**
  * @description:  流程实例impl
@@ -29,12 +29,6 @@ public class ExecuteServiceImpl implements ExecuteService {
 
     @Resource
     private ExecuteMapper executeMapper;
-
-    @Resource
-    private DefAppService defAppService;
-
-    @Resource
-    private InsAppService insAppService;
 
     /**
      * 办理
@@ -56,7 +50,7 @@ public class ExecuteServiceImpl implements ExecuteService {
            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
            flowParams.setPermissionFlag(roleList);
        }
-        FlowInstance flowInstance = insAppService.skipFlow(id, conditionValue, message, flowParams);
+        FlowInstance flowInstance = flowFactory.insService().skipFlow(id, conditionValue, message, flowParams);
         executeMapper.updateStatus(flowInstance);
         return true;
     }

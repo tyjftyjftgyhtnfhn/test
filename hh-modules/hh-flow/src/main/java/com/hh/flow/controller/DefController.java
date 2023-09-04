@@ -14,8 +14,6 @@ import com.hh.mybatisflex.controller.BaseController;
 import com.warm.flow.core.domain.entity.FlowDefinition;
 import com.warm.flow.core.domain.entity.FlowNode;
 import com.warm.flow.core.domain.entity.FlowSkip;
-import com.warm.flow.core.webService.DefAppService;
-import com.warm.flow.core.webService.SkipAppService;
 import com.warm.mybatis.core.page.Page;
 import com.warm.mybatis.core.utils.PageUtil;
 import org.dom4j.Document;
@@ -38,6 +36,8 @@ import java.io.PrintWriter;
 import java.util.List;
 import java.util.Random;
 
+import static com.warm.flow.core.FlowFactory.flowFactory;
+
 /**
  * 流程定义Controller
  *
@@ -50,12 +50,6 @@ import java.util.Random;
 public class DefController extends BaseController
 {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-    @Resource
-    private DefAppService defAppService;
-
-    @Resource
-    private SkipAppService skipAppService;
 
     @Resource
     private DefService defService;
@@ -75,7 +69,7 @@ public class DefController extends BaseController
             // flow组件自带分页功能
             PageDomain pageDomain = TableSupport.buildPageRequest();
             Page<FlowDefinition> page = PageUtil.getPage(pageDomain.getPageNum(), pageDomain.getPageSize());
-            page = defAppService.getService().orderByCreateTime().desc().page(flowDefinition, page);
+            page = flowFactory.defService().orderByCreateTime().desc().page(flowDefinition, page);
             TableDataInfo rspData = new TableDataInfo();
             rspData.setCode(HttpStatus.SUCCESS);
             rspData.setMsg("查询成功");
@@ -98,7 +92,7 @@ public class DefController extends BaseController
     public R<FlowDefinition> getInfo(@PathVariable("id") Long id)
     {
         try {
-            return R.ok(defAppService.getService().getById(id));
+            return R.ok(flowFactory.defService().getById(id));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.detail");
             logger.error(msg, e);
@@ -125,7 +119,7 @@ public class DefController extends BaseController
     {
         FlowSkip skip = new FlowSkip();
         skip.setNodeId(nodeId);
-        return R.ok(skipAppService.getService().list(skip));
+        return R.ok(flowFactory.skipService().list(skip));
     }
 
     /**
@@ -137,7 +131,7 @@ public class DefController extends BaseController
     public R add(@RequestBody FlowDefinition flowDefinition)
     {
         try {
-            return R.ok(defAppService.getService().checkAndSave(flowDefinition));
+            return R.ok(flowFactory.defService().checkAndSave(flowDefinition));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.add");
             logger.error(msg, e);
@@ -153,7 +147,7 @@ public class DefController extends BaseController
     @GetMapping("/publish/{id}")
     public R publish(@PathVariable("id") Long id)
     {
-        return R.ok(defAppService.getService().publish(id));
+        return R.ok(flowFactory.defService().publish(id));
     }
 
     /**
@@ -164,7 +158,7 @@ public class DefController extends BaseController
     @GetMapping("/unPublish/{id}")
     public R unPublish(@PathVariable("id") Long id)
     {
-        return R.ok(defAppService.getService().unPublish(id));
+        return R.ok(flowFactory.defService().unPublish(id));
     }
 
     /**
@@ -212,7 +206,7 @@ public class DefController extends BaseController
     public R edit(@RequestBody FlowDefinition flowDefinition)
     {
         try {
-            return R.ok(defAppService.getService().updateById(flowDefinition));
+            return R.ok(flowFactory.defService().updateById(flowDefinition));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.update");
             logger.error(msg, e);
@@ -229,7 +223,7 @@ public class DefController extends BaseController
     public R remove(@PathVariable List<Long> ids)
     {
         try {
-            return R.ok(defAppService.getService().removeDef(ids));
+            return R.ok(flowFactory.defService().removeDef(ids));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.delete");
             logger.error(msg, e);
@@ -241,7 +235,7 @@ public class DefController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
     @PostMapping("/importDefinition")
     public R importDefinition(MultipartFile file) throws Exception {
-        defAppService.importXml(file.getInputStream());
+        flowFactory.defService().importXml(file.getInputStream());
         return R.ok();
     }
 
@@ -249,7 +243,7 @@ public class DefController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
     @PostMapping("/exportDefinition/{id}")
     public void exportDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
-        Document document = defAppService.exportXml(id);
+        Document document = flowFactory.defService().exportXml(id);
         // 设置生成xml的格式
         OutputFormat of = OutputFormat.createPrettyPrint();
         // 设置编码格式

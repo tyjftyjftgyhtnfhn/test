@@ -18,9 +18,6 @@ import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.warm.flow.core.domain.entity.FlowHisTask;
 import com.warm.flow.core.domain.entity.FlowTask;
-import com.warm.flow.core.webService.HisTaskAppService;
-import com.warm.flow.core.webService.InsAppService;
-import com.warm.flow.core.webService.TaskAppService;
 import com.warm.mybatis.core.page.Page;
 import com.warm.mybatis.core.utils.PageUtil;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -33,6 +30,8 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.annotation.Resource;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import static com.warm.flow.core.FlowFactory.flowFactory;
 
 /**
  * 流程实例Controller
@@ -47,15 +46,6 @@ public class ExecuteController extends BaseController
 {
     @Resource
     private ExecuteService executeService;
-
-    @Resource
-    private InsAppService insAppService;
-
-    @Resource
-    private HisTaskAppService hisTaskAppService;
-
-    @Resource
-    private TaskAppService taskAppService;
 
     @Resource
     private ISysUserService userService;
@@ -75,7 +65,7 @@ public class ExecuteController extends BaseController
                     "role:" + role.getRoleId().toString()).collect(Collectors.toList());
             flowTask.setPermissionList(roleKeyList);
             flowTask.setTenantId(SecurityUtils.getLoginUser().getDeptId());
-            page = taskAppService.getService().toDoPage(flowTask, page);
+            page = flowFactory.taskService().toDoPage(flowTask, page);
             page.getList().forEach(instance -> {
                 if (StrUtil.isNotBlank(instance.getApprover())){
                     SysUser sysUser = userService.selectUserById(Long.valueOf(instance.getApprover()));
@@ -106,7 +96,7 @@ public class ExecuteController extends BaseController
             PageDomain pageDomain = TableSupport.buildPageRequest();
             Page<FlowHisTask> page = PageUtil.getPage(pageDomain.getPageNum(), pageDomain.getPageSize());
             flowHisTask.setTenantId(SecurityUtils.getLoginUser().getDeptId());
-            page = hisTaskAppService.getService().donePage(flowHisTask, page);
+            page = flowFactory.hisTaskService().donePage(flowHisTask, page);
             page.getList().forEach(hisTask -> {
                 if (StrUtil.isNotBlank(hisTask.getApprover())){
                     SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
@@ -134,7 +124,7 @@ public class ExecuteController extends BaseController
     public R<List<FlowHisTask>> doneList(@PathVariable("instanceId") Long instanceId)
     {
         try {
-            List<FlowHisTask> flowHisTasks = hisTaskAppService.getService().getByInsIds(instanceId);
+            List<FlowHisTask> flowHisTasks = flowFactory.hisTaskService().getByInsIds(instanceId);
             flowHisTasks.forEach(hisTask -> {
                 if (StrUtil.isNotBlank(hisTask.getApprover())){
                     SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
