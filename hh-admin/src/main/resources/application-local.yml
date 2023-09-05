@@ -11,7 +11,8 @@ server:
 logging:
   level:
     com.hh: debug
-    com.monkey: debug
+    com.warm: debug
+    org.apache.ibatis: debug
     org.springframework: warn
 
 # 数据源配置

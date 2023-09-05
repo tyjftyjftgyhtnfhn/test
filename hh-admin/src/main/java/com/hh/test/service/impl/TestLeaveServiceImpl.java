@@ -22,7 +22,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static com.hh.test.domain.tables.TestLeaveTableDef.test_leave;
-import static com.warm.flow.core.FlowFactory.flowFactory;
+import com.warm.flow.core.FlowFactory;
 
 /**
  * OA 请假申请Service业务层处理
@@ -57,7 +57,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
                 .nickName(user.getUser().getNickName())
                 .ext(FlowType.TEST_LEAVE.name())
                 .tenantId(SecurityUtils.getLoginUser().getDeptId());
-        FlowInstance flowInstance = flowFactory.insService().startFlow(String.valueOf(id), flowParams);
+        FlowInstance flowInstance = FlowFactory.insService().startFlow(String.valueOf(id), flowParams);
         testLeave.setId(id);
         testLeave.setInstanceId(flowInstance.getId());
         testLeave.setNodeType(flowInstance.getNodeType());
@@ -71,7 +71,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
         List<TestLeave> leaveList = listByIds(ids);
         if (removeByIds(ids)) {
             List<Long> instanceIds = leaveList.stream().map(TestLeave::getInstanceId).collect(Collectors.toList());
-            return flowFactory.insService().removeTask(instanceIds);
+            return FlowFactory.insService().removeTask(instanceIds);
         }
         return false;
     }
@@ -88,7 +88,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
             flowParams.setPermissionFlag(roleList);
         }
-        FlowInstance flowInstance = flowFactory.insService().skipFlow(testLeave.getInstanceId(), null, flowParams);
+        FlowInstance flowInstance = FlowFactory.insService().skipFlow(testLeave.getInstanceId(), null, flowParams);
         testLeave.setFlowStatus(flowInstance.getFlowStatus());
         testLeave.setNodeType(flowInstance.getNodeType());
         return updateById(testLeave);

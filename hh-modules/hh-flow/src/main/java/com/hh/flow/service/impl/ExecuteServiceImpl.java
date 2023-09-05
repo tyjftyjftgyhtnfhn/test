@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static com.warm.flow.core.FlowFactory.flowFactory;
+import com.warm.flow.core.FlowFactory;
 
 /**
  * @description:  流程实例impl
@@ -50,7 +50,7 @@ public class ExecuteServiceImpl implements ExecuteService {
            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
            flowParams.setPermissionFlag(roleList);
        }
-        FlowInstance flowInstance = flowFactory.insService().skipFlow(id, conditionValue, message, flowParams);
+        FlowInstance flowInstance = FlowFactory.insService().skipFlow(id, conditionValue, message, flowParams);
         executeMapper.updateStatus(flowInstance);
         return true;
     }

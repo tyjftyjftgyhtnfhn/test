@@ -2,6 +2,7 @@ package com.hh.test.service.impl;
 
 
 import com.hh.flow.enums.FlowType;
+import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowDefinition;
 import com.warm.flow.core.domain.entity.FlowInstance;
@@ -21,7 +22,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.util.Arrays;
 
-import static com.warm.flow.core.FlowFactory.flowFactory;
+import com.warm.flow.core.FlowFactory;
 
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -39,7 +40,7 @@ public class FlowTest {
 
     @Test
     public void deployFlow() throws Exception {
-        flowFactory.defService().importXml(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig.xml"));
+        FlowFactory.defService().importXml(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig.xml"));
     }
 
     @Test
@@ -66,15 +67,15 @@ public class FlowTest {
 
     @Test
     public void startFlow() {
-        flowFactory.insService().startFlow("1", getUser());
+        FlowFactory.insService().startFlow("1", getUser());
     }
 
     @Test
     public void skipFlow() throws Exception {
         // flowManagerService.skipFlow(1642241652926058496L, "驳回", getUser());
         // flowManagerService.skipFlow(1642241652926058496L, null, getUser());
-        flowFactory.insService().skipFlow(1646900555861331968L, null, getUser());
-        flowFactory.insService().skipFlow(1646900555861331968L, ApprovalAction.PASS.getKey(), getUser());
+        FlowFactory.insService().skipFlow(1646900555861331968L, null, getUser());
+        FlowFactory.insService().skipFlow(1646900555861331968L, ApprovalAction.PASS.getKey(), getUser());
         // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
         // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
         // flowManagerService.skipFlow(1641692115014651904L, "审批通过", getUser());
