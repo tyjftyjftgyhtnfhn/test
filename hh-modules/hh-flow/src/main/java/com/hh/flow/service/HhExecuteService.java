@@ -5,7 +5,7 @@ package com.hh.flow.service;
  * @author minliuhua
  * @date: 2023/5/29 13:09
  */
-public interface ExecuteService {
+public interface HhExecuteService {
 
     /**
      * 办理

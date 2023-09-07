@@ -40,7 +40,7 @@
         <flatten-version>1.2.7</flatten-version>
         <lombok.version>1.18.24</lombok.version>
         <mybatis-flex.version>1.5.7</mybatis-flex.version>
-        <warm-flow>0.0.2</warm-flow>
+        <warm-flow>0.0.3</warm-flow>
     </properties>
 
     <!-- 依赖声明 -->

@@ -2,12 +2,13 @@ package com.hh.flow.service.impl;
 
 import com.hh.flow.enums.FlowType;
 import com.hh.flow.mapper.ExecuteMapper;
-import com.hh.flow.service.ExecuteService;
+import com.hh.flow.service.HhExecuteService;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysRole;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
+import com.warm.flow.core.service.InsService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,8 +17,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import com.warm.flow.core.FlowFactory;
-
 /**
  * @description:  流程实例impl
  * @author minliuhua
@@ -25,10 +24,13 @@ import com.warm.flow.core.FlowFactory;
  */
 
 @Service
-public class ExecuteServiceImpl implements ExecuteService {
+public class HhExecuteServiceImpl implements HhExecuteService {
 
     @Resource
     private ExecuteMapper executeMapper;
+
+    @Resource
+    private InsService insService;
 
     /**
      * 办理
@@ -50,7 +52,7 @@ public class ExecuteServiceImpl implements ExecuteService {
            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
            flowParams.setPermissionFlag(roleList);
        }
-        FlowInstance flowInstance = FlowFactory.insService().skipFlow(id, conditionValue, message, flowParams);
+        FlowInstance flowInstance = insService.skipFlow(id, conditionValue, message, flowParams);
         executeMapper.updateStatus(flowInstance);
         return true;
     }

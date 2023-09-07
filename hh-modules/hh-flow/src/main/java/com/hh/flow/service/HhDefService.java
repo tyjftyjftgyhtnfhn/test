@@ -10,7 +10,7 @@ import java.util.List;
  * @author minliuhua
  * @date: 2023/5/29 13:09
  */
-public interface DefService {
+public interface HhDefService {
 
     /**
      * 查询流程节点列表

@@ -1,6 +1,6 @@
 package com.hh.flow.service.impl;
 
-import com.hh.flow.service.DefService;
+import com.hh.flow.service.HhDefService;
 import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.FlowConstant;
 import com.warm.flow.core.domain.entity.FlowDefinition;
@@ -8,6 +8,9 @@ import com.warm.flow.core.domain.entity.FlowNode;
 import com.warm.flow.core.domain.entity.FlowSkip;
 import com.warm.flow.core.enums.ApprovalAction;
 import com.warm.flow.core.enums.NodeType;
+import com.warm.flow.core.service.DefService;
+import com.warm.flow.core.service.NodeService;
+import com.warm.flow.core.service.SkipService;
 import com.warm.flow.core.utils.AssertUtil;
 import com.warm.tools.utils.CollUtil;
 import com.warm.tools.utils.ObjectUtil;
@@ -16,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
+import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -25,21 +29,30 @@ import java.util.stream.Collectors;
  * @date: 2023/5/29 13:09
  */
 @Service
-public class DefServiceImpl implements DefService {
+public class HhDefServiceImpl implements HhDefService {
+
+    @Resource
+    private DefService defService;
+
+    @Resource
+    private NodeService nodeService;
+
+    @Resource
+    private SkipService skipService;
 
     @Override
     public List<FlowNode> getNodeList(Long definitionId)
     {
         FlowNode flowNode = new FlowNode();
         flowNode.setDefinitionId(definitionId);
-        List<FlowNode> flowNodes = FlowFactory.nodeService().list(flowNode);
+        List<FlowNode> flowNodes = nodeService.list(flowNode);
         StringBuffer skipDescribe;
         Map<String, String> nodeMap = flowNodes.stream().collect(Collectors.toMap(FlowNode::getNodeCode, FlowNode::getNodeName));
         for (FlowNode node : flowNodes) {
             skipDescribe = new StringBuffer();
             FlowSkip skip = new FlowSkip();
             skip.setNodeId(node.getId());
-            List<FlowSkip> skips = FlowFactory.skipService().list(skip);
+            List<FlowSkip> skips = skipService.list(skip);
             for (FlowSkip flowSkip : skips) {
                 if(StringUtils.isNotEmpty(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))){
                     skipDescribe.append("【").append(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))
@@ -79,7 +92,7 @@ public class DefServiceImpl implements DefService {
         FlowNode nodeQuery = new FlowNode();
         nodeQuery.setDefinitionId(definitionId);
         // 获取原始结点
-        List<FlowNode> flowNodesOrig = FlowFactory.nodeService().list(nodeQuery);
+        List<FlowNode> flowNodesOrig = nodeService.list(nodeQuery);
 
         Set<Long> origNodeIds = flowNodesOrig.stream().map(FlowNode::getId).collect(Collectors.toSet());
         Set<Long> tarNodeIds = flowNodeList.stream().map(FlowNode::getId).collect(Collectors.toSet());
@@ -106,25 +119,25 @@ public class DefServiceImpl implements DefService {
         }
 
         //  执行新增
-        FlowDefinition flowDefinition = FlowFactory.defService().getById(definitionId);
+        FlowDefinition flowDefinition = defService.getById(definitionId);
         for (FlowNode flowNode : nodesAdd) {
             flowNode.setDefinitionId(definitionId);
             flowNode.setVersion(flowDefinition.getVersion());
         }
 
         if (CollUtil.isNotEmpty(nodesAdd)) {
-            FlowFactory.nodeService().saveBatch(nodesAdd);
+            nodeService.saveBatch(nodesAdd);
         }
 
         // 执行更新
         if (CollUtil.isNotEmpty(nodesUpdate)) {
-            FlowFactory.nodeService().updateBatch(nodesUpdate);
+            nodeService.updateBatch(nodesUpdate);
         }
 
         // 执行删除
         if (CollUtil.isNotEmpty(nodesDelete)) {
-            FlowFactory.skipService().deleteByNodeIds(nodesDelete);
-            FlowFactory.nodeService().removeByIds(nodesDelete);
+            skipService.deleteByNodeIds(nodesDelete);
+            nodeService.removeByIds(nodesDelete);
         }
     }
 
@@ -143,7 +156,7 @@ public class DefServiceImpl implements DefService {
                     , "下一个流程结点编码和跳转不能为空");
         }
 
-        FlowNode node = FlowFactory.nodeService().getById(nodeId);
+        FlowNode node = nodeService.getById(nodeId);
         if (!NodeType.END.getKey().equals(node.getNodeType())) {
             AssertUtil.isFalse(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
         }
@@ -167,8 +180,8 @@ public class DefServiceImpl implements DefService {
             skip.setDefinitionId(node.getDefinitionId());
             skip.setNowNodeCode(node.getNodeCode());
         }
-        FlowFactory.skipService().deleteByNodeId(nodeId);
-        FlowFactory.skipService().saveBatch(skipList);
+        skipService.deleteByNodeId(nodeId);
+        skipService.saveBatch(skipList);
     }
 
 }

@@ -8,6 +8,8 @@ import com.warm.flow.core.domain.entity.FlowDefinition;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import com.warm.flow.core.enums.ApprovalAction;
 import com.warm.flow.core.mapper.FlowInstanceMapper;
+import com.warm.flow.core.service.DefService;
+import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.utils.FlowConfigUtil;
 import com.warm.tools.utils.IdUtils;
 import org.dom4j.Document;
@@ -28,7 +30,13 @@ import com.warm.flow.core.FlowFactory;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class FlowTest {
 
+    @Resource
+    private DefService defService;
 
+    @Resource
+    private InsService insService;
+
+    
     public FlowParams getUser() {
         FlowParams flowParams = FlowParams.build().flowCode("leaveFlow")
                 .createBy("zhangshan")
@@ -40,7 +48,7 @@ public class FlowTest {
 
     @Test
     public void deployFlow() throws Exception {
-        FlowFactory.defService().importXml(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig.xml"));
+        defService.importXml(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig.xml"));
     }
 
     @Test
@@ -67,15 +75,15 @@ public class FlowTest {
 
     @Test
     public void startFlow() {
-        FlowFactory.insService().startFlow("1", getUser());
+        insService.startFlow("1", getUser());
     }
 
     @Test
     public void skipFlow() throws Exception {
         // flowManagerService.skipFlow(1642241652926058496L, "驳回", getUser());
         // flowManagerService.skipFlow(1642241652926058496L, null, getUser());
-        FlowFactory.insService().skipFlow(1646900555861331968L, null, getUser());
-        FlowFactory.insService().skipFlow(1646900555861331968L, ApprovalAction.PASS.getKey(), getUser());
+        insService.skipFlow(1646900555861331968L, null, getUser());
+        insService.skipFlow(1646900555861331968L, ApprovalAction.PASS.getKey(), getUser());
         // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
         // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
         // flowManagerService.skipFlow(1641692115014651904L, "审批通过", getUser());
