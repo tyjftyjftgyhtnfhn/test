@@ -54,6 +54,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public boolean startFlow(TestLeave testLeave) {
 
         Long id = IdUtils.snowflakeId();
