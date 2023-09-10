@@ -70,10 +70,10 @@ export default {
       this.resetForm("todoForm");
     },
     /** 审核通过按钮 */
-    handleBtn(conditionValue) {
+    handleBtn(skipType) {
       this.$refs["todoForm"].validate(valid => {
         if (valid) {
-          handle(this.instanceId, conditionValue, this.todoForm.message).then(response => {
+          handle(this.instanceId, skipType, this.todoForm.message).then(response => {
             this.$modal.msgSuccess("办理成功");
             this.open = false;
             this.$emit('refresh');

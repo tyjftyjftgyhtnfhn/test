@@ -58,7 +58,7 @@ CREATE TABLE `flow_his_task`  (
   `permission_flag` varchar(200) NULL DEFAULT NULL COMMENT '权限标识（权限类型:权限标识，可以多个，如role:1,role:2)',
   `flow_status` tinyint(1) NOT NULL COMMENT '流程状态（0待提交 1审批中 2 通过 8已完成 9已驳回）',
   `message` varchar(500) NULL DEFAULT NULL COMMENT '审批意见',
-  `condition_value` varchar(40) NULL DEFAULT NULL COMMENT '跳转条件',
+  `skip_type` varchar(40) NULL DEFAULT NULL COMMENT '跳转类型（PASS审批通过 REJECT驳回）',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
@@ -126,7 +126,7 @@ CREATE TABLE `flow_skip`  (
   `node_id` bigint(20) NOT NULL COMMENT '当前结点id',
   `now_node_code` varchar(40) NOT NULL COMMENT '当前流程结点的编码',
   `next_node_code` varchar(40) NOT NULL COMMENT '下一个流程结点的编码',
-  `condition_value` varchar(40) NULL DEFAULT NULL COMMENT '跳转条件',
+  `skip_type` varchar(40) NULL DEFAULT NULL COMMENT '跳转类型（PASS审批通过 REJECT驳回）',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
@@ -309,7 +309,7 @@ INSERT INTO `gen_table_column` VALUES (263, 22, 'definition_id', '流程定义id
 INSERT INTO `gen_table_column` VALUES (264, 22, 'node_id', '当前结点id', 'bigint(20)', 'Long', 'nodeId', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'inputNumber', '', 3, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
 INSERT INTO `gen_table_column` VALUES (265, 22, 'now_node_code', '当前流程结点的编码', 'varchar(40)', 'String', 'nowNodeCode', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 4, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
 INSERT INTO `gen_table_column` VALUES (266, 22, 'next_node_code', '下一个流程结点的编码', 'varchar(40)', 'String', 'nextNodeCode', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 5, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
-INSERT INTO `gen_table_column` VALUES (267, 22, 'condition_value', '跳转条件', 'varchar(40)', 'String', 'conditionValue', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 6, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
+INSERT INTO `gen_table_column` VALUES (267, 22, 'skip_type', '跳转类型（PASS审批通过 REJECT驳回）', 'varchar(40)', 'String', 'skipType', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 6, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
 INSERT INTO `gen_table_column` VALUES (268, 22, 'create_by', '创建者', 'varchar(64)', 'String', 'createBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 7, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
 INSERT INTO `gen_table_column` VALUES (269, 22, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 8, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
 INSERT INTO `gen_table_column` VALUES (270, 22, 'update_by', '更新者', 'varchar(64)', 'String', 'updateBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 9, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
@@ -363,7 +363,7 @@ INSERT INTO `gen_table_column` VALUES (336, 27, 'user_code', '账号编码(只�
 INSERT INTO `gen_table_column` VALUES (337, 27, 'user_name', '账号名称', 'varchar(100)', 'String', 'userName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 10, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (338, 27, 'flow_status', '流程状态', 'tinyint(1)', 'Integer', 'flowStatus', '0', '0', '0', '1', '1', '1', '1', 'EQ', 'select', 'flow_status', 11, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (339, 27, 'message', '审批意见', 'varchar(500)', 'String', 'message', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'textarea', '', 12, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
-INSERT INTO `gen_table_column` VALUES (340, 27, 'condition_value', '跳转条件', 'varchar(40)', 'String', 'conditionValue', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'input', '', 13, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
+INSERT INTO `gen_table_column` VALUES (340, 27, 'skip_type', '跳转类型（PASS审批通过 REJECT驳回）', 'varchar(40)', 'String', 'skipType', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'input', '', 13, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (341, 27, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', NULL, '1', '1', NULL, NULL, 'EQ', 'datetime', '', 14, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (342, 27, 'update_time', '更新时间', 'datetime', 'Date', 'updateTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 15, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (343, 28, 'id', NULL, 'int(20)', 'Long', 'id', '1', '1', NULL, NULL, NULL, NULL, NULL, 'EQ', 'inputNumber', '', 1, 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24');

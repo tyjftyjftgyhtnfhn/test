@@ -95,7 +95,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
             flowParams.setPermissionFlag(roleList);
         }
-        FlowInstance flowInstance = insService.skipFlow(testLeave.getInstanceId(), null, flowParams);
+        FlowInstance flowInstance = insService.skipFlow(testLeave.getInstanceId(), flowParams);
         testLeave.setFlowStatus(flowInstance.getFlowStatus());
         testLeave.setNodeType(flowInstance.getNodeType());
         return updateById(testLeave);

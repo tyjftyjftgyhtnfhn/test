@@ -27,9 +27,9 @@ export function doneList(instanceId) {
 }
 
 // 办理
-export function handle(id, conditionValue, message) {
+export function handle(id, skipType, message) {
   return request({
-    url: '/flow/execute/handle?id=' + id + '&conditionValue=' + conditionValue + '&message=' + message,
+    url: '/flow/execute/handle?id=' + id + '&skipType=' + skipType + '&message=' + message,
     method: 'get'
   })
 }

@@ -25,6 +25,7 @@ import org.dom4j.io.XMLWriter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -68,11 +69,6 @@ public class DefController extends BaseController
     public TableDataInfo<FlowDefinition> list(FlowDefinition flowDefinition)
     {
         try {
-            // // pagehelper方式分页
-            // startPage();
-            // List<FlowDefinition> list = defAppService.getService().orderByCreateTime().desc().list(flowDefinition);
-            // return getDataTable(list);
-
             // flow组件自带分页功能
             PageDomain pageDomain = TableSupport.buildPageRequest();
             Page<FlowDefinition> page = PageUtil.getPage(pageDomain.getPageNum(), pageDomain.getPageSize());
@@ -135,6 +131,7 @@ public class DefController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:add')")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @PostMapping
+    @Transactional(rollbackFor = Exception.class)
     public R add(@RequestBody FlowDefinition flowDefinition)
     {
         try {
@@ -152,6 +149,7 @@ public class DefController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:publish')")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @GetMapping("/publish/{id}")
+    @Transactional(rollbackFor = Exception.class)
     public R publish(@PathVariable("id") Long id)
     {
         return R.ok(defService.publish(id));
@@ -163,9 +161,11 @@ public class DefController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:publish')")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @GetMapping("/unPublish/{id}")
-    public R unPublish(@PathVariable("id") Long id)
+    @Transactional(rollbackFor = Exception.class)
+    public R<Void> unPublish(@PathVariable("id") Long id)
     {
-        return R.ok(defService.unPublish(id));
+        defService.unPublish(id);
+        return R.ok();
     }
 
     /**
@@ -174,7 +174,8 @@ public class DefController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:saveNode')")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @PostMapping("/saveNode")
-    public R saveNode(@RequestBody List<FlowNode> nodeList, Long definitionId)
+    @Transactional(rollbackFor = Exception.class)
+    public R<Void> saveNode(@RequestBody List<FlowNode> nodeList, Long definitionId)
     {
         try {
             hhDefService.saveNode(nodeList, definitionId);
@@ -192,7 +193,8 @@ public class DefController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:saveNode')")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @PostMapping("/saveSkip")
-    public R saveSkip(@RequestBody List<FlowSkip> skipList, Long nodeId)
+    @Transactional(rollbackFor = Exception.class)
+    public R<Void> saveSkip(@RequestBody List<FlowSkip> skipList, Long nodeId)
     {
         try {
             hhDefService.saveSkip(skipList, nodeId);
@@ -210,6 +212,7 @@ public class DefController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:edit')")
     @Log(title = "流程定义", businessType = BusinessType.UPDATE)
     @PutMapping
+    @Transactional(rollbackFor = Exception.class)
     public R edit(@RequestBody FlowDefinition flowDefinition)
     {
         try {
@@ -227,6 +230,7 @@ public class DefController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:definition:remove')")
     @Log(title = "流程定义", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
+    @Transactional(rollbackFor = Exception.class)
     public R remove(@PathVariable List<Long> ids)
     {
         try {
@@ -241,7 +245,8 @@ public class DefController extends BaseController
     @Log(title = "流程定义", businessType = BusinessType.IMPORT)
     @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
     @PostMapping("/importDefinition")
-    public R importDefinition(MultipartFile file) throws Exception {
+    @Transactional(rollbackFor = Exception.class)
+    public R<Void> importDefinition(MultipartFile file) throws Exception {
         defService.importXml(file.getInputStream());
         return R.ok();
     }

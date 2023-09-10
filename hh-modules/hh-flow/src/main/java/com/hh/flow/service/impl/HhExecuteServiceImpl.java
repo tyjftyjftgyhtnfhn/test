@@ -35,24 +35,26 @@ public class HhExecuteServiceImpl implements HhExecuteService {
     /**
      * 办理
      * @param id
-     * @param conditionValue
+     * @param skipType
      * @param message
      * @return
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Boolean handle(Long id, String conditionValue, String message)
+    public Boolean handle(Long id, String skipType, String message)
     {
        LoginUser user = SecurityUtils.getLoginUser();
        FlowParams flowParams = FlowParams.build().flowCode(FlowType.TEST_LEAVE.getKey())
                .createBy(user.getUser().getUserId().toString())
-               .nickName(user.getUser().getNickName());
+               .nickName(user.getUser().getNickName())
+               .skipType(skipType)
+               .message(message);
        List<SysRole> roles = user.getUser().getRoles();
        if (Objects.nonNull(roles)) {
            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
            flowParams.setPermissionFlag(roleList);
        }
-        FlowInstance flowInstance = insService.skipFlow(id, conditionValue, message, flowParams);
+        FlowInstance flowInstance = insService.skipFlow(id, flowParams);
         executeMapper.updateStatus(flowInstance);
         return true;
     }

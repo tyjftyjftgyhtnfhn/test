@@ -13,21 +13,34 @@
       <el-table :data="skipList" :row-class-name="rowFlowSkipIndex" @selection-change="handleFlowSkipSelectionChange" ref="flowSkip">
         <el-table-column type="selection" width="50" align="center" />
         <el-table-column label="序号" align="center" prop="index" width="50"/>
-        <el-table-column label="下一个流程结点的编码" prop="nextNodeCode">
+        <el-table-column label="跳转方式" prop="skipMode">
           <template slot-scope="scope">
-            <el-input v-model="scope.row.nextNodeCode" placeholder="请输入下一个流程结点的编码"/>
+            <el-select v-model="scope.row.skipMode">
+              <el-option label="串行" value="SERIAL"/>
+              <el-option label="并行" value="PARALLEL"/>
+            </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="跳转条件" prop="conditionValue" v-if='nodeType == 1'>
+        <el-table-column label="跳转类型" prop="skipType" v-if='nodeType == 1'>
           <template slot-scope="scope">
-            <el-input v-model="scope.row.conditionValue" placeholder="请输入跳转条件"/>
+            <el-input v-model="scope.row.skipType" placeholder="请选择跳转类型"/>
           </template>
 
           <template slot-scope="scope">
-            <el-select v-model="scope.row.conditionValue">
-              <el-option label="审批通过" value="PASS"/>
+            <el-select v-model="scope.row.skipType">
+              <el-option sel label="审批通过" value="PASS"/>
               <el-option label="驳回" value="REJECT"/>
             </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column label="跳转条件(不必填)" prop="skipCondition">
+          <template slot-scope="scope">
+            <el-input v-model="scope.row.skipCondition" placeholder="跳转条件"/>
+          </template>
+        </el-table-column>
+        <el-table-column label="下一个流程结点的编码" prop="nextNodeCode">
+          <template slot-scope="scope">
+            <el-input v-model="scope.row.nextNodeCode" placeholder="请输入下一个流程结点的编码"/>
           </template>
         </el-table-column>
       </el-table>
@@ -97,7 +110,9 @@ export default {
       obj.definitionId = "";
       obj.nowNodeCode = "";
       obj.nextNodeCode = "";
-      obj.conditionValue = "";
+      obj.skipType = "";
+      obj.skipMode = "";
+      obj.skipCondition = "";
       this.skipList.push(obj);
     },
     /** 结点跳转关联删除按钮操作 */

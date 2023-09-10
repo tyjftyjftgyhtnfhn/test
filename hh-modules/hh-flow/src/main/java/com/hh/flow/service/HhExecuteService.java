@@ -10,10 +10,10 @@ public interface HhExecuteService {
     /**
      * 办理
      * @param id
-     * @param conditionValue
+     * @param skipType
      * @param message
      * @return
      */
-    Boolean handle(Long id, String conditionValue, String message);
+    Boolean handle(Long id, String skipType, String message);
 
 }

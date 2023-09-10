@@ -152,10 +152,10 @@ public class ExecuteController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
     @Log(title = "流程实例", businessType = BusinessType.OTHER)
     @GetMapping("/handle")
-    public R handle(Long id, String conditionValue, String message)
+    public R handle(Long id, String skipType, String message)
     {
         try {
-            return R.ok(hhExecuteService.handle(id, conditionValue, message));
+            return R.ok(hhExecuteService.handle(id, skipType, message));
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.handle");
             logger.error(msg, e);

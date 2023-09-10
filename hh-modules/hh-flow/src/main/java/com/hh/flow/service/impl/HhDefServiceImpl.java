@@ -1,7 +1,6 @@
 package com.hh.flow.service.impl;
 
 import com.hh.flow.service.HhDefService;
-import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.FlowConstant;
 import com.warm.flow.core.domain.entity.FlowDefinition;
 import com.warm.flow.core.domain.entity.FlowNode;
@@ -54,9 +53,13 @@ public class HhDefServiceImpl implements HhDefService {
             skip.setNodeId(node.getId());
             List<FlowSkip> skips = skipService.list(skip);
             for (FlowSkip flowSkip : skips) {
-                if(StringUtils.isNotEmpty(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))){
-                    skipDescribe.append("【").append(ApprovalAction.getValueByKey(flowSkip.getConditionValue()))
+                if(StringUtils.isNotEmpty(ApprovalAction.getValueByKey(flowSkip.getSkipType()))){
+                    skipDescribe.append("【").append(ApprovalAction.getValueByKey(flowSkip.getSkipType()))
                             .append("】");
+                }
+                if(StringUtils.isNotEmpty(flowSkip.getSkipCondition())){
+                    skipDescribe.append("满足【").append(flowSkip.getSkipCondition())
+                            .append("】条件，");
                 }
                 skipDescribe.append("流转到").append("【")
                         .append(nodeMap.get(flowSkip.getNextNodeCode())).append("】;  ");
@@ -152,8 +155,9 @@ public class HhDefServiceImpl implements HhDefService {
     {
         // 校验
         for (FlowSkip flowSkip : skipList) {
-            AssertUtil.isTrue(StringUtils.isAllNotEmpty(flowSkip.getNextNodeCode(), flowSkip.getConditionValue())
-                    , "下一个流程结点编码和跳转不能为空");
+            AssertUtil.isTrue(StringUtils.isNotEmpty(flowSkip.getSkipMode()), "跳转方式不能为空");
+            AssertUtil.isTrue(StringUtils.isNotEmpty(flowSkip.getSkipType()), "跳转类型不能为空");
+            AssertUtil.isTrue(StringUtils.isNotEmpty(flowSkip.getNextNodeCode()), "下一个流程结点编码为空");
         }
 
         FlowNode node = nodeService.getById(nodeId);
@@ -168,11 +172,11 @@ public class HhDefServiceImpl implements HhDefService {
         for (int i = 0; i < skipList.size(); i++) {
             FlowSkip skip = skipList.get(i);
             //目标结点
-            String target = skip.getNextNodeCode();
+            String target = skip.getSkipCondition() + ":" + skip.getNextNodeCode();
             AssertUtil.isBlank(target, FlowConstant.LOST_DEST_NODE);
             AssertUtil.isFalse(targetSet.contains(target), FlowConstant.SAME_DEST_NODE);
             targetSet.add(target);
-            String value = skip.getConditionValue();
+            String value = skip.getSkipType() + ":" + skip.getSkipCondition();
             AssertUtil.isFalse(conditionSet.contains(value), FlowConstant.SAME_CONDITION_VALUE);
             conditionSet.add(value);
 
