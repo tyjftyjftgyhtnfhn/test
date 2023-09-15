@@ -1,12 +1,11 @@
 package com.hh.test.service.impl;
 
 
-import com.hh.flow.enums.FlowType;
-import com.warm.flow.core.FlowFactory;
+import com.hh.test.enums.FlowType;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowDefinition;
 import com.warm.flow.core.domain.entity.FlowInstance;
-import com.warm.flow.core.enums.ApprovalAction;
+import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.mapper.FlowInstanceMapper;
 import com.warm.flow.core.service.DefService;
 import com.warm.flow.core.service.InsService;
@@ -24,8 +23,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.util.Arrays;
 
-import com.warm.flow.core.FlowFactory;
-
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class FlowTest {
@@ -42,18 +39,18 @@ public class FlowTest {
                 .createBy("zhangshan")
                 .nickName("张三")
                 .permissionFlag(Arrays.asList("xianren"))
-                .ext(FlowType.TEST_LEAVE.name());
+                .ext(FlowType.TEST_LEAVE_SERIAL1.name());
         return flowParams;
     }
 
     @Test
     public void deployFlow() throws Exception {
-        defService.importXml(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig.xml"));
+        defService.importXml(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/serial1.xml"));
     }
 
     @Test
     public void creatFlowConfig() throws Exception {
-        FlowDefinition definition = FlowConfigUtil.readDocument(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig.xml"));
+        FlowDefinition definition = FlowConfigUtil.readDocument(new FileInputStream("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/serial1.xml"));
         Document document = FlowConfigUtil.createDocument(definition);
         // 设置生成xml的格式
         OutputFormat of = OutputFormat.createPrettyPrint();
@@ -61,7 +58,7 @@ public class FlowTest {
         of.setEncoding("UTF-8");
 
         // 生成xml文件
-        File file = new File("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/definitionConfig1.xml");
+        File file = new File("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/serial1_new.xml");
         if (file.exists()){
             file.delete();
         }
@@ -75,15 +72,15 @@ public class FlowTest {
 
     @Test
     public void startFlow() {
-        insService.startFlow("1", getUser());
+        insService.start("1", getUser());
     }
 
     @Test
     public void skipFlow() throws Exception {
         // flowManagerService.skipFlow(1642241652926058496L, "驳回", getUser());
         // flowManagerService.skipFlow(1642241652926058496L, null, getUser());
-        insService.skipFlow(1646900555861331968L, getUser());
-        insService.skipFlow(1646900555861331968L, getUser().skipType(ApprovalAction.PASS.getKey()));
+        insService.skip(1646900555861331968L, getUser());
+        insService.skip(1646900555861331968L, getUser().skipType(SkipType.PASS.getKey()));
         // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
         // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
         // flowManagerService.skipFlow(1641692115014651904L, "审批通过", getUser());
