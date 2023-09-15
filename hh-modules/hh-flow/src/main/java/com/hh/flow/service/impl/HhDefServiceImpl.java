@@ -1,11 +1,11 @@
 package com.hh.flow.service.impl;
 
 import com.hh.flow.service.HhDefService;
-import com.warm.flow.core.constant.FlowConstant;
+import com.warm.flow.core.constant.ExceptionCons;
 import com.warm.flow.core.domain.entity.FlowDefinition;
 import com.warm.flow.core.domain.entity.FlowNode;
 import com.warm.flow.core.domain.entity.FlowSkip;
-import com.warm.flow.core.enums.ApprovalAction;
+import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.enums.NodeType;
 import com.warm.flow.core.service.DefService;
 import com.warm.flow.core.service.NodeService;
@@ -53,8 +53,8 @@ public class HhDefServiceImpl implements HhDefService {
             skip.setNodeId(node.getId());
             List<FlowSkip> skips = skipService.list(skip);
             for (FlowSkip flowSkip : skips) {
-                if(StringUtils.isNotEmpty(ApprovalAction.getValueByKey(flowSkip.getSkipType()))){
-                    skipDescribe.append("【").append(ApprovalAction.getValueByKey(flowSkip.getSkipType()))
+                if(StringUtils.isNotEmpty(SkipType.getValueByKey(flowSkip.getSkipType()))){
+                    skipDescribe.append("【").append(SkipType.getValueByKey(flowSkip.getSkipType()))
                             .append("】");
                 }
                 if(StringUtils.isNotEmpty(flowSkip.getSkipCondition())){
@@ -78,17 +78,17 @@ public class HhDefServiceImpl implements HhDefService {
     public void saveNode(List<FlowNode> flowNodeList, Long definitionId)
     {
         List<Integer> nodeTypes = flowNodeList.stream().map(FlowNode::getNodeType).collect(Collectors.toList());
-        AssertUtil.isTrue(nodeTypes.contains(NodeType.START.getKey())
+        AssertUtil.isFalse(nodeTypes.contains(NodeType.START.getKey())
                 && nodeTypes.contains(NodeType.END.getKey()), "必须有开始结点和结束结点");
 
         // 校验每一个流程的开始结点个数
         int startNum = 0;
         for (FlowNode flowNode : flowNodeList) {
-            AssertUtil.isTrue(StringUtils.isAllNotEmpty(flowNode.getNodeCode(), flowNode.getNodeName()), "结点编码和结点名称不能为空");
-            AssertUtil.isFalse(ObjectUtil.isNull(flowNode.getNodeType()), "结点类型不能为空");
+            AssertUtil.isFalse(StringUtils.isAllNotEmpty(flowNode.getNodeCode(), flowNode.getNodeName()), "结点编码和结点名称不能为空");
+            AssertUtil.isTrue(ObjectUtil.isNull(flowNode.getNodeType()), "结点类型不能为空");
             if (NodeType.START.getKey().equals(flowNode.getNodeType())) {
                 startNum++;
-                AssertUtil.isFalse(startNum > 1, FlowConstant.MUL_START_NODE);
+                AssertUtil.isTrue(startNum > 1, ExceptionCons.MUL_START_NODE);
             }
         }
 
@@ -155,34 +155,33 @@ public class HhDefServiceImpl implements HhDefService {
     {
         // 校验
         for (FlowSkip flowSkip : skipList) {
-            AssertUtil.isTrue(StringUtils.isNotEmpty(flowSkip.getSkipMode()), "跳转方式不能为空");
-            AssertUtil.isTrue(StringUtils.isNotEmpty(flowSkip.getSkipType()), "跳转类型不能为空");
-            AssertUtil.isTrue(StringUtils.isNotEmpty(flowSkip.getNextNodeCode()), "下一个流程结点编码为空");
+            AssertUtil.isFalse(StringUtils.isNotEmpty(flowSkip.getSkipType()), "跳转类型不能为空");
+            AssertUtil.isFalse(StringUtils.isNotEmpty(flowSkip.getNextNodeCode()), "下一个流程结点编码为空");
         }
 
         FlowNode node = nodeService.getById(nodeId);
         if (!NodeType.END.getKey().equals(node.getNodeType())) {
-            AssertUtil.isFalse(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
+            AssertUtil.isTrue(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
         }
-        //跳转条件的集合
-        Set<String> conditionSet = new HashSet<>();
-        //目标结点的集合 这两个集合都不能重复
-        Set<String> targetSet = new HashSet<>();
+        // 中间节点的集合， 跳转类型和目标节点不能重复
+        Set<String> betweenSet = new HashSet<>();
+        // 网关的集合 跳转条件和下目标节点不能重复
+        Set<String> gateWaySet = new HashSet<>();
         //遍历结点下的跳转条件
-        for (int i = 0; i < skipList.size(); i++) {
-            FlowSkip skip = skipList.get(i);
-            //目标结点
-            String target = skip.getSkipCondition() + ":" + skip.getNextNodeCode();
-            AssertUtil.isBlank(target, FlowConstant.LOST_DEST_NODE);
-            AssertUtil.isFalse(targetSet.contains(target), FlowConstant.SAME_DEST_NODE);
-            targetSet.add(target);
-            String value = skip.getSkipType() + ":" + skip.getSkipCondition();
-            AssertUtil.isFalse(conditionSet.contains(value), FlowConstant.SAME_CONDITION_VALUE);
-            conditionSet.add(value);
-
-            skip.setNodeId(node.getId());
-            skip.setDefinitionId(node.getDefinitionId());
-            skip.setNowNodeCode(node.getNodeCode());
+        for (FlowSkip skip : skipList) {
+            if (NodeType.isGateWaySerial(node.getNodeType())) {
+                String target = skip.getSkipCondition() + ":" + skip.getNextNodeCode();
+                AssertUtil.isTrue(gateWaySet.contains(target), ExceptionCons.SAME_CONDITION_NODE);
+                gateWaySet.add(target);
+            } else if (NodeType.isGateWayParallel(node.getNodeType())) {
+                String target = skip.getNextNodeCode();
+                AssertUtil.isTrue(gateWaySet.contains(target), ExceptionCons.SAME_DEST_NODE);
+                gateWaySet.add(target);
+            } else {
+                String value = skip.getSkipType() + ":" + skip.getNextNodeCode();
+                AssertUtil.isTrue(betweenSet.contains(value), ExceptionCons.SAME_CONDITION_VALUE);
+                betweenSet.add(value);
+            }
         }
         skipService.deleteByNodeId(nodeId);
         skipService.saveBatch(skipList);

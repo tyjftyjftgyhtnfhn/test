@@ -80,21 +80,18 @@
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
-    <Dialog ref="dialog" @refresh="getList"></Dialog>
+    <component v-bind:is="approve" v-model="businessId" :taskId="taskId"
+               :disabled="false" @refresh="getList"></component>
   </div>
 </template>
 
 <script>
 import { toDoPage } from "@/api/flow/execute";
-import Dialog from "@/views/flow/task/todo/dialog";
 
 
 export default {
   name: "Todo",
   dicts: ['flow_status'],
-  components: {
-    Dialog
-  },
   data() {
     return {
       // 遮罩层
@@ -111,6 +108,10 @@ export default {
       total: 0,
       // 流程实例表格数据
       instanceList: [],
+      // 业务审批页面
+      approve: null,
+      taskId: "",
+      businessId: "",
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -153,7 +154,12 @@ export default {
     },
     /** 办理按钮操作 */
     handle(row) {
-      this.$refs.dialog.show(row);
+      this.taskId = row.id
+      this.businessId = row.businessId
+      if (row.fromCustom == 'N' && row.fromPath) {
+        // 实际情况是，不同条件对应不同的页面，所以用动态组件
+        this.approve = (resolve) => require([`@/views/${row.fromPath}`], resolve)
+      }
     },
   }
 };

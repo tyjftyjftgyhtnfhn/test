@@ -2,7 +2,7 @@ package com.hh.test.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.utils.uuid.IdUtils;
-import com.hh.flow.enums.FlowType;
+import com.hh.test.enums.FlowType;
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
@@ -13,7 +13,9 @@ import com.hh.test.service.ITestLeaveService;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import com.mybatisflex.core.query.QueryWrapper;
+import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
+import com.warm.flow.core.service.TaskService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,7 +25,6 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static com.hh.test.domain.tables.TestLeaveTableDef.test_leave;
-import com.warm.flow.core.FlowFactory;
 
 import javax.annotation.Resource;
 
@@ -39,6 +40,9 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
 
     @Resource
     private InsService insService;
+
+    @Resource
+    private TaskService taskService;
 
     @Override
     public QueryWrapper buildWrapper(TestLeave testLeave) {
@@ -57,18 +61,20 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     @Transactional(rollbackFor = Exception.class)
     public boolean startFlow(TestLeave testLeave) {
 
+        FlowType testLeaveSerial = getFlowType(testLeave);
         Long id = IdUtils.snowflakeId();
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().flowCode(FlowType.TEST_LEAVE.getKey())
+        FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
-                .ext(FlowType.TEST_LEAVE.name())
+                .ext(testLeaveSerial.name())
                 .tenantId(SecurityUtils.getLoginUser().getDeptId());
-        FlowInstance flowInstance = insService.startFlow(String.valueOf(id), flowParams);
+        FlowInstance instance = insService.start(String.valueOf(id), flowParams);
         testLeave.setId(id);
-        testLeave.setInstanceId(flowInstance.getId());
-        testLeave.setNodeType(flowInstance.getNodeType());
-        testLeave.setFlowStatus(flowInstance.getFlowStatus());
+        testLeave.setInstanceId(instance.getId());
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setFlowStatus(instance.getFlowStatus());
         return save(testLeave);
     }
 
@@ -78,7 +84,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
         List<TestLeave> leaveList = listByIds(ids);
         if (removeByIds(ids)) {
             List<Long> instanceIds = leaveList.stream().map(TestLeave::getInstanceId).collect(Collectors.toList());
-            return insService.removeTask(instanceIds);
+            return insService.remove(instanceIds);
         }
         return false;
     }
@@ -87,18 +93,67 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     public boolean submit(Long id) {
         TestLeave testLeave = getById(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().flowCode(FlowType.TEST_LEAVE.getKey())
-                .createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName());
+        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
+                .nickName(user.getUser().getNickName())
+                .skipType(SkipType.PASS.getKey());
         List<SysRole> roles = user.getUser().getRoles();
         if (Objects.nonNull(roles)) {
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
             flowParams.setPermissionFlag(roleList);
         }
-        FlowInstance flowInstance = insService.skipFlow(testLeave.getInstanceId(), flowParams);
-        testLeave.setFlowStatus(flowInstance.getFlowStatus());
-        testLeave.setNodeType(flowInstance.getNodeType());
+        FlowInstance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setFlowStatus(instance.getFlowStatus());
         return updateById(testLeave);
     }
 
+    /**
+     * 复杂流程 definitionConfig1.xml
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Boolean handle(TestLeave testLeave, Long taskId, String skipType, String message)
+    {
+        // 设置流转参数
+        LoginUser user = SecurityUtils.getLoginUser();
+        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
+                .nickName(user.getUser().getNickName())
+                .skipType(skipType)
+                .message(message);
+        List<SysRole> roles = user.getUser().getRoles();
+        if (Objects.nonNull(roles)) {
+            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+            flowParams.setPermissionFlag(roleList);
+        }
+
+        // 串行流程2
+        if (testLeave.getType() == 1) {
+            // 如果是组长审批节点 需要判断请假时间确定跳转策略
+            if (testLeave.getDay() >= 4) {
+                flowParams.skipCondition("请假天数大于等于4");
+            } else {
+                flowParams.skipCondition("请假天数小于4");
+            }
+        }
+
+        FlowInstance instance = insService.skip(taskId, flowParams);
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+        updateById(testLeave);
+        return true;
+    }
+
+    private static FlowType getFlowType(TestLeave testLeave) {
+        FlowType testLeaveSerial = FlowType.TEST_LEAVE_SERIAL1;
+        if (testLeave.getType() == 1) {
+            testLeaveSerial = FlowType.TEST_LEAVE_SERIAL2;
+        } else if (testLeave.getType() == 2) {
+            testLeaveSerial = FlowType.TEST_LEAVE_PARALLEL1;
+        } else if (testLeave.getType() == 3) {
+            testLeaveSerial = FlowType.TEST_LEAVE_PARALLEL2;
+        }
+        return testLeaveSerial;
+    }
 }

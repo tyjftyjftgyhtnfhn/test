@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <!-- 添加或修改流程结点对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="1000px" v-if="open" append-to-body>
       <el-row :gutter="10" class="mb8">
         <el-col :span="1.5">
           <el-button type="primary" icon="el-icon-plus" size="mini" @click="handleAddFlowSkip">添加</el-button>
@@ -13,15 +13,7 @@
       <el-table :data="skipList" :row-class-name="rowFlowSkipIndex" @selection-change="handleFlowSkipSelectionChange" ref="flowSkip">
         <el-table-column type="selection" width="50" align="center" />
         <el-table-column label="序号" align="center" prop="index" width="50"/>
-        <el-table-column label="跳转方式" prop="skipMode">
-          <template slot-scope="scope">
-            <el-select v-model="scope.row.skipMode">
-              <el-option label="串行" value="SERIAL"/>
-              <el-option label="并行" value="PARALLEL"/>
-            </el-select>
-          </template>
-        </el-table-column>
-        <el-table-column label="跳转类型" prop="skipType" v-if='nodeType == 1'>
+        <el-table-column label="跳转类型" prop="skipType" v-if='nodeType == 1' width="150">
           <template slot-scope="scope">
             <el-input v-model="scope.row.skipType" placeholder="请选择跳转类型"/>
           </template>
@@ -38,9 +30,16 @@
             <el-input v-model="scope.row.skipCondition" placeholder="跳转条件"/>
           </template>
         </el-table-column>
-        <el-table-column label="下一个流程结点的编码" prop="nextNodeCode">
+        <el-table-column label="目标结点的编码" prop="nextNodeCode" width="180">
           <template slot-scope="scope">
-            <el-input v-model="scope.row.nextNodeCode" placeholder="请输入下一个流程结点的编码"/>
+            <el-select v-model="scope.row.nextNodeCode" placeholder="请选择流程状态" clearable>
+              <el-option
+                v-for="dict in nodeList"
+                :key="dict.nodeCode"
+                :label="dict.nodeName"
+                :value="dict.nodeCode"
+              />
+            </el-select>
           </template>
         </el-table-column>
       </el-table>
@@ -66,6 +65,8 @@ export default {
       // 弹出层标题
       title: "",
       nodeId: null,
+      // 流程节点
+      nodeList: [],
       nodeType: null,
       // 是否显示弹出层
       open: false,
@@ -73,8 +74,9 @@ export default {
   },
   methods: {
     /** 打开流程结点弹框 */
-    show(id, nodeType) {
+    show(nodeList, id, nodeType) {
       this.reset();
+      this.nodeList = nodeList
       this.nodeId = id
       this.nodeType = nodeType
       getSkipList(id).then(response => {
@@ -111,7 +113,6 @@ export default {
       obj.nowNodeCode = "";
       obj.nextNodeCode = "";
       obj.skipType = "";
-      obj.skipMode = "";
       obj.skipCondition = "";
       this.skipList.push(obj);
     },

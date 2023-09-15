@@ -8,7 +8,6 @@ import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
-import com.hh.flow.service.HhExecuteService;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatisflex.controller.BaseController;
@@ -16,7 +15,6 @@ import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.ISysUserService;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
-import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.domain.entity.FlowHisTask;
 import com.warm.flow.core.domain.entity.FlowTask;
 import com.warm.flow.core.service.HisTaskService;
@@ -45,9 +43,6 @@ import java.util.stream.Collectors;
 @RequestMapping("/flow/execute")
 public class ExecuteController extends BaseController
 {
-    @Resource
-    private HhExecuteService hhExecuteService;
-
     @Resource
     private ISysUserService userService;
 
@@ -146,20 +141,4 @@ public class ExecuteController extends BaseController
         }
     }
 
-    /**
-     * 办理
-     */
-    @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
-    @Log(title = "流程实例", businessType = BusinessType.OTHER)
-    @GetMapping("/handle")
-    public R handle(Long id, String skipType, String message)
-    {
-        try {
-            return R.ok(hhExecuteService.handle(id, skipType, message));
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.handle");
-            logger.error(msg, e);
-            return R.fail(ExceptionUtil.handleMsg(msg, e));
-        }
-    }
 }

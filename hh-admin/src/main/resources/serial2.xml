@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	flowCode:流程编码,必须有
+	<start>:开始结点，每个流程必须有一个开始结点
+	<end>:结束结点，每个流程必须有一个结束结点
+	<between>:中间结点,必须有skip
+	nodeCode:结点编码，必须有
+	<skip>:跳转条件,最后一个结点可以不需要
+	permissionFlag是权限标识(非必填),conditionValue是跳转条件的值(非必填),<skip></skip>直接的是跳转到哪个结点(nodeCode)
+
+-->
+<definitionConfig>
+    <definition flowCode="leaveFlow-serial2" flowName="请假流程-串行2" version="1.0" fromCustom="N" fromPath="test/leave/approve">
+        <node nodeType="start" nodeCode="1" nodeName="开始">
+            <skip>2</skip>
+        </node>
+        <node nodeType="between" nodeCode="2" nodeName="待提交" permissionFlag="role:3,role:1">
+            <skip skipType="PASS">3</skip>
+        </node>
+        <node nodeType="between" nodeCode="3" nodeName="组长审批" permissionFlag="role:3,role:1">
+            <skip skipType="PASS">4</skip>
+            <skip skipType="REJECT">2</skip>
+        </node>
+        <node nodeType="serial" nodeCode="4" nodeName="组长审批互斥网关">
+            <skip skipCondition="请假天数小于4">5</skip>
+            <skip skipCondition="请假天数大于等于4">7</skip>
+        </node>
+        <node nodeType="between" nodeCode="5" nodeName="大组长审批" permissionFlag="role:3,role:1">
+            <skip skipType="PASS">6</skip>
+            <skip skipType="REJECT">3</skip>
+        </node>
+        <node nodeType="between" nodeCode="6" nodeName="部门经理审批" permissionFlag="role:3,role:1">
+            <skip skipType="PASS">8</skip>
+            <skip skipType="REJECT">5</skip>
+        </node>
+        <node nodeType="between" nodeCode="7" nodeName="董事长审批" permissionFlag="role:3,role:1">
+            <skip skipType="PASS">8</skip>
+            <skip skipType="REJECT">3</skip>
+        </node>
+        <node nodeType="end" nodeCode="8" nodeName="结束" ></node>
+    </definition>
+
+</definitionConfig>

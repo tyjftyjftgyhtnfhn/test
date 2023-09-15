@@ -43,6 +43,15 @@ export function submit(id) {
   })
 }
 
+// 办理
+export function handle(data, taskId, skipType, message) {
+  return request({
+    url: '/test/leave/handle?taskId=' + taskId + '&skipType=' + skipType + '&message=' + message,
+    data: data,
+    method: 'post'
+  })
+}
+
 // 删除OA 请假申请
 export function delLeave(id) {
   return request({

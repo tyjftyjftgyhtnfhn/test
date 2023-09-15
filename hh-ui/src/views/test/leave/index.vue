@@ -112,6 +112,7 @@
           <dict-tag :options="dict.type.leave_type" :value="scope.row.type"/>
         </template>
       </el-table-column>
+      <el-table-column label="流程结点名称" align="center" prop="nodeName"  :show-overflow-tooltip="true"/>
       <el-table-column label="开始时间" align="center" prop="startTime" width="160"  :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.startTime) }}</span>
@@ -145,21 +146,21 @@
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.nodeType === 0"
+            v-if="scope.row.nodeCode === '2'"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['test:leave:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.nodeType === 0"
+            v-if="scope.row.nodeCode === '2'"
             @click="handleSubmit(scope.row.id)"
             v-hasPermi="['test:leave:submit']"
           >提交审批</el-button>
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.nodeType === 0"
+            v-if="scope.row.nodeCode === '2'"
             @click="handleDelete(scope.row)"
             v-hasPermi="['test:leave:remove']"
           >删除</el-button>

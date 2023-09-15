@@ -1,6 +1,7 @@
 <template>
   <div class="app-container">
     <!-- 添加或修改OA 请假申请对话框 -->
+    <el-dialog :title="title" :visible.sync="open" width="1000px" v-if="open" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
         <el-form-item label="请假类型" prop="type">
           <el-select v-model="form.type" placeholder="请选择请假类型">
@@ -36,15 +37,24 @@
         <el-form-item label="请假天数" prop="day">
           <el-input v-model="form.day" placeholder="请输入请假天数" />
         </el-form-item>
+
+        <el-divider></el-divider>
+        <el-form-item label="审批意见" prop="message">
+          <el-input v-model="form.message" type="textarea" placeholder="请输入审批意见"
+                    :autosize="{minRows: 4, maxRows: 4}"/>
+        </el-form-item>
       </el-form>
+
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" v-if="!disabled" @click="submitForm">保存</el-button>
+        <el-button type="primary" @click="handleBtn('PASS')">审批通过</el-button>
+        <el-button @click="handleBtn('REJECT')">驳回</el-button>
       </div>
+    </el-dialog>
   </div>
 </template>
 
 <script>
-import { getLeave, updateLeave } from "@/api/test/leave";
+import { getLeave, handle} from "@/api/test/leave";
 
 export default {
   name: "Approve",
@@ -55,6 +65,13 @@ export default {
       type: String,
       default: "",
     },
+
+    /* 实例id */
+    taskId: {
+      type: String,
+      default: "",
+    },
+
     /* 是否可以标编辑 */
     disabled: {
       type: Boolean,
@@ -67,6 +84,8 @@ export default {
       title: "",
       // 表单参数
       form: {},
+      // 是否显示弹出层
+      open: false,
       // 表单校验
       rules: {
         type: [
@@ -84,15 +103,22 @@ export default {
         day: [
           { required: true, message: "请假天数不能为空", trigger: "blur" }
         ],
+        message: [
+          { required: true, message: "审批意见不能为空", trigger: "blur" }
+        ],
       }
     };
   },
+
   created() {
     this.reset();
     getLeave(this.value).then(response => {
       this.form = response.data;
     });
+    this.title = "办理"
+    this.open = true
   },
+
   methods: {
     // 取消按钮
     cancel() {
@@ -107,7 +133,8 @@ export default {
         startTime: null,
         endTime: null,
         day: null,
-        instanceId: null,
+        message: null,
+        taskId: null,
         flowStatus: null,
         createBy: null,
         createTime: null,
@@ -117,16 +144,19 @@ export default {
       };
       this.resetForm("form");
     },
-    /** 提交按钮 */
-    submitForm() {
+    /** 审核通过按钮 */
+    handleBtn(skipType) {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          updateLeave(this.form).then(response => {
-            this.$modal.msgSuccess("修改成功");
+          handle(this.form, this.taskId, skipType, this.form.message).then(response => {
+            this.$modal.msgSuccess("办理成功");
+            this.open = false;
+            this.$emit('refresh');
           });
         }
       });
     },
+
   }
 };
 </script>

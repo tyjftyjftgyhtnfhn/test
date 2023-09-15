@@ -12,6 +12,7 @@ import com.hh.common.core.domain.R;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.service.ITestLeaveService;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -136,6 +137,23 @@ public class TestLeaveController extends BaseController<TestLeave>
             return R.ok();
         } catch (Exception e) {
             String msg = MessageUtils.message("controller.approve");
+            logger.error(msg, e);
+            return R.fail(ExceptionUtil.handleMsg(msg, e));
+        }
+    }
+
+    /**
+     * 办理
+     */
+    @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
+    @Log(title = "流程实例", businessType = BusinessType.OTHER)
+    @PostMapping("/handle")
+    public R handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message)
+    {
+        try {
+            return R.ok(testLeaveService.handle(testLeave, taskId, skipType, message));
+        } catch (Exception e) {
+            String msg = MessageUtils.message("controller.handle");
             logger.error(msg, e);
             return R.fail(ExceptionUtil.handleMsg(msg, e));
         }

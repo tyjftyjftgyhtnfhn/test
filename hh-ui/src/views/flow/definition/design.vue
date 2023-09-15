@@ -38,7 +38,7 @@
       <el-table-column label="权限标识" prop="permissionFlag" width="200">
         <template slot-scope="scope">
           <el-select v-model="scope.row.permissionFlag" multiple collapse-tags
-              :disabled="scope.row.nodeType == 2" :clearable="!disabled" filterable>
+              :disabled="scope.row.nodeType != 1" :clearable="!disabled" filterable>
             <el-option-group
               v-for="groupOption in groupOptions"
               :key="groupOption.label"
@@ -195,7 +195,7 @@ export default {
     },
 
     skipRules(id, nodeType) {
-      this.$refs.dialog.show(id, nodeType);
+      this.$refs.dialog.show(this.nodeList, id, nodeType);
     },
 
     /** 选择角色权限范围触发 */

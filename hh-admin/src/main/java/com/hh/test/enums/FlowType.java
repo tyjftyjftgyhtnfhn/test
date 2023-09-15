@@ -1,4 +1,4 @@
-package com.hh.flow.enums;
+package com.hh.test.enums;
 
 /**
  * @description:  流程类型枚举
@@ -7,7 +7,10 @@ package com.hh.flow.enums;
  */
 public enum FlowType {
 	/** 请假流程 */
-	TEST_LEAVE("leaveFlow","请假流程");
+	TEST_LEAVE_SERIAL1("leaveFlow-serial1","请假流程-串行1"),
+	TEST_LEAVE_SERIAL2("leaveFlow-serial2","请假流程-串行2"),
+	TEST_LEAVE_PARALLEL1("leaveFlow-parallel1","请假流程-并行1"),
+	TEST_LEAVE_PARALLEL2("leaveFlow-parallel2","请假流程-并行2");
 
 	private String key;
 	private String value;
