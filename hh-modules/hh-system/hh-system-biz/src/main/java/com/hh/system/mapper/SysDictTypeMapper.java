@@ -1,15 +1,15 @@
 package com.hh.system.mapper;
 
-import java.util.List;
 import com.hh.system.domain.SysDictType;
+
+import java.util.List;
 
 /**
  * 字典表 数据层
  *
  * @author hh
  */
-public interface SysDictTypeMapper
-{
+public interface SysDictTypeMapper {
     /**
      * 根据条件分页查询字典类型
      *

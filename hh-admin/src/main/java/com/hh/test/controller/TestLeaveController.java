@@ -1,5 +1,8 @@
 package com.hh.test.controller;
 
+import com.hh.common.core.domain.R;
+import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
@@ -7,12 +10,8 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatisflex.controller.BaseController;
-import com.hh.common.core.page.PageDomain;
-import com.hh.common.core.domain.R;
-import com.hh.common.core.page.TableDataInfo;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.service.ITestLeaveService;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,14 +27,12 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/test/leave")
-public class TestLeaveController extends BaseController<TestLeave>
-{
+public class TestLeaveController extends BaseController<TestLeave> {
     @Resource
     private ITestLeaveService testLeaveService;
 
     @Override
-    public ITestLeaveService getBaseService()
-    {
+    public ITestLeaveService getBaseService() {
         return testLeaveService;
     }
 
@@ -44,8 +41,7 @@ public class TestLeaveController extends BaseController<TestLeave>
      */
     @PreAuthorize("@ss.hasPermi('test:leave:list')")
     @GetMapping("/list")
-    public TableDataInfo<TestLeave> list(PageDomain pageDomain, TestLeave testLeave)
-    {
+    public TableDataInfo<TestLeave> list(PageDomain pageDomain, TestLeave testLeave) {
         return basePage(pageDomain, testLeave);
     }
 
@@ -55,8 +51,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('test:leave:export')")
     @Log(title = "OA 请假申请", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, TestLeave testLeave)
-    {
+    public void export(HttpServletResponse response, TestLeave testLeave) {
         try {
             List<TestLeave> list = testLeaveService.selectList(testLeave);
             ExcelUtil<TestLeave> util = new ExcelUtil<>(TestLeave.class);
@@ -73,8 +68,7 @@ public class TestLeaveController extends BaseController<TestLeave>
      */
     @PreAuthorize("@ss.hasPermi('test:leave:query')")
     @GetMapping(value = "/{id}")
-    public R<TestLeave> getInfo(@PathVariable("id") Long id)
-    {
+    public R<TestLeave> getInfo(@PathVariable("id") Long id) {
         return getBaseInfo(id);
     }
 
@@ -84,8 +78,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('test:leave:add')")
     @Log(title = "OA 请假申请", businessType = BusinessType.INSERT)
     @PostMapping
-    public R add(@RequestBody TestLeave testLeave)
-    {
+    public R add(@RequestBody TestLeave testLeave) {
         try {
             testLeaveService.startFlow(testLeave);
             return R.ok();
@@ -102,8 +95,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('test:leave:edit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R edit(@RequestBody TestLeave testLeave)
-    {
+    public R edit(@RequestBody TestLeave testLeave) {
         return baseEdit(testLeave);
     }
 
@@ -112,9 +104,8 @@ public class TestLeaveController extends BaseController<TestLeave>
      */
     @PreAuthorize("@ss.hasPermi('test:leave:remove')")
     @Log(title = "OA 请假申请", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public R remove(@PathVariable List<Long> ids)
-    {
+    @DeleteMapping("/{ids}")
+    public R remove(@PathVariable List<Long> ids) {
         try {
             return toR(testLeaveService.deleteLeave(ids));
         } catch (Exception e) {
@@ -130,8 +121,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('test:leave:submit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
     @GetMapping(value = "/submit/{id}")
-    public R submit(@PathVariable("id") Long id)
-    {
+    public R submit(@PathVariable("id") Long id) {
         try {
             testLeaveService.submit(id);
             return R.ok();
@@ -148,8 +138,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
     @Log(title = "流程实例", businessType = BusinessType.OTHER)
     @PostMapping("/handle")
-    public R handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message)
-    {
+    public R handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message) {
         try {
             return R.ok(testLeaveService.handle(testLeave, taskId, skipType, message));
         } catch (Exception e) {

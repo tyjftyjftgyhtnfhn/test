@@ -11,9 +11,9 @@
 
     <artifactId>hh-thread</artifactId>
 
-   <description>
-       thread 多线程，异步等操作模块
-   </description>
+    <description>
+        thread 多线程，异步等操作模块
+    </description>
 
     <dependencies>
         <dependency>

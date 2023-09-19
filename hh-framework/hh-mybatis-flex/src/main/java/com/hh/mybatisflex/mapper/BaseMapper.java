@@ -8,8 +8,7 @@ import com.hh.common.core.domain.BaseEntity;
  * @author hh
  * @date 2023-03-17
  */
-public interface BaseMapper<T extends BaseEntity> extends com.mybatisflex.core.BaseMapper<T>
-{
+public interface BaseMapper<T extends BaseEntity> extends com.mybatisflex.core.BaseMapper<T> {
 
     // /**
     //  * 根据主键查询实体

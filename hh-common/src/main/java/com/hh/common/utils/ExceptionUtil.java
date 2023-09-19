@@ -1,6 +1,5 @@
 package com.hh.common.utils;
 
-import com.hh.common.exception.ServiceException;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
 import java.io.PrintWriter;
@@ -11,29 +10,24 @@ import java.io.StringWriter;
  *
  * @author hh
  */
-public class ExceptionUtil
-{
+public class ExceptionUtil {
     /**
      * 获取exception的详细错误信息。
      */
-    public static String getExceptionMessage(Throwable e)
-    {
+    public static String getExceptionMessage(Throwable e) {
         StringWriter sw = new StringWriter();
         e.printStackTrace(new PrintWriter(sw, true));
         return sw.toString();
     }
 
-    public static String getRootErrorMessage(Exception e)
-    {
+    public static String getRootErrorMessage(Exception e) {
         Throwable root = ExceptionUtils.getRootCause(e);
         root = (root == null ? e : root);
-        if (root == null)
-        {
+        if (root == null) {
             return "";
         }
         String msg = root.getMessage();
-        if (msg == null)
-        {
+        if (msg == null) {
             return "null";
         }
         return StringUtils.defaultString(msg);
@@ -42,14 +36,10 @@ public class ExceptionUtil
     /**
      * 处理消息是否显示中文
      */
-    public static String handleMsg(String msg, Exception e)
-    {
-        if (StringUtils.isEmpty(msg))
-        {
+    public static String handleMsg(String msg, Exception e) {
+        if (StringUtils.isEmpty(msg)) {
             return e.getMessage();
-        }
-        else
-        {
+        } else {
             return msg + "：" + e.getMessage();
         }
     }

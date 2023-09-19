@@ -113,6 +113,9 @@ export default {
   created() {
     this.reset();
     getLeave(this.value).then(response => {
+      if (!response.data) {
+        this.$modal.alertWarning("代办任务不存在");
+      }
       this.form = response.data;
     });
     this.title = "办理"

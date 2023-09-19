@@ -1,7 +1,7 @@
 package com.hh.system.service;
 
-import com.hh.system.api.domain.vo.TreeSelect;
 import com.hh.system.api.domain.SysDept;
+import com.hh.system.api.domain.vo.TreeSelect;
 
 import java.util.List;
 
@@ -10,8 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface ISysDeptService
-{
+public interface ISysDeptService {
     /**
      * 查询部门管理数据
      *

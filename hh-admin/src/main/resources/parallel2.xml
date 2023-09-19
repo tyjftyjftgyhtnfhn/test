@@ -10,7 +10,8 @@
 
 -->
 <definitionConfig>
-    <definition flowCode="leaveFlow-parallel2" flowName="请假流程-并行2" version="1.0" fromCustom="N" fromPath="test/leave/approve">
+    <definition flowCode="leaveFlow-parallel2" flowName="请假流程-并行2" version="1.0" fromCustom="N"
+                fromPath="test/leave/approve">
         <node nodeType="start" nodeCode="1" nodeName="开始">
             <skip>2</skip>
         </node>
@@ -37,8 +38,8 @@
             <skip skipType="PASS">9</skip>
             <skip skipType="REJECT">3</skip>
         </node>
-        <node nodeType="end" nodeCode="8" nodeName="结束1" ></node>
-        <node nodeType="end" nodeCode="9" nodeName="结束2" ></node>
+        <node nodeType="end" nodeCode="8" nodeName="结束1"></node>
+        <node nodeType="end" nodeCode="9" nodeName="结束2"></node>
     </definition>
 
 </definitionConfig>

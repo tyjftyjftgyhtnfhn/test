@@ -1,7 +1,7 @@
 package com.hh.test.mapper;
 
-import com.mybatisflex.core.BaseMapper;
 import com.hh.test.domain.TestLeave;
+import com.mybatisflex.core.BaseMapper;
 
 /**
  * OA 请假申请Mapper接口
@@ -9,7 +9,6 @@ import com.hh.test.domain.TestLeave;
  * @author hh
  * @date 2023-04-07
  */
-public interface TestLeaveMapper extends BaseMapper<TestLeave>
-{
+public interface TestLeaveMapper extends BaseMapper<TestLeave> {
 
 }

@@ -9,6 +9,5 @@ import com.hh.test.domain.TestCommon;
  * @author hh
  * @date 2023-04-27
  */
-public interface TestCommonMapper extends BaseMapper<TestCommon>
-{
+public interface TestCommonMapper extends BaseMapper<TestCommon> {
 }

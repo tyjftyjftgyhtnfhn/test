@@ -4,11 +4,12 @@ import com.mybatisflex.core.query.QueryColumn;
 import com.mybatisflex.core.table.TableDef;
 
 /**
-* 子表tableDef
-* default_columns中不能放ignore、isLarge、isLogicDelete
-* @author hh
-* @date 2023-05-02
-*/
+ * 子表tableDef
+ * default_columns中不能放ignore、isLarge、isLogicDelete
+ *
+ * @author hh
+ * @date 2023-05-02
+ */
 public class TestSubTableDef extends TableDef {
 
     public static final TestSubTableDef test_sub = new TestSubTableDef("test_sub");
@@ -24,8 +25,8 @@ public class TestSubTableDef extends TableDef {
     public QueryColumn update_by = new QueryColumn(this, "update_by");
     public QueryColumn update_time = new QueryColumn(this, "update_time");
 
-    public QueryColumn[] default_columns = new QueryColumn[]{ id, legal_id, lawyer_name, phone, brief_introduction,  create_by, create_time, update_by, update_time};
-    public QueryColumn[] all_columns = new QueryColumn[]{ id, legal_id, lawyer_name, phone, brief_introduction, del_flag, create_by, create_time, update_by, update_time};
+    public QueryColumn[] default_columns = new QueryColumn[]{id, legal_id, lawyer_name, phone, brief_introduction, create_by, create_time, update_by, update_time};
+    public QueryColumn[] all_columns = new QueryColumn[]{id, legal_id, lawyer_name, phone, brief_introduction, del_flag, create_by, create_time, update_by, update_time};
 
     public TestSubTableDef(String tableName) {
         super(tableName);

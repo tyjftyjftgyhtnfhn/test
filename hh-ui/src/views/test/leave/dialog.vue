@@ -35,7 +35,7 @@
               </el-date-picker>
             </el-form-item>
             <el-form-item label="请假天数" prop="day">
-              <el-input v-model="form.day" placeholder="请输入请假天数" />
+              <el-input v-model="form.day" placeholder="请输入请假天数" maxlength="2" show-word-limit/>
             </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">

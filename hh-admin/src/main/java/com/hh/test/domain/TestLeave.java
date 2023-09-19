@@ -20,43 +20,56 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Table(value = "test_leave")
-public class TestLeave extends BaseEntity
-{
+public class TestLeave extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
-    /** 请假类型 */
+    /**
+     * 请假类型
+     */
     @NotNull(message = "请假类型不能为空")
     @Excel(name = "请假类型")
     private Integer type;
 
-    /** 请假原因 */
+    /**
+     * 请假原因
+     */
     private String reason;
 
-    /** 开始时间 */
+    /**
+     * 开始时间
+     */
     @NotNull(message = "开始时间不能为空")
     @Excel(name = "开始时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date startTime;
 
-    /** 结束时间 */
+    /**
+     * 结束时间
+     */
     @NotNull(message = "结束时间不能为空")
     @Excel(name = "结束时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date endTime;
 
-    /** 请假天数 */
+    /**
+     * 请假天数
+     */
     @NotNull(message = "请假天数不能为空")
     @Excel(name = "请假天数")
     private Integer day;
 
-    /** 流程实例的编号 */
+    /**
+     * 流程实例的编号
+     */
     private Long instanceId;
 
-    /** 流程状态（0待提交 1审批中 2 通过 8已完成 9已驳回 10失效） */
-    @Excel(name = "流程状态（0待提交 1审批中 2 通过 8已完成 9已驳回 10失效）")
+    /**
+     * 流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）
+     */
+    @Excel(name = "流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）")
     private Integer flowStatus;
     /**
-     * 结点类型,0开始结点,1中间结点,2结束结点
+     * 结点类型（0开始结点 1中间结点 2结束结点 3互斥网关 4并行网关）
      */
     private String nodeCode;
 
@@ -66,7 +79,9 @@ public class TestLeave extends BaseEntity
     @Excel(name = "流程结点名称")
     private String nodeName;
 
-    /** 删除标志（0代表存在 2代表删除） */
+    /**
+     * 删除标志（0代表存在 2代表删除）
+     */
     @Column(isLogicDelete = true)
     private String delFlag;
 

@@ -16,8 +16,7 @@ import static com.hh.test.domain.tables.TestTreeTableDef.test_tree;
  * @date 2023-05-02
  */
 @Service
-public class TestTreeServiceImpl extends BaseServiceImpl<TestTreeMapper, TestTree> implements ITestTreeService
-{
+public class TestTreeServiceImpl extends BaseServiceImpl<TestTreeMapper, TestTree> implements ITestTreeService {
     @Override
     public QueryWrapper buildWrapper(TestTree testTree) {
         QueryWrapper query = QueryWrapper.create()

@@ -5,8 +5,7 @@ package com.hh.log.enums;
  *
  * @author hh
  */
-public enum OperatorType
-{
+public enum OperatorType {
     /**
      * 其它
      */

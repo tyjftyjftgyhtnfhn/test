@@ -2,7 +2,6 @@ package com.hh.test.service;
 
 import com.hh.mybatisflex.service.IBaseService;
 import com.hh.test.domain.TestLeave;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -12,11 +11,11 @@ import java.util.List;
  * @author hh
  * @date 2023-04-07
  */
-public interface ITestLeaveService extends IBaseService<TestLeave>
-{
+public interface ITestLeaveService extends IBaseService<TestLeave> {
 
     /**
      * 提交审批
+     *
      * @param testLeave
      * @return
      */
@@ -24,6 +23,7 @@ public interface ITestLeaveService extends IBaseService<TestLeave>
 
     /**
      * 删除
+     *
      * @param ids
      * @return
      */
@@ -31,6 +31,7 @@ public interface ITestLeaveService extends IBaseService<TestLeave>
 
     /**
      * 提交审批
+     *
      * @param id
      * @return
      */
@@ -38,6 +39,7 @@ public interface ITestLeaveService extends IBaseService<TestLeave>
 
     /**
      * 办理
+     *
      * @param testLeave
      * @param taskId
      * @param skipType

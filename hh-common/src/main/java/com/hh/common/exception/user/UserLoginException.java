@@ -5,12 +5,10 @@ package com.hh.common.exception.user;
  *
  * @author hh
  */
-public class UserLoginException extends UserException
-{
+public class UserLoginException extends UserException {
     private static final long serialVersionUID = 1L;
 
-    public UserLoginException()
-    {
+    public UserLoginException() {
         super("user.login.fail", null);
     }
 }

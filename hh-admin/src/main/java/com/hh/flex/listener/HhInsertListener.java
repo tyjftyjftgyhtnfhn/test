@@ -11,8 +11,8 @@ import com.mybatisflex.annotation.InsertListener;
 import java.util.Date;
 
 /**
- * @description:  全局新增监听器
  * @author minliuhua
+ * @description: 全局新增监听器
  * @date: 2023/5/2 22:53
  */
 public class HhInsertListener implements InsertListener {

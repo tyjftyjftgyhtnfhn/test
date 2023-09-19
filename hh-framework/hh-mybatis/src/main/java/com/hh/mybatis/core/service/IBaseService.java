@@ -12,8 +12,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public interface IBaseService<T extends BaseEntity>
-{
+public interface IBaseService<T extends BaseEntity> {
 
     /**
      * 根据id查询
@@ -57,6 +56,7 @@ public interface IBaseService<T extends BaseEntity>
 
     /**
      * 新增
+     *
      * @param entity
      * @return
      */
@@ -104,12 +104,14 @@ public interface IBaseService<T extends BaseEntity>
 
     /**
      * 批量新增
+     *
      * @param list
      */
     void batchInsert(List<T> list);
 
     /**
      * 批量更新
+     *
      * @param list
      */
     void batchUpdate(List<T> list);
@@ -117,6 +119,7 @@ public interface IBaseService<T extends BaseEntity>
     /**
      * TODO min 批量更新性能提升不大，待跟进处理
      * 批量更新
+     *
      * @param ids
      */
     void batchDelete(Collection<? extends Serializable> ids);

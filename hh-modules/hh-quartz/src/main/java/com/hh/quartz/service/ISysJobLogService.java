@@ -1,15 +1,15 @@
 package com.hh.quartz.service;
 
-import java.util.List;
 import com.hh.quartz.domain.SysJobLog;
+
+import java.util.List;
 
 /**
  * 定时任务调度日志信息信息 服务层
  *
  * @author hh
  */
-public interface ISysJobLogService
-{
+public interface ISysJobLogService {
     /**
      * 获取quartz调度器日志的计划任务
      *

@@ -8,15 +8,13 @@ import cn.hutool.core.util.IdUtil;
  *
  * @author hh
  */
-public class IdUtils
-{
+public class IdUtils {
     /**
      * 获取随机UUID
      *
      * @return 随机UUID
      */
-    public static String randomUUID()
-    {
+    public static String randomUUID() {
         return UUID.randomUUID().toString();
     }
 
@@ -25,8 +23,7 @@ public class IdUtils
      *
      * @return 简化的UUID，去掉了横线
      */
-    public static String simpleUUID()
-    {
+    public static String simpleUUID() {
         return UUID.randomUUID().toString(true);
     }
 
@@ -35,8 +32,7 @@ public class IdUtils
      *
      * @return 随机UUID
      */
-    public static String fastUUID()
-    {
+    public static String fastUUID() {
         return UUID.fastUUID().toString();
     }
 
@@ -45,35 +41,34 @@ public class IdUtils
      *
      * @return 简化的UUID，去掉了横线
      */
-    public static String fastSimpleUUID()
-    {
+    public static String fastSimpleUUID() {
         return UUID.fastUUID().toString(true);
     }
 
     /**
      * 获取雪花算法id
+     *
      * @return
      */
-    public static Long snowflakeId()
-    {
+    public static Long snowflakeId() {
         return IdUtil.getSnowflake(1, 1).nextId();
     }
 
     /**
      * 获取雪花算法id 字符串
+     *
      * @return
      */
-    public static String snowflakeIdStr()
-    {
+    public static String snowflakeIdStr() {
         return IdUtil.getSnowflake(1, 1).nextIdStr();
     }
 
     /**
      * 获取雪花算法id
+     *
      * @return
      */
-    public static Snowflake getSnowflake()
-    {
+    public static Snowflake getSnowflake() {
         return IdUtil.getSnowflake(1, 1);
     }
 }

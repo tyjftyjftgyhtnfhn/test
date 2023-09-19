@@ -9,7 +9,6 @@ import com.mybatisflex.core.BaseMapper;
  * @author hh
  * @date 2023-05-03
  */
-public interface TestSubMapper extends BaseMapper<TestSub>
-{
+public interface TestSubMapper extends BaseMapper<TestSub> {
 
 }

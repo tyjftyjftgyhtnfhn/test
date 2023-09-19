@@ -3,18 +3,18 @@ package com.hh.mybatisflex.utils;
 import org.springframework.aop.framework.AopProxyUtils;
 
 /**
- * @description:  反射工具类
  * @author minliuhua
+ * @description: 反射工具类
  * @date: 2023/4/28 10:38
  */
 public class ReflectUtil {
 
-    private ReflectUtil()
-    {
+    private ReflectUtil() {
     }
 
     /**
      * 获取mapper被代理的类型
+     *
      * @param mapper
      * @param <M>
      * @return

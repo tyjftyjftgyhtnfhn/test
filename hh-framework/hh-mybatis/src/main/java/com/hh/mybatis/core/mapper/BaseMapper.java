@@ -12,8 +12,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public interface BaseMapper<T extends BaseEntity>
-{
+public interface BaseMapper<T extends BaseEntity> {
     /**
      * 根据id查询
      *

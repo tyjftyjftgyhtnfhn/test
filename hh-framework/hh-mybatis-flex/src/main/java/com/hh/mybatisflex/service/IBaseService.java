@@ -16,8 +16,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public interface IBaseService<T extends BaseEntity> extends IService<T>
-{
+public interface IBaseService<T extends BaseEntity> extends IService<T> {
 
     /**
      * 查询包装器。
@@ -33,7 +32,7 @@ public interface IBaseService<T extends BaseEntity> extends IService<T>
      * 根据查询条件分页查询数据。
      *
      * @param pageDomain 分页对象
-     * @param entity 查询条件
+     * @param entity     查询条件
      * @return 分页对象
      */
     default Page<T> selectPage(PageDomain pageDomain, T entity) {
@@ -70,6 +69,7 @@ public interface IBaseService<T extends BaseEntity> extends IService<T>
 
     /**
      * 新增
+     *
      * @param entity
      * @return
      */
@@ -85,6 +85,7 @@ public interface IBaseService<T extends BaseEntity> extends IService<T>
 
     /**
      * 批量更新
+     *
      * @param list
      * @return 更新数量
      */

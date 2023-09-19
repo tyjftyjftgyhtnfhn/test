@@ -14,16 +14,15 @@ import java.text.SimpleDateFormat;
 import java.util.TimeZone;
 
 /**
- * @description:  jackson 配置
  * @author minliuhua
+ * @description: jackson 配置
  * @date: 2023/3/23 15:20
  */
 @Configuration
 public class JacksonConfig {
 
     @Bean
-    public MappingJackson2HttpMessageConverter jackson2HttpMessageConverter()
-    {
+    public MappingJackson2HttpMessageConverter jackson2HttpMessageConverter() {
         final Jackson2ObjectMapperBuilder builder = new Jackson2ObjectMapperBuilder();
         builder.serializationInclusion(JsonInclude.Include.NON_NULL);
         final ObjectMapper objectMapper = builder.build();

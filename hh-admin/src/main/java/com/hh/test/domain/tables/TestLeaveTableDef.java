@@ -4,11 +4,12 @@ import com.mybatisflex.core.query.QueryColumn;
 import com.mybatisflex.core.table.TableDef;
 
 /**
-* OA 请假申请表tableDef
-* default_columns中不能放ignore、isLarge、isLogicDelete
-* @author hh
-* @date 2023-05-02
-*/
+ * OA 请假申请表tableDef
+ * default_columns中不能放ignore、isLarge、isLogicDelete
+ *
+ * @author hh
+ * @date 2023-05-02
+ */
 public class TestLeaveTableDef extends TableDef {
 
     public static final TestLeaveTableDef test_leave = new TestLeaveTableDef("test_leave");
@@ -28,8 +29,8 @@ public class TestLeaveTableDef extends TableDef {
     public QueryColumn update_time = new QueryColumn(this, "update_time");
     public QueryColumn del_flag = new QueryColumn(this, "del_flag");
 
-    public QueryColumn[] default_columns = new QueryColumn[]{ id, type, reason, start_time, end_time, day, instance_id, flow_status, create_by, create_time, update_by, update_time, };
-    public QueryColumn[] all_columns = new QueryColumn[]{ id, type, reason, start_time, end_time, day, instance_id, flow_status, create_by, create_time, update_by, update_time, del_flag};
+    public QueryColumn[] default_columns = new QueryColumn[]{id, type, reason, start_time, end_time, day, instance_id, flow_status, create_by, create_time, update_by, update_time,};
+    public QueryColumn[] all_columns = new QueryColumn[]{id, type, reason, start_time, end_time, day, instance_id, flow_status, create_by, create_time, update_by, update_time, del_flag};
 
     public TestLeaveTableDef(String tableName) {
         super(tableName);

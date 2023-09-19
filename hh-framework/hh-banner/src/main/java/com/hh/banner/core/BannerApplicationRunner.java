@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 import java.util.concurrent.TimeUnit;
 
 /**
- * @description:  目启动成功后，提供文档相关的地址
  * @author minliuhua
+ * @description: 目启动成功后，提供文档相关的地址
  * @date: 2023/3/31 14:55
  */
 @Component

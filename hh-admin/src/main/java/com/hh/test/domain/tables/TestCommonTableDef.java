@@ -4,11 +4,12 @@ import com.mybatisflex.core.query.QueryColumn;
 import com.mybatisflex.core.table.TableDef;
 
 /**
-* 常规演示表tableDef
-* default_columns中不能放ignore、isLarge、isLogicDelete
-* @author hh
-* @date 2023-05-02
-*/
+ * 常规演示表tableDef
+ * default_columns中不能放ignore、isLarge、isLogicDelete
+ *
+ * @author hh
+ * @date 2023-05-02
+ */
 public class TestCommonTableDef extends TableDef {
 
     public static final TestCommonTableDef test_common = new TestCommonTableDef("test_common");
@@ -32,8 +33,8 @@ public class TestCommonTableDef extends TableDef {
     public QueryColumn newfileId = new QueryColumn(this, "newfileId");
     public QueryColumn imageId = new QueryColumn(this, "imageId");
 
-    public QueryColumn[] default_columns = new QueryColumn[]{ id, create_by, create_time, update_by, update_time,  title, level, send_doc_no, send_doc_unit, publish_time, deadline, label, content, money, views, newfileId, imageId};
-    public QueryColumn[] all_columns = new QueryColumn[]{ id, create_by, create_time, update_by, update_time, del_flag, title, level, send_doc_no, send_doc_unit, publish_time, deadline, label, content, money, views, newfileId, imageId};
+    public QueryColumn[] default_columns = new QueryColumn[]{id, create_by, create_time, update_by, update_time, title, level, send_doc_no, send_doc_unit, publish_time, deadline, label, content, money, views, newfileId, imageId};
+    public QueryColumn[] all_columns = new QueryColumn[]{id, create_by, create_time, update_by, update_time, del_flag, title, level, send_doc_no, send_doc_unit, publish_time, deadline, label, content, money, views, newfileId, imageId};
 
     public TestCommonTableDef(String tableName) {
         super(tableName);

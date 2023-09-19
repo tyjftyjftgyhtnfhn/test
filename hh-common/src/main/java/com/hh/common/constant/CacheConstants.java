@@ -5,8 +5,7 @@ package com.hh.common.constant;
  *
  * @author hh
  */
-public class CacheConstants
-{
+public class CacheConstants {
     /**
      * 登录用户 redis key
      */

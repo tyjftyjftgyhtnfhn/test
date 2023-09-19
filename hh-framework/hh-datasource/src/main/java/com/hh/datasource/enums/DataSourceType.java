@@ -5,8 +5,7 @@ package com.hh.datasource.enums;
  *
  * @author hh
  */
-public enum DataSourceType
-{
+public enum DataSourceType {
     /**
      * 主库
      */

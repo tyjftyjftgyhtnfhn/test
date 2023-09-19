@@ -3,8 +3,8 @@ package com.hh.mybatisflex.service.impl;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.mybatisflex.service.IBaseService;
 import com.mybatisflex.core.BaseMapper;
-import com.mybatisflex.core.row.Db;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
+
 import java.util.List;
 
 /**
@@ -13,7 +13,7 @@ import java.util.List;
  * @author hh
  * @date 2023-03-17
  */
-public abstract class BaseServiceImpl<M extends BaseMapper<T>, T extends BaseEntity> extends ServiceImpl<M , T> implements IBaseService<T> {
+public abstract class BaseServiceImpl<M extends BaseMapper<T>, T extends BaseEntity> extends ServiceImpl<M, T> implements IBaseService<T> {
 
     /**
      * 先校验后修改
@@ -34,8 +34,7 @@ public abstract class BaseServiceImpl<M extends BaseMapper<T>, T extends BaseEnt
      * @return 结果
      */
     @Override
-    public boolean edit(T entity)
-    {
+    public boolean edit(T entity) {
         checkEdit(entity);
         return updateById(entity);
     }
@@ -53,13 +52,12 @@ public abstract class BaseServiceImpl<M extends BaseMapper<T>, T extends BaseEnt
 
     /**
      * 新增前校验
+     *
      * @param entity
      */
-    protected void checkSave(T entity)
-    {
+    protected void checkSave(T entity) {
     }
 
-    public void checkEdit(T entity)
-    {
+    public void checkEdit(T entity) {
     }
 }

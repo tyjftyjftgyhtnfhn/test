@@ -8,8 +8,8 @@ import com.fasterxml.jackson.databind.ser.std.NumberSerializer;
 import java.io.IOException;
 
 /**
- * @description:  超出 JS 最大最小值 处理
  * @author minliuhua
+ * @description: 超出 JS 最大最小值 处理
  * @date: 2023/3/23 15:17
  */
 @JacksonStdImpl

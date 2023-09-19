@@ -3,13 +3,13 @@ package com.hh.test.service.impl;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
-import com.mybatisflex.core.query.QueryWrapper;
-import org.springframework.stereotype.Service;
+import com.hh.test.domain.TestMater;
 import com.hh.test.domain.TestSub;
 import com.hh.test.mapper.TestMaterMapper;
-import com.hh.test.domain.TestMater;
 import com.hh.test.service.ITestMaterService;
 import com.hh.test.service.ITestSubService;
+import com.mybatisflex.core.query.QueryWrapper;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
@@ -28,8 +28,7 @@ import static com.hh.test.domain.tables.TestSubTableDef.test_sub;
  * @date 2023-05-17
  */
 @Service
-public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestMater> implements ITestMaterService
-{
+public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestMater> implements ITestMaterService {
     @Resource
     private ITestSubService testSubService;
 
@@ -69,8 +68,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestM
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean add(TestMater testMater)
-    {
+    public boolean add(TestMater testMater) {
         boolean flag = super.save(testMater);
         insertTestSub(testMater);
         return flag;
@@ -84,8 +82,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestM
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean edit(TestMater testMater)
-    {
+    public boolean edit(TestMater testMater) {
         testSubService.remove(test_sub.legal_id.eq(testMater.getId()));
         insertTestSub(testMater);
         return super.updateById(testMater);
@@ -99,8 +96,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestM
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean removeByIds(Collection<? extends Serializable> ids)
-    {
+    public boolean removeByIds(Collection<? extends Serializable> ids) {
         testSubService.remove(test_sub.legal_id.in(ids));
         return super.removeByIds(ids);
     }
@@ -113,8 +109,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestM
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean removeById(Serializable id)
-    {
+    public boolean removeById(Serializable id) {
         testSubService.remove(test_sub.legal_id.eq(id));
         return super.removeById(id);
     }
@@ -124,14 +119,11 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestM
      *
      * @param testMater 主子演示对象
      */
-    private void insertTestSub(TestMater testMater)
-    {
+    private void insertTestSub(TestMater testMater) {
         List<TestSub> testSubList = testMater.getTestSubList();
         Long id = testMater.getId();
-        if (CollUtil.isNotEmpty(testSubList))
-        {
-            for (TestSub testSub : testSubList)
-            {
+        if (CollUtil.isNotEmpty(testSubList)) {
+            for (TestSub testSub : testSubList) {
                 testSub.setId(null);
                 testSub.setLegalId(id);
             }

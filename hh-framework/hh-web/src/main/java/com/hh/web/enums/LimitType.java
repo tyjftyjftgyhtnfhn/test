@@ -6,8 +6,7 @@ package com.hh.web.enums;
  * @author hh
  */
 
-public enum LimitType
-{
+public enum LimitType {
     /**
      * 默认策略全局限流
      */

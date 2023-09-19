@@ -6,14 +6,15 @@ import com.warm.flow.core.domain.entity.FlowSkip;
 import java.util.List;
 
 /**
- * @description:  流程定义service
  * @author minliuhua
+ * @description: 流程定义service
  * @date: 2023/5/29 13:09
  */
 public interface HhDefService {
 
     /**
      * 查询流程节点列表
+     *
      * @param definitionId
      * @return
      */
@@ -21,6 +22,7 @@ public interface HhDefService {
 
     /**
      * 保存流程结点
+     *
      * @param flowNodeList
      * @param definitionId
      */
@@ -28,6 +30,7 @@ public interface HhDefService {
 
     /**
      * 保存流程跳转
+     *
      * @param skipList
      * @param nodeId
      */

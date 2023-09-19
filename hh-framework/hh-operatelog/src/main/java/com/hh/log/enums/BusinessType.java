@@ -5,8 +5,7 @@ package com.hh.log.enums;
  *
  * @author hh
  */
-public enum BusinessType
-{
+public enum BusinessType {
     /**
      * 其它
      */

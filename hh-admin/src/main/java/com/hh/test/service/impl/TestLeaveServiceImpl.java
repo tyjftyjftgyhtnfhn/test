@@ -2,31 +2,30 @@ package com.hh.test.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.utils.uuid.IdUtils;
-import com.hh.test.enums.FlowType;
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysRole;
 import com.hh.test.domain.TestLeave;
+import com.hh.test.enums.FlowType;
 import com.hh.test.mapper.TestLeaveMapper;
 import com.hh.test.service.ITestLeaveService;
+import com.mybatisflex.core.query.QueryWrapper;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
-import com.mybatisflex.core.query.QueryWrapper;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.service.TaskService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.annotation.Resource;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static com.hh.test.domain.tables.TestLeaveTableDef.test_leave;
-
-import javax.annotation.Resource;
 
 /**
  * OA 请假申请Service业务层处理
@@ -35,8 +34,7 @@ import javax.annotation.Resource;
  * @date 2023-04-07
  */
 @Service
-public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestLeave> implements ITestLeaveService
-{
+public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestLeave> implements ITestLeaveService {
 
     @Resource
     private InsService insService;
@@ -113,8 +111,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Boolean handle(TestLeave testLeave, Long taskId, String skipType, String message)
-    {
+    public Boolean handle(TestLeave testLeave, Long taskId, String skipType, String message) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())

@@ -30,16 +30,14 @@ import java.util.List;
  *
  * @author hh
  */
-public class BaseController<T extends BaseEntity>
-{
+public class BaseController<T extends BaseEntity> {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public IBaseService<T> getBaseService() {
         return null;
     }
 
-    public TableDataInfo<T> basePage(T entity)
-    {
+    public TableDataInfo<T> basePage(T entity) {
         try {
             startPage();
             List<T> list = getBaseService().selectList(entity);
@@ -51,8 +49,7 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R<List<T>> baseList(T entity)
-    {
+    public R<List<T>> baseList(T entity) {
         try {
             List<T> list = getBaseService().selectList(entity);
             return R.ok(list);
@@ -63,8 +60,7 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R<T> getBaseInfo(Long id)
-    {
+    public R<T> getBaseInfo(Long id) {
         try {
             return R.ok(getBaseService().selectById(id));
         } catch (Exception e) {
@@ -74,8 +70,7 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R baseAdd(T entity)
-    {
+    public R baseAdd(T entity) {
         try {
             return R.ok(getBaseService().save(entity));
         } catch (Exception e) {
@@ -85,8 +80,7 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R baseEdit(T entity)
-    {
+    public R baseEdit(T entity) {
         try {
             return R.ok(getBaseService().edit(entity));
         } catch (Exception e) {
@@ -96,8 +90,7 @@ public class BaseController<T extends BaseEntity>
         }
     }
 
-    public R baserRemove(List<Long> ids)
-    {
+    public R baserRemove(List<Long> ids) {
         try {
             return R.ok(getBaseService().deleteByIds(ids));
         } catch (Exception e) {
@@ -112,14 +105,11 @@ public class BaseController<T extends BaseEntity>
      * 将前台传递过来的日期格式的字符串，自动转化为Date类型
      */
     @InitBinder
-    public void initBinder(WebDataBinder binder)
-    {
+    public void initBinder(WebDataBinder binder) {
         // Date 类型转换
-        binder.registerCustomEditor(Date.class, new PropertyEditorSupport()
-        {
+        binder.registerCustomEditor(Date.class, new PropertyEditorSupport() {
             @Override
-            public void setAsText(String text)
-            {
+            public void setAsText(String text) {
                 setValue(DateUtils.parseDate(text));
             }
         });
@@ -128,19 +118,16 @@ public class BaseController<T extends BaseEntity>
     /**
      * 设置请求分页数据
      */
-    protected void startPage()
-    {
+    protected void startPage() {
         PageUtils.startPage();
     }
 
     /**
      * 设置请求排序数据
      */
-    protected void startOrderBy()
-    {
+    protected void startOrderBy() {
         PageDomain pageDomain = TableSupport.buildPageRequest();
-        if (StringUtils.isNotEmpty(pageDomain.getOrderBy()))
-        {
+        if (StringUtils.isNotEmpty(pageDomain.getOrderBy())) {
             String orderBy = SqlUtil.escapeOrderBySql(pageDomain.getOrderBy());
             PageHelper.orderBy(orderBy);
         }
@@ -149,17 +136,15 @@ public class BaseController<T extends BaseEntity>
     /**
      * 清理分页的线程变量
      */
-    protected void clearPage()
-    {
+    protected void clearPage() {
         PageUtils.clearPage();
     }
 
     /**
      * 响应请求分页数据
      */
-    @SuppressWarnings({ "rawtypes", "unchecked" })
-    protected <T> TableDataInfo<T> getDataTable(List<T> list)
-    {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    protected <T> TableDataInfo<T> getDataTable(List<T> list) {
         TableDataInfo rspData = new TableDataInfo();
         rspData.setCode(HttpStatus.SUCCESS);
         rspData.setMsg("查询成功");
@@ -171,48 +156,42 @@ public class BaseController<T extends BaseEntity>
     /**
      * 返回成功
      */
-    public AjaxResult success()
-    {
+    public AjaxResult success() {
         return AjaxResult.success();
     }
 
     /**
      * 返回失败消息
      */
-    public AjaxResult error()
-    {
+    public AjaxResult error() {
         return AjaxResult.error();
     }
 
     /**
      * 返回成功消息
      */
-    public AjaxResult success(String message)
-    {
+    public AjaxResult success(String message) {
         return AjaxResult.success(message);
     }
 
     /**
      * 返回成功消息
      */
-    public AjaxResult success(Object data)
-    {
+    public AjaxResult success(Object data) {
         return AjaxResult.success(data);
     }
 
     /**
      * 返回失败消息
      */
-    public AjaxResult error(String message)
-    {
+    public AjaxResult error(String message) {
         return AjaxResult.error(message);
     }
 
     /**
      * 返回警告消息
      */
-    public AjaxResult warn(String message)
-    {
+    public AjaxResult warn(String message) {
         return AjaxResult.warn(message);
     }
 
@@ -222,8 +201,7 @@ public class BaseController<T extends BaseEntity>
      * @param rows 影响行数
      * @return 操作结果
      */
-    protected AjaxResult toAjax(int rows)
-    {
+    protected AjaxResult toAjax(int rows) {
         return rows > 0 ? AjaxResult.success() : AjaxResult.error();
     }
 
@@ -233,8 +211,7 @@ public class BaseController<T extends BaseEntity>
      * @param rows 影响行数
      * @return 操作结果
      */
-    protected R toR(int rows)
-    {
+    protected R toR(int rows) {
         return rows > 0 ? R.ok() : R.fail();
     }
 
@@ -244,16 +221,14 @@ public class BaseController<T extends BaseEntity>
      * @param result 结果
      * @return 操作结果
      */
-    protected AjaxResult toAjax(boolean result)
-    {
+    protected AjaxResult toAjax(boolean result) {
         return result ? success() : error();
     }
 
     /**
      * 页面跳转
      */
-    public String redirect(String url)
-    {
+    public String redirect(String url) {
         return StringUtils.format("redirect:{}", url);
     }
 

@@ -21,8 +21,7 @@ public class TestCommonServiceImplTest {
     private static final Logger log = LoggerFactory.getLogger(HttpUtils.class);
 
     @Test
-    public void insert()
-    {
+    public void insert() {
         long start = System.currentTimeMillis();
         for (int i = 0; i < 1; i++) {
             TestCommon testCommon = new TestCommon();
@@ -35,8 +34,7 @@ public class TestCommonServiceImplTest {
     }
 
     @Test
-    public void saveBatch()
-    {
+    public void saveBatch() {
         long start = System.currentTimeMillis();
         List<TestCommon> list = new ArrayList<>();
         for (int i = 0; i < 10000; i++) {
@@ -55,8 +53,7 @@ public class TestCommonServiceImplTest {
     }
 
     @Test
-    public void batchUpdate()
-    {
+    public void batchUpdate() {
         long start = System.currentTimeMillis();
         List<TestCommon> list = testCommonService.selectList(new TestCommon());
         log.info("更新前条数：{}", list.size());
@@ -74,8 +71,7 @@ public class TestCommonServiceImplTest {
     }
 
     @Test
-    public void updateBatch()
-    {
+    public void updateBatch() {
         long start = System.currentTimeMillis();
         List<TestCommon> list = testCommonService.selectList(new TestCommon());
         for (TestCommon testCommon : list) {
@@ -92,8 +88,7 @@ public class TestCommonServiceImplTest {
     }
 
     @Test
-    public void deleteByIds()
-    {
+    public void deleteByIds() {
         long start = System.currentTimeMillis();
         List<TestCommon> list = testCommonService.selectList(new TestCommon());
         List<Long> ids = list.stream().map(TestCommon::getId).collect(Collectors.toList());

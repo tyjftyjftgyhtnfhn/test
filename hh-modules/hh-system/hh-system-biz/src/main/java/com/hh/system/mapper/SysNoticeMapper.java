@@ -1,15 +1,15 @@
 package com.hh.system.mapper;
 
-import java.util.List;
 import com.hh.system.domain.SysNotice;
+
+import java.util.List;
 
 /**
  * 通知公告表 数据层
  *
  * @author hh
  */
-public interface SysNoticeMapper
-{
+public interface SysNoticeMapper {
     /**
      * 查询公告信息
      *

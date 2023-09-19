@@ -1,5 +1,8 @@
 package com.hh.test.controller;
 
+import com.hh.common.core.domain.R;
+import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
@@ -7,9 +10,6 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatisflex.controller.BaseController;
-import com.hh.common.core.page.PageDomain;
-import com.hh.common.core.domain.R;
-import com.hh.common.core.page.TableDataInfo;
 import com.hh.test.domain.TestMater;
 import com.hh.test.service.ITestMaterService;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -27,14 +27,12 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/test/mater")
-public class TestMaterController extends BaseController<TestMater>
-{
+public class TestMaterController extends BaseController<TestMater> {
     @Resource
     private ITestMaterService testMaterService;
 
     @Override
-    public ITestMaterService getBaseService()
-    {
+    public ITestMaterService getBaseService() {
         return testMaterService;
     }
 
@@ -43,8 +41,7 @@ public class TestMaterController extends BaseController<TestMater>
      */
     @PreAuthorize("@ss.hasPermi('test:mater:list')")
     @GetMapping("/list")
-    public TableDataInfo<TestMater> list(PageDomain pageDomain, TestMater testMater)
-    {
+    public TableDataInfo<TestMater> list(PageDomain pageDomain, TestMater testMater) {
         return basePage(pageDomain, testMater);
     }
 
@@ -54,8 +51,7 @@ public class TestMaterController extends BaseController<TestMater>
     @PreAuthorize("@ss.hasPermi('test:mater:export')")
     @Log(title = "主子演示", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, TestMater testMater)
-    {
+    public void export(HttpServletResponse response, TestMater testMater) {
         try {
             List<TestMater> list = testMaterService.selectList(testMater);
             ExcelUtil<TestMater> util = new ExcelUtil<>(TestMater.class);
@@ -72,8 +68,7 @@ public class TestMaterController extends BaseController<TestMater>
      */
     @PreAuthorize("@ss.hasPermi('test:mater:query')")
     @GetMapping(value = "/{id}")
-    public R<TestMater> getInfo(@PathVariable("id") Long id)
-    {
+    public R<TestMater> getInfo(@PathVariable("id") Long id) {
         return getBaseInfo(id);
     }
 
@@ -83,8 +78,7 @@ public class TestMaterController extends BaseController<TestMater>
     @PreAuthorize("@ss.hasPermi('test:mater:add')")
     @Log(title = "主子演示", businessType = BusinessType.INSERT)
     @PostMapping
-    public R add(@RequestBody TestMater testMater)
-    {
+    public R add(@RequestBody TestMater testMater) {
         return baseAdd(testMater);
     }
 
@@ -94,8 +88,7 @@ public class TestMaterController extends BaseController<TestMater>
     @PreAuthorize("@ss.hasPermi('test:mater:edit')")
     @Log(title = "主子演示", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R edit(@RequestBody TestMater testMater)
-    {
+    public R edit(@RequestBody TestMater testMater) {
         return baseEdit(testMater);
     }
 
@@ -104,9 +97,8 @@ public class TestMaterController extends BaseController<TestMater>
      */
     @PreAuthorize("@ss.hasPermi('test:mater:remove')")
     @Log(title = "主子演示", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public R remove(@PathVariable List<Long> ids)
-    {
+    @DeleteMapping("/{ids}")
+    public R remove(@PathVariable List<Long> ids) {
         return baserRemove(ids);
     }
 }

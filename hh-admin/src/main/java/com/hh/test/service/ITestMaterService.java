@@ -9,7 +9,6 @@ import com.hh.test.domain.TestMater;
  * @author hh
  * @date 2023-04-07
  */
-public interface ITestMaterService extends IBaseService<TestMater>
-{
+public interface ITestMaterService extends IBaseService<TestMater> {
 
 }

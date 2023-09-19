@@ -1,18 +1,20 @@
 package com.hh.flow.service.impl;
 
 import com.hh.flow.service.HhDefService;
+import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.ExceptionCons;
 import com.warm.flow.core.domain.entity.FlowDefinition;
 import com.warm.flow.core.domain.entity.FlowNode;
 import com.warm.flow.core.domain.entity.FlowSkip;
-import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.enums.NodeType;
+import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.DefService;
 import com.warm.flow.core.service.NodeService;
 import com.warm.flow.core.service.SkipService;
 import com.warm.flow.core.utils.AssertUtil;
 import com.warm.tools.utils.CollUtil;
 import com.warm.tools.utils.ObjectUtil;
+import com.warm.tools.utils.StreamUtils;
 import com.warm.tools.utils.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,8 +25,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * @description:  流程定义serviceImpl
  * @author minliuhua
+ * @description: 流程定义serviceImpl
  * @date: 2023/5/29 13:09
  */
 @Service
@@ -40,8 +42,7 @@ public class HhDefServiceImpl implements HhDefService {
     private SkipService skipService;
 
     @Override
-    public List<FlowNode> getNodeList(Long definitionId)
-    {
+    public List<FlowNode> getNodeList(Long definitionId) {
         FlowNode flowNode = new FlowNode();
         flowNode.setDefinitionId(definitionId);
         List<FlowNode> flowNodes = nodeService.list(flowNode);
@@ -53,11 +54,11 @@ public class HhDefServiceImpl implements HhDefService {
             skip.setNodeId(node.getId());
             List<FlowSkip> skips = skipService.list(skip);
             for (FlowSkip flowSkip : skips) {
-                if(StringUtils.isNotEmpty(SkipType.getValueByKey(flowSkip.getSkipType()))){
+                if (StringUtils.isNotEmpty(SkipType.getValueByKey(flowSkip.getSkipType()))) {
                     skipDescribe.append("【").append(SkipType.getValueByKey(flowSkip.getSkipType()))
                             .append("】");
                 }
-                if(StringUtils.isNotEmpty(flowSkip.getSkipCondition())){
+                if (StringUtils.isNotEmpty(flowSkip.getSkipCondition())) {
                     skipDescribe.append("满足【").append(flowSkip.getSkipCondition())
                             .append("】条件，");
                 }
@@ -75,8 +76,7 @@ public class HhDefServiceImpl implements HhDefService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void saveNode(List<FlowNode> flowNodeList, Long definitionId)
-    {
+    public void saveNode(List<FlowNode> flowNodeList, Long definitionId) {
         List<Integer> nodeTypes = flowNodeList.stream().map(FlowNode::getNodeType).collect(Collectors.toList());
         AssertUtil.isFalse(nodeTypes.contains(NodeType.START.getKey())
                 && nodeTypes.contains(NodeType.END.getKey()), "必须有开始结点和结束结点");
@@ -115,8 +115,7 @@ public class HhDefServiceImpl implements HhDefService {
         // 删除结点
         List<Long> nodesDelete = new ArrayList<>();
         for (Long origNodeId : origNodeIds) {
-            if (!tarNodeIds.contains(origNodeId))
-            {
+            if (!tarNodeIds.contains(origNodeId)) {
                 nodesDelete.add(origNodeId);
             }
         }
@@ -146,20 +145,23 @@ public class HhDefServiceImpl implements HhDefService {
 
     /**
      * 保存流程跳转
+     *
      * @param skipList
      * @param nodeId
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void saveSkip(List<FlowSkip> skipList, Long nodeId)
-    {
+    public void saveSkip(List<FlowSkip> skipList, Long nodeId) {
+        FlowNode node = nodeService.getById(nodeId);
         // 校验
         for (FlowSkip flowSkip : skipList) {
-            AssertUtil.isFalse(StringUtils.isNotEmpty(flowSkip.getSkipType()), "跳转类型不能为空");
+            // 网关节点可不需要跳转类型
+            if (!NodeType.isGateWay(node.getNodeType())) {
+                AssertUtil.isFalse(StringUtils.isNotEmpty(flowSkip.getSkipType()), "跳转类型不能为空");
+            }
             AssertUtil.isFalse(StringUtils.isNotEmpty(flowSkip.getNextNodeCode()), "下一个流程结点编码为空");
         }
 
-        FlowNode node = nodeService.getById(nodeId);
         if (!NodeType.END.getKey().equals(node.getNodeType())) {
             AssertUtil.isTrue(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
         }
@@ -167,8 +169,13 @@ public class HhDefServiceImpl implements HhDefService {
         Set<String> betweenSet = new HashSet<>();
         // 网关的集合 跳转条件和下目标节点不能重复
         Set<String> gateWaySet = new HashSet<>();
-        //遍历结点下的跳转条件
+        List<FlowNode> nodeList = FlowFactory.nodeService()
+                .list(new FlowNode().setDefinitionId(node.getDefinitionId()));
+        Map<String, FlowNode> flowNodeMap = StreamUtils.toMap(nodeList, FlowNode::getNodeCode, flowNode -> flowNode);
+        // 遍历结点下的跳转条件
         for (FlowSkip skip : skipList) {
+            skip.setNowNodeType(node.getNodeType());
+            skip.setNextNodeType(flowNodeMap.get(skip.getNextNodeCode()).getNodeType());
             if (NodeType.isGateWaySerial(node.getNodeType())) {
                 String target = skip.getSkipCondition() + ":" + skip.getNextNodeCode();
                 AssertUtil.isTrue(gateWaySet.contains(target), ExceptionCons.SAME_CONDITION_NODE);
@@ -183,8 +190,45 @@ public class HhDefServiceImpl implements HhDefService {
                 betweenSet.add(value);
             }
         }
+
+        // 校验跳转节点的合法性
+        checkSkipNode(node, skipList);
+
         skipService.deleteByNodeId(nodeId);
         skipService.saveBatch(skipList);
+    }
+
+    /**
+     * 校验跳转节点的合法性
+     *
+     * @param node
+     * @param skipList
+     */
+    private void checkSkipNode(FlowNode node, List<FlowSkip> skipList) {
+        List<FlowSkip> allSkips = FlowFactory.skipService()
+                .list(new FlowSkip().setDefinitionId(node.getDefinitionId()));
+        allSkips = StreamUtils.filter(allSkips, skip -> !node.getId().equals(skip.getNodeId()));
+        allSkips.addAll(skipList);
+
+        List<FlowSkip> gatewaySkips = new ArrayList<>();
+        for (FlowSkip allSkip : allSkips) {
+            if (NodeType.isGateWay(allSkip.getNowNodeType())) {
+                gatewaySkips.add(allSkip);
+            }
+            // 中间节点不可驳回到网关节点
+            AssertUtil.isTrue(!NodeType.isGateWay(allSkip.getNowNodeType())
+                            && SkipType.REJECT.getKey().equals(allSkip.getSkipType())
+                            && NodeType.isGateWay(allSkip.getNextNodeType())
+                    , ExceptionCons.BETWEEN_REJECT_GATEWAY);
+        }
+        // 校验相同类型网关节点不可直连
+        for (FlowSkip gatewaySkip1 : gatewaySkips) {
+            for (FlowSkip gatewaySkip2 : gatewaySkips) {
+                AssertUtil.isTrue(gatewaySkip1.getNextNodeCode().equals(gatewaySkip2.getNowNodeCode())
+                                && gatewaySkip1.getNowNodeType().equals(gatewaySkip2.getNowNodeType())
+                        , ExceptionCons.SAME_NODE_CONNECT);
+            }
+        }
     }
 
 }

@@ -1,15 +1,15 @@
 package com.hh.system.mapper;
 
-import java.util.List;
 import com.hh.system.domain.SysPost;
+
+import java.util.List;
 
 /**
  * 岗位信息 数据层
  *
  * @author hh
  */
-public interface SysPostMapper
-{
+public interface SysPostMapper {
     /**
      * 查询岗位数据集合
      *

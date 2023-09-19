@@ -10,8 +10,8 @@ import com.mybatisflex.annotation.UpdateListener;
 import java.util.Date;
 
 /**
- * @description:  全局修改监听器
  * @author minliuhua
+ * @description: 全局修改监听器
  * @date: 2023/5/2 22:53
  */
 public class HhUpdateListener implements UpdateListener {

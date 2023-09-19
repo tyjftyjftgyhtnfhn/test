@@ -1,12 +1,11 @@
 package com.hh.test.service.impl;
 
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
+import com.hh.test.domain.TestCommon;
+import com.hh.test.mapper.TestCommonMapper;
+import com.hh.test.service.ITestCommonService;
 import com.mybatisflex.core.query.QueryWrapper;
 import org.springframework.stereotype.Service;
-import com.hh.test.mapper.TestCommonMapper;
-import com.hh.test.domain.TestCommon;
-import com.hh.test.service.ITestCommonService;
-
 
 import static com.hh.test.domain.tables.TestCommonTableDef.test_common;
 
@@ -17,8 +16,7 @@ import static com.hh.test.domain.tables.TestCommonTableDef.test_common;
  * @date 2023-05-17
  */
 @Service
-public class TestCommonServiceImpl extends BaseServiceImpl<TestCommonMapper, TestCommon> implements ITestCommonService
-{
+public class TestCommonServiceImpl extends BaseServiceImpl<TestCommonMapper, TestCommon> implements ITestCommonService {
 
     @Override
     public QueryWrapper buildWrapper(TestCommon testCommon) {

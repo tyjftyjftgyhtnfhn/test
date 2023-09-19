@@ -5,7 +5,6 @@ package com.hh.system.api.model;
  *
  * @author hh
  */
-public class RegisterBody extends LoginBody
-{
+public class RegisterBody extends LoginBody {
 
 }

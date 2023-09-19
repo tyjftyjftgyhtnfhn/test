@@ -33,7 +33,7 @@ public class FlowTest {
     @Resource
     private InsService insService;
 
-    
+
     public FlowParams getUser() {
         FlowParams flowParams = FlowParams.build().flowCode("leaveFlow")
                 .createBy("zhangshan")
@@ -59,12 +59,12 @@ public class FlowTest {
 
         // 生成xml文件
         File file = new File("D:/IdeaProjects/min/hh-vue/hh-admin/src/main/resources/serial1_new.xml");
-        if (file.exists()){
+        if (file.exists()) {
             file.delete();
         }
-        //创建一个xml文档编辑器
+        // 创建一个xml文档编辑器
         XMLWriter writer = new XMLWriter(new FileOutputStream(file), of);
-        //把刚刚创建的document放到文档编辑器中
+        // 把刚刚创建的document放到文档编辑器中
         writer.write(document);
         writer.close();
     }
@@ -94,7 +94,7 @@ public class FlowTest {
     private FlowInstanceMapper instanceMapper;
 
     @Test
-    public void instanceExt(){
+    public void instanceExt() {
         FlowInstance flowInstance = new FlowInstance();
         flowInstance.setId(IdUtils.nextId());
     }

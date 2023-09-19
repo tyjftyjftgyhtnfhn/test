@@ -85,7 +85,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
     @Override
     public T selectOne(T entity) {
         List<T> list = getBaseMapper().selectList(entity);
-        return CollUtil.isEmpty(list) ? null: list.get(0);
+        return CollUtil.isEmpty(list) ? null : list.get(0);
     }
 
     /**
@@ -119,10 +119,10 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
 
     /**
      * 新增前校验
+     *
      * @param entity
      */
-    protected void checkSave(T entity)
-    {
+    protected void checkSave(T entity) {
 
     }
 
@@ -163,14 +163,12 @@ public abstract class BaseServiceImpl<T extends BaseEntity> implements IBaseServ
      * @return 结果
      */
     @Override
-    public boolean edit(T entity)
-    {
+    public boolean edit(T entity) {
         checkEdit(entity);
         return updateById(entity);
     }
 
-    public void checkEdit(T entity)
-    {
+    public void checkEdit(T entity) {
 
     }
 

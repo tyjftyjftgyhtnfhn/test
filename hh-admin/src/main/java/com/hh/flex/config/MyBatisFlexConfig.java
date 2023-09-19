@@ -21,30 +21,29 @@ import javax.annotation.PostConstruct;
  */
 @Configuration
 @MapperScan("com.hh.**.mapper")
-public class MyBatisFlexConfig
-{
+public class MyBatisFlexConfig {
 
     @Bean
-    public PageInterceptor pageInterceptor(){
+    public PageInterceptor pageInterceptor() {
         PageInterceptor pageInterceptor = new PageInterceptor();
         return pageInterceptor;
     }
+
     @PostConstruct
-    public void setFlexConfig()
-    {
+    public void setFlexConfig() {
         FlexGlobalConfig globalConfig = FlexGlobalConfig.getDefaultConfig();
         // 关闭banner
         globalConfig.setPrintBanner(false);
 
 
-        //设置数据库正常时的值
+        // 设置数据库正常时的值
         globalConfig.setNormalValueOfLogicDelete("0");
-        //设置数据已被删除时的值
+        // 设置数据已被删除时的值
         globalConfig.setDeletedValueOfLogicDelete("2");
 
         KeyGeneratorFactory.register("snowId", new SnowId());
 
-        //设置全局id
+        // 设置全局id
         FlexGlobalConfig.KeyConfig keyConfig = new FlexGlobalConfig.KeyConfig();
         keyConfig.setKeyType(KeyType.Generator);
         keyConfig.setValue("snowId");

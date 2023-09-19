@@ -4,10 +4,8 @@ package com.hh.log.enums;
  * 操作状态
  *
  * @author hh
- *
  */
-public enum BusinessStatus
-{
+public enum BusinessStatus {
     /**
      * 成功
      */

@@ -1,17 +1,17 @@
 package com.hh.quartz.service;
 
-import java.util.List;
-import org.quartz.SchedulerException;
 import com.hh.common.exception.job.TaskException;
 import com.hh.quartz.domain.SysJob;
+import org.quartz.SchedulerException;
+
+import java.util.List;
 
 /**
  * 定时任务调度信息信息 服务层
  *
  * @author hh
  */
-public interface ISysJobService
-{
+public interface ISysJobService {
     /**
      * 获取quartz调度器的计划任务
      *
