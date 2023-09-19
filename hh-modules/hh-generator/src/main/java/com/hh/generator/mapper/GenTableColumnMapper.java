@@ -1,15 +1,15 @@
 package com.hh.generator.mapper;
 
-import java.util.List;
 import com.hh.generator.domain.GenTableColumn;
+
+import java.util.List;
 
 /**
  * 业务字段 数据层
  *
  * @author hh
  */
-public interface GenTableColumnMapper
-{
+public interface GenTableColumnMapper {
     /**
      * 根据表名称查询列信息
      *
