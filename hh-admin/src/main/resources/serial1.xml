@@ -20,7 +20,7 @@
         </node>
         <node nodeType="between" nodeCode="3" nodeName="组长审批" permissionFlag="role:3,role:1">
             <skip skipType="PASS">4</skip>
-            <skip skipType="REJECT">1</skip>
+            <skip skipType="REJECT">2</skip>
         </node>
         <node nodeType="between" nodeCode="4" nodeName="部门经理审批" permissionFlag="role:3,role:1">
             <skip skipType="PASS">5</skip>
