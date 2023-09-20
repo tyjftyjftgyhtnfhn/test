@@ -33,7 +33,7 @@
 ## 流程组件：
 | 功能         | 类型   | 描述                                                         | 提交时间   | 项目地址   |
 | -------------- | -------- | -------------------------------------------------------------- | ------------ | ------------ |
-|  自研工作流   | update | 自研的简单工作流                                           |  | [warm-freemarker](https://gitee.com/warm_4/warm-flow.git) |
+|  自研工作流   | update | 自研的简单工作流                                           |  | [warm-flow](https://gitee.com/warm_4/warm-flow.git) |
 
 https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
 
