@@ -81,6 +81,11 @@ https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
 常见问题 ：https://gitee.com/warm_4/warm-flow/wikis/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98
 
 
+## 演示地址
+- admin/admin123
+
+演示地址：http://www.hhzai.top:81
+
 ### 演示图
 <table>
     <tr>
