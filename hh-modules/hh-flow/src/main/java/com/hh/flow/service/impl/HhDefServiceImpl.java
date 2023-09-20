@@ -22,6 +22,7 @@ import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 /**
@@ -86,7 +87,7 @@ public class HhDefServiceImpl implements HhDefService {
         for (FlowNode flowNode : flowNodeList) {
             AssertUtil.isFalse(StringUtils.isAllNotEmpty(flowNode.getNodeCode(), flowNode.getNodeName()), "结点编码和结点名称不能为空");
             AssertUtil.isTrue(ObjectUtil.isNull(flowNode.getNodeType()), "结点类型不能为空");
-            if (NodeType.START.getKey().equals(flowNode.getNodeType())) {
+            if (NodeType.isStart(flowNode.getNodeType())) {
                 startNum++;
                 AssertUtil.isTrue(startNum > 1, ExceptionCons.MUL_START_NODE);
             }
@@ -162,7 +163,7 @@ public class HhDefServiceImpl implements HhDefService {
             AssertUtil.isFalse(StringUtils.isNotEmpty(flowSkip.getNextNodeCode()), "下一个流程结点编码为空");
         }
 
-        if (!NodeType.END.getKey().equals(node.getNodeType())) {
+        if (!NodeType.isEnd(node.getNodeType())) {
             AssertUtil.isTrue(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
         }
         // 中间节点的集合， 跳转类型和目标节点不能重复
@@ -217,7 +218,7 @@ public class HhDefServiceImpl implements HhDefService {
             }
             // 中间节点不可驳回到网关节点
             AssertUtil.isTrue(!NodeType.isGateWay(allSkip.getNowNodeType())
-                            && SkipType.REJECT.getKey().equals(allSkip.getSkipType())
+                            && SkipType.isReject(allSkip.getSkipType())
                             && NodeType.isGateWay(allSkip.getNextNodeType())
                     , ExceptionCons.BETWEEN_REJECT_GATEWAY);
         }
@@ -229,6 +230,20 @@ public class HhDefServiceImpl implements HhDefService {
                         , ExceptionCons.SAME_NODE_CONNECT);
             }
         }
+
+        // 中间节点不可通过或者驳回到多个中间节点，必须先流转到网关节点
+        int passNum = 0;
+        int rejectNum = 0;
+        for (FlowSkip value : skipList) {
+            if (NodeType.isBetween(value.getNowNodeType()) && NodeType.isBetween(value.getNextNodeType())) {
+                if (SkipType.isPass(value.getSkipType())) {
+                    passNum++;
+                } else {
+                    rejectNum++;
+                }
+            }
+        }
+        AssertUtil.isTrue(passNum > 1 || rejectNum > 1, ExceptionCons.MUL_SKIP_BETWEEN);
     }
 
 }

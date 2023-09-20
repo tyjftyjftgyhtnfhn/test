@@ -13,7 +13,7 @@
       <el-table :data="skipList" :row-class-name="rowFlowSkipIndex" @selection-change="handleFlowSkipSelectionChange" ref="flowSkip">
         <el-table-column type="selection" width="50" align="center" />
         <el-table-column label="序号" align="center" prop="index" width="50"/>
-        <el-table-column label="跳转类型" prop="skipType" v-if='nodeType == 1' width="150">
+        <el-table-column label="跳转类型" prop="skipType" v-if='nodeType === 1'>
           <template slot-scope="scope">
             <el-input v-model="scope.row.skipType" placeholder="请选择跳转类型"/>
           </template>
@@ -25,7 +25,7 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="跳转条件(不必填)" prop="skipCondition">
+        <el-table-column label="跳转条件" prop="skipCondition" v-if='nodeType === 3'>
           <template slot-scope="scope">
             <el-input v-model="scope.row.skipCondition" placeholder="跳转条件"/>
           </template>
