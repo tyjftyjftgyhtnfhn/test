@@ -10,7 +10,9 @@ server:
 # 日志配置
 logging:
   level:
-    com.hh: warn
+    com.hh: info
+    com.warm: info
+    org.apache.ibatis: info
     org.springframework: warn
 
 # 数据源配置
@@ -21,7 +23,7 @@ spring:
     druid:
       # 主库数据源
       master:
-        url: jdbc:mysql://localhost:3306/hh-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowMultiQueries=true
+        url: jdbc:mysql://localhost:3306/hh-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
         username: root
         password: 123456
       # 从库数据源
