@@ -169,10 +169,24 @@ export const dynamicRoutes = [
     permissions: ['flow:definition:design'],
     children: [
       {
+        path: 'indexNex/:id(\\d+)',
+        component: () => import('@/views/flow/definition/design_new'),
+        name: 'Design',
+        meta: { title: '流程设计', activeMenu: '/flow/definition' }
+      }
+    ]
+  },
+  {
+    path: '/flow/flow-design',
+    component: Layout,
+    hidden: true,
+    permissions: ['flow:definition:design'],
+    children: [
+      {
         path: 'index/:id(\\d+)',
         component: () => import('@/views/flow/definition/design'),
         name: 'Design',
-        meta: { title: '流程设计', activeMenu: '/flow/definition' }
+        meta: { title: '流程设计新', activeMenu: '/flow/definition' }
       }
     ]
   },

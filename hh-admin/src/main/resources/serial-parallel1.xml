@@ -26,22 +26,29 @@
             <skip>5</skip>
             <skip>7</skip>
         </node>
-        <node nodeType="between" nodeCode="5" nodeName="大组长审批" permissionFlag="role:3,role:1">
+        <node nodeType="between" nodeCode="5" nodeName="A大组长审批" permissionFlag="role:3,role:1">
             <skip skipType="PASS">6</skip>
             <skip skipType="REJECT">3</skip>
         </node>
-        <node nodeType="between" nodeCode="6" nodeName="部门经理审批" permissionFlag="role:3,role:1">
+        <node nodeType="between" nodeCode="6" nodeName="A部门经理审批" permissionFlag="role:3,role:1">
             <skip skipType="PASS">8</skip>
             <skip skipType="REJECT">5</skip>
         </node>
-        <node nodeType="between" nodeCode="7" nodeName="hr审批" permissionFlag="role:3,role:1">
+        <node nodeType="between" nodeCode="7" nodeName="A-hr审批" permissionFlag="role:3,role:1">
             <skip skipType="PASS">8</skip>
             <skip skipType="REJECT">3</skip>
         </node>
-        <node nodeType="parallel" nodeCode="8" nodeName="董事长审批批并行网关">
+        <node nodeType="parallel" nodeCode="8" nodeName="A-hr2审批批并行网关">
             <skip>9</skip>
         </node>
-        <node nodeType="between" nodeCode="9" nodeName="董事长审批" permissionFlag="role:3,role:1">
+        <node nodeType="between" nodeCode="9" nodeName="A-hr2审批" permissionFlag="role:3,role:1">
+            <skip skipType="PASS">10</skip>
+            <skip skipType="REJECT">3</skip>
+        </node>
+        <node nodeType="parallel" nodeCode="10" nodeName="A-hr2审批批并行网关">
+            <skip>9</skip>
+        </node>
+        <node nodeType="between" nodeCode="11" nodeName="董事长审批" permissionFlag="role:3,role:1">
             <skip skipType="PASS">10</skip>
             <skip skipType="REJECT">3</skip>
         </node>

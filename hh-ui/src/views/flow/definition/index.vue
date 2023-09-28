@@ -85,7 +85,14 @@
             v-if="scope.row.isPublish !== 0"
             @click="handleQueryDesign(scope.row.id)"
             v-hasPermi="['flow:definition:queryDesign']"
-          >查看流程设计</el-button>
+          >流程设计</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.isPublish !== 0"
+            @click="handleQueryDesignNew(scope.row.id)"
+            v-hasPermi="['flow:definition:queryDesign']"
+          >流程设计新(开发中)</el-button>
           <el-button
             size="mini"
             type="text"
@@ -266,6 +273,12 @@ export default {
     handleQueryDesign(id) {
       const params = { disabled: true, pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
+    },
+
+    /** 查看流程设计按钮操作 */
+    handleQueryDesignNew(id) {
+      const params = { disabled: true, pageNum: this.queryParams.pageNum };
+      this.$tab.openPage("流程设计新", '/flow/flow-design/indexNex/' + id, params);
     },
 
     /** 流程设计按钮操作 */
