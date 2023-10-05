@@ -1,5 +1,10 @@
 // 测试数据
 const graphData = {
+  flowName: "请假流程-串行1",
+  flowCode: "leaveFlow-serial1",
+  version: "1.0",
+  fromCustom: "N",
+  fromPath: "test/leave/approve",
   nodes: [
     {
       id: "node_id_1",
@@ -66,9 +71,9 @@ const graphData = {
       type: "skip",
       sourceNodeId: "node_id_1",
       targetNodeId: "node_id_2",
-      text: { x: 270, y: 200, value: "通过" },
+      text: { x: 280, y: 200, value: "通过" },
       startPoint: { x: 220, y: 200 },
-      endPoint: { x: 340, y: 200 },
+      endPoint: { x: 350, y: 200 },
       properties: {},
     },
     {
@@ -77,8 +82,8 @@ const graphData = {
       sourceNodeId: "node_id_2",
       targetNodeId: "node_id_3",
       text: { x: 500, y: 200, value: "通过" },
-      startPoint: { x: 460, y: 200 },
-      endPoint: { x: 540, y: 200 },
+      startPoint: { x: 450, y: 200 },
+      endPoint: { x: 550, y: 200 },
       properties: {},
     },
     {
@@ -87,8 +92,8 @@ const graphData = {
       sourceNodeId: "node_id_3",
       targetNodeId: "node_id_4",
       text: { x: 700, y: 200, value: "通过" },
-      startPoint: { x: 660, y: 200 },
-      endPoint: { x: 740, y: 200 },
+      startPoint: { x: 650, y: 200 },
+      endPoint: { x: 750, y: 200 },
       properties: {},
     },
     {
@@ -96,9 +101,9 @@ const graphData = {
       type: "skip",
       sourceNodeId: "node_id_4",
       targetNodeId: "node_id_5",
-      text: { x: 900, y: 200, value: "通过1" },
-      startPoint: { x: 860, y: 200 },
-      endPoint: { x: 940, y: 200 },
+      text: { x: 900, y: 200, value: "通过" },
+      startPoint: { x: 850, y: 200 },
+      endPoint: { x: 950, y: 200 },
       properties: {},
     },
     {
@@ -107,7 +112,7 @@ const graphData = {
       sourceNodeId: "node_id_5",
       targetNodeId: "node_id_6",
       text: { x: 1120, y: 200, value: "通过" },
-      startPoint: { x: 1060, y: 200 },
+      startPoint: { x: 1050, y: 200 },
       endPoint: { x: 1180, y: 200 },
       properties: {},
     },

@@ -6,9 +6,6 @@ class endModel extends CircleNodeModel {
     super.initNodeData(data);
     this.r = 20
   }
-  getNodeStyle() {
-    const style = super.getNodeStyle();
-  }
 }
 
 class endView extends CircleNode {}

@@ -82,24 +82,15 @@
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.isPublish !== 0"
-            @click="handleQueryDesign(scope.row.id)"
+            @click="handleDesign(scope.row.id, scope.row.isPublish)"
             v-hasPermi="['flow:definition:queryDesign']"
           >流程设计</el-button>
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.isPublish !== 0"
-            @click="handleQueryDesignNew(scope.row.id)"
+            @click="handleDesignNew(scope.row.id, scope.row.isPublish)"
             v-hasPermi="['flow:definition:queryDesign']"
           >流程设计新(开发中)</el-button>
-          <el-button
-            size="mini"
-            type="text"
-            v-if="scope.row.isPublish === 0"
-            @click="handleDesign(scope.row.id)"
-            v-hasPermi="['flow:definition:design']"
-          >流程设计</el-button>
           <el-button
             size="mini"
             type="text"
@@ -269,22 +260,18 @@ export default {
       this.$refs.dialog.show();
     },
 
-    /** 查看流程设计按钮操作 */
-    handleQueryDesign(id) {
-      const params = { disabled: true, pageNum: this.queryParams.pageNum };
+    /** 流程设计按钮操作 */
+    handleDesign(id, isPublish) {
+      let disabled = isPublish === 1;
+      const params = { disabled: disabled, pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
-    },
-
-    /** 查看流程设计按钮操作 */
-    handleQueryDesignNew(id) {
-      const params = { disabled: true, pageNum: this.queryParams.pageNum };
-      this.$tab.openPage("流程设计新", '/flow/flow-design/indexNex/' + id, params);
     },
 
     /** 流程设计按钮操作 */
-    handleDesign(id) {
-      const params = { disabled: false, pageNum: this.queryParams.pageNum };
-      this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
+    handleDesignNew(id, isPublish) {
+      let disabled = isPublish === 1;
+      const params = { disabled: disabled, pageNum: this.queryParams.pageNum };
+      this.$tab.openPage("流程设计新", '/flow/flow-design/indexNex/' + id, params);
     },
 
     /** 发布按钮操作 */

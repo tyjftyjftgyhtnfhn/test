@@ -11,7 +11,6 @@ class SkipModel extends PolylineEdgeModel {
     if (properties.isActived) {
       style.strokeDasharray = "4 4";
     }
-    style.stroke = "orange";
     return style;
   }
   getTextStyle() {

@@ -1,11 +1,17 @@
 <template>
-  <div class="container" ref="container"></div>
+  <div class="container" ref="container">
+    <PropertySetting ref="propertySetting" :node="nodeClick" v-model="processForm" :lf="lf">
+      <template v-slot:[key]="data" v-for="(item, key) in $scopedSlots">
+        <slot :name="key" v-bind="data || {}"></slot>
+      </template>
+    </PropertySetting>
+  </div>
 </template>
 
 <script>
 import LogicFlow from "@logicflow/core";
 import "@logicflow/core/dist/style/index.css";
-import { DndPanel, SelectionSelect, Control  } from '@logicflow/extension';
+import {Control, DndPanel, Menu, SelectionSelect} from '@logicflow/extension';
 import '@logicflow/extension/lib/style/index.css'
 import Start from "@/views/flow/warm-flow/js/start";
 import Between from "@/views/flow/warm-flow/js/between";
@@ -14,25 +20,47 @@ import Parallel from "@/views/flow/warm-flow/js/parallel";
 import End from "@/views/flow/warm-flow/js/end";
 import Skip from "@/views/flow/warm-flow/js/skip";
 import graphData from "@/views/flow/warm-flow/js/data";
+import PropertySetting from '@/views/flow/warm-flow/PropertySetting/index.vue'
+
 
 export default {
-  data () {
+  name: 'design',
+  components: {
+    PropertySetting,
+  },
+  data() {
     return {
       lf: null,
+      nodeClick: null,
+      processForm: {},
+      value: {}
     }
   },
 
   created() {
-
+    this.value = graphData;
   },
   mounted() {
     this.use();
-    this.lf = new LogicFlow({ container: this.$refs.container, grid: true,});
-    this.register(this.lf);
-    this.initDndPanel(this.lf);
-    this.initControl(this.lf);
-    this.lf.render(graphData);
+    this.lf = new LogicFlow({container: this.$refs.container, grid: true,});
+    this.register();
+    this.initDndPanel();
+    this.initControl();
+    this.initMenu();
+    this.initEvent();
+    this.lf.render(this.value);
   },
+  // watch: {
+  //   processForm: {
+  //     handler (n) {
+  //       if (n) {
+  //         delete n.type
+  //         this.$emit('input', n)
+  //       }
+  //     },
+  //     deep: true
+  //   }
+  // },
 
   methods: {
     /**
@@ -68,7 +96,7 @@ export default {
           text: '结束',
           label: '结束节点',
           icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAAH6ji2bAAAABGdBTUEAALGPC/xhBQAAA1BJREFUOBFtVE1IVUEYPXOf+tq40Y3vPcmFIdSjIorWoRG0ERWUgnb5FwVhYQSl72oUoZAboxKNFtWiwKRN0M+jpfSzqJAQclHo001tKkjl3emc8V69igP3znzfnO/M9zcDcKT67azmjYWTwl9Vn7Vumeqzj1DVb6cleQY4oAVnIOPb+mKAGxQmKI5CWNJ2aLPatxWa3aB9K7/fB+/Z0jUF6TmMlFLQqrkECWQzOZxYGjTlOl8eeKaIY5yHnFn486xBustDjWT6dG7pmjHOJd+33t0iitTPkK6tEvjxq4h2MozQ6WFSX/LkDUGfFwfhEZj1Auz/U4pyAi5Sznd7uKzznXeVHlI/Aywmk6j7fsUsEuCGADrWARXXwjxWQsUbIupDHJI7kF5dRktg0eN81IbiZXiTESic50iwS+t1oJgL83jAiBupLDCQqwziaWSoAFSeIR3P5Xv5az00wyIn35QRYTwdSYbz8pH8fxUUAtxnFvYmEmgI0wYXUXcCCSpeEVpXlsRhBnCEATxWylL9+EKCAYhe1NGstUa6356kS9NVvt3DU2fd+Wtbm/+lSbylJqsqkSm9CRhvoJVlvKPvF1RKY/FcPn5j4UfIMLn8D4UYb54BNsilTDXKnF4CfTobA0FpoW/LSp306wkXM+XaOJhZaFkcNM82ASNAWMrhrUbRfmyeI1FvRBTpN06WKxa9BK0o2E4Pd3zfBBEwPsv9sQBnmLVbLEIZ/Xe9LYwJu/Er17W6HYVBc7vmuk0xUQ+pqxdom5Fnp55SiytXLPYoMXNM4u4SNSCFWnrVIzKG3EGyMXo6n/BQOe+bX3FClY4PwydVhthOZ9NnS+ntiLh0fxtlUJHAuGaFoVmttpVMeum0p3WEXbcll94l1wM/gZ0Ccczop77VvN2I7TlsZCsuXf1WHvWEhjO8DPtyOVg2/mvK9QqboEth+7pD6NUQC1HN/TwvydGBARi9MZSzLE4b8Ru3XhX2PBxf8E1er2A6516o0w4sIA+lwURhAON82Kwe2iDAC1Watq4XHaGQ7skLcFOtI5lDxuM2gZe6WFIotPAhbaeYlU4to5cuarF1QrcZ/lwrLaCJl66JBocYZnrNlvm2+MBCTmUymPrYZVbjdlr/BxlMjmNmNI3SAAAAAElFTkSuQmCC',
-        }
+        },
       ]);
     },
     /**
@@ -76,23 +104,68 @@ export default {
      */
     initControl() {
       this.lf.extension.control.addItem({
-        iconClass: "custom-minimap",
+        iconClass: "lf-control-see",
         title: "",
-        text: "导航",
-        onMouseEnter: (lf, ev) => {
-          const position = lf.getPointByClient(ev.x, ev.y);
-          lf.extension.miniMap.show(
-            position.domOverlayPosition.x - 120,
-            position.domOverlayPosition.y + 35
-          );
-        },
+        text: "查看",
         onClick: (lf, ev) => {
-          const position = lf.getPointByClient(ev.x, ev.y);
-          this.lf.extension.miniMap.show(
-            position.domOverlayPosition.x - 120,
-            position.domOverlayPosition.y + 35
-          );
+          console.log("see:", this.value)
         },
+      });
+      // 控制面板-清空画布
+      this.lf.extension.control.addItem({
+        iconClass: 'lf-control-save',
+        title: '',
+        text: '保存',
+        onClick: (lf, ev) => {
+          this.graphData = lf.getGraphData()
+          console.log("save:", this.graphData)
+        }
+      });
+    },
+    /**
+     * 初始化菜单
+     */
+    initMenu() {
+      // 为菜单追加选项（必须在 lf.render() 之前设置）
+      this.lf.extension.menu.addMenuConfig({
+        nodeMenu: [
+          {
+            text: "分享",
+            callback() {
+              alert("分享成功！");
+            },
+          },
+          {
+            text: "属性",
+            callback(node) {
+              alert(`
+          节点id：${node.id}
+          节点类型：${node.type}
+          节点坐标：(x: ${node.x}, y: ${node.y})`);
+            },
+          },
+        ],
+        edgeMenu: [
+          {
+            text: "属性",
+            callback(edge) {
+              alert(`
+          边id：${edge.id}
+          边类型：${edge.type}
+          边坐标：(x: ${edge.x}, y: ${edge.y})
+          源节点id：${edge.sourceNodeId}
+          目标节点id：${edge.targetNodeId}`);
+            },
+          },
+        ],
+        graphMenu: [
+          {
+            text: "分享",
+            callback() {
+              alert("分享成功！");
+            },
+          },
+        ],
       });
     },
     /**
@@ -113,6 +186,16 @@ export default {
       LogicFlow.use(DndPanel);
       LogicFlow.use(SelectionSelect);
       LogicFlow.use(Control);
+      LogicFlow.use(Menu);
+    },
+    initEvent() {
+      const { eventCenter } = this.lf.graphModel
+      eventCenter.on('node:click,edge:click', (args) => {
+        this.nodeClick = args.data
+        this.$nextTick(() => {
+          this.$refs.propertySetting.show()
+        })
+      })
     }
   }
 };
@@ -122,5 +205,14 @@ export default {
 .container {
   width: 100%;
   height: 800px;
+}
+</style>
+<style>
+.lf-control-see {
+  background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/PjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+PHN2ZyB0PSIxNjQ1NjgyNDM0MzQxIiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjEzNzgiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+PGRlZnM+PHN0eWxlIHR5cGU9InRleHQvY3NzIj48L3N0eWxlPjwvZGVmcz48cGF0aCBkPSJNNTEyIDE3MS4yODM2OTJjLTI1NS4wNTQ3NjkgMC00ODUuOTI3Mzg1IDMxMi40MzgxNTQtNDk2Ljc5NzUzOCAzMjcuMzI1NTM4bDAgMC42MzAxNTRDMjYuMDcyNjE1IDUxNC4xMjY3NjkgMjU2Ljk0NTIzMSA4MjYuNDg2MTU0IDUxMiA4MjYuNDg2MTU0YzI1NS4wMTUzODUgMCA0ODUuODg4LTMxMi4zOTg3NjkgNDk2Ljc5NzUzOC0zMjcuMzI1NTM4bDAtMC42MzAxNTRDOTk3LjkyNzM4NSA0ODMuNjgyNDYyIDc2Ny4wMTUzODUgMTcxLjI4MzY5MiA1MTIgMTcxLjI4MzY5Mkw1MTIgMTcxLjI4MzY5MnpNNTEyIDI5MS4yMDk4NDZjMTE0LjU2OTg0NiAwIDIwNy43NTM4NDYgOTMuMTA1MjMxIDIwNy43NTM4NDYgMjA3LjY3NTA3N1M2MjYuNTY5ODQ2IDcwNi42Mzg3NjkgNTEyIDcwNi42Mzg3NjljLTExNC41MzA0NjIgMC0yMDcuNzUzODQ2LTkzLjE4NC0yMDcuNzUzODQ2LTIwNy43NTM4NDZTMzk3LjQ2OTUzOCAyOTEuMjA5ODQ2IDUxMiAyOTEuMjA5ODQ2TTUxMiAzOTUuMjI0NjE1Yy01Ny4yNjUyMzEgMC0xMDMuNjYwMzA4IDQ2LjQzNDQ2Mi0xMDMuNjYwMzA4IDEwMy42NjAzMDhzNDYuMzk1MDc3IDEwMy42NjAzMDggMTAzLjY2MDMwOCAxMDMuNjYwMzA4YzU3LjIyNTg0NiAwIDEwMy42MjA5MjMtNDYuNDM0NDYyIDEwMy42MjA5MjMtMTAzLjY2MDMwOFM1NjkuMjI1ODQ2IDM5NS4yMjQ2MTUgNTEyIDM5NS4yMjQ2MTV6IiBwLWlkPSIxMzc5Ij48L3BhdGg+PC9zdmc+');
+}
+
+.lf-control-save {
+  background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/PjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+PHN2ZyB0PSIxNjQ1Nzg5MTgwOTgzIiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjI4NDMiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+PGRlZnM+PHN0eWxlIHR5cGU9InRleHQvY3NzIj48L3N0eWxlPjwvZGVmcz48cGF0aCBkPSJNNDI2LjY2NjY2NyAxMjhoLTE0OS4zMzMzMzR2MjM0LjQ1MzMzM2MwIDEyLjA3NDY2NyA5LjQ1MDY2NyAyMS41NDY2NjcgMjEuMjA1MzM0IDIxLjU0NjY2N2gyOTguOTIyNjY2YzExLjYyNjY2NyAwIDIxLjIwNTMzMy05LjYgMjEuMjA1MzM0LTIxLjU0NjY2N1YxMjhoLTY0djE0OS41MDRjMCAyMy40NjY2NjctMTkuMTU3MzMzIDQyLjQ5Ni00Mi42MjQgNDIuNDk2aC00Mi43NTJBNDIuNjY2NjY3IDQyLjY2NjY2NyAwIDAgMSA0MjYuNjY2NjY3IDI3Ny41MDRWMTI4ek0xOTIgODk2VjY2MS41NDY2NjdDMTkyIDYwMi40NzQ2NjcgMjM5Ljc4NjY2NyA1NTQuNjY2NjY3IDI5OC44MzczMzMgNTU0LjY2NjY2N2g0MjYuMzI1MzM0QTEwNi43MDkzMzMgMTA2LjcwOTMzMyAwIDAgMSA4MzIgNjYxLjU0NjY2N1Y4OTZoNDIuNTE3MzMzQTIxLjMxMiAyMS4zMTIgMCAwIDAgODk2IDg3NC43NTJWMjczLjY2NEw3NTAuMzM2IDEyOEg3MDR2MjM0LjQ1MzMzM2MwIDU4Ljk2NTMzMy00Ny43MDEzMzMgMTA2Ljg4LTEwNi41Mzg2NjcgMTA2Ljg4SDI5OC41Mzg2NjdBMTA2LjU2IDEwNi41NiAwIDAgMSAxOTIgMzYyLjQ1MzMzM1YxMjhIMTQ5LjI0OEEyMS4yNjkzMzMgMjEuMjY5MzMzIDAgMCAwIDEyOCAxNDkuNDgyNjY3djcyNS4wMzQ2NjZDMTI4IDg4Ni40MjEzMzMgMTM3LjU3ODY2NyA4OTYgMTQ5LjQ4MjY2NyA4OTZIMTkyek00Mi42NjY2NjcgMTQ5LjQ4MjY2N0ExMDYuNjAyNjY3IDEwNi42MDI2NjcgMCAwIDEgMTQ5LjI0OCA0Mi42NjY2NjdINzY4YTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEgMzAuMTY1MzMzIDEyLjUwMTMzM2wxNzAuNjY2NjY3IDE3MC42NjY2NjdBNDIuNjY2NjY3IDQyLjY2NjY2NyAwIDAgMSA5ODEuMzMzMzMzIDI1NnY2MTguNzUyQTEwNi42NDUzMzMgMTA2LjY0NTMzMyAwIDAgMSA4NzQuNTE3MzMzIDk4MS4zMzMzMzNIMTQ5LjQ4MjY2N0ExMDYuNzUyIDEwNi43NTIgMCAwIDEgNDIuNjY2NjY3IDg3NC41MTczMzNWMTQ5LjQ4MjY2N3ogbTcwNCA1MTIuMDQyNjY2YzAtMTIuMDEwNjY3LTkuNTM2LTIxLjUyNTMzMy0yMS41MDQtMjEuNTI1MzMzSDI5OC44MzczMzNDMjg2LjkzMzMzMyA2NDAgMjc3LjMzMzMzMyA2NDkuNiAyNzcuMzMzMzMzIDY2MS41NDY2NjdWODk2aDQ2OS4zMzMzMzRWNjYxLjU0NjY2N3oiIGZpbGw9IiMwMDAwMDAiIHAtaWQ9IjI4NDQiPjwvcGF0aD48L3N2Zz4=');
 }
 </style>
