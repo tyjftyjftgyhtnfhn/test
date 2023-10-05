@@ -63,12 +63,6 @@ public class SysLoginService {
     public String login(String username, String password, String code, String uuid) {
         // 验证码校验
         validateCaptcha(username, code, uuid);
-        try {
-            password = RsaUtils.decryptByPrivateKey(password);
-        } catch (Exception e) {
-            log.error("密码解密失败！");
-            throw new UserLoginException();
-        }
         // 登录前置校验
         loginPreCheck(username, password);
         // 用户验证
