@@ -69,6 +69,11 @@
             @click="handle(scope.row)"
             v-hasPermi="['flow:execute:handle']"
           >办理</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="toFlowImage(scope.row.definitionId)"
+          >流程图</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -82,11 +87,22 @@
     />
     <component v-bind:is="approve" v-model="businessId" :taskId="taskId"
                :disabled="false" @refresh="getList"></component>
+    <el-dialog
+      title="流程图"
+      :visible.sync="dialogVisiblesImage"
+      width="50%"
+      >
+      <img
+        :src="imgUrl"
+        width="100%"
+        style="margin:0 auto">
+    </el-dialog>
   </div>
 </template>
 
 <script>
 import { toDoPage } from "@/api/flow/execute";
+import { flowImage } from "@/api/flow/definition";
 
 
 export default {
@@ -96,6 +112,8 @@ export default {
     return {
       // 遮罩层
       loading: true,
+      imgUrl: [],
+      dialogVisiblesImage: false,
       // 选中数组
       ids: [],
       // 非单个禁用
@@ -160,6 +178,12 @@ export default {
         // 实际情况是，不同条件对应不同的页面，所以用动态组件
         this.approve = (resolve) => require([`@/views/${row.fromPath}`], resolve)
       }
+    },
+    toFlowImage(definitionId) {
+      flowImage(definitionId).then(response => {
+        this.dialogVisiblesImage = true
+        this.imgUrl = "data:image/gif;base64," + response.data;
+      });
     },
   }
 };

@@ -18,8 +18,8 @@
 </template>
 
 <script>
-import Between from './between'
-import Skip from './skip'
+import Between from './between.vue'
+import Skip from './skip.vue'
 // import SnakerCustom from './custom'
 // import SnakerDecision from './decision'
 // import SnakerTask from './task'

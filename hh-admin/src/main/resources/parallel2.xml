@@ -3,30 +3,30 @@
     <definition flowCode="leaveFlow-parallel2" flowName="请假流程-并行2" version="1.0" fromCustom="N"
                 fromPath="test/leave/approve">
         <node nodeType="start" nodeCode="1" nodeName="开始">
-            <skip>2</skip>
+            <skipImage>2</skipImage>
         </node>
         <node nodeType="between" nodeCode="2" nodeName="待提交" permissionFlag="role:3,role:1">
-            <skip skipType="PASS">3</skip>
+            <skipImage skipType="PASS">3</skipImage>
         </node>
         <node nodeType="between" nodeCode="3" nodeName="小组长审批" permissionFlag="role:3,role:1">
-            <skip skipType="PASS">4</skip>
-            <skip skipType="REJECT">2</skip>
+            <skipImage skipType="PASS">4</skipImage>
+            <skipImage skipType="REJECT">2</skipImage>
         </node>
         <node nodeType="parallel" nodeCode="4" nodeName="小组长审批并行网关">
-            <skip>5</skip>
-            <skip>7</skip>
+            <skipImage>5</skipImage>
+            <skipImage>7</skipImage>
         </node>
         <node nodeType="between" nodeCode="5" nodeName="大组长审批" permissionFlag="role:3,role:1">
-            <skip skipType="PASS">6</skip>
-            <skip skipType="REJECT">3</skip>
+            <skipImage skipType="PASS">6</skipImage>
+            <skipImage skipType="REJECT">3</skipImage>
         </node>
         <node nodeType="between" nodeCode="6" nodeName="部门经理审批" permissionFlag="role:3,role:1">
-            <skip skipType="PASS">8</skip>
-            <skip skipType="REJECT">5</skip>
+            <skipImage skipType="PASS">8</skipImage>
+            <skipImage skipType="REJECT">5</skipImage>
         </node>
         <node nodeType="between" nodeCode="7" nodeName="董事长审批" permissionFlag="role:3,role:1">
-            <skip skipType="PASS">9</skip>
-            <skip skipType="REJECT">3</skip>
+            <skipImage skipType="PASS">9</skipImage>
+            <skipImage skipType="REJECT">3</skipImage>
         </node>
         <node nodeType="end" nodeCode="8" nodeName="结束1"/>
         <node nodeType="end" nodeCode="9" nodeName="结束2"/>

@@ -100,3 +100,11 @@ export function unPublish(id) {
     method: 'get'
   })
 }
+
+// 查看流程图
+export function flowImage(definitionId) {
+  return request({
+    url: '/flow/definition/flowChart/' + definitionId,
+    method: 'get'
+  })
+}
