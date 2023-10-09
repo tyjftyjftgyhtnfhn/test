@@ -160,6 +160,11 @@
           <el-button
             size="mini"
             type="text"
+            @click="toFlowImage(scope.row.instanceId)"
+          >流程图</el-button>
+          <el-button
+            size="mini"
+            type="text"
             v-if="scope.row.nodeCode === '2'"
             @click="handleDelete(scope.row)"
             v-hasPermi="['test:leave:remove']"
@@ -176,12 +181,22 @@
       @pagination="getList"
     />
     <Dialog ref="dialog" @refresh="getList"></Dialog>
+    <el-dialog
+      title="流程图"
+      :visible.sync="flowChart"
+      width="50%">
+      <img
+        :src="imgUrl"
+        width="100%"
+        style="margin:0 auto"/>
+    </el-dialog>
   </div>
 </template>
 
 <script>
 import {listLeave, delLeave, submit} from "@/api/test/leave";
 import Dialog from "@/views/test/leave/dialog";
+import {flowImage} from "@/api/flow/definition";
 
 export default {
   name: "Leave",
@@ -195,6 +210,7 @@ export default {
       loading: true,
       // 选中数组
       ids: [],
+      flowChart: false,
       // 非单个禁用
       single: true,
       // 非多个禁用
@@ -296,6 +312,12 @@ export default {
       this.queryParams.orderByColumn = column.prop;
       this.queryParams.isAsc = column.order;
       this.getList();
+    },
+    toFlowImage(instanceId) {
+      flowImage(instanceId).then(response => {
+        this.flowChart = true
+        this.imgUrl = "data:image/gif;base64," + response.data;
+      });
     },
   }
 };

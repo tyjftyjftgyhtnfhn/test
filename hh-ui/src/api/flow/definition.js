@@ -102,9 +102,9 @@ export function unPublish(id) {
 }
 
 // 查看流程图
-export function flowImage(definitionId) {
+export function flowImage(instanceId) {
   return request({
-    url: '/flow/definition/flowChart/' + definitionId,
+    url: '/flow/definition/flowChart/' + instanceId,
     method: 'get'
   })
 }

@@ -70,6 +70,11 @@
             @click="showDoneList(scope.row.instanceId)"
             v-hasPermi="['flow:execute:doneList']"
           >审批记录</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="toFlowImage(scope.row.instanceId)"
+          >流程图</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -81,12 +86,22 @@
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
+    <el-dialog
+      title="流程图"
+      :visible.sync="flowChart"
+      width="50%">
+      <img
+        :src="imgUrl"
+        width="100%"
+        style="margin:0 auto"/>
+    </el-dialog>
 <!--    <DoneList ref="dialog"></DoneList>-->
   </div>
 </template>
 
 <script>
 import { donePage } from "@/api/flow/execute";
+import {flowImage} from "@/api/flow/definition";
 
 
 export default {
@@ -98,6 +113,7 @@ export default {
       ids: [],
       // 显示搜索条件
       showSearch: true,
+      flowChart: false,
       // 总条数
       total: 0,
       // 流程实例表格数据
@@ -139,6 +155,12 @@ export default {
     showDoneList(instanceId) {
       const params = { disabled: false, pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程历史记录", '/done/doneList/index/' + instanceId, params);
+    },
+    toFlowImage(instanceId) {
+      flowImage(instanceId).then(response => {
+        this.flowChart = true
+        this.imgUrl = "data:image/gif;base64," + response.data;
+      });
     },
   }
 };

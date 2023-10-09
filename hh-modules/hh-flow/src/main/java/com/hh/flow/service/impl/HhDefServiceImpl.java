@@ -22,7 +22,6 @@ import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 /**
@@ -227,7 +226,7 @@ public class HhDefServiceImpl implements HhDefService {
             for (FlowSkip gatewaySkip2 : gatewaySkips) {
                 AssertUtil.isTrue(gatewaySkip1.getNextNodeCode().equals(gatewaySkip2.getNowNodeCode())
                                 && gatewaySkip1.getNowNodeType().equals(gatewaySkip2.getNowNodeType())
-                        , ExceptionCons.SAME_NODE_CONNECT);
+                        , ExceptionCons.GATEWAY_NOT_CONNECT);
             }
         }
 

@@ -260,8 +260,15 @@ public class DefController extends BaseController {
         writer.close();
     }
 
-    @GetMapping("/flowChart/{definitionId}")
-    public R<String> flowChart(@PathVariable("definitionId") Long definitionId) throws IOException {
-        return R.ok(defService.flowChart(definitionId));
+    /**
+     * 查询流程图
+     *
+     * @param instanceId
+     * @return
+     * @throws IOException
+     */
+    @GetMapping("/flowChart/{instanceId}")
+    public R<String> flowChart(@PathVariable("instanceId") Long instanceId) throws IOException {
+        return R.ok(defService.flowChart(instanceId));
     }
 }

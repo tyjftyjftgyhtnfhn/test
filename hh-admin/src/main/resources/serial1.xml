@@ -2,22 +2,23 @@
 <definitionConfig>
     <definition flowCode="leaveFlow-serial1" flowName="请假流程-串行1" version="1.0" fromCustom="N"
                 fromPath="test/leave/approve">
-        <node nodeType="start" nodeCode="1" nodeName="开始" coordinate="200,200">
-            <skip coordinate="220,200;350,200">2</skip>
+        <node nodeType="start" nodeCode="1" nodeName="开始" coordinate="200,200|200,200">
+            <skip coordinate="220,200;350,200|280,200">2</skip>
         </node>
-        <node nodeType="between" nodeCode="2" nodeName="待提交" permissionFlag="role:3,role:1" coordinate="400,200">
-            <skip skipType="PASS" coordinate="450,200;550,200">3</skip>
+        <node nodeType="between" nodeCode="2" nodeName="待提交" permissionFlag="role:3,role:1" coordinate="400,200|400,200">
+            <skip skipType="PASS" coordinate="450,200;550,200|500,200">3</skip>
         </node>
-        <node nodeType="between" nodeCode="3" nodeName="组长审批" permissionFlag="role:3,role:1" coordinate="600,200">
-            <skip skipType="PASS" coordinate="650,200;750,200">4</skip>
+        <node nodeType="between" nodeCode="3" nodeName="组长审批" permissionFlag="role:3,role:1" coordinate="600,200|600,200">
+            <skip skipType="PASS" coordinate="650,200;750,200|700,200">4</skip>
         </node>
-        <node nodeType="between" nodeCode="4" nodeName="部门经理审批" permissionFlag="role:3,role:1" coordinate="800,200">
-            <skip skipType="PASS" coordinate="850,200;950,200">5</skip>
-            <skip skipType="REJECT" coordinate="800,160;800,100;400,100;400,160">2</skip>
+        <node nodeType="between" nodeCode="4" nodeName="部门经理审批" permissionFlag="role:3,role:1"
+              coordinate="800,200|800,200">
+            <skip skipType="PASS" coordinate="850,200;950,200|900,200">5</skip>
+            <skip skipType="REJECT" coordinate="800,160;800,100;400,100;400,160|600,100">2</skip>
         </node>
-        <node nodeType="between" nodeCode="5" nodeName="hr审批" permissionFlag="role:3,role:1" coordinate="1000,200">
-            <skip skipType="PASS" coordinate="1050,200;1180,200">6</skip>
+        <node nodeType="between" nodeCode="5" nodeName="hr审批" permissionFlag="role:3,role:1" coordinate="1000,200|1000,200">
+            <skip skipType="PASS" coordinate="1050,200;1180,200|1120,1120">6</skip>
         </node>
-        <node nodeType="end" nodeCode="6" nodeName="结束" coordinate="1200,200"/>
+        <node nodeType="end" nodeCode="6" nodeName="结束" coordinate="1200,200|1200,200"/>
     </definition>
 </definitionConfig>

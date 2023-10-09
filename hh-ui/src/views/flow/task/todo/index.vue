@@ -72,7 +72,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="toFlowImage(scope.row.definitionId)"
+            @click="toFlowImage(scope.row.instanceId)"
           >流程图</el-button>
         </template>
       </el-table-column>
@@ -89,13 +89,12 @@
                :disabled="false" @refresh="getList"></component>
     <el-dialog
       title="流程图"
-      :visible.sync="dialogVisiblesImage"
-      width="50%"
-      >
+      :visible.sync="flowChart"
+      width="50%">
       <img
         :src="imgUrl"
         width="100%"
-        style="margin:0 auto">
+        style="margin:0 auto"/>
     </el-dialog>
   </div>
 </template>
@@ -113,7 +112,7 @@ export default {
       // 遮罩层
       loading: true,
       imgUrl: [],
-      dialogVisiblesImage: false,
+      flowChart: false,
       // 选中数组
       ids: [],
       // 非单个禁用
@@ -179,9 +178,9 @@ export default {
         this.approve = (resolve) => require([`@/views/${row.fromPath}`], resolve)
       }
     },
-    toFlowImage(definitionId) {
-      flowImage(definitionId).then(response => {
-        this.dialogVisiblesImage = true
+    toFlowImage(instanceId) {
+      flowImage(instanceId).then(response => {
+        this.flowChart = true
         this.imgUrl = "data:image/gif;base64," + response.data;
       });
     },
