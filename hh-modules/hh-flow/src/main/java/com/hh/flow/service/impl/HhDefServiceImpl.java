@@ -80,13 +80,13 @@ public class HhDefServiceImpl implements HhDefService {
     public void saveNode(List<FlowNode> flowNodeList, Long definitionId) {
         List<Integer> nodeTypes = flowNodeList.stream().map(FlowNode::getNodeType).collect(Collectors.toList());
         AssertUtil.isFalse(nodeTypes.contains(NodeType.START.getKey())
-                && nodeTypes.contains(NodeType.END.getKey()), "必须有开始结点和结束结点");
+                && nodeTypes.contains(NodeType.END.getKey()), "必须有开始节点和结束节点");
 
-        // 校验每一个流程的开始结点个数
+        // 校验每一个流程的开始节点个数
         int startNum = 0;
         for (FlowNode flowNode : flowNodeList) {
-            AssertUtil.isFalse(StringUtils.isAllNotEmpty(flowNode.getNodeCode(), flowNode.getNodeName()), "结点编码和结点名称不能为空");
-            AssertUtil.isTrue(ObjectUtil.isNull(flowNode.getNodeType()), "结点类型不能为空");
+            AssertUtil.isFalse(StringUtils.isAllNotEmpty(flowNode.getNodeCode(), flowNode.getNodeName()), "节点编码和节点名称不能为空");
+            AssertUtil.isTrue(ObjectUtil.isNull(flowNode.getNodeType()), "节点类型不能为空");
             if (NodeType.isStart(flowNode.getNodeType())) {
                 startNum++;
                 AssertUtil.isTrue(startNum > 1, ExceptionCons.MUL_START_NODE);
@@ -95,15 +95,15 @@ public class HhDefServiceImpl implements HhDefService {
 
         FlowNode nodeQuery = new FlowNode();
         nodeQuery.setDefinitionId(definitionId);
-        // 获取原始结点
+        // 获取原始节点
         List<FlowNode> flowNodesOrig = nodeService.list(nodeQuery);
 
         Set<Long> origNodeIds = flowNodesOrig.stream().map(FlowNode::getId).collect(Collectors.toSet());
         Set<Long> tarNodeIds = flowNodeList.stream().map(FlowNode::getId).collect(Collectors.toSet());
 
-        // 新增结点
+        // 新增节点
         List<FlowNode> nodesAdd = new ArrayList<>();
-        // 更新结点
+        // 更新节点
         List<FlowNode> nodesUpdate = new ArrayList<>();
         for (FlowNode flowNode : flowNodeList) {
             if (ObjectUtil.isNull(flowNode.getId())) {
@@ -113,7 +113,7 @@ public class HhDefServiceImpl implements HhDefService {
             }
         }
 
-        // 删除结点
+        // 删除节点
         List<Long> nodesDelete = new ArrayList<>();
         for (Long origNodeId : origNodeIds) {
             if (!tarNodeIds.contains(origNodeId)) {
@@ -160,11 +160,11 @@ public class HhDefServiceImpl implements HhDefService {
             if (!NodeType.isGateWay(node.getNodeType())) {
                 AssertUtil.isFalse(StringUtils.isNotEmpty(flowSkip.getSkipType()), "跳转类型不能为空");
             }
-            AssertUtil.isFalse(StringUtils.isNotEmpty(flowSkip.getNextNodeCode()), "下一个流程结点编码为空");
+            AssertUtil.isFalse(StringUtils.isNotEmpty(flowSkip.getNextNodeCode()), "下一个流程节点编码为空");
         }
 
         if (!NodeType.isEnd(node.getNodeType())) {
-            AssertUtil.isTrue(CollectionUtils.isEmpty(skipList), "开始和中间结点必须有跳转规则");
+            AssertUtil.isTrue(CollectionUtils.isEmpty(skipList), "开始和中间节点必须有跳转规则");
         }
         // 中间节点的集合， 跳转类型和目标节点不能重复
         Set<String> betweenSet = new HashSet<>();
@@ -173,7 +173,7 @@ public class HhDefServiceImpl implements HhDefService {
         List<FlowNode> nodeList = FlowFactory.nodeService()
                 .list(new FlowNode().setDefinitionId(node.getDefinitionId()));
         Map<String, FlowNode> flowNodeMap = StreamUtils.toMap(nodeList, FlowNode::getNodeCode, flowNode -> flowNode);
-        // 遍历结点下的跳转条件
+        // 遍历节点下的跳转条件
         for (FlowSkip skip : skipList) {
             skip.setNowNodeType(node.getNodeType());
             skip.setNextNodeType(flowNodeMap.get(skip.getNextNodeCode()).getNodeType());

@@ -6,8 +6,8 @@
           {{ scope.$index + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="开始结点名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
-      <el-table-column label="结束结点名称" align="center" prop="targetNodeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="开始节点名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="结束节点名称" align="center" prop="targetNodeName" :show-overflow-tooltip="true"/>
       <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">

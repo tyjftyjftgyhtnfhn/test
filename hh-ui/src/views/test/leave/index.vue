@@ -112,7 +112,7 @@
           <dict-tag :options="dict.type.leave_type" :value="scope.row.type"/>
         </template>
       </el-table-column>
-      <el-table-column label="流程结点名称" align="center" prop="nodeName"  :show-overflow-tooltip="true"/>
+      <el-table-column label="流程节点名称" align="center" prop="nodeName"  :show-overflow-tooltip="true"/>
       <el-table-column label="开始时间" align="center" prop="startTime" width="160"  :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.startTime) }}</span>

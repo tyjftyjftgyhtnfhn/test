@@ -52,15 +52,15 @@ CREATE TABLE `flow_his_task`  (
                                   `definition_id` bigint(20) NOT NULL COMMENT '对应flow_definition表的id',
                                   `instance_id` bigint(20) NOT NULL COMMENT '对应flow_instance表的id',
                                   `tenant_id` bigint(20) NULL DEFAULT NULL COMMENT '租户id',
-                                  `node_code` varchar(40) NULL DEFAULT NULL COMMENT '开始结点编码',
-                                  `node_name` varchar(100) NULL DEFAULT NULL COMMENT '开始结点名称',
-                                  `node_type` tinyint(1) NOT NULL COMMENT '开始结点类型（0开始结点 1中间结点 2结束结点 3互斥网关 4并行网关）',
-                                  `target_node_code` varchar(40) NULL DEFAULT NULL COMMENT '目标结点编码',
-                                  `target_node_name` varchar(100) NULL DEFAULT NULL COMMENT '结束结点名称',
+                                  `node_code` varchar(40) NULL DEFAULT NULL COMMENT '开始节点编码',
+                                  `node_name` varchar(100) NULL DEFAULT NULL COMMENT '开始节点名称',
+                                  `node_type` tinyint(1) NOT NULL COMMENT '开始节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
+                                  `target_node_code` varchar(40) NULL DEFAULT NULL COMMENT '目标节点编码',
+                                  `target_node_name` varchar(100) NULL DEFAULT NULL COMMENT '结束节点名称',
                                   `approver` varchar(40) NULL DEFAULT NULL COMMENT '审批者',
                                   `permission_flag` varchar(200) NULL DEFAULT NULL COMMENT '权限标识（权限类型:权限标识，可以多个，如role:1,role:2)',
                                   `flow_status` tinyint(1) NOT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）',
-                                  `gateway_node` varchar(40) NULL DEFAULT NULL COMMENT '所属并行网关结点编码',
+                                  `gateway_node` varchar(40) NULL DEFAULT NULL COMMENT '所属并行网关节点编码',
                                   `message` varchar(500) NULL DEFAULT NULL COMMENT '审批意见',
                                   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                                   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
@@ -79,9 +79,9 @@ CREATE TABLE `flow_instance`  (
                                   `id` bigint(20) NOT NULL COMMENT '主键id',
                                   `definition_id` bigint(20) NOT NULL COMMENT '对应flow_definition表的id',
                                   `business_id` varchar(40) NOT NULL COMMENT '业务id',
-                                  `node_type` tinyint(1) NOT NULL COMMENT '结点类型（0开始结点 1中间结点 2结束结点 3互斥网关 4并行网关）',
-                                  `node_code` varchar(40) NOT NULL COMMENT '流程结点编码',
-                                  `node_name` varchar(100) NULL DEFAULT NULL COMMENT '流程结点名称',
+                                  `node_type` tinyint(1) NOT NULL COMMENT '节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
+                                  `node_code` varchar(40) NOT NULL COMMENT '流程节点编码',
+                                  `node_name` varchar(100) NULL DEFAULT NULL COMMENT '流程节点名称',
                                   `flow_status` tinyint(1) NOT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）',
                                   `create_by` varchar(64) NULL DEFAULT '' COMMENT '创建者',
                                   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
@@ -100,17 +100,17 @@ CREATE TABLE `flow_instance`  (
 DROP TABLE IF EXISTS `flow_node`;
 CREATE TABLE `flow_node`  (
                               `id` bigint(20) UNSIGNED NOT NULL COMMENT '主键id',
-                              `node_type` tinyint(1) NOT NULL COMMENT '结点类型（0开始结点 1中间结点 2结束结点 3互斥网关 4并行网关）',
+                              `node_type` tinyint(1) NOT NULL COMMENT '节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
                               `definition_id` bigint(20) NOT NULL COMMENT '流程定义id',
-                              `node_code` varchar(40) NOT NULL COMMENT '流程结点编码',
-                              `node_name` varchar(100) NOT NULL COMMENT '流程结点名称',
+                              `node_code` varchar(40) NOT NULL COMMENT '流程节点编码',
+                              `node_name` varchar(100) NOT NULL COMMENT '流程节点名称',
                               `permission_flag` varchar(200) NULL DEFAULT NULL COMMENT '权限标识（权限类型:权限标识，可以多个，如role:1,role:2)',
                               `version` varchar(20) NOT NULL COMMENT '版本',
                               `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                               `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                               PRIMARY KEY (`id`) USING BTREE,
                               UNIQUE INDEX `info_id_code`(`definition_id`, `node_code`) USING BTREE COMMENT '保证一个流程中node_code是唯一的'
-) ENGINE = InnoDB COMMENT = '流程结点表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '流程节点表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of flow_node
@@ -156,17 +156,17 @@ DROP TABLE IF EXISTS `flow_skip`;
 CREATE TABLE `flow_skip`  (
                               `id` bigint(20) UNSIGNED NOT NULL COMMENT '主键id',
                               `definition_id` bigint(20) NOT NULL COMMENT '流程定义id',
-                              `node_id` bigint(20) NOT NULL COMMENT '当前结点id',
-                              `now_node_code` varchar(40) NOT NULL COMMENT '当前流程结点的编码',
-                              `now_node_type` tinyint(1) NULL DEFAULT NULL COMMENT '当前结点类型（0开始结点 1中间结点 2结束结点 3互斥网关 4并行网关）',
-                              `next_node_code` varchar(40) NOT NULL COMMENT '下一个流程结点的编码',
-                              `next_node_type` tinyint(1) NULL DEFAULT NULL COMMENT '下一个结点类型（0开始结点 1中间结点 2结束结点 3互斥网关 4并行网关）',
+                              `node_id` bigint(20) NOT NULL COMMENT '当前节点id',
+                              `now_node_code` varchar(40) NOT NULL COMMENT '当前流程节点的编码',
+                              `now_node_type` tinyint(1) NULL DEFAULT NULL COMMENT '当前节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
+                              `next_node_code` varchar(40) NOT NULL COMMENT '下一个流程节点的编码',
+                              `next_node_type` tinyint(1) NULL DEFAULT NULL COMMENT '下一个节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
                               `skip_type` varchar(40) NULL DEFAULT NULL COMMENT '跳转类型（PASS审批通过 REJECT驳回）',
                               `skip_condition` varchar(40) NULL DEFAULT NULL COMMENT '跳转条件',
                               `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                               `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                               PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB COMMENT = '结点跳转关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '节点跳转关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of flow_skip
@@ -228,14 +228,14 @@ CREATE TABLE `flow_task`  (
                               `definition_id` bigint(20) NOT NULL COMMENT '对应flow_definition表的id',
                               `instance_id` bigint(20) NOT NULL COMMENT '对应flow_instance表的id',
                               `tenant_id` bigint(20) NULL DEFAULT NULL COMMENT '租户id',
-                              `node_code` varchar(40) NOT NULL COMMENT '结点编码',
-                              `node_name` varchar(100) NULL DEFAULT NULL COMMENT '结点名称',
-                              `node_type` tinyint(1) NOT NULL COMMENT '结点类型（0开始结点 1中间结点 2结束结点 3互斥网关 4并行网关）',
+                              `node_code` varchar(40) NOT NULL COMMENT '节点编码',
+                              `node_name` varchar(100) NULL DEFAULT NULL COMMENT '节点名称',
+                              `node_type` tinyint(1) NOT NULL COMMENT '节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
                               `permission_flag` varchar(200) NULL DEFAULT NULL COMMENT '权限标识（权限类型:权限标识，可以多个，如role:1,role:2)',
                               `flow_status` tinyint(1) NOT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）',
                               `approver` varchar(40) NULL DEFAULT NULL COMMENT '审批者',
                               `assignee` varchar(40) NULL DEFAULT NULL COMMENT '转办人',
-                              `gateway_node` varchar(40) NULL DEFAULT NULL COMMENT '所属并行网关结点编码',
+                              `gateway_node` varchar(40) NULL DEFAULT NULL COMMENT '所属并行网关节点编码',
                               `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                               `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                               PRIMARY KEY (`id`) USING BTREE
@@ -284,8 +284,8 @@ INSERT INTO `gen_table` VALUES (8, 'test_leave', 'OA 请假申请表', NULL, NUL
 INSERT INTO `gen_table` VALUES (9, 'test_mater', '主子表演示', 'test_sub', 'legal_id', 'TestMater', 'sub', 'com.hh.test', 'test', 'mater', '主子演示', 'hh', '0', 'Y', 'N', 'Y', '/', '{\"parentMenuId\":\"1061\"}', 'admin', '2023-04-07 12:29:53', '', '2023-05-03 22:15:31', NULL);
 INSERT INTO `gen_table` VALUES (17, 'test_sub', '子表', NULL, NULL, 'TestSub', 'crud', 'com.hh.test', 'test', 'sub', '子', 'hh', '0', 'Y', 'N', NULL, '/', NULL, 'admin', '2023-04-08 06:40:21', '', NULL, NULL);
 INSERT INTO `gen_table` VALUES (20, 'flow_definition', '流程定义表', '', '', 'FlowDefinition', 'crud', 'com.hh.flow', 'flow', 'definition', '流程定义', 'hh', '0', 'N', 'N', 'N', '/', '{\"parentMenuId\":\"1106\"}', 'admin', '2023-04-11 11:00:03', '', '2023-04-18 11:13:01', NULL);
-INSERT INTO `gen_table` VALUES (21, 'flow_node', '流程结点表', 'flow_skip', 'node_id', 'FlowNode', 'sub', 'com.hh.flow', 'flow', 'node', '流程结点', 'hh', '0', 'Y', 'N', 'N', '/', '{\"parentMenuId\":\"1106\"}', 'admin', '2023-04-12 12:33:57', '', '2023-04-14 12:43:57', NULL);
-INSERT INTO `gen_table` VALUES (22, 'flow_skip', '结点跳转关联表', NULL, NULL, 'FlowSkip', 'crud', 'com.hh.flow', 'test', 'flow', '结点跳转关联', 'hh', '0', 'Y', 'N', 'N', '/', '{}', 'admin', '2023-04-14 12:43:06', '', '2023-04-14 12:43:29', NULL);
+INSERT INTO `gen_table` VALUES (21, 'flow_node', '流程节点表', 'flow_skip', 'node_id', 'FlowNode', 'sub', 'com.hh.flow', 'flow', 'node', '流程节点', 'hh', '0', 'Y', 'N', 'N', '/', '{\"parentMenuId\":\"1106\"}', 'admin', '2023-04-12 12:33:57', '', '2023-04-14 12:43:57', NULL);
+INSERT INTO `gen_table` VALUES (22, 'flow_skip', '节点跳转关联表', NULL, NULL, 'FlowSkip', 'crud', 'com.hh.flow', 'test', 'flow', '节点跳转关联', 'hh', '0', 'Y', 'N', 'N', '/', '{}', 'admin', '2023-04-14 12:43:06', '', '2023-04-14 12:43:29', NULL);
 INSERT INTO `gen_table` VALUES (23, 'flow_instance', '流程实例表', NULL, NULL, 'FlowInstance', 'crud', 'com.hh.flow', 'flow', 'instance', '流程实例', 'hh', '0', 'N', 'N', 'N', '/', '{\"parentMenuId\":\"1106\"}', 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04', NULL);
 INSERT INTO `gen_table` VALUES (26, 'test_common', '常规表演示', NULL, NULL, 'TestCommon', 'crud', 'com.hh.test', 'test', 'common', '常规演示', 'hh', '0', 'Y', 'N', 'Y', '/', '{}', 'admin', '2023-05-05 16:16:39', '', '2023-06-04 23:34:57', NULL);
 INSERT INTO `gen_table` VALUES (27, 'flow_his_task', '历史任务记录表', NULL, NULL, 'FlowHisTask', 'crud', 'com.hh.test', 'test', 'task', '历史任务记录', 'hh', '0', 'Y', 'N', 'Y', '/', '{}', 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30', NULL);
@@ -378,10 +378,10 @@ INSERT INTO `gen_table_column` VALUES (248, 20, 'update_by', '更新者', 'varch
 INSERT INTO `gen_table_column` VALUES (249, 20, 'update_time', '更新时间', 'datetime', 'Date', 'updateTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 11, 'admin', '2023-04-11 11:00:03', '', '2023-04-18 11:13:01');
 INSERT INTO `gen_table_column` VALUES (250, 20, 'del_flag', '删除标志（0代表存在 2代表删除）', 'char(1)', 'String', 'delFlag', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 12, 'admin', '2023-04-11 11:00:03', '', '2023-04-18 11:13:01');
 INSERT INTO `gen_table_column` VALUES (251, 21, 'id', '主键id', 'bigint(20) unsigned', 'Long', 'id', '1', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'inputNumber', '', 1, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
-INSERT INTO `gen_table_column` VALUES (252, 21, 'node_type', '结点类型（0开始结点 1中间结点 2结束结点）', 'tinyint(1)', 'Integer', 'nodeType', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'select', 'node_type', 2, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
+INSERT INTO `gen_table_column` VALUES (252, 21, 'node_type', '节点类型（0开始节点 1中间节点 2结束节点）', 'tinyint(1)', 'Integer', 'nodeType', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'select', 'node_type', 2, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
 INSERT INTO `gen_table_column` VALUES (253, 21, 'definition_id', '流程定义id', 'bigint(20)', 'Long', 'definitionId', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'inputNumber', '', 3, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
-INSERT INTO `gen_table_column` VALUES (254, 21, 'node_name', '流程结点名称', 'varchar(100)', 'String', 'nodeName', '0', '0', '1', '1', '1', '1', '1', 'LIKE', 'input', '', 4, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
-INSERT INTO `gen_table_column` VALUES (255, 21, 'node_code', '流程结点编码', 'varchar(40)', 'String', 'nodeCode', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 5, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
+INSERT INTO `gen_table_column` VALUES (254, 21, 'node_name', '流程节点名称', 'varchar(100)', 'String', 'nodeName', '0', '0', '1', '1', '1', '1', '1', 'LIKE', 'input', '', 4, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
+INSERT INTO `gen_table_column` VALUES (255, 21, 'node_code', '流程节点编码', 'varchar(40)', 'String', 'nodeCode', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 5, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
 INSERT INTO `gen_table_column` VALUES (256, 21, 'version', '版本', 'varchar(20)', 'String', 'version', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 8, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
 INSERT INTO `gen_table_column` VALUES (257, 21, 'create_by', '创建者', 'varchar(64)', 'String', 'createBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 9, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
 INSERT INTO `gen_table_column` VALUES (258, 21, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 10, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
@@ -390,9 +390,9 @@ INSERT INTO `gen_table_column` VALUES (260, 21, 'update_time', '更新时间', '
 INSERT INTO `gen_table_column` VALUES (261, 21, 'del_flag', '删除标志（0代表存在 2代表删除）', 'char(1)', 'String', 'delFlag', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 13, 'admin', '2023-04-12 12:33:57', '', '2023-05-03 23:03:30');
 INSERT INTO `gen_table_column` VALUES (262, 22, 'id', '主键id', 'bigint(20) unsigned', 'Long', 'id', '1', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'inputNumber', '', 1, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
 INSERT INTO `gen_table_column` VALUES (263, 22, 'definition_id', '流程定义id', 'bigint(20)', 'Long', 'definitionId', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'inputNumber', '', 2, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
-INSERT INTO `gen_table_column` VALUES (264, 22, 'node_id', '当前结点id', 'bigint(20)', 'Long', 'nodeId', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'inputNumber', '', 3, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
-INSERT INTO `gen_table_column` VALUES (265, 22, 'now_node_code', '当前流程结点的编码', 'varchar(40)', 'String', 'nowNodeCode', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 4, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
-INSERT INTO `gen_table_column` VALUES (266, 22, 'next_node_code', '下一个流程结点的编码', 'varchar(40)', 'String', 'nextNodeCode', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 5, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
+INSERT INTO `gen_table_column` VALUES (264, 22, 'node_id', '当前节点id', 'bigint(20)', 'Long', 'nodeId', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'inputNumber', '', 3, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
+INSERT INTO `gen_table_column` VALUES (265, 22, 'now_node_code', '当前流程节点的编码', 'varchar(40)', 'String', 'nowNodeCode', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 4, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
+INSERT INTO `gen_table_column` VALUES (266, 22, 'next_node_code', '下一个流程节点的编码', 'varchar(40)', 'String', 'nextNodeCode', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 5, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
 INSERT INTO `gen_table_column` VALUES (267, 22, 'condition_value', '跳转条件', 'varchar(40)', 'String', 'conditionValue', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 6, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
 INSERT INTO `gen_table_column` VALUES (268, 22, 'create_by', '创建者', 'varchar(64)', 'String', 'createBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 7, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
 INSERT INTO `gen_table_column` VALUES (269, 22, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 8, 'admin', '2023-04-14 12:43:06', '', '2023-04-14 13:02:31');
@@ -403,8 +403,8 @@ INSERT INTO `gen_table_column` VALUES (273, 20, 'from_custom', '审批表单是�
 INSERT INTO `gen_table_column` VALUES (274, 20, 'from_path', '审批表单是否自定义（Y是 2否）', 'varchar(100)', 'String', 'fromPath', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 7, '', '2023-04-18 10:52:57', '', '2023-04-18 11:13:01');
 INSERT INTO `gen_table_column` VALUES (275, 23, 'id', '主键id', 'bigint(20)', 'Long', 'id', '1', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'inputNumber', '', 1, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
 INSERT INTO `gen_table_column` VALUES (276, 23, 'business_id', '业务id', 'varchar(40)', 'String', 'businessId', '0', '0', '1', '0', '0', '0', '0', 'EQ', 'input', '', 2, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
-INSERT INTO `gen_table_column` VALUES (277, 23, 'node_code', '结点编码', 'varchar(40)', 'String', 'nodeCode', '0', '0', '1', '1', '1', '0', '0', 'EQ', 'input', '', 3, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
-INSERT INTO `gen_table_column` VALUES (278, 23, 'node_name', '结点名称', 'varchar(100)', 'String', 'nodeName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 4, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
+INSERT INTO `gen_table_column` VALUES (277, 23, 'node_code', '节点编码', 'varchar(40)', 'String', 'nodeCode', '0', '0', '1', '1', '1', '0', '0', 'EQ', 'input', '', 3, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
+INSERT INTO `gen_table_column` VALUES (278, 23, 'node_name', '节点名称', 'varchar(100)', 'String', 'nodeName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 4, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
 INSERT INTO `gen_table_column` VALUES (279, 23, 'flow_status', '流程状态（0开始 1执行中 2结束）', 'tinyint(1)', 'Integer', 'flowStatus', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'select', 'node_type', 5, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
 INSERT INTO `gen_table_column` VALUES (280, 23, 'flow_version', '流程版本', 'varchar(20)', 'String', 'flowVersion', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'input', '', 6, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
 INSERT INTO `gen_table_column` VALUES (281, 23, 'user_code', '流程创建者编码', 'varchar(40)', 'String', 'userCode', '0', '0', '1', '1', '1', '0', '0', 'EQ', 'input', '', 7, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
@@ -415,7 +415,7 @@ INSERT INTO `gen_table_column` VALUES (285, 23, 'create_time', '创建时间', '
 INSERT INTO `gen_table_column` VALUES (286, 23, 'update_by', '更新者', 'varchar(64)', 'String', 'updateBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 12, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
 INSERT INTO `gen_table_column` VALUES (287, 23, 'update_time', '更新时间', 'datetime', 'Date', 'updateTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 13, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
 INSERT INTO `gen_table_column` VALUES (288, 23, 'del_flag', '删除标志（0代表存在 2代表删除）', 'char(1)', 'String', 'delFlag', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 14, 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04');
-INSERT INTO `gen_table_column` VALUES (304, 21, 'role_code', '角色编码(该结点能被哪些角色审核)', 'varchar(40)', 'String', 'roleCode', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 6, '', '2023-05-03 23:03:30', '', NULL);
+INSERT INTO `gen_table_column` VALUES (304, 21, 'role_code', '角色编码(该节点能被哪些角色审核)', 'varchar(40)', 'String', 'roleCode', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 6, '', '2023-05-03 23:03:30', '', NULL);
 INSERT INTO `gen_table_column` VALUES (305, 21, 'role_name', '角色名称', 'varchar(100)', 'String', 'roleName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 7, '', '2023-05-03 23:03:30', '', NULL);
 INSERT INTO `gen_table_column` VALUES (310, 26, 'id', '主键id', 'bigint(20)', 'Long', 'id', '1', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'inputNumber', '', 1, 'admin', '2023-05-05 16:16:39', '', '2023-06-04 23:34:57');
 INSERT INTO `gen_table_column` VALUES (311, 26, 'create_by', '创建者', 'varchar(64)', 'String', 'createBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 2, 'admin', '2023-05-05 16:16:39', '', '2023-06-04 23:34:57');
@@ -438,11 +438,11 @@ INSERT INTO `gen_table_column` VALUES (327, 26, 'imageId', '图片', 'varchar(20
 INSERT INTO `gen_table_column` VALUES (328, 27, 'id', '主键id', 'bigint(40) unsigned', 'Long', 'id', '1', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'inputNumber', '', 1, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (329, 27, 'definition_id', '对应flow_definition表的id', 'bigint(20)', 'Long', 'definitionId', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'inputNumber', '', 2, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (330, 27, 'instance_id', '流程实例表id', 'bigint(20)', 'Long', 'instanceId', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'inputNumber', '', 3, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
-INSERT INTO `gen_table_column` VALUES (331, 27, 'node_from', '开始结点编码', 'varchar(40)', 'String', 'nodeFrom', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'input', '', 4, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
-INSERT INTO `gen_table_column` VALUES (332, 27, 'node_from_name', '开始结点名称', 'varchar(100)', 'String', 'nodeFromName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 5, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
-INSERT INTO `gen_table_column` VALUES (333, 27, 'node_type', '开始结点类型（0开始结点 1中间结点 2结束结点）', 'tinyint(1)', 'Integer', 'nodeType', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'select', '', 6, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
-INSERT INTO `gen_table_column` VALUES (334, 27, 'node_to', '目标结点编码', 'varchar(40)', 'String', 'nodeTo', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'input', '', 7, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
-INSERT INTO `gen_table_column` VALUES (335, 27, 'node_to_name', '结束结点名称', 'varchar(100)', 'String', 'nodeToName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 8, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
+INSERT INTO `gen_table_column` VALUES (331, 27, 'node_from', '开始节点编码', 'varchar(40)', 'String', 'nodeFrom', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'input', '', 4, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
+INSERT INTO `gen_table_column` VALUES (332, 27, 'node_from_name', '开始节点名称', 'varchar(100)', 'String', 'nodeFromName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 5, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
+INSERT INTO `gen_table_column` VALUES (333, 27, 'node_type', '开始节点类型（0开始节点 1中间节点 2结束节点）', 'tinyint(1)', 'Integer', 'nodeType', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'select', '', 6, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
+INSERT INTO `gen_table_column` VALUES (334, 27, 'node_to', '目标节点编码', 'varchar(40)', 'String', 'nodeTo', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'input', '', 7, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
+INSERT INTO `gen_table_column` VALUES (335, 27, 'node_to_name', '结束节点名称', 'varchar(100)', 'String', 'nodeToName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 8, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (336, 27, 'user_code', '账号编码(只记录该流程审核时用的账户)', 'varchar(40)', 'String', 'userCode', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'input', '', 9, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (337, 27, 'user_name', '账号名称', 'varchar(100)', 'String', 'userName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 10, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (338, 27, 'flow_status', '流程状态', 'tinyint(1)', 'Integer', 'flowStatus', '0', '0', '0', '1', '1', '1', '1', 'EQ', 'select', 'flow_status', 11, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
@@ -814,9 +814,9 @@ INSERT INTO `sys_dict_data` VALUES (34, 2, '审批结束', '2', 'leave_status', 
 INSERT INTO `sys_dict_data` VALUES (35, 0, '未发布', '0', 'is_publish', NULL, 'default', 'N', '0', 'admin', '2023-04-11 11:09:04', 'admin', '2023-04-11 13:26:51', '未发布');
 INSERT INTO `sys_dict_data` VALUES (36, 1, '已发布', '1', 'is_publish', NULL, 'default', 'N', '0', 'admin', '2023-04-11 11:09:13', 'admin', '2023-04-11 13:27:02', '已发布');
 INSERT INTO `sys_dict_data` VALUES (37, 9, '已失效', '9', 'is_publish', '9', 'default', 'N', '0', 'admin', '2023-04-11 13:26:32', 'admin', '2023-04-14 18:23:05', '失效');
-INSERT INTO `sys_dict_data` VALUES (38, 0, '开始结点', '0', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:46:56', '', NULL, '开始结点');
-INSERT INTO `sys_dict_data` VALUES (39, 1, '中间结点', '1', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:47:05', '', NULL, '中间结点');
-INSERT INTO `sys_dict_data` VALUES (40, 2, '结束结点', '2', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:47:18', '', NULL, '结束结点');
+INSERT INTO `sys_dict_data` VALUES (38, 0, '开始节点', '0', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:46:56', '', NULL, '开始节点');
+INSERT INTO `sys_dict_data` VALUES (39, 1, '中间节点', '1', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:47:05', '', NULL, '中间节点');
+INSERT INTO `sys_dict_data` VALUES (40, 2, '结束节点', '2', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:47:18', '', NULL, '结束节点');
 INSERT INTO `sys_dict_data` VALUES (41, 0, '待提交', '0', 'flow_status', NULL, 'info', 'N', '0', 'admin', '2023-05-07 00:48:15', 'admin', '2023-05-07 00:50:24', '待提交');
 INSERT INTO `sys_dict_data` VALUES (42, 1, '审批中', '1', 'flow_status', NULL, 'primary', 'N', '0', 'admin', '2023-05-07 00:49:27', 'admin', '2023-05-07 00:50:33', '审批中');
 INSERT INTO `sys_dict_data` VALUES (43, 8, '已完成', '8', 'flow_status', NULL, 'success', 'N', '0', 'admin', '2023-05-07 00:49:59', 'admin', '2023-09-04 00:28:38', '已完成');
@@ -862,7 +862,7 @@ INSERT INTO `sys_dict_type` VALUES (10, '系统状态', 'sys_common_status', '0'
 INSERT INTO `sys_dict_type` VALUES (11, '请假类型', 'leave_type', '0', 'admin', '2023-04-01 23:32:00', 'admin', '2023-04-11 11:07:24', '请假类型列表');
 INSERT INTO `sys_dict_type` VALUES (12, '请假状态', 'leave_status', '0', 'admin', '2023-04-01 23:35:00', 'admin', '2023-04-11 11:07:18', '请假状态列表');
 INSERT INTO `sys_dict_type` VALUES (13, '是否发布', 'is_publish', '0', 'admin', '2023-04-11 11:08:03', 'admin', '2023-04-14 18:23:14', '是否开启流程列表');
-INSERT INTO `sys_dict_type` VALUES (14, '结点类型', 'node_type', '0', 'admin', '2023-04-12 12:46:44', 'admin', '2023-05-07 00:47:43', '结点类型');
+INSERT INTO `sys_dict_type` VALUES (14, '节点类型', 'node_type', '0', 'admin', '2023-04-12 12:46:44', 'admin', '2023-05-07 00:47:43', '节点类型');
 INSERT INTO `sys_dict_type` VALUES (15, '流程状态', 'flow_status', '0', 'admin', '2023-05-07 00:47:03', 'admin', '2023-05-07 00:47:38', '流程状态');
 
 -- ----------------------------
@@ -1080,7 +1080,7 @@ INSERT INTO `sys_menu` VALUES (1109, '流程定义新增', 1107, 2, '#', '', NUL
 INSERT INTO `sys_menu` VALUES (1110, '流程设计', 1107, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'flow:definition:design', '#', 'admin', '2023-04-11 13:06:38', 'admin', '2023-04-14 12:01:20', '');
 INSERT INTO `sys_menu` VALUES (1111, '流程定义修改', 1107, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'flow:definition:edit', '#', 'admin', '2023-04-11 13:06:38', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1112, '流程定义删除', 1107, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'flow:definition:remove', '#', 'admin', '2023-04-11 13:06:38', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (1113, '保存流程结点', 1107, 6, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:definition:saveNode', '#', 'admin', '2023-04-13 01:09:22', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1113, '保存流程节点', 1107, 6, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:definition:saveNode', '#', 'admin', '2023-04-13 01:09:22', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1114, '跳转规则配置', 1107, 7, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:definition:skipImage', '#', 'admin', '2023-04-13 01:11:24', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1115, '查看流程设计', 1107, 8, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:definition:queryDesign', '#', 'admin', '2023-04-14 12:02:37', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1116, '发布', 1107, 9, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:definition:publish', '#', 'admin', '2023-04-14 17:03:57', '', NULL, '');
@@ -1506,8 +1506,8 @@ CREATE TABLE `test_leave`  (
                                `end_time` datetime NOT NULL COMMENT '结束时间',
                                `day` tinyint(4) NOT NULL COMMENT '请假天数',
                                `instance_id` bigint(20) NULL DEFAULT NULL COMMENT '流程实例的id',
-                               `node_code` varchar(40) NULL DEFAULT NULL COMMENT '结点编码',
-                               `node_name` varchar(100) NULL DEFAULT NULL COMMENT '流程结点名称',
+                               `node_code` varchar(40) NULL DEFAULT NULL COMMENT '节点编码',
+                               `node_name` varchar(100) NULL DEFAULT NULL COMMENT '流程节点名称',
                                `flow_status` tinyint(1) NULL DEFAULT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）',
                                `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '' COMMENT '创建者',
                                `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',

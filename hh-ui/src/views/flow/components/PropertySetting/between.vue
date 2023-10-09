@@ -2,7 +2,7 @@
   <div>
     <el-form ref="form" :model="form" label-width="120px" size="small">
       <slot name="form-item-task-name" :model="form" field="name">
-        <el-form-item label="结点名称">
+        <el-form-item label="节点名称">
           <el-input v-model="form.nodeName" :disabled="disabled"></el-input>
         </el-form-item>
       </slot>

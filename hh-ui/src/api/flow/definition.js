@@ -51,7 +51,7 @@ export function delDefinition(id) {
   })
 }
 
-// 保存流程结点
+// 保存流程节点
 export function saveNode(data, definitionId) {
   return request({
     url: '/flow/definition/saveNode?definitionId=' + definitionId,
@@ -60,7 +60,7 @@ export function saveNode(data, definitionId) {
   })
 }
 
-// 查询流程结点详细
+// 查询流程节点详细
 export function getNodeList(definitionId) {
   return request({
     url: '/flow/definition/getNodeList/' + definitionId,

@@ -13,9 +13,9 @@
               @selection-change="handleFlowNodeSelectionChange" ref="flowNode">
       <el-table-column type="selection" width="50" align="center" />
       <el-table-column label="序号" align="center" prop="index" width="50"/>
-      <el-table-column label="结点类型" prop="nodeType" width="130">
+      <el-table-column label="节点类型" prop="nodeType" width="130">
         <template slot-scope="scope">
-          <el-select v-model="scope.row.nodeType" placeholder="请选择结点类型"  :disabled="disabled">
+          <el-select v-model="scope.row.nodeType" placeholder="请选择节点类型"  :disabled="disabled">
             <el-option
               v-for="dict in dict.type.node_type"
               :key="parseInt(dict.value)"
@@ -25,12 +25,12 @@
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column label="结点名称" prop="nodeName" width="150">
+      <el-table-column label="节点名称" prop="nodeName" width="150">
         <template slot-scope="scope">
           <el-input v-model="scope.row.nodeName" :disabled="disabled"/>
         </template>
       </el-table-column>
-      <el-table-column label="结点编码" prop="nodeCode" width="100">
+      <el-table-column label="节点编码" prop="nodeCode" width="100">
         <template slot-scope="scope">
           <el-input v-model="scope.row.nodeCode" :disabled="disabled"/>
         </template>
@@ -99,7 +99,7 @@ export default {
       disabled: false,
       // 子表选中数据
       checkedFlowNode: [],
-      // 流程结点表格数据
+      // 流程节点表格数据
       nodeList: [],
       definitionId: null,
       groupOptions: [],
@@ -165,11 +165,11 @@ export default {
       const obj = { path: "/flow/definition", query: { t: Date.now(), pageNum: this.$route.query.pageNum } };
       this.$tab.closeOpenPage(obj);
     },
-    /** 流程结点序号 */
+    /** 流程节点序号 */
     rowFlowNodeIndex({ row, rowIndex }) {
       row.index = rowIndex + 1;
     },
-    /** 流程结点添加按钮操作 */
+    /** 流程节点添加按钮操作 */
     handleAddFlowNode() {
       let obj = {};
       obj.nodeType = "";
@@ -177,10 +177,10 @@ export default {
       obj.nodeCode = "";
       this.nodeList.push(obj);
     },
-    /** 流程结点删除按钮操作 */
+    /** 流程节点删除按钮操作 */
     handleDeleteFlowNode() {
       if (this.checkedFlowNode.length == 0) {
-        this.$modal.msgError("请先选择要删除的流程结点数据");
+        this.$modal.msgError("请先选择要删除的流程节点数据");
       } else {
         const nodeList = this.nodeList;
         const checkedFlowNode = this.checkedFlowNode;

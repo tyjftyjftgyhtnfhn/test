@@ -21,7 +21,7 @@ public interface HhDefService {
     List<FlowNode> getNodeList(Long definitionId);
 
     /**
-     * 保存流程结点
+     * 保存流程节点
      *
      * @param flowNodeList
      * @param definitionId

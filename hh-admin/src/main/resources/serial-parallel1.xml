@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 	flowCode:流程编码,必须有
-	<start>:开始结点，每个流程必须有一个开始结点
-	<end>:结束结点，每个流程必须有一个结束结点
-	<between>:中间结点,必须有skip
-	nodeCode:结点编码，必须有
-	<skipImage>:跳转条件,最后一个结点可以不需要
-	permissionFlag是权限标识(非必填),conditionValue是跳转条件的值(非必填),<skipImage></skipImage>直接的是跳转到哪个结点(nodeCode)
+	<start>:开始节点，每个流程必须有一个开始节点
+	<end>:结束节点，每个流程必须有一个结束节点
+	<between>:中间节点,必须有skip
+	nodeCode:节点编码，必须有
+	<skip>:跳转条件,最后一个节点可以不需要
+	permissionFlag是权限标识(非必填),conditionValue是跳转条件的值(非必填),<skip></skip>直接的是跳转到哪个节点(nodeCode)
 
 -->
 <definitionConfig>
     <definition flowCode="leaveFlow-serial-parallel1" flowName="请假流程-串并行1" version="1.0" fromCustom="N"
                 fromPath="test/leave/approve">
         <node nodeType="start" nodeCode="1" nodeName="开始">
-            <skipImage>2</skipImage>
+            <skip>2</skip>
         </node>
         <node nodeType="between" nodeCode="2" nodeName="待提交" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">3</skipImage>
+            <skip skipType="PASS">3</skip>
         </node>
         <node nodeType="between" nodeCode="3" nodeName="小组长审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">4</skipImage>
-            <skipImage skipType="REJECT">2</skipImage>
+            <skip skipType="PASS">4</skip>
+            <skip skipType="REJECT">2</skip>
         </node>
         <node nodeType="parallel" nodeCode="4" nodeName="小组长审批并行网关">
-            <skipImage>5</skipImage>
-            <skipImage>7</skipImage>
+            <skip>5</skip>
+            <skip>7</skip>
         </node>
         <node nodeType="between" nodeCode="5" nodeName="A大组长审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">6</skipImage>
-            <skipImage skipType="REJECT">3</skipImage>
+            <skip skipType="PASS">6</skip>
+            <skip skipType="REJECT">3</skip>
         </node>
         <node nodeType="between" nodeCode="6" nodeName="A部门经理审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">8</skipImage>
-            <skipImage skipType="REJECT">5</skipImage>
+            <skip skipType="PASS">8</skip>
+            <skip skipType="REJECT">5</skip>
         </node>
         <node nodeType="between" nodeCode="7" nodeName="A-hr审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">8</skipImage>
-            <skipImage skipType="REJECT">3</skipImage>
+            <skip skipType="PASS">8</skip>
+            <skip skipType="REJECT">3</skip>
         </node>
         <node nodeType="parallel" nodeCode="8" nodeName="A-hr2审批批并行网关">
-            <skipImage>9</skipImage>
+            <skip>9</skip>
         </node>
         <node nodeType="between" nodeCode="9" nodeName="A-hr2审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">10</skipImage>
-            <skipImage skipType="REJECT">3</skipImage>
+            <skip skipType="PASS">10</skip>
+            <skip skipType="REJECT">3</skip>
         </node>
         <node nodeType="parallel" nodeCode="10" nodeName="A-hr2审批批并行网关">
-            <skipImage>9</skipImage>
+            <skip>9</skip>
         </node>
         <node nodeType="between" nodeCode="11" nodeName="董事长审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">10</skipImage>
-            <skipImage skipType="REJECT">3</skipImage>
+            <skip skipType="PASS">10</skip>
+            <skip skipType="REJECT">3</skip>
         </node>
         <node nodeType="end" nodeCode="10" nodeName="结束"></node>
     </definition>

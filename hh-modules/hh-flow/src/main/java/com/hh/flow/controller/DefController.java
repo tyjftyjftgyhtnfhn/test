@@ -158,7 +158,7 @@ public class DefController extends BaseController {
     }
 
     /**
-     * 保存流程结点
+     * 保存流程节点
      */
     @PreAuthorize("@ss.hasPermi('flow:definition:saveNode')")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)

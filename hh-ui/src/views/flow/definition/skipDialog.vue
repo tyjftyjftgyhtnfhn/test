@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <!-- 添加或修改流程结点对话框 -->
+    <!-- 添加或修改流程节点对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" v-if="open" append-to-body>
       <el-row :gutter="10" class="mb8">
         <el-col :span="1.5">
@@ -30,7 +30,7 @@
             <el-input v-model="scope.row.skipCondition" placeholder="跳转条件"/>
           </template>
         </el-table-column>
-        <el-table-column label="目标结点的编码" prop="nextNodeCode" width="180">
+        <el-table-column label="目标节点的编码" prop="nextNodeCode" width="180">
           <template slot-scope="scope">
             <el-select v-model="scope.row.nextNodeCode" placeholder="请选择流程状态" clearable>
               <el-option
@@ -60,7 +60,7 @@ export default {
     return {
       // 子表选中数据
       checkedFlowSkip: [],
-      // 结点跳转关联表格数据
+      // 节点跳转关联表格数据
       skipList: [],
       // 弹出层标题
       title: "",
@@ -73,7 +73,7 @@ export default {
     };
   },
   methods: {
-    /** 打开流程结点弹框 */
+    /** 打开流程节点弹框 */
     show(nodeList, id, nodeType) {
       this.reset();
       this.nodeList = nodeList
@@ -102,11 +102,11 @@ export default {
         this.$emit('refresh');
       });
     },
-    /** 结点跳转关联序号 */
+    /** 节点跳转关联序号 */
     rowFlowSkipIndex({ row, rowIndex }) {
       row.index = rowIndex + 1;
     },
-    /** 结点跳转关联添加按钮操作 */
+    /** 节点跳转关联添加按钮操作 */
     handleAddFlowSkip() {
       let obj = {};
       obj.definitionId = "";
@@ -116,10 +116,10 @@ export default {
       obj.skipCondition = "";
       this.skipList.push(obj);
     },
-    /** 结点跳转关联删除按钮操作 */
+    /** 节点跳转关联删除按钮操作 */
     handleDeleteFlowSkip() {
       if (this.checkedFlowSkip.length == 0) {
-        this.$modal.msgError("请先选择要删除的结点跳转关联数据");
+        this.$modal.msgError("请先选择要删除的节点跳转关联数据");
       } else {
         const skipList = this.skipList;
         const checkedFlowSkip = this.checkedFlowSkip;

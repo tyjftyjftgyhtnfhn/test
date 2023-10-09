@@ -3,37 +3,37 @@
     <definition flowCode="leaveFlow-parallel1" flowName="请假流程-并行1" version="1.0" fromCustom="N"
                 fromPath="test/leave/approve">
         <node nodeType="start" nodeCode="1" nodeName="开始">
-            <skipImage>2</skipImage>
+            <skip>2</skip>
         </node>
         <node nodeType="between" nodeCode="2" nodeName="待提交" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">3</skipImage>
+            <skip skipType="PASS">3</skip>
         </node>
         <node nodeType="between" nodeCode="3" nodeName="小组长审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">4</skipImage>
-            <skipImage skipType="REJECT">2</skipImage>
+            <skip skipType="PASS">4</skip>
+            <skip skipType="REJECT">2</skip>
         </node>
         <node nodeType="parallel" nodeCode="4" nodeName="小组长审批并行网关">
-            <skipImage>5</skipImage>
-            <skipImage>7</skipImage>
+            <skip>5</skip>
+            <skip>7</skip>
         </node>
         <node nodeType="between" nodeCode="5" nodeName="大组长审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">6</skipImage>
-            <skipImage skipType="REJECT">3</skipImage>
+            <skip skipType="PASS">6</skip>
+            <skip skipType="REJECT">3</skip>
         </node>
         <node nodeType="between" nodeCode="6" nodeName="部门经理审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">8</skipImage>
-            <skipImage skipType="REJECT">5</skipImage>
+            <skip skipType="PASS">8</skip>
+            <skip skipType="REJECT">5</skip>
         </node>
         <node nodeType="between" nodeCode="7" nodeName="hr审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">8</skipImage>
-            <skipImage skipType="REJECT">3</skipImage>
+            <skip skipType="PASS">8</skip>
+            <skip skipType="REJECT">3</skip>
         </node>
         <node nodeType="parallel" nodeCode="8" nodeName="董事长审批批并行网关">
-            <skipImage>9</skipImage>
+            <skip>9</skip>
         </node>
         <node nodeType="between" nodeCode="9" nodeName="董事长审批" permissionFlag="role:3,role:1">
-            <skipImage skipType="PASS">10</skipImage>
-            <skipImage skipType="REJECT">3</skipImage>
+            <skip skipType="PASS">10</skip>
+            <skip skipType="REJECT">3</skip>
         </node>
         <node nodeType="end" nodeCode="10" nodeName="结束"/>
     </definition>

@@ -69,14 +69,14 @@ public class TestLeave extends BaseEntity {
     @Excel(name = "流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）")
     private Integer flowStatus;
     /**
-     * 结点类型（0开始结点 1中间结点 2结束结点 3互斥网关 4并行网关）
+     * 节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）
      */
     private String nodeCode;
 
     /**
-     * 流程结点名称
+     * 流程节点名称
      */
-    @Excel(name = "流程结点名称")
+    @Excel(name = "流程节点名称")
     private String nodeName;
 
     /**
