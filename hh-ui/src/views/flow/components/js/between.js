@@ -10,15 +10,6 @@ class BetweenModel extends RectNodeModel {
   }
   getNodeStyle() {
     const style = super.getNodeStyle();
-    // if (this.properties.status === "pass") {
-    //   style.stroke = "green";
-    // } else if (this.properties.status === "reject") {
-    //   style.stroke = "#ffba00";
-    // } else if (this.properties.status === "approval") {
-    //   style.stroke = "red";
-    // } else {
-    //   style.stroke = "#909399";
-    // }
     return style
   }
 }

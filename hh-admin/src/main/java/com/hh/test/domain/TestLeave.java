@@ -3,6 +3,7 @@ package com.hh.test.domain;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
+import com.hh.flow.domain.Flow;
 import com.mybatisflex.annotation.Column;
 import com.mybatisflex.annotation.Table;
 import lombok.Data;
@@ -20,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Table(value = "test_leave")
-public class TestLeave extends BaseEntity {
+public class TestLeave extends BaseEntity implements Flow {
     private static final long serialVersionUID = 1L;
 
     /**

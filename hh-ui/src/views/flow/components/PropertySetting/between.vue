@@ -1,15 +1,20 @@
 <template>
   <div>
-    <el-form ref="form" :model="form" label-width="120px" size="small">
-      <slot name="form-item-task-name" :model="form" field="name">
+    <el-form ref="form" :model="form" label-width="120px" size="small" :disabled="disabled">
+      <slot name="form-item-task-nodeCode" :model="form" field="nodeCode">
+        <el-form-item label="节点编码">
+          <el-input v-model="form.nodeCode" :disabled="disabled"></el-input>
+        </el-form-item>
+      </slot>
+      <slot name="form-item-task-nodeName" :model="form" field="nodeName">
         <el-form-item label="节点名称">
           <el-input v-model="form.nodeName" :disabled="disabled"></el-input>
         </el-form-item>
       </slot>
-      <slot name="form-item-task-taskType" :model="form" field="taskType">
+      <slot name="form-item-task-permissionFlag" :model="form" field="permissionFlag">
         <el-form-item label="权限标识">
           <el-select v-model="form.permissionFlag" multiple collapse-tags
-                     :disabled="form.nodeType !== 1" :clearable="!disabled" filterable>
+                     :disabled="disabled" :clearable="!disabled" filterable>
             <el-option-group
               v-for="groupOption in groupOptions"
               :key="groupOption.label"
@@ -43,20 +48,30 @@ export default {
         return {}
       }
     },
+    disabled: { // 是否禁止
+      type: Boolean,
+      default: false
+    },
   },
   data () {
     return {
       form: this.value,
-      // 是否禁用表单
-      disabled: false,
       attrKey: '',
       field: this.value.field || {},
       groupOptions: [],
     }
   },
+  watch: {
+    form: {
+      handler (n) {
+        this.$emit('change', n)
+      },
+      deep: true
+    }
+  },
   created() {
-    if (this.$route.query.disabled == 'true') {
-      this.disabled = true
+    if (this.form.permissionFlag) {
+      this.form.permissionFlag = this.form.permissionFlag.split(",")
     }
     this.getPermissionFlag();
   },
@@ -75,32 +90,32 @@ export default {
           )
         }
         this.groupOptions.push(groupOption);
-      });
-      listUser().then(response => {
-        let groupOption = {
-          label: '用户',
-          options: response.rows.map(item =>{
-              return {
-                value: 'user:'+ item.userId,
-                label: item.nickName
+        listUser().then(response => {
+          let groupOption = {
+            label: '用户',
+            options: response.rows.map(item =>{
+                return {
+                  value: 'user:'+ item.userId,
+                  label: item.nickName
+                }
               }
+            )
+          }
+          this.groupOptions.push(groupOption);
+          listDept().then(response => {
+            let groupOption = {
+              label: '部门',
+              options: response.data.map(item =>{
+                  return {
+                    value: 'dept:' + item.deptId,
+                    label: item.deptName
+                  }
+                }
+              )
             }
-          )
-        }
-        this.groupOptions.push(groupOption);
-      });
-      listDept().then(response => {
-        let groupOption = {
-          label: '部门',
-          options: response.data.map(item =>{
-              return {
-                value: 'dept:' + item.deptId,
-                label: item.deptName
-              }
-            }
-          )
-        }
-        this.groupOptions.push(groupOption);
+            this.groupOptions.push(groupOption);
+          });
+        });
       });
     },
   }

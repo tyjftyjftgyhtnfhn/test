@@ -1,7 +1,7 @@
 package com.hh.test.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.common.utils.uuid.IdUtils;
+import com.hh.flow.service.ExecuteService;
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
@@ -15,7 +15,6 @@ import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
-import com.warm.flow.core.service.TaskService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,7 +39,8 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     private InsService insService;
 
     @Resource
-    private TaskService taskService;
+    private ExecuteService executeService;
+
 
     @Override
     public QueryWrapper buildWrapper(TestLeave testLeave) {
@@ -60,19 +60,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     public boolean startFlow(TestLeave testLeave) {
 
         FlowType testLeaveSerial = getFlowType(testLeave);
-        Long id = IdUtils.snowflakeId();
-        LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
-                .createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName())
-                .ext(testLeaveSerial.name())
-                .tenantId(SecurityUtils.getLoginUser().getDeptId());
-        FlowInstance instance = insService.start(String.valueOf(id), flowParams);
-        testLeave.setId(id);
-        testLeave.setInstanceId(instance.getId());
-        testLeave.setNodeCode(instance.getNodeCode());
-        testLeave.setNodeName(instance.getNodeName());
-        testLeave.setFlowStatus(instance.getFlowStatus());
+        executeService.startFlow(testLeave, testLeaveSerial.getKey());
         return save(testLeave);
     }
 

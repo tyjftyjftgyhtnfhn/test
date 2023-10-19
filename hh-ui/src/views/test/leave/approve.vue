@@ -4,7 +4,7 @@
     <el-dialog :title="title" :visible.sync="open" width="1000px" v-if="open" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
         <el-form-item label="请假类型" prop="type">
-          <el-select v-model="form.type" placeholder="请选择请假类型">
+          <el-select v-model="form.type" placeholder="请选择请假类型" :disabled="true">
             <el-option
               v-for="dict in dict.type.leave_type"
               :key="dict.value"
@@ -102,9 +102,6 @@ export default {
         ],
         day: [
           { required: true, message: "请假天数不能为空", trigger: "blur" }
-        ],
-        message: [
-          { required: true, message: "审批意见不能为空", trigger: "blur" }
         ],
       }
     };

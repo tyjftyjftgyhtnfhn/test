@@ -88,12 +88,6 @@
           <el-button
             size="mini"
             type="text"
-            @click="handleDesignNew(scope.row.id, scope.row.isPublish)"
-            v-hasPermi="['flow:definition:queryDesign']"
-          >流程设计新(开发中)</el-button>
-          <el-button
-            size="mini"
-            type="text"
             v-if="scope.row.isPublish === 0"
             @click="handlePublish(scope.row.id)"
             v-hasPermi="['flow:definition:publish']"
@@ -262,16 +256,8 @@ export default {
 
     /** 流程设计按钮操作 */
     handleDesign(id, isPublish) {
-      let disabled = isPublish === 1;
-      const params = { disabled: disabled, pageNum: this.queryParams.pageNum };
+      const params = { disabled: isPublish === 1, pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
-    },
-
-    /** 流程设计按钮操作 */
-    handleDesignNew(id, isPublish) {
-      let disabled = isPublish === 1;
-      const params = { disabled: disabled, pageNum: this.queryParams.pageNum };
-      this.$tab.openPage("流程设计新", '/flow/flow-design/indexNex/' + id, params);
     },
 
     /** 发布按钮操作 */

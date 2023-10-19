@@ -87,14 +87,8 @@
     />
     <component v-bind:is="approve" v-model="businessId" :taskId="taskId"
                :disabled="false" @refresh="getList"></component>
-    <el-dialog
-      title="流程图"
-      :visible.sync="flowChart"
-      width="50%">
-      <img
-        :src="imgUrl"
-        width="100%"
-        style="margin:0 auto"/>
+    <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
+      <img :src="imgUrl" width="100%" style="margin:0 auto"/>
     </el-dialog>
   </div>
 </template>
@@ -111,7 +105,7 @@ export default {
     return {
       // 遮罩层
       loading: true,
-      imgUrl: [],
+      imgUrl: "",
       flowChart: false,
       // 选中数组
       ids: [],

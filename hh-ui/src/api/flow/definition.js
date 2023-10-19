@@ -17,10 +17,27 @@ export function getDefinition(id) {
   })
 }
 
-// 查询流程定义详细
+// 获取流程定义xml字符串
+export function saveXml(data) {
+  return request({
+    url: '/flow/definition/saveXml',
+    method: 'post',
+    data: data
+  })
+}
+
+// 导出流程定义详细
 export function exportDefinition(id) {
   return request({
     url: '/flow/definition/exportDefinition/' + id,
+    method: 'get'
+  })
+}
+
+// 获取流程定义xml字符串
+export function xmlString(id) {
+  return request({
+    url: '/flow/definition/xmlString/' + id,
     method: 'get'
   })
 }

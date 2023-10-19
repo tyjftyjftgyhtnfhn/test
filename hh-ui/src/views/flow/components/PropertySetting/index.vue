@@ -8,7 +8,7 @@
       direction="rtl"
       :append-to-body="true"
       :before-close="handleClose">
-      <component :is="node?node.type:''" v-model="form" >
+      <component :is="node?node.type:''" v-model="form" :disabled="disabled" :skipConditionShow="skipConditionShow">
         <template v-slot:[key]="data" v-for="(item, key) in $scopedSlots">
           <slot :name="key" v-bind="data || {}"></slot>
         </template>
@@ -18,31 +18,22 @@
 </template>
 
 <script>
+import Start from './start.vue'
 import Between from './between.vue'
+import Serial from './serial.vue'
+import Parallel from './parallel.vue'
+import End from './end.vue'
 import Skip from './skip.vue'
-// import SnakerCustom from './custom'
-// import SnakerDecision from './decision'
-// import SnakerTask from './task'
-// import SnakerTransition from './transition'
-// import SnakerProcess from './process'
-// import SnakerJoin from './join'
-// import SnakerFork from './fork'
-// import SnakerSubProcess from './subProcess'
-// import SnakerWfSubProcess from './wfSubProcess'
+import {skipText} from "@/views/flow/components/js/tool";
 
 export default {
   components: {
+    Start,
     Between,
+    Serial,
+    Parallel,
+    End,
     Skip,
-    // SnakerCustom,
-    // SnakerDecision,
-    // SnakerTask,
-    // SnakerTransition,
-    // SnakerProcess,
-    // SnakerJoin,
-    // SnakerFork,
-    // SnakerSubProcess,
-    // SnakerWfSubProcess
   },
   props: {
     value: {
@@ -63,20 +54,109 @@ export default {
         return null
       }
     },
+    disabled: { // 是否禁止
+      type: Boolean,
+      default: false
+    },
+    skipConditionShow: { // 是否显示跳转条件
+      type: Boolean,
+      default: true
+    },
   },
   data () {
     return {
       drawer: false,
       form: {},
-      nodeId: undefined
+      objId: undefined,
     }
+  },
+  watch: {
+    node (n) {
+      if (n) {
+        this.objId = n.id
+        if (n.type === 'skip') {
+          this.form = {
+            skipType: n.properties.skipType,
+            skipCondition: n.properties.skipCondition,
+          }
+        } else {
+          this.form = {
+            nodeType: n.type,
+            nodeCode: n.id,
+            nodeName: n.text instanceof Object ? n.text.value : n.text,
+            ...n.properties,
+          }
+        }
+      }
+    },
+    'form.nodeCode' (n, o) {
+      // 监听节点编码变量并更新
+      if (n && o) {
+        if (['skip'].includes(this.node.type)) {
+          if (!this.lf.getEdgeModelById(n)) {
+            this.lf.changeEdgeId(o, n)
+          }
+        } else {
+          if (!this.lf.getNodeModelById(n)) {
+            this.lf.changeNodeId(o, n)
+          }
+        }
+        this.objId = n
+      }
+    },
+    'form.skipType' (n) {
+      // 监听跳转名称变化并更新
+      this.lf.updateText(this.objId, skipText(n))
+      // 监听跳转属性变化并更新
+      this.lf.setProperties(this.objId, {
+        skipType: n
+      })
+    },
+    'form.nodeName' (n) {
+      // 监听节点名称变化并更新
+      this.lf.updateText(this.objId, n)
+    },
+    'form.permissionFlag' (n) {
+      // 监听节点属性变化并更新
+      if (n instanceof  Array) {
+        this.lf.setProperties(this.objId, {
+          permissionFlag: n.join()
+        })
+      } else {
+        this.lf.setProperties(this.objId, {
+          permissionFlag: n
+        })
+      }
+
+    },
+    'form.skipCondition' (n) {
+      if (n) {
+        // 监听跳转名称变化并更新
+        this.lf.updateText(this.objId, n)
+        // 监听跳转属性变化并更新
+        this.lf.setProperties(this.objId, {
+          skipCondition: n
+        })
+      }
+    },
+  },
+  created() {
+
   },
   computed: {
     title () {
       if (this.node && this.node.type === 'skip') {
         return '设置边属性'
+      } else if (this.node && this.node.type === 'serial') {
+        return '设置串行网关属性'
+      } else if (this.node && this.node.type === 'parallel') {
+        return '设置并行网关属性'
+      } else if (this.node && this.node.type === 'start') {
+        return '设置开始属性'
+      } else if (this.node && this.node.type === 'end') {
+        return '设置结束属性'
       }
-      return '设置节点属性'
+      return '设置中间属性'
     }
   },
   methods: {

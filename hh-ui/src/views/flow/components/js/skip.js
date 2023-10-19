@@ -13,11 +13,6 @@ class SkipModel extends PolylineEdgeModel {
     }
     return style;
   }
-  getTextStyle() {
-    const style = super.getTextStyle();
-    style.fontSize = 15;
-    return style;
-  }
 
   /**
    * 重写此方法，使保存数据是能带上锚点数据。

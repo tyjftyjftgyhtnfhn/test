@@ -181,14 +181,9 @@
       @pagination="getList"
     />
     <Dialog ref="dialog" @refresh="getList"></Dialog>
-    <el-dialog
-      title="流程图"
-      :visible.sync="flowChart"
-      width="50%">
-      <img
-        :src="imgUrl"
-        width="100%"
-        style="margin:0 auto"/>
+
+    <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
+      <img :src="imgUrl" width="100%" style="margin:0 auto"/>
     </el-dialog>
   </div>
 </template>
@@ -211,6 +206,7 @@ export default {
       // 选中数组
       ids: [],
       flowChart: false,
+      imgUrl: "",
       // 非单个禁用
       single: true,
       // 非多个禁用

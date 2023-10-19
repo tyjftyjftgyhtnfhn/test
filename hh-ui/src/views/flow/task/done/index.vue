@@ -89,7 +89,7 @@
     <el-dialog
       title="流程图"
       :visible.sync="flowChart"
-      width="50%">
+      width="80%">
       <img
         :src="imgUrl"
         width="100%"
@@ -114,6 +114,7 @@ export default {
       // 显示搜索条件
       showSearch: true,
       flowChart: false,
+      imgUrl: "",
       // 总条数
       total: 0,
       // 流程实例表格数据

@@ -24,11 +24,8 @@
         </el-form-item>
         <el-form-item label="审批表单是否自定义" prop="fromCustom">
           <el-radio-group v-model="form.fromCustom">
-            <el-radio
-              v-for="dict in dict.type.sys_yes_no"
-              :key="dict.value"
-              :label="dict.value"
-            >{{dict.label}}</el-radio>
+<!--            <el-radio label="Y">是</el-radio>-->
+            <el-radio label="N" >否</el-radio>
           </el-radio-group>
         </el-form-item>
         <el-form-item label="审批表单路径" prop="fromPath">
@@ -73,6 +70,9 @@ export default {
         ],
         isPublish: [
           { required: true, message: "是否开启流程不能为空", trigger: "change" }
+        ],
+        fromCustom: [
+          { required: true, message: "请选择审批表单是否自定义", trigger: "change" }
         ],
       }
     };

@@ -229,6 +229,15 @@ public class DefController extends BaseController {
 
     @Log(title = "流程定义", businessType = BusinessType.IMPORT)
     @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
+    @PostMapping("/saveXml")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Void> saveXml(@RequestBody FlowDefinition def) throws Exception {
+        defService.saveXml(def);
+        return R.ok();
+    }
+
+    @Log(title = "流程定义", businessType = BusinessType.IMPORT)
+    @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
     @PostMapping("/importDefinition")
     @Transactional(rollbackFor = Exception.class)
     public R<Void> importDefinition(MultipartFile file) throws Exception {
@@ -258,6 +267,13 @@ public class DefController extends BaseController {
         response.setHeader("Content-Disposition", "attachment;");
         writer.write(document);
         writer.close();
+    }
+
+    @Log(title = "获取流程定义xml字符串", businessType = BusinessType.EXPORT)
+    @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
+    @GetMapping("/xmlString/{id}")
+    public R<String> xmlString(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
+        return R.ok(defService.xmlString(id));
     }
 
     /**
