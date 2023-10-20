@@ -42,6 +42,7 @@ public class TestLeaveController extends BaseController<TestLeave> {
     @PreAuthorize("@ss.hasPermi('test:leave:list')")
     @GetMapping("/list")
     public TableDataInfo<TestLeave> list(PageDomain pageDomain, TestLeave testLeave) {
+        pageDomain.setOrderByColumn("createTime");
         return basePage(pageDomain, testLeave);
     }
 

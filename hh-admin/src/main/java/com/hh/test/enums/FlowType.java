@@ -9,10 +9,11 @@ public enum FlowType {
     /**
      * 请假流程
      */
-    TEST_LEAVE_SERIAL1("leaveFlow-serial1", "请假流程-串行1"),
-    TEST_LEAVE_SERIAL2("leaveFlow-serial2", "请假流程-串行2"),
-    TEST_LEAVE_PARALLEL1("leaveFlow-parallel1", "请假流程-并行1"),
-    TEST_LEAVE_PARALLEL2("leaveFlow-parallel2", "请假流程-并行2");
+    TEST_LEAVE_SERIAL1("leaveFlow-serial1", "串行-简单"),
+    TEST_LEAVE_SERIAL2("leaveFlow-serial2", "串行-通过互斥"),
+    TEST_LEAVE_SERIAL3("leaveFlow-serial3", "串行-驳回互斥"),
+    TEST_LEAVE_PARALLEL1("leaveFlow-parallel1", "并行-汇聚"),
+    TEST_LEAVE_PARALLEL2("leaveFlow-parallel2", "串行-驳回互斥");
 
     private String key;
     private String value;

@@ -100,6 +100,10 @@ https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
         <td><img src="https://foruda.gitee.com/images/1697704550238134213/8abf2e7e_2218307.png"/></td>
         <td><img src="https://foruda.gitee.com/images/1697704582500705717/a87d0c32_2218307.png"/></td>
     </tr>
+    <tr>
+        <td><img src="https://foruda.gitee.com/images/1697767718130579881/8f29cbfc_2218307.png"/></td>
+        <td><img src="https://foruda.gitee.com/images/1697767731619319111/59871f55_2218307.png"/></td>
+    </tr>
 </table>
 
 

@@ -51,7 +51,8 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
                 .and(test_leave.flow_status.eq(testLeave.getFlowStatus()))
                 .and(test_leave.create_by.eq(testLeave.getCreateBy()))
                 .and(test_leave.create_time.between(params.get("beginCreateTime"), params.get("endCreateTime"))
-                        .when(!ObjectUtil.hasNull(params.get("beginCreateTime"), params.get("endCreateTime"))));
+                        .when(!ObjectUtil.hasNull(params.get("beginCreateTime"), params.get("endCreateTime"))))
+                .orderBy(test_leave.create_time.desc());
         return query;
     }
 
@@ -95,7 +96,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     }
 
     /**
-     * 复杂流程 definitionConfig1.xml
+     * 流程处理
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -112,8 +113,8 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
             flowParams.setPermissionFlag(roleList);
         }
 
-        // 串行流程2
-        if (testLeave.getType() == 1) {
+        // 互斥流程
+        if (testLeave.getType() == 1 || testLeave.getType() == 4) {
             // 如果是组长审批节点 需要判断请假时间确定跳转策略
             if (testLeave.getDay() >= 4) {
                 flowParams.skipCondition("请假天数大于等于4");
@@ -138,6 +139,8 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
             testLeaveSerial = FlowType.TEST_LEAVE_PARALLEL1;
         } else if (testLeave.getType() == 3) {
             testLeaveSerial = FlowType.TEST_LEAVE_PARALLEL2;
+        } else if (testLeave.getType() == 4) {
+            testLeaveSerial = FlowType.TEST_LEAVE_SERIAL3;
         }
         return testLeaveSerial;
     }
