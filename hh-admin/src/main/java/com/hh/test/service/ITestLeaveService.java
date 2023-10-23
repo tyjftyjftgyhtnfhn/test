@@ -1,5 +1,7 @@
 package com.hh.test.service;
 
+import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.page.TableDataInfo;
 import com.hh.mybatisflex.service.IBaseService;
 import com.hh.test.domain.TestLeave;
 
@@ -14,20 +16,53 @@ import java.util.List;
 public interface ITestLeaveService extends IBaseService<TestLeave> {
 
     /**
-     * 提交审批
+     * 查询OA 请假申请
      *
-     * @param testLeave
-     * @return
+     * @param id OA 请假申请主键
+     * @return OA 请假申请
      */
-    boolean startFlow(TestLeave testLeave);
+    public TestLeave selectById(Long id);
 
     /**
-     * 删除
+     * 分页查询OA 请假申请列表
      *
-     * @param ids
-     * @return
+     * @param pageDomain 分页对象
+     * @param testLeave OA 请假申请
+     * @return 分页对象
      */
-    boolean deleteLeave(List<Long> ids);
+    TableDataInfo<TestLeave> selectPage(PageDomain pageDomain, TestLeave testLeave);
+
+    /**
+     * 查询OA 请假申请列表
+     *
+     * @param testLeave OA 请假申请
+     * @return OA 请假申请集合
+     */
+    public List<TestLeave> selectList(TestLeave testLeave);
+
+    /**
+     * 新增OA 请假申请
+     *
+     * @param testLeave OA 请假申请
+     * @return 结果
+     */
+    public boolean insert(TestLeave testLeave);
+
+    /**
+     * 修改OA 请假申请
+     *
+     * @param testLeave OA 请假申请
+     * @return 结果
+     */
+    public boolean update(TestLeave testLeave);
+
+    /**
+     * 批量删除OA 请假申请
+     *
+     * @param ids 需要删除的OA 请假申请主键集合
+     * @return 结果
+     */
+    public boolean deleteByIds(Long[] ids);
 
     /**
      * 提交审批

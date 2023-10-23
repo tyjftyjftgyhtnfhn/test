@@ -12,6 +12,8 @@ gen:
   twoColumn: Y
   # 是否是否生成swagger
   swaggerEnable: N
+  # 是否需要审批流
+  flowEnable: N
   # 是否导出
   exportEnable: Y
 

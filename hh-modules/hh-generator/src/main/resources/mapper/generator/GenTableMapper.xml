@@ -22,6 +22,7 @@
         <result property="swaggerEnable" column="swagger_enable"/>
         <result property="exportEnable" column="export_enable"/>
         <result property="genPath" column="gen_path"/>
+        <result property="flowEnable" column="flow_enable"/>
         <result property="options" column="options"/>
         <result property="createBy" column="create_by"/>
         <result property="createTime" column="create_time"/>
@@ -74,6 +75,7 @@
                function_author,
                gen_type,
                gen_path,
+               flow_enable,
                options,
                create_by,
                create_time,
@@ -158,6 +160,7 @@
                t.two_column,
                t.swagger_enable,
                t.gen_path,
+               t.flow_enable,
                t.options,
                t.remark,
                c.column_id,
@@ -203,6 +206,7 @@
                t.two_column,
                t.swagger_enable,
                t.gen_path,
+               t.flow_enable,
                t.options,
                t.remark,
                c.column_id,
@@ -286,6 +290,7 @@
         <if test="functionAuthor != null and functionAuthor != ''">function_author,</if>
         <if test="genType != null and genType != ''">gen_type,</if>
         <if test="genPath != null and genPath != ''">gen_path,</if>
+        <if test="flowEnable != null and flowEnable != ''">flow_enable,</if>
         <if test="remark != null and remark != ''">remark,</if>
         <if test="createBy != null and createBy != ''">create_by,</if>
         create_time
@@ -304,6 +309,7 @@
         <if test="functionAuthor != null and functionAuthor != ''">#{functionAuthor},</if>
         <if test="genType != null and genType != ''">#{genType},</if>
         <if test="genPath != null and genPath != ''">#{genPath},</if>
+        <if test="flowEnable != null and flowEnable != ''">#{flowEnable},</if>
         <if test="remark != null and remark != ''">#{remark},</if>
         <if test="createBy != null and createBy != ''">#{createBy},</if>
         sysdate()
@@ -324,6 +330,7 @@
             <if test="functionAuthor != null and functionAuthor != ''">function_author = #{functionAuthor},</if>
             <if test="genType != null and genType != ''">gen_type = #{genType},</if>
             <if test="genPath != null and genPath != ''">gen_path = #{genPath},</if>
+            <if test="flowEnable != null and flowEnable != ''">flow_enable = #{flowEnable},</if>
             <if test="tplCategory != null and tplCategory != ''">tpl_category = #{tplCategory},</if>
             <if test="packageName != null and packageName != ''">package_name = #{packageName},</if>
             <if test="moduleName != null and moduleName != ''">module_name = #{moduleName},</if>

@@ -109,6 +109,16 @@
       </el-col>
 
       <el-col :span="12">
+        <el-form-item prop="flowEnable">
+          <span slot="label">是否需要审批流</span>
+          <el-select v-model="info.flowEnable" placeholder="请选择是否需要审批流" clearable size="small">
+            <el-option label="是" value="Y" />
+            <el-option label="否" value="N" />
+          </el-select>
+        </el-form-item>
+      </el-col>
+
+      <el-col :span="12">
         <el-form-item prop="genType">
           <span slot="label">
             生成代码方式
@@ -290,6 +300,9 @@ export default {
         ],
         exportEnable: [
           { required: true, message: "请选择是否导出", trigger: "blur" }
+        ],
+        flowEnable: [
+          { required: true, message: "请选择是否需要审批流", trigger: "blur" }
         ],
       }
     };

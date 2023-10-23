@@ -57,12 +57,6 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @Resource
     private I${ClassName}Service ${className}Service;
 
-    @Override
-    public I${ClassName}Service getBaseService()
-    {
-        return ${className}Service;
-    }
-
     /**
      * 分页查询${functionName}列表
      */
@@ -74,12 +68,12 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
 <#if table.crud || table.sub>
     public TableDataInfo<${ClassName}> list(PageDomain pageDomain, ${ClassName} ${className})
     {
-        return basePage(pageDomain, ${className});
+        return ${className}Service.selectPage(pageDomain, ${className});
     }
 <#elseif table.tree>
     public R<List<${ClassName}>> list(${ClassName} ${className})
     {
-        return baseList(${className});
+        return R.ok(${className}Service.selectList(${className}));
     }
 </#if>
 
@@ -95,15 +89,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PostMapping("/export")
     public void export(HttpServletResponse response, ${ClassName} ${className})
     {
-        try {
-            List<${ClassName}> list = ${className}Service.selectList(${className});
-            ExcelUtil<${ClassName}> util = new ExcelUtil<>(${ClassName}.class);
-            util.exportExcel(response, list, "${functionName}数据");
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.export");
-            logger.error(msg, e);
-            throw new ServiceException(ExceptionUtil.handleMsg(msg, e));
-        }
+        List<${ClassName}> list = ${className}Service.selectList(${className});
+        ExcelUtil<${ClassName}> util = new ExcelUtil<>(${ClassName}.class);
+        util.exportExcel(response, list, "${functionName}数据");
     }
 </#if>
 
@@ -117,7 +105,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @GetMapping(value = "/{${pkColumn.javaField}}")
     public R<${ClassName}> getInfo(@PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField})
     {
-        return getBaseInfo(${pkColumn.javaField});
+        return R.ok(${className}Service.selectById(${pkColumn.javaField}));
     }
 
     /**
@@ -129,9 +117,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:add')")
     @Log(title = "${functionName}", businessType = BusinessType.INSERT)
     @PostMapping
-    public R add(@RequestBody ${ClassName} ${className})
+    public R<Void> add(@RequestBody ${ClassName} ${className})
     {
-        return baseAdd(${className});
+        return toR(${className}Service.insert(${className}));
     }
 
     /**
@@ -143,9 +131,9 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:edit')")
     @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R edit(@RequestBody ${ClassName} ${className})
+    public R<Void> edit(@RequestBody ${ClassName} ${className})
     {
-        return baseEdit(${className});
+        return toR(${className}Service.update(${className}));
     }
 
     /**
@@ -157,8 +145,8 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:remove')")
     @Log(title = "${functionName}", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{${pkColumn.javaField}s}")
-    public R remove(@PathVariable List<${pkColumn.javaType}> ${pkColumn.javaField}s)
+    public R<Void> remove(@PathVariable Long[] ${pkColumn.javaField}s)
     {
-        return baserRemove(${pkColumn.javaField}s);
+        return toR(${className}Service.deleteByIds(${pkColumn.javaField}s));
     }
 }

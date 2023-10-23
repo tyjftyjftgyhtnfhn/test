@@ -109,6 +109,12 @@ public class GenTable extends BaseEntity {
     private String exportEnable;
 
     /**
+     * 是否需要审批流
+     */
+    @NotBlank(message = "是否需要审批流")
+    private String flowEnable;
+
+    /**
      * 生成路径（不填默认项目路径）
      */
     private String genPath;
@@ -290,6 +296,14 @@ public class GenTable extends BaseEntity {
 
     public void setExportEnable(String exportEnable) {
         this.exportEnable = exportEnable;
+    }
+
+    public String getFlowEnable() {
+        return flowEnable;
+    }
+
+    public void setFlowEnable(String flowEnable) {
+        this.flowEnable = flowEnable;
     }
 
     public String getGenPath() {

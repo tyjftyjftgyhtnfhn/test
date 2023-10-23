@@ -28,6 +28,7 @@ public class GenUtils {
         genTable.setTwoColumn(GenConfig.getTwoColumn());
         genTable.setSwaggerEnable(GenConfig.getSwaggerEnable());
         genTable.setExportEnable(GenConfig.getExportEnable());
+        genTable.setFlowEnable(GenConfig.getFlowEnable());
         genTable.setCreateBy(operName);
     }
 

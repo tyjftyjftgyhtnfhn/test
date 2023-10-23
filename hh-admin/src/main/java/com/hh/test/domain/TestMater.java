@@ -1,72 +1,60 @@
 package com.hh.test.domain;
 
+import java.util.List;
+import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
 import com.mybatisflex.annotation.Column;
 import com.mybatisflex.annotation.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-
-import javax.validation.constraints.Size;
-import java.util.Date;
-import java.util.List;
+import javax.validation.constraints.*;
+import com.hh.common.core.domain.BaseEntity;
 
 /**
  * 主子演示对象 test_mater
  *
  * @author hh
- * @date 2023-04-09
+ * @date 2023-10-24
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Table(value = "test_mater")
-public class TestMater extends BaseEntity {
+public class TestMater extends BaseEntity
+{
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 律师所名称
-     */
+    /** 律师所名称 */
     @Excel(name = "律师所名称")
     @Size(max = 30, message = "律师所名称长度不能超过30")
     private String lawFirmName;
 
-    /**
-     * 地址
-     */
+    /** 地址 */
     @Excel(name = "地址")
     @Size(max = 255, message = "地址长度不能超过255")
     private String address;
 
-    /**
-     * logo图片id
-     */
+    /** logo图片id */
     @Excel(name = "logo图片id")
     @Size(max = 255, message = "logo图片id长度不能超过255")
     private String fileId;
 
-    /**
-     * 删除标志（0代表存在 2代表删除）
-     */
+    /** 删除标志（0代表存在 2代表删除） */
+    @Excel(name = "删除标志", readConverterExp = "0=代表存在,2=代表删除")
+    @Size(max = 1, message = "删除标志（0代表存在 2代表删除）长度不能超过1")
     @Column(isLogicDelete = true)
     private String delFlag;
 
-    /**
-     * 状态
-     */
+    /** 状态 */
     @Excel(name = "状态")
     private Integer state;
 
-    /**
-     * 发布时间
-     */
+    /** 发布时间 */
     @Excel(name = "发布时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date publishTime;
 
-    /**
-     * 子信息
-     */
+    /** 子信息 */
     @Column(ignore = true)
     private List<TestSub> testSubList;
 

@@ -2,132 +2,104 @@ package com.hh.test.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.test.domain.TestMater;
 import com.hh.test.domain.TestSub;
 import com.hh.test.mapper.TestMaterMapper;
 import com.hh.test.service.ITestMaterService;
 import com.hh.test.service.ITestSubService;
-import com.mybatisflex.core.query.QueryWrapper;
-import org.springframework.stereotype.Service;
+import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatisflex.service.impl.BaseServiceImpl;
+import com.hh.mybatisflex.utils.PageUtils;
+import com.mybatisflex.core.paginate.Page;
+import com.mybatisflex.core.query.QueryChain;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
 import javax.annotation.Resource;
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.List;
+
+import java.util.*;
 import java.util.Map;
 
-import static com.hh.test.domain.tables.TestMaterTableDef.test_mater;
-import static com.hh.test.domain.tables.TestSubTableDef.test_sub;
+import static com.hh.test.domain.table.TestMaterTableDef.test_mater;
+import static com.hh.test.domain.table.TestSubTableDef.test_sub;
 
 /**
  * 主子演示Service业务层处理
  *
  * @author hh
- * @date 2023-05-17
+ * @date 2023-10-24
  */
-@Service
+@Component
 public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestMater> implements ITestMaterService {
+
     @Resource
     private ITestSubService testSubService;
 
 
     @Override
-    public QueryWrapper buildWrapper(TestMater testMater) {
+    public TestMater selectById(Long id) {
+        TestMater testMater = getMapper().selectOneById(id);
+        List<TestSub> subDoList = testSubService.list(test_sub.legal_id.eq(testMater.getId()));
+        testMater.setTestSubList(subDoList);
+        return testMater;
+
+    }
+
+    @Override
+    public TableDataInfo<TestMater> selectPage(PageDomain pageDomain, TestMater testMater) {
+        Page<TestMater> page = buildQuery(testMater).page(new Page<>(pageDomain.getPageNum(), pageDomain.getPageSize()));
+        if (CollUtil.isEmpty(page.getRecords())) {
+            page.setRecords(Collections.emptyList());
+        }
+        return PageUtils.build(page);
+    }
+
+    @Override
+    public List<TestMater> selectList(TestMater testMater) {
+        return buildQuery(testMater).list();
+    }
+
+    public QueryChain<TestMater> buildQuery(TestMater testMater) {
         Map<String, Object> params = testMater.getParams();
-        QueryWrapper query = QueryWrapper.create()
+        return this.queryChain()
                 .where(test_mater.law_firm_name.like(testMater.getLawFirmName()))
                 .and(test_mater.address.eq(testMater.getAddress()))
                 .and(test_mater.file_id.eq(testMater.getFileId()))
                 .and(test_mater.state.eq(testMater.getState()))
                 .and(test_mater.publish_time.between(params.get("beginPublishTime"), params.get("endPublishTime"))
                         .when(!ObjectUtil.hasNull(params.get("beginPublishTime"), params.get("endPublishTime"))));
-        return query;
     }
 
-    /**
-     * 根据id查询
-     *
-     * @param id 主键
-     * @return 实体
-     */
-    @Override
-    public TestMater getById(Serializable id) {
-        TestMater testMater = super.getById(id);
-        List<TestSub> testSubList = testSubService.list(test_sub.legal_id.eq(testMater.getId()));
-        testMater.setTestSubList(testSubList);
-        return testMater;
-    }
-
-    /**
-     * 新增主子演示
-     *
-     * @param testMater 主子演示
-     * @return 结果
-     */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean add(TestMater testMater) {
-        boolean flag = super.save(testMater);
+    public int insert(TestMater testMater) {
+        int rows = getMapper().insertSelective(testMater);
         insertTestSub(testMater);
-        return flag;
+        return rows;
     }
 
-    /**
-     * 修改主子演示
-     *
-     * @param testMater 主子演示
-     * @return 结果
-     */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean edit(TestMater testMater) {
+    public int update(TestMater testMater) {
         testSubService.remove(test_sub.legal_id.eq(testMater.getId()));
         insertTestSub(testMater);
-        return super.updateById(testMater);
+        return getMapper().update(testMater);
     }
 
-    /**
-     * 批量删除主子演示
-     *
-     * @param ids 需要删除的主子演示主键
-     * @return 结果
-     */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean removeByIds(Collection<? extends Serializable> ids) {
-        testSubService.remove(test_sub.legal_id.in(ids));
-        return super.removeByIds(ids);
+    public int deleteByIds(Long[] ids) {
+        List<Long> idList = Arrays.asList(ids);
+        testSubService.remove(test_sub.legal_id.in(idList));
+        return getMapper().deleteBatchByIds(idList);
     }
 
-    /**
-     * 删除主子演示信息
-     *
-     * @param id 主子演示主键
-     * @return 结果
-     */
-    @Transactional(rollbackFor = Exception.class)
-    @Override
-    public boolean removeById(Serializable id) {
-        testSubService.remove(test_sub.legal_id.eq(id));
-        return super.removeById(id);
-    }
-
-    /**
-     * 新增子信息
-     *
-     * @param testMater 主子演示对象
-     */
     private void insertTestSub(TestMater testMater) {
-        List<TestSub> testSubList = testMater.getTestSubList();
+        List<TestSub> subList = testMater.getTestSubList();
         Long id = testMater.getId();
-        if (CollUtil.isNotEmpty(testSubList)) {
-            for (TestSub testSub : testSubList) {
-                testSub.setId(null);
-                testSub.setLegalId(id);
-            }
-            testSubService.saveBatch(testSubList);
+        if (CollUtil.isNotEmpty(subList)) {
+            subList.forEach(sub -> sub.setLegalId(id));
+            testSubService.saveBatch(subList);
         }
     }
 }

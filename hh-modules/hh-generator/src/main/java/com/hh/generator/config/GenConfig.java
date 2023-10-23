@@ -49,6 +49,11 @@ public class GenConfig {
      */
     public static String exportEnable;
 
+    /**
+     * 是否需要审批流
+     */
+    public static String flowEnable;
+
     public static String getAuthor() {
         return author;
     }
@@ -110,5 +115,14 @@ public class GenConfig {
     @Value("${exportEnable}")
     public void setExportEnable(String exportEnable) {
         GenConfig.exportEnable = exportEnable;
+    }
+
+    public static String getFlowEnable() {
+        return flowEnable;
+    }
+
+    @Value("${flowEnable}")
+    public void setFlowEnable(String flowEnable) {
+        GenConfig.flowEnable = flowEnable;
     }
 }

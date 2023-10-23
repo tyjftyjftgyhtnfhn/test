@@ -11,41 +11,33 @@ import lombok.EqualsAndHashCode;
  * 子对象 test_sub
  *
  * @author hh
- * @date 2023-04-09
+ * @date 2023-10-24
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Table(value = "test_sub")
-public class TestSub extends BaseEntity {
+public class TestSub extends BaseEntity
+{
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 事务所id
-     */
+    /** 事务所id */
     @Excel(name = "事务所id")
     private Long legalId;
 
-    /**
-     * 律师名称
-     */
+    /** 律师名称 */
     @Excel(name = "律师名称")
     private String lawyerName;
 
-    /**
-     * 联系电话
-     */
+    /** 联系电话 */
     @Excel(name = "联系电话")
     private Long phone;
 
-    /**
-     * 简介
-     */
+    /** 简介 */
     @Excel(name = "简介")
     private String briefIntroduction;
 
-    /**
-     * 删除标志（0代表存在 2代表删除）
-     */
+    /** 删除标志（0代表存在 2代表删除） */
+    @Excel(name = "删除标志", readConverterExp = "0=代表存在,2=代表删除")
     @Column(isLogicDelete = true)
     private String delFlag;
 

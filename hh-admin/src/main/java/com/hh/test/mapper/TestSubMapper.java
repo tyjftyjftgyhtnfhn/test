@@ -4,11 +4,12 @@ import com.hh.test.domain.TestSub;
 import com.mybatisflex.core.BaseMapper;
 
 /**
- * 子Mapper接口
+ * 子Mapper接口 test_sub
  *
  * @author hh
- * @date 2023-05-03
+ * @date 2023-10-24
  */
-public interface TestSubMapper extends BaseMapper<TestSub> {
+public interface TestSubMapper extends BaseMapper<TestSub>
+{
 
 }

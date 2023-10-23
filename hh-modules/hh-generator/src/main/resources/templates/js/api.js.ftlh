@@ -42,3 +42,22 @@ export function del${BusinessName}(${pkColumn.javaField}) {
     method: 'delete'
   })
 }
+
+<#if table.exportEnable == 'Y'>
+// 提交审批${functionName}
+export function submit(id) {
+  return request({
+    url: '/${moduleName}/${businessName}/submit/' + id,
+    method: 'get'
+  })
+}
+
+// 办理${functionName}
+export function handle(data, taskId, skipType, message) {
+  return request({
+    url: '/${moduleName}/${businessName}/handle?taskId=' + taskId + '&skipType=' + skipType + '&message=' + message,
+    data: data,
+    method: 'post'
+  })
+}
+</#if>

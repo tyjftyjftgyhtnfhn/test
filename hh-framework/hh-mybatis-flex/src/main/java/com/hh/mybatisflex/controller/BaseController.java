@@ -10,11 +10,8 @@ import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
 import com.hh.common.utils.DateUtils;
-import com.hh.common.utils.ExceptionUtil;
-import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.sql.SqlUtil;
-import com.hh.mybatisflex.service.IBaseService;
 import com.hh.mybatisflex.utils.PageUtils;
 import com.mybatisflex.core.paginate.Page;
 import org.slf4j.Logger;
@@ -23,7 +20,6 @@ import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
 
 import java.beans.PropertyEditorSupport;
-import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
@@ -34,73 +30,6 @@ import java.util.List;
  */
 public class BaseController<T extends BaseEntity> {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-    public IBaseService<T> getBaseService() {
-        return null;
-    }
-
-    public TableDataInfo<T> basePage(PageDomain pageDomain, T entity) {
-        try {
-            Page<T> page = getBaseService().selectPage(pageDomain, entity);
-            return getFlexTable(page);
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.page");
-            logger.error(msg, e);
-            return TableDataInfo.fail(ExceptionUtil.handleMsg(msg, e));
-        }
-    }
-
-    public R<List<T>> baseList(T entity) {
-        try {
-            List<T> list = getBaseService().selectList(entity);
-            return R.ok(list);
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.list");
-            logger.error(msg, e);
-            return R.fail(ExceptionUtil.handleMsg(msg, e));
-        }
-    }
-
-    public R<T> getBaseInfo(Serializable id) {
-        try {
-            return R.ok(getBaseService().getById(id));
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.detail");
-            logger.error(msg, e);
-            return R.fail(ExceptionUtil.handleMsg(msg, e));
-        }
-    }
-
-    public R baseAdd(T entity) {
-        try {
-            return toR(getBaseService().add(entity));
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.add");
-            logger.error(msg, e);
-            return R.fail(ExceptionUtil.handleMsg(msg, e));
-        }
-    }
-
-    public R baseEdit(T entity) {
-        try {
-            return toR(getBaseService().edit(entity));
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.update");
-            logger.error(msg, e);
-            return R.fail(ExceptionUtil.handleMsg(msg, e));
-        }
-    }
-
-    public R baserRemove(List<? extends Serializable> ids) {
-        try {
-            return toR(getBaseService().removeByIds(ids));
-        } catch (Exception e) {
-            String msg = MessageUtils.message("controller.delete");
-            logger.error(msg, e);
-            return R.fail(ExceptionUtil.handleMsg(msg, e));
-        }
-    }
-
 
     /**
      * 将前台传递过来的日期格式的字符串，自动转化为Date类型
@@ -224,7 +153,7 @@ public class BaseController<T extends BaseEntity> {
      * @param rows 影响行数
      * @return 操作结果
      */
-    protected R toR(int rows) {
+    protected R<Void> toR(int rows) {
         return rows > 0 ? R.ok() : R.fail();
     }
 
@@ -234,7 +163,7 @@ public class BaseController<T extends BaseEntity> {
      * @param flag true/false
      * @return 操作结果
      */
-    protected R toR(boolean flag) {
+    protected R<Void> toR(boolean flag) {
         return flag ? R.ok() : R.fail();
     }
 

@@ -128,7 +128,6 @@ public class FreemarkerUtils {
     public static List<String> getTemplateList(String tplCategory) {
         List<String> templates = new ArrayList<String>();
         templates.add("templates/java/domain.java.ftlh");
-        templates.add("templates/java/tableDef.java.ftlh");
         templates.add("templates/java/mapper.java.ftlh");
         templates.add("templates/java/service.java.ftlh");
         templates.add("templates/java/serviceImpl.java.ftlh");
@@ -139,11 +138,13 @@ public class FreemarkerUtils {
         if (GenConstants.TPL_CRUD.equals(tplCategory)) {
             templates.add("templates/vue/index.vue.ftlh");
             templates.add("templates/vue/dialog.vue.ftlh");
+            templates.add("templates/vue/approve.vue.ftlh");
         } else if (GenConstants.TPL_TREE.equals(tplCategory)) {
             templates.add("templates/vue/index-tree.vue.ftlh");
         } else if (GenConstants.TPL_SUB.equals(tplCategory)) {
             templates.add("templates/vue/index.vue.ftlh");
             templates.add("templates/vue/dialog.vue.ftlh");
+            templates.add("templates/vue/approve.vue.ftlh");
             templates.add("templates/java/sub-domain.java.ftlh");
             templates.add("templates/java/sub-mapper.java.ftlh");
             templates.add("templates/java/sub-service.java.ftlh");
@@ -179,8 +180,6 @@ public class FreemarkerUtils {
         }
         if (template.equals("sub-domain.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory())) {
             fileName = StringUtils.format("{}/domain/{}.java", javaPath, genTable.getSubTable().getClassName());
-        } else if (template.equals("tableDef.java.ftlh")) {
-            fileName = StringUtils.format("{}/domain/tables/{}TableDef.java", javaPath, className);
         } else if (template.equals("mapper.java.ftlh")) {
             fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, className);
         } else if (template.equals("sub-mapper.java.ftlh") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory())) {
@@ -205,6 +204,8 @@ public class FreemarkerUtils {
             fileName = StringUtils.format("{}/api/{}/{}.js", vuePath, moduleName, businessName);
         } else if (template.equals("index.vue.ftlh")) {
             fileName = StringUtils.format("{}/views/{}/{}/index.vue", vuePath, moduleName, businessName);
+        } else if (template.equals("approve.vue.ftlh")) {
+            fileName = StringUtils.format("{}/views/{}/{}/approve.vue", vuePath, moduleName, businessName);
         } else if (template.equals("dialog.vue.ftlh")) {
             fileName = StringUtils.format("{}/views/{}/{}/dialog.vue", vuePath, moduleName, businessName);
         } else if (template.equals("index-tree.vue.ftlh")) {

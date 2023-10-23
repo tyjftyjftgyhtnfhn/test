@@ -251,7 +251,7 @@ public class GenTableServiceImpl implements IGenTableService {
         List<String> templates = FreemarkerUtils.getTemplateList(table.getTplCategory());
         for (String template : templates) {
             if (!StringUtils.containsAny(template, "sql.ftlh", "api.js.ftlh", "index.vue.ftlh"
-                    , "dialog.vue.ftlh", "index-tree.vue.ftlh")) {
+                    , "dialog.vue.ftlh", "approve.vue.ftlh", "index-tree.vue.ftlh")) {
                 try {
                     // 模板文件的Template和表数据进行渲染，返回新生成文件的字符串
                     String content = FreemarkerUtils.getContentString(freemaker, contextMap, template);

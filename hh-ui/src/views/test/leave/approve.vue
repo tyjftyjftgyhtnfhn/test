@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <!-- 添加或修改OA 请假申请对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="1000px" v-if="open" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
         <el-form-item label="请假类型" prop="type">
           <el-select v-model="form.type" placeholder="请选择请假类型" :disabled="true">
@@ -37,7 +37,6 @@
         <el-form-item label="请假天数" prop="day">
           <el-input-number v-model="form.day"  :min="1" :max="99" label="请输入请假天数"></el-input-number>
         </el-form-item>
-
         <el-divider></el-divider>
         <el-form-item label="审批意见" prop="message">
           <el-input v-model="form.message" type="textarea" placeholder="请输入审批意见"
@@ -122,6 +121,7 @@ export default {
   methods: {
     // 取消按钮
     cancel() {
+      this.open = false;
       this.reset();
     },
     // 表单重置
@@ -134,7 +134,6 @@ export default {
         endTime: null,
         day: null,
         message: null,
-        taskId: null,
         flowStatus: null,
         createBy: null,
         createTime: null,

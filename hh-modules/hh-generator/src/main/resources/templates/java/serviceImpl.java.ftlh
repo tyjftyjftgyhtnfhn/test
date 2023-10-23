@@ -1,39 +1,60 @@
 package ${packageName}.service.impl;
 
-<#if table.sub>
+<#if table.crud || table.sub>
 import cn.hutool.core.collection.CollUtil;
 </#if>
+<#list columns as column>
+    <#if column.query>
+        <#if  column.queryType == "BETWEEN">
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.mybatisflex.service.impl.BaseServiceImpl;
-import com.mybatisflex.core.query.QueryWrapper;
-import org.springframework.stereotype.Service;
+<#break>
+        </#if>
+    </#if>
+</#list>
+import ${packageName}.domain.${ClassName};
 <#if table.sub>
 import ${packageName}.domain.${subClassName};
 </#if>
 import ${packageName}.mapper.${ClassName}Mapper;
-import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
 <#if table.sub>
 import ${packageName}.service.I${subClassName}Service;
 </#if>
-<#if table.sub>
+<#if table.crud || table.sub>
+import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.page.TableDataInfo;
+</#if>
+<#if table.exportEnable == 'Y'>
+import com.hh.common.utils.uuid.IdUtils;
+import com.hh.security.utils.SecurityUtils;
+import com.warm.flow.core.domain.dto.FlowParams;
+import com.warm.flow.core.domain.entity.FlowInstance;
+import com.warm.flow.core.service.InsService;
+import java.util.stream.Collectors;
+import com.hh.system.api.domain.SysRole;
+</#if>
+import com.hh.mybatisflex.service.impl.BaseServiceImpl;
+<#if table.crud ||  table.sub>
+import com.hh.mybatisflex.utils.PageUtils;
+import com.mybatisflex.core.paginate.Page;
+</#if>
+import com.mybatisflex.core.query.QueryChain;
+import org.springframework.stereotype.Component;
+<#if table.sub || table.exportEnable == 'Y'>
 import org.springframework.transaction.annotation.Transactional;
+import javax.annotation.Resource;
 </#if>
 
-<#if table.sub>
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.List;
-</#if>
+import java.util.*;
 <#list columns as column>
     <#if  column.queryType == "BETWEEN">
 import java.util.Map;
     </#if>
 </#list>
 
-import static ${packageName}.domain.tables.${ClassName}TableDef.${tableName};
+import static ${packageName}.domain.table.${ClassName}TableDef.${tableName};
 <#if table.sub>
-import static ${packageName}.domain.tables.${subClassName}TableDef.${subTableName};
+import static ${packageName}.domain.table.${subClassName}TableDef.${subTableName};
 </#if>
 
 /**
@@ -42,9 +63,14 @@ import static ${packageName}.domain.tables.${subClassName}TableDef.${subTableNam
  * @author ${author}
  * @date ${datetime}
  */
-@Service
-public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service
-{
+@Component
+public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service {
+
+<#if table.exportEnable == 'Y'>
+    @Resource
+    private InsService insService;
+</#if>
+
 <#if table.sub>
     @Resource
     private I${subClassName}Service ${subclassName}Service;
@@ -52,14 +78,42 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
 </#if>
 
     @Override
-    public QueryWrapper buildWrapper(${ClassName} entity) {
+    public ${ClassName} selectById(${pkColumn.javaType} ${pkColumn.javaField}) {
+        <#if table.sub>
+        ${ClassName} ${className} = getMapper().selectOneById(${pkColumn.javaField});
+        List<${subClassName}> subDoList = ${subclassName}Service.list(${subTableName}.${subTableFkName}.eq(testMater.get${pkColumn.capJavaField}()));
+        ${className}.set${subClassName}List(subDoList);
+        return ${className};
+        <#else>
+        return getMapper().selectOneById(${pkColumn.javaField});
+        </#if>
+
+    }
+
+<#if table.crud || table.sub>
+    @Override
+    public TableDataInfo<${ClassName}> selectPage(PageDomain pageDomain, ${ClassName} ${className}) {
+        Page<${ClassName}> page = buildQuery(${className}).page(new Page<>(pageDomain.getPageNum(), pageDomain.getPageSize()));
+        if (CollUtil.isEmpty(page.getRecords())) {
+            page.setRecords(Collections.emptyList());
+        }
+        return PageUtils.build(page);
+    }
+</#if>
+
+    @Override
+    public List<${ClassName}> selectList(${ClassName} ${className}) {
+        return buildQuery(${className}).list();
+    }
+
+    public QueryChain<${ClassName}> buildQuery(${ClassName} ${className}) {
 <#list columns as column>
     <#if  column.queryType == "BETWEEN">
-        Map<String, Object> params = entity.getParams();
+        Map<String, Object> params = ${className}.getParams();
         <#break/>
     </#if>
 </#list>
-        QueryWrapper query = QueryWrapper.create()
+        return this.queryChain()
 <#assign  endNum = 0>
 <#list columns as column>
     <#if column.query>
@@ -76,109 +130,139 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
         <#import "/templates/function/util.ftlh" as util>
         <#if  queryType != "BETWEEN">
-            .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(entity.get${AttrName}()))<#if queryNum == endNum>;</#if>
+                .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}()))<#if queryNum == endNum>;</#if>
         <#else>
-            .${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
-                .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))))<#if queryNum == endNum>;</#if>
+                .${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
+                        .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))))<#if queryNum == endNum>;</#if>
         </#if>
         <#if connection == 'where'>
             <#assign  connection = 'and'>
         </#if>
     </#if>
 </#list>
-        return query;
+    }
+
+<#if table.sub || table.exportEnable == 'Y'>
+    @Transactional(rollbackFor = Exception.class)
+</#if>
+    @Override
+    public boolean insert(${ClassName} ${className}) {
+<#list columns  as column>
+</#list>
+<#if table.sub>
+        int rows = getMapper().insertSelective(${className});
+        insert${subClassName}(${className});
+        return rows > 0;
+<#else>
+    <#if table.exportEnable == 'Y'>
+        Long id = IdUtils.snowflakeId();
+        LoginUser user = SecurityUtils.getLoginUser();
+        FlowParams flowParams = FlowParams.build().flowCode("${tableName}")
+        .createBy(user.getUser().getUserId().toString())
+        .nickName(user.getUser().getNickName())
+        .tenantId(SecurityUtils.getLoginUser().getDeptId());
+        FlowInstance instance = insService.start(String.valueOf(id), flowParams);
+        ${className}.setId(id);
+        ${className}.setInstanceId(instance.getId());
+        ${className}.setNodeCode(instance.getNodeCode());
+        ${className}.setNodeName(instance.getNodeName());
+        ${className}.setFlowStatus(instance.getFlowStatus());
+        return save(${className});
+    <#else>
+        return getMapper().insertSelective(${className}) > 0;
+    </#if>
+</#if>
     }
 
 <#if table.sub>
-    /**
-    * 根据${pkColumn.javaField}查询
-    *
-    * @param ${pkColumn.javaField} 主键
-    * @return 实体
-    */
-    @Override
-    public ${ClassName} getById(Serializable ${pkColumn.javaField}) {
-        ${ClassName} ${className} = super.getById(${pkColumn.javaField});
-        List<${subClassName}> ${subclassName}List = ${subclassName}Service.list(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
-        ${className}.set${subClassName}List(${subclassName}List);
-        return ${className};
-    }
-
-    /**
-     * 新增${functionName}
-     *
-     * @param ${className} ${functionName}
-     * @return 结果
-     */
     @Transactional(rollbackFor = Exception.class)
+</#if>
     @Override
-    public boolean add(${ClassName} ${className})
-    {
-        boolean flag = super.save(${className});
-        insert${subClassName}(${className});
-        return flag;
-    }
-
-    /**
-     * 修改${functionName}
-     *
-     * @param ${className} ${functionName}
-     * @return 结果
-     */
-    @Transactional(rollbackFor = Exception.class)
-    @Override
-    public boolean edit(${ClassName} ${className})
-    {
+    public boolean update(${ClassName} ${className}) {
+<#list columns as column>
+</#list>
+<#if table.sub>
         ${subclassName}Service.remove(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
         insert${subClassName}(${className});
-        return super.updateById(${className});
+</#if>
+        return getMapper().update(${className}) > 0;
     }
 
-    /**
-     * 批量删除${functionName}
-     *
-     * @param ${pkColumn.javaField}s 需要删除的${functionName}主键
-     * @return 结果
-     */
+<#if table.sub || table.exportEnable == 'Y'>
     @Transactional(rollbackFor = Exception.class)
+</#if>
     @Override
-    public boolean removeByIds(Collection<? extends Serializable> ${pkColumn.javaField}s)
-    {
-        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.in(${pkColumn.javaField}s));
-        return super.removeByIds(${pkColumn.javaField}s);
+    public boolean deleteByIds(${pkColumn.javaType}[] ${pkColumn.javaField}s) {
+<#if table.sub>
+        List<${pkColumn.javaType}> ${pkColumn.javaField}List = Arrays.asList(${pkColumn.javaField}s);
+        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.in(${pkColumn.javaField}List));
+        return getMapper().deleteBatchByIds(${pkColumn.javaField}List) > 0;
+<#else>
+    <#if table.exportEnable == 'Y'>
+        List<${ClassName}> ${className}List = listByIds(Arrays.asList(ids));
+        if (removeByIds(Arrays.asList(ids))) {
+            List<Long> instanceIds = ${className}List.stream().map(${ClassName}::getInstanceId).collect(Collectors.toList());
+            return insService.remove(instanceIds);
+        }
+        return false;
+     <#else>
+        return getMapper().deleteBatchByIds(Arrays.asList(${pkColumn.javaField}s)) > 0;
+    </#if>
+</#if>
     }
+<#if table.sub>
 
-    /**
-     * 删除${functionName}信息
-     *
-     * @param ${pkColumn.javaField} ${functionName}主键
-     * @return 结果
-     */
+<#if table.exportEnable == 'Y'>
+    @Override
     @Transactional(rollbackFor = Exception.class)
-    @Override
-    public boolean removeById(Serializable ${pkColumn.javaField})
-    {
-        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.eq(${pkColumn.javaField}));
-        return super.removeById(${pkColumn.javaField});
+    public boolean submit(Long id) {
+        ${ClassName} testLeave = getById(id);
+        LoginUser user = SecurityUtils.getLoginUser();
+        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
+                .nickName(user.getUser().getNickName())
+                .skipType(SkipType.PASS.getKey());
+        List<SysRole> roles = user.getUser().getRoles();
+        if (Objects.nonNull(roles)) {
+            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+            flowParams.permissionFlag(roleList);
+        }
+        FlowInstance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
+        ${className}.setNodeCode(instance.getNodeCode());
+        ${className}.setNodeName(instance.getNodeName());
+        ${className}.setFlowStatus(instance.getFlowStatus());
+        return updateById(${className});
     }
+	
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Boolean handle(${ClassName} ${className}, Long taskId, String skipType, String message) {
+        // 设置流转参数
+        LoginUser user = SecurityUtils.getLoginUser();
+        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
+                .nickName(user.getUser().getNickName())
+                .skipType(skipType)
+                .message(message);
+        List<SysRole> roles = user.getUser().getRoles();
+        if (Objects.nonNull(roles)) {
+            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+            flowParams.permissionFlag(roleList);
+        }
 
-    /**
-     * 新增${subTable.functionName}信息
-     *
-     * @param ${className} ${functionName}对象
-     */
-    private void insert${subClassName}(${ClassName} ${className})
-    {
-        List<${subClassName}> ${subclassName}List = ${className}.get${subClassName}List();
+        FlowInstance instance = insService.skip(taskId, flowParams);
+        ${className}.setNodeCode(instance.getNodeCode());
+        ${className}.setNodeName(instance.getNodeName());
+        ${className}.setFlowStatus(instance.getFlowStatus());
+        updateById(${className});
+        return true;
+    }
+</#if>
+	
+    private void insert${subClassName}(${ClassName} ${className}) {
+        List<${subClassName}> subList = ${className}.get${subClassName}List();
         ${pkColumn.javaType} ${pkColumn.javaField} = ${className}.get${pkColumn.capJavaField}();
-        if (CollUtil.isNotEmpty(${subclassName}List))
-        {
-            for (${subClassName} ${subclassName} : ${subclassName}List)
-            {
-                ${subclassName}.set${subTable.pkColumn.capJavaField}(null);
-                ${subclassName}.set${subTableFkClassName}(${pkColumn.javaField});
-            }
-            ${subclassName}Service.saveBatch(${subclassName}List);
+        if (CollUtil.isNotEmpty(subList)) {
+            subList.forEach(sub -> sub.set${subTableFkClassName}(${pkColumn.javaField}));
+            ${subclassName}Service.saveBatch(subList);
         }
     }
 </#if>

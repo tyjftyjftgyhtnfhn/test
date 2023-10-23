@@ -39,7 +39,7 @@
         <hutool.version>5.8.15</hutool.version>
         <flatten-version>1.2.7</flatten-version>
         <lombok.version>1.18.24</lombok.version>
-        <mybatis-flex.version>1.5.7</mybatis-flex.version>
+        <mybatis-flex.version>1.6.4</mybatis-flex.version>
         <warm-flow>0.5.2</warm-flow>
     </properties>
 
@@ -217,12 +217,6 @@
                 <version>${hh.version}</version>
             </dependency>
 
-            <!--            <dependency>-->
-            <!--                <groupId>com.hh</groupId>-->
-            <!--                <artifactId>hh-mybatis</artifactId>-->
-            <!--                <version>${hh.version}</version>-->
-            <!--            </dependency>-->
-
             <dependency>
                 <groupId>com.hh</groupId>
                 <artifactId>hh-mybatis-flex</artifactId>
@@ -313,33 +307,20 @@
                     <source>${java.version}</source>
                     <target>${java.version}</target>
                     <encoding>${project.build.sourceEncoding}</encoding>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                        <path>
+                            <groupId>com.mybatis-flex</groupId>
+                            <artifactId>mybatis-flex-processor</artifactId>
+                            <version>${mybatis-flex.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
-            <!--            <plugin>-->
-            <!--                <groupId>org.codehaus.mojo</groupId>-->
-            <!--                <artifactId>flatten-maven-plugin</artifactId>-->
-            <!--                <version>${flatten-version}</version>-->
-            <!--                <configuration>-->
-            <!--                    <updatePomFile>true</updatePomFile>-->
-            <!--                    <flattenMode>resolveCiFriendliesOnly</flattenMode>-->
-            <!--                </configuration>-->
-            <!--                <executions>-->
-            <!--                    <execution>-->
-            <!--                        <id>flatten</id>-->
-            <!--                        <phase>process-resources</phase>-->
-            <!--                        <goals>-->
-            <!--                            <goal>flatten</goal>-->
-            <!--                        </goals>-->
-            <!--                    </execution>-->
-            <!--                    <execution>-->
-            <!--                        <id>flatten.clean</id>-->
-            <!--                        <phase>clean</phase>-->
-            <!--                        <goals>-->
-            <!--                            <goal>clean</goal>-->
-            <!--                        </goals>-->
-            <!--                    </execution>-->
-            <!--                </executions>-->
-            <!--            </plugin>-->
         </plugins>
     </build>
 

@@ -38,6 +38,7 @@
               <el-input-number v-model="form.day"  :min="1" :max="99" label="请输入请假天数"></el-input-number>
             </el-form-item>
       </el-form>
+
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
         <el-button @click="cancel" v-if="!disabled">取 消</el-button>
