@@ -25,3 +25,9 @@ values('${functionName}删除', @parentId, '5',  '#', '', 1, 0, 'F', '0', '0', '
 insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
 values('${functionName}导出', @parentId, '6',  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:export',       '#', 'admin', sysdate(), '', null, '');
 </#if>
+
+<#if table.exportEnable == 'Y'>
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('${functionName}提交', @parentId, '7',  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:submit',       '#', 'admin', sysdate(), '', null, '');
+</#if>
+

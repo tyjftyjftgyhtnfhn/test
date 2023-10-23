@@ -47,13 +47,13 @@
 
 <#macro dateColumn columnType comment javaField>
     <#if columnType == 'datetime'>
-        <el-table-column label="${comment}" align="center" prop="${javaField}" width="160" sortable="custom" :show-overflow-tooltip="true">
+        <el-table-column label="${comment}" align="center" prop="${javaField}" width="160" :show-overflow-tooltip="true">
             <template slot-scope="scope">
                 <span>{{ parseTime(scope.row.${javaField}) }}</span>
             </template>
         </el-table-column>
     <#else >
-        <el-table-column label="${comment}" align="center" prop="${javaField}" width="100" sortable="custom" :show-overflow-tooltip="true">
+        <el-table-column label="${comment}" align="center" prop="${javaField}" width="100" :show-overflow-tooltip="true">
             <template slot-scope="scope">
                 <span>{{ parseTime(scope.row.${javaField}, '{y}-{m}-{d}') }}</span>
             </template>

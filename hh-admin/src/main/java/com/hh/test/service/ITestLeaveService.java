@@ -1,9 +1,9 @@
 package com.hh.test.service;
 
+import com.hh.test.domain.TestLeave;
 import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.mybatisflex.service.IBaseService;
-import com.hh.test.domain.TestLeave;
 
 import java.util.List;
 
@@ -11,10 +11,8 @@ import java.util.List;
  * OA 请假申请Service接口
  *
  * @author hh
- * @date 2023-04-07
  */
 public interface ITestLeaveService extends IBaseService<TestLeave> {
-
     /**
      * 查询OA 请假申请
      *
@@ -64,15 +62,15 @@ public interface ITestLeaveService extends IBaseService<TestLeave> {
      */
     public boolean deleteByIds(Long[] ids);
 
-    /**
+	/**
      * 提交审批
      *
      * @param id
      * @return
      */
-    boolean submit(Long id);
-
-    /**
+    public boolean submit(Long id);
+	
+	/**
      * 办理
      *
      * @param testLeave
@@ -82,4 +80,5 @@ public interface ITestLeaveService extends IBaseService<TestLeave> {
      * @return
      */
     Boolean handle(TestLeave testLeave, Long taskId, String skipType, String message);
+
 }

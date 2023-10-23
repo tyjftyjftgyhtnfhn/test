@@ -67,12 +67,10 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @GetMapping("/list")
 <#if table.crud || table.sub>
     public TableDataInfo<${ClassName}> list(PageDomain pageDomain, ${ClassName} ${className})
-    {
         return ${className}Service.selectPage(pageDomain, ${className});
     }
 <#elseif table.tree>
-    public R<List<${ClassName}>> list(${ClassName} ${className})
-    {
+    public R<List<${ClassName}>> list(${ClassName} ${className}) {
         return R.ok(${className}Service.selectList(${className}));
     }
 </#if>
@@ -87,8 +85,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:export')")
     @Log(title = "${functionName}", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, ${ClassName} ${className})
-    {
+    public void export(HttpServletResponse response, ${ClassName} ${className}) {
         List<${ClassName}> list = ${className}Service.selectList(${className});
         ExcelUtil<${ClassName}> util = new ExcelUtil<>(${ClassName}.class);
         util.exportExcel(response, list, "${functionName}数据");
@@ -103,8 +100,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
 </#if>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:query')")
     @GetMapping(value = "/{${pkColumn.javaField}}")
-    public R<${ClassName}> getInfo(@PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField})
-    {
+    public R<${ClassName}> getInfo(@PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField}) {
         return R.ok(${className}Service.selectById(${pkColumn.javaField}));
     }
 
@@ -117,8 +113,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:add')")
     @Log(title = "${functionName}", businessType = BusinessType.INSERT)
     @PostMapping
-    public R<Void> add(@RequestBody ${ClassName} ${className})
-    {
+    public R<Void> add(@RequestBody ${ClassName} ${className}) {
         return toR(${className}Service.insert(${className}));
     }
 
@@ -131,8 +126,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:edit')")
     @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R<Void> edit(@RequestBody ${ClassName} ${className})
-    {
+    public R<Void> edit(@RequestBody ${ClassName} ${className}) {
         return toR(${className}Service.update(${className}));
     }
 
@@ -145,8 +139,30 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:remove')")
     @Log(title = "${functionName}", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{${pkColumn.javaField}s}")
-    public R<Void> remove(@PathVariable Long[] ${pkColumn.javaField}s)
-    {
+    public R<Void> remove(@PathVariable Long[] ${pkColumn.javaField}s) {
         return toR(${className}Service.deleteByIds(${pkColumn.javaField}s));
     }
+	
+<#if table.flowEnable == 'Y'>	
+    /**
+     * 提交审批
+     */
+    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:submit')")
+    @Log(title = "${functionName}", businessType = BusinessType.OTHER)
+    @GetMapping(value = "/submit/{id}")
+    public R<Void> submit(@PathVariable("id") Long id) {
+        return toR(${className}Service.submit(id));
+    }
+
+    /**
+     * 办理
+     */
+    @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
+    @Log(title = "流程实例", businessType = BusinessType.OTHER)
+    @PostMapping("/handle")
+    public R<Void> handle(@RequestBody ${ClassName} ${className}, Long taskId, String skipType, String message) {
+        return toR(${className}Service.handle(testLeave, taskId, skipType, message));
+    }
+</#if>	
+
 }

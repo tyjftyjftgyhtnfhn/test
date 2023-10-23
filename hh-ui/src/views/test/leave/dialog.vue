@@ -2,7 +2,7 @@
   <div class="app-container">
     <!-- 添加或修改OA 请假申请对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="100px"  :disabled="disabled">
+      <el-form ref="form" :model="form" :rules="rules" label-width="110px"  :disabled="disabled">
             <el-form-item label="请假类型" prop="type">
               <el-select v-model="form.type" placeholder="请选择请假类型">
                 <el-option
@@ -35,10 +35,9 @@
               </el-date-picker>
             </el-form-item>
             <el-form-item label="请假天数" prop="day">
-              <el-input-number v-model="form.day"  :min="1" :max="99" label="请输入请假天数"></el-input-number>
+              <el-input v-model="form.day" placeholder="请输入请假天数" />
             </el-form-item>
       </el-form>
-
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
         <el-button @click="cancel" v-if="!disabled">取 消</el-button>
@@ -52,7 +51,7 @@ import { getLeave, addLeave, updateLeave } from "@/api/test/leave";
 
 export default {
   name: "Dialog",
-  dicts: ['leave_type'],
+  dicts: ['flow_status','leave_type'],
   data() {
     return {
       // 是否禁用表单
@@ -117,6 +116,8 @@ export default {
         endTime: null,
         day: null,
         instanceId: null,
+        nodeCode: null,
+        nodeName: null,
         flowStatus: null,
         createBy: null,
         createTime: null,

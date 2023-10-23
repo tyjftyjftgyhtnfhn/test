@@ -291,19 +291,18 @@ export default {
       }
     };
   },
+  created() {
+      this.reset();
+      get${BusinessName}(this.value).then(response => {
+          if (!response.data) {
+              this.$modal.alertWarning("代办任务不存在");
+          }
+          this.form = response.data;
+      });
+      this.title = "办理"
+      this.open = true
+  },
   methods: {
-    created() {
-        this.reset();
-        get${BusinessName}(this.value).then(response => {
-            if (!response.data) {
-                this.$modal.alertWarning("代办任务不存在");
-            }
-            this.form = response.data;
-        });
-        this.title = "办理"
-        this.open = true
-    },
-
       // 取消按钮
     cancel() {
       this.open = false;
@@ -312,13 +311,13 @@ export default {
     // 表单重置
     reset() {
       this.form = {
+        message: null,
 <#list  columns as column>
     <#if column.htmlType == "checkbox">
         ${column.javaField}: []<#if column_index + 1 != columns?size>,</#if>
     <#else>
         ${column.javaField}: null<#if column_index + 1 != columns?size>,</#if>
     </#if>
-          message: null,
 </#list>
       };
 <#if table.sub>

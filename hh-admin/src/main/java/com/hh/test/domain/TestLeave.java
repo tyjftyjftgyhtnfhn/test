@@ -1,88 +1,66 @@
 package com.hh.test.domain;
 
+import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.hh.common.core.domain.BaseEntity;
-import com.hh.excel.poi.annotation.Excel;
-import com.hh.flow.domain.Flow;
 import com.mybatisflex.annotation.Column;
 import com.mybatisflex.annotation.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-
-import javax.validation.constraints.NotNull;
-import java.util.Date;
+import javax.validation.constraints.*;
+import com.hh.common.core.domain.BaseEntity;
 
 /**
  * OA 请假申请对象 test_leave
  *
  * @author hh
- * @date 2023-04-09
+ * @date 2023-10-24
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Table(value = "test_leave")
-public class TestLeave extends BaseEntity implements Flow {
+public class TestLeave extends BaseEntity
+{
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 请假类型
-     */
+    /** 请假类型 */
     @NotNull(message = "请假类型不能为空")
-    @Excel(name = "请假类型")
     private Integer type;
 
-    /**
-     * 请假原因
-     */
+    /** 请假原因 */
+    @NotBlank(message = "请假原因不能为空")
+    @Size(max = 200, message = "请假原因长度不能超过200")
     private String reason;
 
-    /**
-     * 开始时间
-     */
+    /** 开始时间 */
     @NotNull(message = "开始时间不能为空")
-    @Excel(name = "开始时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date startTime;
 
-    /**
-     * 结束时间
-     */
+    /** 结束时间 */
     @NotNull(message = "结束时间不能为空")
-    @Excel(name = "结束时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date endTime;
 
-    /**
-     * 请假天数
-     */
+    /** 请假天数 */
     @NotNull(message = "请假天数不能为空")
-    @Excel(name = "请假天数")
     private Integer day;
 
-    /**
-     * 流程实例的编号
-     */
+    /** 流程实例的id */
     private Long instanceId;
 
-    /**
-     * 流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）
-     */
-    @Excel(name = "流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）")
-    private Integer flowStatus;
-    /**
-     * 节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）
-     */
+    /** 节点编码 */
+    @Size(max = 100, message = "节点编码长度不能超过100")
     private String nodeCode;
 
-    /**
-     * 流程节点名称
-     */
-    @Excel(name = "流程节点名称")
+    /** 流程节点名称 */
+    @Size(max = 100, message = "流程节点名称长度不能超过100")
     private String nodeName;
 
-    /**
-     * 删除标志（0代表存在 2代表删除）
-     */
+    /** 流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效） */
+    private Integer flowStatus;
+
+    /** 删除标志（0代表存在 2代表删除） */
+    @Size(max = 1, message = "删除标志（0代表存在 2代表删除）长度不能超过1")
     @Column(isLogicDelete = true)
     private String delFlag;
 

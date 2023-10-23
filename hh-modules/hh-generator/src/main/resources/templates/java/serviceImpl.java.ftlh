@@ -24,12 +24,14 @@ import ${packageName}.service.I${subClassName}Service;
 import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
 </#if>
-<#if table.exportEnable == 'Y'>
+<#if table.flowEnable == 'Y'>
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.security.utils.SecurityUtils;
+import com.hh.system.api.LoginUser;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import com.warm.flow.core.service.InsService;
+import com.warm.flow.core.enums.SkipType;
 import java.util.stream.Collectors;
 import com.hh.system.api.domain.SysRole;
 </#if>
@@ -40,7 +42,7 @@ import com.mybatisflex.core.paginate.Page;
 </#if>
 import com.mybatisflex.core.query.QueryChain;
 import org.springframework.stereotype.Component;
-<#if table.sub || table.exportEnable == 'Y'>
+<#if table.sub || table.flowEnable == 'Y'>
 import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 </#if>
@@ -66,7 +68,7 @@ import static ${packageName}.domain.table.${subClassName}TableDef.${subTableName
 @Component
 public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service {
 
-<#if table.exportEnable == 'Y'>
+<#if table.flowEnable == 'Y'>
     @Resource
     private InsService insService;
 </#if>
@@ -130,10 +132,12 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
         <#import "/templates/function/util.ftlh" as util>
         <#if  queryType != "BETWEEN">
-                .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}()))<#if queryNum == endNum>;</#if>
+                .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}()))<#if queryNum == endNum>
+                .orderBy(${tableName}.create_time.desc());</#if>
         <#else>
                 .${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
-                        .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))))<#if queryNum == endNum>;</#if>
+                        .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))))<#if queryNum == endNum>
+                .orderBy(${tableName}.create_time.desc());</#if>
         </#if>
         <#if connection == 'where'>
             <#assign  connection = 'and'>
@@ -142,10 +146,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
 </#list>
     }
 
-<#if table.sub || table.exportEnable == 'Y'>
+    @Override
+<#if table.sub || table.flowEnable == 'Y'>
     @Transactional(rollbackFor = Exception.class)
 </#if>
-    @Override
     public boolean insert(${ClassName} ${className}) {
 <#list columns  as column>
 </#list>
@@ -154,13 +158,13 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         insert${subClassName}(${className});
         return rows > 0;
 <#else>
-    <#if table.exportEnable == 'Y'>
+    <#if table.flowEnable == 'Y'>
         Long id = IdUtils.snowflakeId();
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().flowCode("${tableName}")
-        .createBy(user.getUser().getUserId().toString())
-        .nickName(user.getUser().getNickName())
-        .tenantId(SecurityUtils.getLoginUser().getDeptId());
+                .createBy(user.getUser().getUserId().toString())
+                .nickName(user.getUser().getNickName())
+                .tenantId(SecurityUtils.getLoginUser().getDeptId());
         FlowInstance instance = insService.start(String.valueOf(id), flowParams);
         ${className}.setId(id);
         ${className}.setInstanceId(instance.getId());
@@ -174,10 +178,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
 </#if>
     }
 
+    @Override
 <#if table.sub>
     @Transactional(rollbackFor = Exception.class)
 </#if>
-    @Override
     public boolean update(${ClassName} ${className}) {
 <#list columns as column>
 </#list>
@@ -188,17 +192,17 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         return getMapper().update(${className}) > 0;
     }
 
-<#if table.sub || table.exportEnable == 'Y'>
+    @Override
+<#if table.sub || table.flowEnable == 'Y'>
     @Transactional(rollbackFor = Exception.class)
 </#if>
-    @Override
     public boolean deleteByIds(${pkColumn.javaType}[] ${pkColumn.javaField}s) {
 <#if table.sub>
         List<${pkColumn.javaType}> ${pkColumn.javaField}List = Arrays.asList(${pkColumn.javaField}s);
         ${subclassName}Service.remove(${subTableName}.${subTableFkName}.in(${pkColumn.javaField}List));
         return getMapper().deleteBatchByIds(${pkColumn.javaField}List) > 0;
 <#else>
-    <#if table.exportEnable == 'Y'>
+    <#if table.flowEnable == 'Y'>
         List<${ClassName}> ${className}List = listByIds(Arrays.asList(ids));
         if (removeByIds(Arrays.asList(ids))) {
             List<Long> instanceIds = ${className}List.stream().map(${ClassName}::getInstanceId).collect(Collectors.toList());
@@ -210,9 +214,8 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
     </#if>
 </#if>
     }
-<#if table.sub>
 
-<#if table.exportEnable == 'Y'>
+<#if table.flowEnable == 'Y'>
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean submit(Long id) {
@@ -256,7 +259,8 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         return true;
     }
 </#if>
-	
+
+<#if table.sub>
     private void insert${subClassName}(${ClassName} ${className}) {
         List<${subClassName}> subList = ${className}.get${subClassName}List();
         ${pkColumn.javaType} ${pkColumn.javaField} = ${className}.get${pkColumn.capJavaField}();

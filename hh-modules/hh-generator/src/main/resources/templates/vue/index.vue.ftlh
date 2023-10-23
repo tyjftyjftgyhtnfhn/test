@@ -141,7 +141,7 @@
       <el-table-column label="${comment}" align="center" prop="${javaField}" :show-overflow-tooltip="true"/>
     </#if>
 </#list>
-      <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="<#if table.flowEnable == 'Y'>200<#else>110</#if>" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
               size="mini"
@@ -152,12 +152,32 @@
           <el-button
             size="mini"
             type="text"
+			<#if table.flowEnable == 'Y'>
+            v-if="scope.row.nodeCode === '2'"
+            </#if>
             @click="handleUpdate(scope.row)"
             v-hasPermi="['${moduleName}:${businessName}:edit']"
           >修改</el-button>
+          <#if table.flowEnable == 'Y'>
+		  <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.nodeCode === '2'"
+            @click="handleSubmit(scope.row.id)"
+            v-hasPermi="['test:leave:submit']"
+          >提交审批</el-button>
           <el-button
             size="mini"
             type="text"
+            @click="toFlowImage(scope.row.instanceId)"
+          >流程图</el-button>
+          </#if>
+          <el-button
+            size="mini"
+            type="text"
+			<#if table.flowEnable == 'Y'>
+            v-if="scope.row.nodeCode === '2'"
+            </#if>
             @click="handleDelete(scope.row)"
             v-hasPermi="['${moduleName}:${businessName}:remove']"
           >删除</el-button>
@@ -173,12 +193,21 @@
       @pagination="getList"
     />
     <Dialog ref="dialog" @refresh="getList"></Dialog>
+	
+	<#if table.flowEnable == 'Y'>
+	<el-dialog title="流程图" :visible.sync="flowChart" width="80%">
+      <img :src="imgUrl" width="100%" style="margin:0 auto"/>
+    </el-dialog>
+	</#if>
   </div>
 </template>
 
 <script>
-import { list${BusinessName}, del${BusinessName} } from "@/api/${moduleName}/${businessName}";
+import { list${BusinessName}, del${BusinessName}<#if table.flowEnable == 'Y'>, submit</#if> } from "@/api/${moduleName}/${businessName}";
 import Dialog from "@/views/${moduleName}/${businessName}/dialog";
+<#if table.flowEnable == 'Y'>
+import {flowImage} from "@/api/flow/definition";
+</#if>
 
 export default {
   name: "${BusinessName}",
@@ -194,6 +223,10 @@ export default {
       loading: true,
       // 选中数组
       ids: [],
+	  <#if table.flowEnable == 'Y'>
+      flowChart: false,
+      imgUrl: "",	  
+	  </#if>
       // 非单个禁用
       single: true,
       // 非多个禁用
@@ -286,6 +319,25 @@ export default {
       const ${pkColumn.javaField} = row.${pkColumn.javaField} || this.ids
       this.$refs.dialog.show(${pkColumn.javaField});
     },
+	
+	<#if table.flowEnable == 'Y'>
+	/** 提交审批按钮操作 */
+    handleSubmit(id){
+      this.$modal.confirm('你确定提交审批吗').then(function() {
+        return submit(id);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("提交审批成功");
+      }).catch(() => {});
+    },
+	toFlowImage(instanceId) {
+      flowImage(instanceId).then(response => {
+        this.flowChart = true
+        this.imgUrl = "data:image/gif;base64," + response.data;
+      });
+    },
+	</#if>
+	
     /** 删除按钮操作 */
     handleDelete(row) {
       const ${pkColumn.javaField}s = row.${pkColumn.javaField} || this.ids;

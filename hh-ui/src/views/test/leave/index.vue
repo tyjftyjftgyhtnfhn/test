@@ -87,50 +87,40 @@
           v-hasPermi="['test:leave:remove']"
         >删除</el-button>
       </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="el-icon-download"
-          size="mini"
-          @click="handleExport"
-          v-hasPermi="['test:leave:export']"
-        >导出</el-button>
-      </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="leaveList" max-height="560" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="leaveList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="序号" width="55" align="center" key="id" prop="id">
+      <el-table-column label="序号" width="50" align="center" key="id" prop="id">
         <template slot-scope="scope">
           {{ scope.$index + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="请假类型" align="center" prop="type"  :show-overflow-tooltip="true">
+      <el-table-column label="请假类型" align="center" prop="type" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.leave_type" :value="scope.row.type"/>
         </template>
       </el-table-column>
-      <el-table-column label="流程节点名称" align="center" prop="nodeName"  :show-overflow-tooltip="true"/>
-      <el-table-column label="开始时间" align="center" prop="startTime" width="160"  :show-overflow-tooltip="true">
+      <el-table-column label="开始时间" align="center" prop="startTime" width="160" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.startTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="结束时间" align="center" prop="endTime" width="160"  :show-overflow-tooltip="true">
+      <el-table-column label="结束时间" align="center" prop="endTime" width="160" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.endTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="请假天数" align="center" prop="day"  :show-overflow-tooltip="true"/>
-      <el-table-column label="流程状态" align="center" prop="flowStatus"  :show-overflow-tooltip="true">
+      <el-table-column label="请假天数" align="center" prop="day" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程节点名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
         </template>
       </el-table-column>
-      <el-table-column label="创建者" align="center" prop="createBy"  :show-overflow-tooltip="true"/>
-      <el-table-column label="创建时间" align="center" prop="createTime" width="160"  :show-overflow-tooltip="true">
+      <el-table-column label="创建者" align="center" prop="createBy" :show-overflow-tooltip="true"/>
+      <el-table-column label="创建时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
@@ -189,13 +179,13 @@
 </template>
 
 <script>
-import {listLeave, delLeave, submit} from "@/api/test/leave";
+import { listLeave, delLeave, submit } from "@/api/test/leave";
 import Dialog from "@/views/test/leave/dialog";
 import {flowImage} from "@/api/flow/definition";
 
 export default {
   name: "Leave",
-  dicts: ['leave_type','flow_status'],
+  dicts: ['flow_status','leave_type'],
   components: {
     Dialog
   },
@@ -279,6 +269,7 @@ export default {
       const id = row.id || this.ids
       this.$refs.dialog.show(id);
     },
+
     /** 提交审批按钮操作 */
     handleSubmit(id){
       this.$modal.confirm('你确定提交审批吗').then(function() {
@@ -288,6 +279,13 @@ export default {
         this.$modal.msgSuccess("提交审批成功");
       }).catch(() => {});
     },
+    toFlowImage(instanceId) {
+      flowImage(instanceId).then(response => {
+        this.flowChart = true
+        this.imgUrl = "data:image/gif;base64," + response.data;
+      });
+    },
+
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
@@ -297,23 +295,6 @@ export default {
         this.getList();
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
-    },
-    /** 导出按钮操作 */
-    handleExport() {
-      this.download('test/leave/export', {
-        ...this.queryParams
-      }, `OA 请假申请_${new Date().getTime()}.xlsx`)
-    },
-    handleSortChange(column) {
-      this.queryParams.orderByColumn = column.prop;
-      this.queryParams.isAsc = column.order;
-      this.getList();
-    },
-    toFlowImage(instanceId) {
-      flowImage(instanceId).then(response => {
-        this.flowChart = true
-        this.imgUrl = "data:image/gif;base64," + response.data;
-      });
     },
   }
 };

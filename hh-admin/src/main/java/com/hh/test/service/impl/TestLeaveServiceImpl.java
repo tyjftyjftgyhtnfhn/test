@@ -20,7 +20,7 @@ import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
@@ -29,14 +29,13 @@ import java.util.stream.Collectors;
 
 import static com.hh.test.domain.table.TestLeaveTableDef.test_leave;
 
-
 /**
  * OA 请假申请Service业务层处理
  *
  * @author hh
- * @date 2023-04-07
+ * @date 2023-10-24
  */
-@Service
+@Component
 public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestLeave> implements ITestLeaveService {
 
     @Resource
@@ -102,9 +101,9 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean deleteByIds(Long[] ids) {
-        List<TestLeave> leaveList = listByIds(Arrays.asList(ids));
+        List<TestLeave> testLeaveList = listByIds(Arrays.asList(ids));
         if (removeByIds(Arrays.asList(ids))) {
-            List<Long> instanceIds = leaveList.stream().map(TestLeave::getInstanceId).collect(Collectors.toList());
+            List<Long> instanceIds = testLeaveList.stream().map(TestLeave::getInstanceId).collect(Collectors.toList());
             return insService.remove(instanceIds);
         }
         return false;
@@ -129,10 +128,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
         testLeave.setFlowStatus(instance.getFlowStatus());
         return updateById(testLeave);
     }
-
-    /**
-     * 流程处理
-     */
+	
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean handle(TestLeave testLeave, Long taskId, String skipType, String message) {

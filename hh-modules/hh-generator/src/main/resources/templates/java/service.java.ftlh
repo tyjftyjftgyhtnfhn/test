@@ -72,7 +72,7 @@ public interface I${ClassName}Service extends IBaseService<${ClassName}> {
      * @param id
      * @return
      */
-<#if table.exportEnable == 'Y'>
+<#if table.flowEnable == 'Y'>
     public boolean submit(Long id);
 	
 	/**

@@ -43,7 +43,7 @@ export function del${BusinessName}(${pkColumn.javaField}) {
   })
 }
 
-<#if table.exportEnable == 'Y'>
+<#if table.flowEnable == 'Y'>
 // 提交审批${functionName}
 export function submit(id) {
   return request({
