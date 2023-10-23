@@ -1,6 +1,7 @@
 package com.hh.test.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
+import com.hh.common.utils.uuid.IdUtils;
 import com.hh.flow.service.ExecuteService;
 import com.hh.mybatisflex.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
@@ -61,7 +62,18 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     public boolean startFlow(TestLeave testLeave) {
 
         FlowType testLeaveSerial = getFlowType(testLeave);
-        executeService.startFlow(testLeave, testLeaveSerial.getKey());
+        Long id = IdUtils.snowflakeId();
+        LoginUser user = SecurityUtils.getLoginUser();
+        FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
+                .createBy(user.getUser().getUserId().toString())
+                .nickName(user.getUser().getNickName())
+                .tenantId(SecurityUtils.getLoginUser().getDeptId());
+        FlowInstance instance = insService.start(String.valueOf(id), flowParams);
+        testLeave.setId(id);
+        testLeave.setInstanceId(instance.getId());
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setFlowStatus(instance.getFlowStatus());
         return save(testLeave);
     }
 
@@ -77,6 +89,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public boolean submit(Long id) {
         TestLeave testLeave = getById(id);
         LoginUser user = SecurityUtils.getLoginUser();

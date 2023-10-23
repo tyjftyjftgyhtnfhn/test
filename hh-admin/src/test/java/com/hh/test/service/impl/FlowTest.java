@@ -1,7 +1,6 @@
 package com.hh.test.service.impl;
 
 
-import com.hh.test.enums.FlowType;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowDefinition;
 import com.warm.flow.core.domain.entity.FlowInstance;
@@ -35,11 +34,10 @@ public class FlowTest {
 
 
     public FlowParams getUser() {
-        FlowParams flowParams = FlowParams.build().flowCode("leaveFlow")
+        FlowParams flowParams = FlowParams.build().flowCode("leaveFlow-serial1")
                 .createBy("zhangshan")
                 .nickName("张三")
-                .permissionFlag(Arrays.asList("xianren"))
-                .ext(FlowType.TEST_LEAVE_SERIAL1.name());
+                .permissionFlag(Arrays.asList("xianren"));
         return flowParams;
     }
 
