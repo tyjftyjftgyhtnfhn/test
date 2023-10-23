@@ -35,7 +35,7 @@ public class FlowTest {
 
     public FlowParams getUser() {
         FlowParams flowParams = FlowParams.build().flowCode("leaveFlow-serial1")
-                .createBy("zhangshan")
+                .createBy("1")
                 .nickName("张三")
                 .permissionFlag(Arrays.asList("xianren"));
         return flowParams;
@@ -75,17 +75,14 @@ public class FlowTest {
 
     @Test
     public void skipFlow() throws Exception {
-        // flowManagerService.skipFlow(1642241652926058496L, "驳回", getUser());
-        // flowManagerService.skipFlow(1642241652926058496L, null, getUser());
-        insService.skip(1646900555861331968L, getUser());
-        insService.skip(1646900555861331968L, getUser().skipType(SkipType.PASS.getKey()));
-        // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
-        // flowManagerService.skipFlow(1643081321913913344L, "审批通过", getUser());
-        // flowManagerService.skipFlow(1641692115014651904L, "审批通过", getUser());
-        // flowManagerService.skipFlow(1641692115014651904L, "审批通过", getUser());
-        // flowManagerService.skipFlow(1641692115014651904L, "审批通过", getUser());
-        // flowManagerService.skipFlow(1641692115014651904L, "审批通过", getUser());
-        // flowManagerService.skipFlow(1641692115014651904L, "审批通过", getUser());
+        // // 通过
+        // insService.skipByInsId(1165995741345353728L, getUser().skipType(SkipType.PASS.getKey())
+        //         .permissionFlag(Arrays.asList("role:1", "role:2")));
+
+        // 指定跳转节点
+        insService.skipByInsId(1166017691341950976L, getUser().skipType(SkipType.PASS.getKey())
+                .permissionFlag(Arrays.asList("role:1", "role:2")).setNodeCode("2"));
+
     }
 
     @Resource

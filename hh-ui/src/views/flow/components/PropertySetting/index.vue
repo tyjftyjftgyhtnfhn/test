@@ -127,7 +127,12 @@ export default {
           permissionFlag: n
         })
       }
-
+    },
+    'form.skipAnyNode' (n) {
+      // 监听跳转属性变化并更新
+      this.lf.setProperties(this.objId, {
+        skipAnyNode: n
+      })
     },
     'form.skipCondition' (n) {
       if (n) {

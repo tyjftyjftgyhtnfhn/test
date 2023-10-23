@@ -70,7 +70,7 @@ const NODE_NAMES = ['start', 'between', 'serial', 'parallel', 'end']
 // 流程节点属性
 const DEFINITION_KEYS = ['flowCode', 'flowName', 'version', 'fromCustom', 'fromPath']
 // 节点属性
-const NODE_ATTR_KEYS = ['nodeType', 'nodeCode', 'nodeName', 'coordinate', 'permissionFlag']
+const NODE_ATTR_KEYS = ['nodeType', 'nodeCode', 'nodeName', 'coordinate', 'permissionFlag', "skipAnyNode"]
 // 变迁节点属性
 const SKIP_ATTR_KEYS = ['skipType', 'coordinate', 'skipCondition']
 
@@ -269,6 +269,7 @@ export const logicFlowJsonToFlowXml = (data) => {
       nodeCode: node.id,
       nodeName: (node.text instanceof String || node.text === undefined) ? node.text : node.text.value,
       permissionFlag: node.properties.permissionFlag,
+      skipAnyNode: node.properties.skipAnyNode,
 
       coordinate: node.x + ',' + node.y + textXy,
       skip: getSkip(node.id),

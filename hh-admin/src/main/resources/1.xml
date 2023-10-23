@@ -1,34 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definition flowCode="leaveFlow-parallel1" flowName="请假流程-并行1" version="3.0" fromCustom="N" fromPath="test/leave/approve">
-    <node nodeType="start" nodeCode="1" nodeName="开始" coordinate="140,220|140,220">
-        <skip skipType="PASS" coordinate="160,220;250,220|205,220">2</skip>
+<definition flowCode="leaveFlow-serial1" flowName="串行-简单" version="1.0" fromCustom="N" fromPath="test/leave/approve">
+    <node nodeType="start" nodeCode="1" nodeName="开始" skipAnyNode="N" coordinate="120,280|120,280">
+        <skip skipType="PASS" coordinate="140,280;230,280|185,280">2</skip>
     </node>
-    <node nodeType="between" nodeCode="2" nodeName="待提交" permissionFlag="role:1,role:3" coordinate="300,220|300,220">
-        <skip skipType="PASS" coordinate="350,220;450,220|400,220">8682b8d6-f705-4177-8c6e-17d7891cee00</skip>
+    <node nodeType="between" nodeCode="2" nodeName="待提交" permissionFlag="role:1,role:2" skipAnyNode="N" coordinate="280,280|280,280">
+        <skip skipType="PASS" coordinate="330,280;430,280|380,280">3</skip>
     </node>
-    <node nodeType="between" nodeCode="8682b8d6-f705-4177-8c6e-17d7891cee00" nodeName="小组长审批" permissionFlag="role:1,role:3" coordinate="500,220|500,220">
-        <skip skipType="PASS" coordinate="550,220;655,220|602,220">4</skip>
+    <node nodeType="between" nodeCode="3" nodeName="组长审批" permissionFlag="role:1,role:3" skipAnyNode="N" coordinate="480,280|480,280">
+        <skip skipType="PASS" coordinate="530,280;650,280|590,280">4</skip>
     </node>
-    <node nodeType="parallel" nodeCode="4" coordinate="680,220">
-        <skip skipType="PASS" coordinate="680.7894736842111,244.2105263157889;680.7894736842111,344.4736842105262;810.0277779927129,344.4736842105262|745,344">5</skip>
-        <skip skipType="PASS" coordinate="681.5789473684223,243.4210526315777;681.5789473684223,345.2631578947373;606.3157894736834,345.2631578947373;606.3157894736834,520;550,520|606,432">7</skip>
+    <node nodeType="between" nodeCode="4" nodeName="部门经理审批" permissionFlag="role:1,role:3" skipAnyNode="N" coordinate="700,280|700,280">
+        <skip skipType="PASS" coordinate="750,280;870,280|810,280">9edc9b26-cab4-4fd4-9a30-c89f11626911</skip>
+        <skip skipType="REJECT" coordinate="700,240;700,210;280,210;280,240|490,210">2</skip>
     </node>
-    <node nodeType="between" nodeCode="5" nodeName="大组长审批" permissionFlag="role:1,role:3" coordinate="860,380|860,380">
-        <skip skipType="PASS" coordinate="859.7368421052626,420;859.7368421052626,550;859.7368421052632,550;859.7368421052632,680">bfe09c2e-db96-4e26-b624-5263862c4a01</skip>
+    <node nodeType="between" nodeCode="9edc9b26-cab4-4fd4-9a30-c89f11626911" nodeName="hr审批" permissionFlag="role:1,role:3" skipAnyNode="N" coordinate="920,280|920,280">
+        <skip skipType="PASS" coordinate="970,280;1100,280|1035,280">fa0fe17b-66d2-458d-b420-fec5cb14f73d</skip>
     </node>
-    <node nodeType="between" nodeCode="bfe09c2e-db96-4e26-b624-5263862c4a01" nodeName="部门经理审批" permissionFlag="role:1,role:3" coordinate="860,720|860,720">
-        <skip skipType="PASS" coordinate="852.3684210526334,760;852.3684210526334,855;742.3684210526312,855;742.3684210526312,877.3684210526312|797,855">8</skip>
-        <skip skipType="REJECT" coordinate="910,720;939.2105263157893,720;939.2105263157893,381.84210526315815;910,381.84210526315815|939,550">5</skip>
-    </node>
-    <node nodeType="serial" nodeCode="8" coordinate="740,900">
-        <skip skipType="PASS" coordinate="715,900;550,900|632,900">5433d00e-03b7-41a1-817b-2c31fac721a2</skip>
-    </node>
-    <node nodeType="between" nodeCode="5433d00e-03b7-41a1-817b-2c31fac721a2" nodeName="董事长审批" permissionFlag="role:1,role:3" coordinate="500,900|500,900">
-        <skip skipType="PASS" coordinate="450,900;280,900|430,900">2eb8136f-ce42-4da2-8a4d-75190aa9d87e</skip>
-    </node>
-    <node nodeType="end" nodeCode="2eb8136f-ce42-4da2-8a4d-75190aa9d87e" nodeName="结束" coordinate="260,900|260,900">
-    </node>
-    <node nodeType="between" nodeCode="7" nodeName="hr审批" permissionFlag="role:1,role:3" coordinate="600,520|600,520">
-        <skip skipType="PASS" coordinate="650,520;741.052631578947,520;741.052631578947,876.052631578947|741,698">8</skip>
+    <node nodeType="end" nodeCode="fa0fe17b-66d2-458d-b420-fec5cb14f73d" nodeName="结束" skipAnyNode="N" coordinate="1120,280|1120,280">
     </node>
 </definition>

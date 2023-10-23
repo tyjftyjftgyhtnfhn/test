@@ -99,7 +99,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
         List<SysRole> roles = user.getUser().getRoles();
         if (Objects.nonNull(roles)) {
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-            flowParams.setPermissionFlag(roleList);
+            flowParams.permissionFlag(roleList);
         }
         FlowInstance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
@@ -123,7 +123,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
         List<SysRole> roles = user.getUser().getRoles();
         if (Objects.nonNull(roles)) {
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-            flowParams.setPermissionFlag(roleList);
+            flowParams.permissionFlag(roleList);
         }
 
         // 互斥流程

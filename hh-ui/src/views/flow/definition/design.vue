@@ -136,7 +136,9 @@ export default {
             this.graphData = lf.getGraphData()
             this.value['nodes'] = this.graphData['nodes']
             this.value['edges'] = this.graphData['edges']
+            console.log("this.value:", this.value)
             let xmlString = logicFlowJsonToFlowXml(this.value);
+            console.log("this.xmlString:", xmlString)
             let data = {
               xmlString: xmlString,
               id: this.definitionId
