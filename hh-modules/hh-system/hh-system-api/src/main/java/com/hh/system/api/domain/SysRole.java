@@ -95,11 +95,6 @@ public class SysRole extends BaseEntity {
      */
     private String remark;
 
-    /**
-     * 数据权限
-     */
-    private String dataScopeSql;
-
     public SysRole() {
 
     }
@@ -233,14 +228,6 @@ public class SysRole extends BaseEntity {
         this.remark = remark;
     }
 
-    public String getDataScopeSql() {
-        return dataScopeSql;
-    }
-
-    public void setDataScopeSql(String dataScopeSql) {
-        this.dataScopeSql = dataScopeSql;
-    }
-
     @Override
     public String toString() {
         return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
@@ -258,7 +245,6 @@ public class SysRole extends BaseEntity {
                 .append("updateBy", getUpdateBy())
                 .append("updateTime", getUpdateTime())
                 .append("remark", getRemark())
-                .append("dataScopeSql", getDataScopeSql())
                 .toString();
     }
 }

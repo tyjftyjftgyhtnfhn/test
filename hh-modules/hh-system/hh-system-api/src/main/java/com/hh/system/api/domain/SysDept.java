@@ -75,11 +75,6 @@ public class SysDept extends BaseEntity {
     private String parentName;
 
     /**
-     * 数据权限
-     */
-    private String dataScopeSql;
-
-    /**
      * 子部门
      */
     private List<SysDept> children = new ArrayList<SysDept>();
@@ -186,14 +181,6 @@ public class SysDept extends BaseEntity {
         this.children = children;
     }
 
-    public String getDataScopeSql() {
-        return dataScopeSql;
-    }
-
-    public void setDataScopeSql(String dataScopeSql) {
-        this.dataScopeSql = dataScopeSql;
-    }
-
     @Override
     public String toString() {
         return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
@@ -210,7 +197,6 @@ public class SysDept extends BaseEntity {
                 .append("createBy", getCreateBy())
                 .append("createTime", getCreateTime())
                 .append("updateBy", getUpdateBy())
-                .append("dataScopeSql", getDataScopeSql())
                 .toString();
     }
 }
