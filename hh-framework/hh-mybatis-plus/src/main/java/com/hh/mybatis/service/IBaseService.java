@@ -1,7 +1,7 @@
-package com.hh.mybatisflex.service;
+package com.hh.mybatis.service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.hh.common.core.domain.BaseEntity;
-import com.mybatisflex.core.service.IService;
 
 /**
  * Service接口

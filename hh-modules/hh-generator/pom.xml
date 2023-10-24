@@ -36,7 +36,7 @@
 
         <dependency>
             <groupId>com.hh</groupId>
-            <artifactId>hh-mybatis-flex</artifactId>
+            <artifactId>hh-mybatis-plus</artifactId>
         </dependency>
         <dependency>
             <groupId>com.hh</groupId>

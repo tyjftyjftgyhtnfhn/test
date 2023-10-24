@@ -6,7 +6,8 @@ import com.hh.common.utils.StringUtils;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
+import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.domain.SysDictData;
 import com.hh.system.service.ISysDictDataService;
@@ -37,9 +38,9 @@ public class SysDictDataController extends BaseController {
     @PreAuthorize("@ss.hasPermi('system:dict:list')")
     @GetMapping("/list")
     public TableDataInfo list(SysDictData dictData) {
-        startPage();
+        PageUtils.startPage();
         List<SysDictData> list = dictDataService.selectDictDataList(dictData);
-        return getDataTable(list);
+        return PageUtils.getDataTable(list);
     }
 
     @Log(title = "字典数据", businessType = BusinessType.EXPORT)

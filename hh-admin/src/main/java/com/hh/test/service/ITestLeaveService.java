@@ -1,9 +1,9 @@
 package com.hh.test.service;
 
 import com.hh.test.domain.TestLeave;
-import com.hh.common.core.page.PageDomain;
+import com.hh.mybatis.domain.QueryParam;
 import com.hh.common.core.page.TableDataInfo;
-import com.hh.mybatisflex.service.IBaseService;
+import com.hh.mybatis.service.IBaseService;
 
 import java.util.List;
 
@@ -24,11 +24,11 @@ public interface ITestLeaveService extends IBaseService<TestLeave> {
     /**
      * 分页查询OA 请假申请列表
      *
-     * @param pageDomain 分页对象
+     * @param queryParam 分页对象
      * @param testLeave OA 请假申请
      * @return 分页对象
      */
-    TableDataInfo<TestLeave> selectPage(PageDomain pageDomain, TestLeave testLeave);
+    TableDataInfo<TestLeave> selectPage(QueryParam queryParam, TestLeave testLeave);
 
     /**
      * 查询OA 请假申请列表

@@ -1,4 +1,4 @@
-package com.hh.mybatisflex.mapper;
+package com.hh.mybatis.mapper;
 
 import com.hh.common.core.domain.BaseEntity;
 

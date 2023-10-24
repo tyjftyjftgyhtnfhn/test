@@ -1,6 +1,6 @@
 package com.hh.test.service.impl;
 
-import com.hh.mybatisflex.service.impl.BaseServiceImpl;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import org.springframework.stereotype.Service;
 import com.hh.test.mapper.TestSubMapper;
 import com.hh.test.domain.TestSub;

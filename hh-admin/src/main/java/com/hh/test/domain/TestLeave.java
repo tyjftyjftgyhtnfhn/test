@@ -2,8 +2,8 @@ package com.hh.test.domain;
 
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.mybatisflex.annotation.Column;
-import com.mybatisflex.annotation.Table;
+import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import javax.validation.constraints.*;
@@ -17,7 +17,7 @@ import com.hh.common.core.domain.BaseEntity;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@Table(value = "test_leave")
+@TableName(value = "test_leave")
 public class TestLeave extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -61,7 +61,7 @@ public class TestLeave extends BaseEntity
 
     /** 删除标志（0代表存在 2代表删除） */
     @Size(max = 1, message = "删除标志（0代表存在 2代表删除）长度不能超过1")
-    @Column(isLogicDelete = true)
+    @TableLogic
     private String delFlag;
 
 }

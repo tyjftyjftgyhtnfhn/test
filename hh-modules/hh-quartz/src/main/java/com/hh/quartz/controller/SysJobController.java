@@ -8,7 +8,8 @@ import com.hh.common.utils.StringUtils;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
+import com.hh.mybatis.utils.PageUtils;
 import com.hh.quartz.domain.SysJob;
 import com.hh.quartz.service.ISysJobService;
 import com.hh.quartz.util.CronUtils;
@@ -39,9 +40,9 @@ public class SysJobController extends BaseController {
     @PreAuthorize("@ss.hasPermi('monitor:job:list')")
     @GetMapping("/list")
     public TableDataInfo list(SysJob sysJob) {
-        startPage();
+        PageUtils.startPage();
         List<SysJob> list = jobService.selectJobList(sysJob);
-        return getDataTable(list);
+        return PageUtils.getDataTable(list);
     }
 
     /**

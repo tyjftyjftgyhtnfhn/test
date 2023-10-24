@@ -1,7 +1,7 @@
-package com.hh.mybatisflex.service.impl;
+package com.hh.mybatis.service.impl;
 
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.mybatisflex.service.IBaseService;
+import com.hh.mybatis.service.IBaseService;
 import com.mybatisflex.core.BaseMapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 

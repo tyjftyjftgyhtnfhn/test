@@ -2,10 +2,10 @@ package ${packageName}.service;
 
 import ${packageName}.domain.${ClassName};
 <#if table.crud ||  table.sub>
-import com.hh.common.core.page.PageDomain;
+import com.hh.mybatis.domain.QueryParam;
 import com.hh.common.core.page.TableDataInfo;
 </#if>
-import com.hh.mybatisflex.service.IBaseService;
+import com.hh.mybatis.service.IBaseService;
 
 import java.util.List;
 
@@ -27,11 +27,11 @@ public interface I${ClassName}Service extends IBaseService<${ClassName}> {
     /**
      * 分页查询${functionName}列表
      *
-     * @param pageDomain 分页对象
+     * @param queryParam 分页对象
      * @param ${className} ${functionName}
      * @return 分页对象
      */
-    TableDataInfo<${ClassName}> selectPage(PageDomain pageDomain, ${ClassName} ${className});
+    TableDataInfo<${ClassName}> selectPage(QueryParam queryParam, ${ClassName} ${className});
     </#if>
 
     /**

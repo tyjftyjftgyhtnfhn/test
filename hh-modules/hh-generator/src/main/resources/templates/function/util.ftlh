@@ -1,14 +1,8 @@
-<#function getCondition javaType className AttrName>
-    <#if javaType == 'String'>
-        <#return '.when(StringUtils.isNotBlank(' + className+ '.get' + AttrName + '()))'>
-    </#if>
-</#function>
-
 <#function queryWay queryType>
     <#if queryType == "EQ">
         <#return  'eq'>
     <#elseIf queryType == "NE">
-        <#return  'gt'>
+        <#return  'ne'>
     <#elseIf queryType == "GT">
         <#return  'gt'>
     <#elseIf queryType == "GTE">

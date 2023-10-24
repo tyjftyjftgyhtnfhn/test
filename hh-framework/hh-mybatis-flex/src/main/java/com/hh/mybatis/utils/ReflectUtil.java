@@ -1,4 +1,4 @@
-package com.hh.mybatisflex.utils;
+package com.hh.mybatis.utils;
 
 import org.springframework.aop.framework.AopProxyUtils;
 

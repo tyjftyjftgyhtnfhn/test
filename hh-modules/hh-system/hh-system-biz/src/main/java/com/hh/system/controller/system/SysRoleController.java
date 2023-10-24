@@ -6,7 +6,8 @@ import com.hh.common.utils.StringUtils;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
+import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.security.web.service.TokenService;
@@ -52,9 +53,9 @@ public class SysRoleController extends BaseController {
     @PreAuthorize("@ss.hasPermi('system:role:list')")
     @GetMapping("/list")
     public TableDataInfo list(SysRole role) {
-        startPage();
+        PageUtils.startPage();
         List<SysRole> list = roleService.selectRoleList(role);
-        return getDataTable(list);
+        return PageUtils.getDataTable(list);
     }
 
     @Log(title = "角色管理", businessType = BusinessType.EXPORT)
@@ -172,9 +173,9 @@ public class SysRoleController extends BaseController {
     @PreAuthorize("@ss.hasPermi('system:role:list')")
     @GetMapping("/authUser/allocatedList")
     public TableDataInfo allocatedList(SysUser user) {
-        startPage();
+        PageUtils.startPage();
         List<SysUser> list = userService.selectAllocatedList(user);
-        return getDataTable(list);
+        return PageUtils.getDataTable(list);
     }
 
     /**
@@ -183,9 +184,9 @@ public class SysRoleController extends BaseController {
     @PreAuthorize("@ss.hasPermi('system:role:list')")
     @GetMapping("/authUser/unallocatedList")
     public TableDataInfo unallocatedList(SysUser user) {
-        startPage();
+        PageUtils.startPage();
         List<SysUser> list = userService.selectUnallocatedList(user);
-        return getDataTable(list);
+        return PageUtils.getDataTable(list);
     }
 
     /**

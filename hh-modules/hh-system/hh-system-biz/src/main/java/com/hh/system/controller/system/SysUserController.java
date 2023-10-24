@@ -6,7 +6,8 @@ import com.hh.common.utils.StringUtils;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
+import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.ISysRoleService;
 import com.hh.system.api.ISysUserService;
@@ -52,9 +53,9 @@ public class SysUserController extends BaseController {
     @PreAuthorize("@ss.hasPermi('system:user:list')")
     @GetMapping("/list")
     public TableDataInfo list(SysUser user) {
-        startPage();
+        PageUtils.startPage();
         List<SysUser> list = userService.selectUserList(user);
-        return getDataTable(list);
+        return PageUtils.getDataTable(list);
     }
 
     @Log(title = "用户管理", businessType = BusinessType.EXPORT)

@@ -2,7 +2,7 @@ package com.hh.system.controller.tool;
 
 import com.hh.common.core.domain.R;
 import com.hh.common.utils.StringUtils;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
 import io.swagger.annotations.*;
 import org.springframework.web.bind.annotation.*;
 

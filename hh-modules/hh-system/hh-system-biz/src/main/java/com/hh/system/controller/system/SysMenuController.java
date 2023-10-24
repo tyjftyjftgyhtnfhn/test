@@ -5,7 +5,7 @@ import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.StringUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.ISysMenuService;
 import com.hh.system.api.domain.SysMenu;

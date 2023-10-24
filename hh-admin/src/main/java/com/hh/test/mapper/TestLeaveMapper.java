@@ -1,11 +1,7 @@
 package com.hh.test.mapper;
 
 import com.hh.test.domain.TestLeave;
-import com.mybatisflex.core.BaseMapper;
-
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.List;
+import com.hh.mybatis.mapper.BaseMapper;
 
 /**
  * OA 请假申请Mapper接口

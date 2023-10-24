@@ -1,9 +1,9 @@
 package com.hh.test.domain;
 
+import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.excel.poi.annotation.Excel;
-import com.mybatisflex.annotation.Column;
-import com.mybatisflex.annotation.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -15,7 +15,7 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@Table(value = "test_sub")
+@TableName(value = "test_sub")
 public class TestSub extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -38,7 +38,7 @@ public class TestSub extends BaseEntity
 
     /** 删除标志（0代表存在 2代表删除） */
     @Excel(name = "删除标志", readConverterExp = "0=代表存在,2=代表删除")
-    @Column(isLogicDelete = true)
+    @TableLogic
     private String delFlag;
 
 }

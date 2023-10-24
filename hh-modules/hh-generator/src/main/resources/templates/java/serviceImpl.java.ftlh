@@ -1,8 +1,6 @@
 package ${packageName}.service.impl;
 
-<#if table.crud || table.sub>
 import cn.hutool.core.collection.CollUtil;
-</#if>
 <#list columns as column>
     <#if column.query>
         <#if  column.queryType == "BETWEEN">
@@ -11,6 +9,9 @@ import cn.hutool.core.util.ObjectUtil;
         </#if>
     </#if>
 </#list>
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import ${packageName}.domain.${ClassName};
 <#if table.sub>
 import ${packageName}.domain.${subClassName};
@@ -21,9 +22,10 @@ import ${packageName}.service.I${ClassName}Service;
 import ${packageName}.service.I${subClassName}Service;
 </#if>
 <#if table.crud || table.sub>
-import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.domain.QueryParam;
 </#if>
+import com.hh.common.utils.StringUtils;
 <#if table.flowEnable == 'Y'>
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.security.utils.SecurityUtils;
@@ -35,16 +37,14 @@ import com.warm.flow.core.enums.SkipType;
 import java.util.stream.Collectors;
 import com.hh.system.api.domain.SysRole;
 </#if>
-import com.hh.mybatisflex.service.impl.BaseServiceImpl;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 <#if table.crud ||  table.sub>
-import com.hh.mybatisflex.utils.PageUtils;
-import com.mybatisflex.core.paginate.Page;
+import com.hh.mybatis.utils.PageUtils;
 </#if>
-import com.mybatisflex.core.query.QueryChain;
 import org.springframework.stereotype.Component;
+import javax.annotation.Resource;
 <#if table.sub || table.flowEnable == 'Y'>
 import org.springframework.transaction.annotation.Transactional;
-import javax.annotation.Resource;
 </#if>
 
 import java.util.*;
@@ -54,11 +54,6 @@ import java.util.Map;
     </#if>
 </#list>
 
-import static ${packageName}.domain.table.${ClassName}TableDef.${tableName};
-<#if table.sub>
-import static ${packageName}.domain.table.${subClassName}TableDef.${subTableName};
-</#if>
-
 /**
  * ${functionName}Service业务层处理
  *
@@ -67,6 +62,9 @@ import static ${packageName}.domain.table.${subClassName}TableDef.${subTableName
  */
 @Component
 public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service {
+
+    @Resource
+    private ${ClassName}Mapper ${className}Mapper;
 
 <#if table.flowEnable == 'Y'>
     @Resource
@@ -82,20 +80,22 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
     @Override
     public ${ClassName} selectById(${pkColumn.javaType} ${pkColumn.javaField}) {
         <#if table.sub>
-        ${ClassName} ${className} = getMapper().selectOneById(${pkColumn.javaField});
-        List<${subClassName}> subDoList = ${subclassName}Service.list(${subTableName}.${subTableFkName}.eq(testMater.get${pkColumn.capJavaField}()));
+        ${ClassName} ${className} = ${className}Mapper.selectById(${pkColumn.javaField});
+        List<${subClassName}> subDoList = ${subclassName}Service.list(Wrappers.lambdaQuery(${subClassName}.class)
+            .eq(${subClassName}::get${subTableFkClassName}, ${className}.get${pkColumn.capJavaField}()));
         ${className}.set${subClassName}List(subDoList);
         return ${className};
         <#else>
-        return getMapper().selectOneById(${pkColumn.javaField});
+        return ${className}Mapper.selectById(${pkColumn.javaField});
         </#if>
 
     }
 
 <#if table.crud || table.sub>
     @Override
-    public TableDataInfo<${ClassName}> selectPage(PageDomain pageDomain, ${ClassName} ${className}) {
-        Page<${ClassName}> page = buildQuery(${className}).page(new Page<>(pageDomain.getPageNum(), pageDomain.getPageSize()));
+    public TableDataInfo<${ClassName}> selectPage(QueryParam queryParam, ${ClassName} ${className}) {
+        LambdaQueryWrapper<${ClassName}> qw = buildQuery(${className});
+        Page<${ClassName}> page = ${className}Mapper.selectPage(QueryParam.getPage(queryParam, qw), qw);
         if (CollUtil.isEmpty(page.getRecords())) {
             page.setRecords(Collections.emptyList());
         }
@@ -105,42 +105,46 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
 
     @Override
     public List<${ClassName}> selectList(${ClassName} ${className}) {
-        return buildQuery(${className}).list();
+        List<${ClassName}> ${className}s = ${className}Mapper.selectList(buildQuery(${className}));
+        if (CollUtil.isEmpty(${className}s)) {
+            return Collections.emptyList();
+        }
+        return ${className}s;
     }
 
-    public QueryChain<${ClassName}> buildQuery(${ClassName} ${className}) {
+    public LambdaQueryWrapper<${ClassName}> buildQuery(${ClassName} ${className}) {
 <#list columns as column>
     <#if  column.queryType == "BETWEEN">
         Map<String, Object> params = ${className}.getParams();
         <#break/>
     </#if>
 </#list>
-        return this.queryChain()
+        return Wrappers.lambdaQuery(${ClassName}.class)
 <#assign  endNum = 0>
 <#list columns as column>
     <#if column.query>
         <#assign  endNum = endNum + 1>
     </#if>
 </#list>
-<#assign  connection = 'where'>
 <#assign  queryNum = 0>
 <#list columns as column>
     <#if column.query>
         <#assign  queryNum = queryNum + 1>
         <#assign  queryType = column.queryType>
-        <#assign  javaType = column.javaType>
         <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
-        <#import "/templates/function/util.ftlh" as util>
-        <#if  queryType != "BETWEEN">
-                .${connection}(${tableName}.${column.columnName}.${util.queryWay(queryType)}(${className}.get${AttrName}()))<#if queryNum == endNum>
-                .orderBy(${tableName}.create_time.desc());</#if>
+        <#if column.javaType == 'String'>
+            <#assign condition='StringUtils.isNotBlank(' + className+ '.get' + AttrName + '())'>
         <#else>
-                .${connection}(${tableName}.${column.columnName}.between(params.get("begin${AttrName}"), params.get("end${AttrName}"))
-                        .when(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}"))))<#if queryNum == endNum>
-                .orderBy(${tableName}.create_time.desc());</#if>
+            <#assign condition=className + '.get'+AttrName+'() != null'>
         </#if>
-        <#if connection == 'where'>
-            <#assign  connection = 'and'>
+        <#import "/templates/function/util.ftlh" as util>
+        <#if  queryType == "BETWEEN">
+                .between(!ObjectUtil.hasNull(params.get("begin${AttrName}"), params.get("end${AttrName}")),
+                    ${ClassName}::get${AttrName}, params.get("begin${AttrName}"), params.get("end${AttrName}"))<#if queryNum == endNum>
+                .orderByDesc(${ClassName}::getCreateTime);</#if>
+        <#else>
+                .${util.queryWay(queryType)}(${condition}, ${ClassName}::get${AttrName}, ${className}.get${AttrName}())<#if queryNum == endNum>
+                .orderByDesc(${ClassName}::getCreateTime);</#if>
         </#if>
     </#if>
 </#list>
@@ -151,10 +155,8 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
     @Transactional(rollbackFor = Exception.class)
 </#if>
     public boolean insert(${ClassName} ${className}) {
-<#list columns  as column>
-</#list>
 <#if table.sub>
-        int rows = getMapper().insertSelective(${className});
+        int rows = ${className}Mapper.insert(${className});
         insert${subClassName}(${className});
         return rows > 0;
 <#else>
@@ -173,7 +175,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         ${className}.setFlowStatus(instance.getFlowStatus());
         return save(${className});
     <#else>
-        return getMapper().insertSelective(${className}) > 0;
+        return ${className}Mapper.insert(${className}) > 0;
     </#if>
 </#if>
     }
@@ -186,10 +188,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
 <#list columns as column>
 </#list>
 <#if table.sub>
-        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.eq(${className}.get${pkColumn.capJavaField}()));
+        ${subclassName}Service.remove(Wrappers.lambdaQuery(${subClassName}.class).eq(${subClassName}::get${subTableFkClassName}, ${className}.get${pkColumn.capJavaField}()));
         insert${subClassName}(${className});
 </#if>
-        return getMapper().update(${className}) > 0;
+        return ${className}Mapper.updateById(${className}) > 0;
     }
 
     @Override
@@ -199,8 +201,8 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
     public boolean deleteByIds(${pkColumn.javaType}[] ${pkColumn.javaField}s) {
 <#if table.sub>
         List<${pkColumn.javaType}> ${pkColumn.javaField}List = Arrays.asList(${pkColumn.javaField}s);
-        ${subclassName}Service.remove(${subTableName}.${subTableFkName}.in(${pkColumn.javaField}List));
-        return getMapper().deleteBatchByIds(${pkColumn.javaField}List) > 0;
+        ${subclassName}Service.remove(Wrappers.lambdaQuery(${subClassName}.class).in(${subClassName}::get${subTableFkClassName}, ${pkColumn.javaField}List));
+        return ${className}Mapper.deleteBatchIds(${pkColumn.javaField}List) > 0;
 <#else>
     <#if table.flowEnable == 'Y'>
         List<${ClassName}> ${className}List = listByIds(Arrays.asList(ids));
@@ -210,7 +212,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         }
         return false;
      <#else>
-        return getMapper().deleteBatchByIds(Arrays.asList(${pkColumn.javaField}s)) > 0;
+        return ${className}Mapper.deleteBatchIds(Arrays.asList(${pkColumn.javaField}s)) > 0;
     </#if>
 </#if>
     }
@@ -265,7 +267,10 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         List<${subClassName}> subList = ${className}.get${subClassName}List();
         ${pkColumn.javaType} ${pkColumn.javaField} = ${className}.get${pkColumn.capJavaField}();
         if (CollUtil.isNotEmpty(subList)) {
-            subList.forEach(sub -> sub.set${subTableFkClassName}(${pkColumn.javaField}));
+            subList.forEach(sub -> {
+                sub.set${subTableFkClassName}(${pkColumn.javaField});
+                sub.set${pkColumn.capJavaField}(null);
+            });
             ${subclassName}Service.saveBatch(subList);
         }
     }

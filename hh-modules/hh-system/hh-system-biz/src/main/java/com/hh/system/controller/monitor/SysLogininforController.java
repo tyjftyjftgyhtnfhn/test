@@ -5,7 +5,8 @@ import com.hh.common.core.page.TableDataInfo;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
+import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.web.service.SysPasswordService;
 import com.hh.system.api.ISysLogininforService;
 import com.hh.system.api.domain.SysLogininfor;
@@ -33,9 +34,9 @@ public class SysLogininforController extends BaseController {
     @PreAuthorize("@ss.hasPermi('monitor:logininfor:list')")
     @GetMapping("/list")
     public TableDataInfo list(SysLogininfor logininfor) {
-        startPage();
+        PageUtils.startPage();
         List<SysLogininfor> list = logininforService.selectLogininforList(logininfor);
-        return getDataTable(list);
+        return PageUtils.getDataTable(list);
     }
 
     @Log(title = "登录日志", businessType = BusinessType.EXPORT)

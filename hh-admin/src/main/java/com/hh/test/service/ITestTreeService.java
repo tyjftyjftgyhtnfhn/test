@@ -1,7 +1,7 @@
 package com.hh.test.service;
 
 import com.hh.test.domain.TestTree;
-import com.hh.mybatisflex.service.IBaseService;
+import com.hh.mybatis.service.IBaseService;
 
 import java.util.List;
 
@@ -34,7 +34,7 @@ public interface ITestTreeService extends IBaseService<TestTree> {
      * @param testTree 测试树
      * @return 结果
      */
-    public int insert(TestTree testTree);
+    public boolean insert(TestTree testTree);
 
     /**
      * 修改测试树
@@ -42,7 +42,7 @@ public interface ITestTreeService extends IBaseService<TestTree> {
      * @param testTree 测试树
      * @return 结果
      */
-    public int update(TestTree testTree);
+    public boolean update(TestTree testTree);
 
     /**
      * 批量删除测试树
@@ -50,6 +50,13 @@ public interface ITestTreeService extends IBaseService<TestTree> {
      * @param ids 需要删除的测试树主键集合
      * @return 结果
      */
-    public int deleteByIds(Long[] ids);
+    public boolean deleteByIds(Long[] ids);
+
+	/**
+     * 提交审批
+     *
+     * @param id
+     * @return
+     */
 
 }

@@ -8,7 +8,7 @@ import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
 import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.ISysUserService;
 import com.hh.system.api.domain.SysRole;

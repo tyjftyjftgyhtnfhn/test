@@ -1,12 +1,15 @@
-package com.hh.mybatisflex.utils;
+package com.hh.mybatis.utils;
 
 import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
 import com.hh.common.utils.sql.SqlUtil;
 import com.mybatisflex.core.paginate.Page;
+
+import java.util.List;
 
 /**
  * 分页工具类
@@ -27,10 +30,16 @@ public class PageUtils extends PageHelper {
     }
 
     /**
-     * 清理分页的线程变量
+     * 响应请求分页数据
      */
-    public static void clearPage() {
-        PageHelper.clearPage();
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public static <T> TableDataInfo<T> getDataTable(List<T> list) {
+        TableDataInfo rspData = new TableDataInfo();
+        rspData.setCode(HttpStatus.SUCCESS);
+        rspData.setMsg("查询成功");
+        rspData.setRows(list);
+        rspData.setTotal(new PageInfo(list).getTotal());
+        return rspData;
     }
 
     /**

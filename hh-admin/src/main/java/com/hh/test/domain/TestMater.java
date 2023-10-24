@@ -4,8 +4,9 @@ import java.util.List;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hh.excel.poi.annotation.Excel;
-import com.mybatisflex.annotation.Column;
-import com.mybatisflex.annotation.Table;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import javax.validation.constraints.*;
@@ -19,7 +20,7 @@ import com.hh.common.core.domain.BaseEntity;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@Table(value = "test_mater")
+@TableName(value = "test_mater")
 public class TestMater extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -42,7 +43,7 @@ public class TestMater extends BaseEntity
     /** 删除标志（0代表存在 2代表删除） */
     @Excel(name = "删除标志", readConverterExp = "0=代表存在,2=代表删除")
     @Size(max = 1, message = "删除标志（0代表存在 2代表删除）长度不能超过1")
-    @Column(isLogicDelete = true)
+    @TableLogic
     private String delFlag;
 
     /** 状态 */
@@ -55,7 +56,7 @@ public class TestMater extends BaseEntity
     private Date publishTime;
 
     /** 子信息 */
-    @Column(ignore = true)
+    @TableField(exist = false)
     private List<TestSub> testSubList;
 
 }

@@ -7,7 +7,7 @@ import com.hh.common.utils.file.FileUploadUtils;
 import com.hh.common.utils.file.MimeTypeUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.TokenService;
 import com.hh.system.api.ISysUserService;

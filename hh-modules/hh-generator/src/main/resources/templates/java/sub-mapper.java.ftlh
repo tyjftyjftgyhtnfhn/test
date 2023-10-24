@@ -1,7 +1,7 @@
 package ${packageName}.mapper;
 
 import ${packageName}.domain.${subClassName};
-import com.mybatisflex.core.BaseMapper;
+import com.hh.mybatis.mapper.BaseMapper;
 
 /**
  * ${subTable.functionName}Mapper接口 ${subTableName}

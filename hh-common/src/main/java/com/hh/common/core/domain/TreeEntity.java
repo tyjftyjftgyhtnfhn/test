@@ -1,6 +1,7 @@
 package com.hh.common.core.domain;
 
-import com.mybatisflex.annotation.Column;
+
+import com.baomidou.mybatisplus.annotation.TableField;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +17,7 @@ public class TreeEntity extends BaseEntity {
     /**
      * 父菜单名称
      */
-    @Column(ignore = true)
+    @TableField(exist = false)
     private String parentName;
 
     /**
@@ -27,19 +28,19 @@ public class TreeEntity extends BaseEntity {
     /**
      * 显示顺序
      */
-    @Column(ignore = true)
+    @TableField(exist = false)
     private Integer orderNum;
 
     /**
      * 祖级列表
      */
-    @Column(ignore = true)
+    @TableField(exist = false)
     private String ancestors;
 
     /**
      * 子部门
      */
-    @Column(ignore = true)
+    @TableField(exist = false)
     private List<?> children = new ArrayList<>();
 
     public String getParentName() {

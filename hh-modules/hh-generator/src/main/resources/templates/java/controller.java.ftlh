@@ -6,11 +6,6 @@ import javax.servlet.http.HttpServletResponse;
 </#if>
 import javax.annotation.Resource;
 
-<#if table.exportEnable == 'Y'>
-import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.ExceptionUtil;
-import com.hh.common.utils.MessageUtils;
-</#if>
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,10 +20,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.hh.excel.poi.utils.ExcelUtil;
 </#if>
 import com.hh.log.annotaion.Log;
-import com.hh.mybatisflex.controller.BaseController;
-import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.R;
 import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.domain.QueryParam;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
 <#if table.crud || table.sub>
@@ -66,8 +61,8 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:list')")
     @GetMapping("/list")
 <#if table.crud || table.sub>
-    public TableDataInfo<${ClassName}> list(PageDomain pageDomain, ${ClassName} ${className})
-        return ${className}Service.selectPage(pageDomain, ${className});
+    public TableDataInfo<${ClassName}> list(QueryParam queryParam, ${ClassName} ${className}) {
+        return ${className}Service.selectPage(queryParam, ${className});
     }
 <#elseif table.tree>
     public R<List<${ClassName}>> list(${ClassName} ${className}) {

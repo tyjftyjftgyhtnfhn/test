@@ -1,9 +1,9 @@
 package com.hh.test.service;
 
 import com.hh.test.domain.TestMater;
-import com.hh.common.core.page.PageDomain;
+import com.hh.mybatis.domain.QueryParam;
 import com.hh.common.core.page.TableDataInfo;
-import com.hh.mybatisflex.service.IBaseService;
+import com.hh.mybatis.service.IBaseService;
 
 import java.util.List;
 
@@ -24,11 +24,11 @@ public interface ITestMaterService extends IBaseService<TestMater> {
     /**
      * 分页查询主子演示列表
      *
-     * @param pageDomain 分页对象
+     * @param queryParam 分页对象
      * @param testMater 主子演示
      * @return 分页对象
      */
-    TableDataInfo<TestMater> selectPage(PageDomain pageDomain, TestMater testMater);
+    TableDataInfo<TestMater> selectPage(QueryParam queryParam, TestMater testMater);
 
     /**
      * 查询主子演示列表
@@ -44,7 +44,7 @@ public interface ITestMaterService extends IBaseService<TestMater> {
      * @param testMater 主子演示
      * @return 结果
      */
-    public int insert(TestMater testMater);
+    public boolean insert(TestMater testMater);
 
     /**
      * 修改主子演示
@@ -52,7 +52,7 @@ public interface ITestMaterService extends IBaseService<TestMater> {
      * @param testMater 主子演示
      * @return 结果
      */
-    public int update(TestMater testMater);
+    public boolean update(TestMater testMater);
 
     /**
      * 批量删除主子演示
@@ -60,6 +60,13 @@ public interface ITestMaterService extends IBaseService<TestMater> {
      * @param ids 需要删除的主子演示主键集合
      * @return 结果
      */
-    public int deleteByIds(Long[] ids);
+    public boolean deleteByIds(Long[] ids);
+
+	/**
+     * 提交审批
+     *
+     * @param id
+     * @return
+     */
 
 }

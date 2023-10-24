@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.hh.log.annotaion.Log;
-import com.hh.mybatisflex.controller.BaseController;
-import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.R;
 import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.domain.QueryParam;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.service.ITestLeaveService;
 import com.hh.common.core.page.TableDataInfo;
@@ -41,9 +41,8 @@ public class TestLeaveController extends BaseController<TestLeave>
      */
     @PreAuthorize("@ss.hasPermi('test:leave:list')")
     @GetMapping("/list")
-    public TableDataInfo<TestLeave> list(PageDomain pageDomain, TestLeave testLeave)
-    {
-        return testLeaveService.selectPage(pageDomain, testLeave);
+    public TableDataInfo<TestLeave> list(QueryParam queryParam, TestLeave testLeave) {
+        return testLeaveService.selectPage(queryParam, testLeave);
     }
 
 
@@ -52,8 +51,7 @@ public class TestLeaveController extends BaseController<TestLeave>
      */
     @PreAuthorize("@ss.hasPermi('test:leave:query')")
     @GetMapping(value = "/{id}")
-    public R<TestLeave> getInfo(@PathVariable("id") Long id)
-    {
+    public R<TestLeave> getInfo(@PathVariable("id") Long id) {
         return R.ok(testLeaveService.selectById(id));
     }
 
@@ -63,8 +61,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('test:leave:add')")
     @Log(title = "OA 请假申请", businessType = BusinessType.INSERT)
     @PostMapping
-    public R<Void> add(@RequestBody TestLeave testLeave)
-    {
+    public R<Void> add(@RequestBody TestLeave testLeave) {
         return toR(testLeaveService.insert(testLeave));
     }
 
@@ -74,8 +71,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('test:leave:edit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R<Void> edit(@RequestBody TestLeave testLeave)
-    {
+    public R<Void> edit(@RequestBody TestLeave testLeave) {
         return toR(testLeaveService.update(testLeave));
     }
 
@@ -85,8 +81,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('test:leave:remove')")
     @Log(title = "OA 请假申请", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
-    public R<Void> remove(@PathVariable Long[] ids)
-    {
+    public R<Void> remove(@PathVariable Long[] ids) {
         return toR(testLeaveService.deleteByIds(ids));
     }
 	

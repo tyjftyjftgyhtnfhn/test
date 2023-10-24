@@ -1,19 +1,14 @@
-package com.hh.mybatisflex.controller;
+package com.hh.common.core.controller;
 
 import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
-import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.core.domain.R;
 import com.hh.common.core.page.PageDomain;
-import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.sql.SqlUtil;
-import com.hh.mybatisflex.utils.PageUtils;
-import com.mybatisflex.core.paginate.Page;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.WebDataBinder;
@@ -21,7 +16,6 @@ import org.springframework.web.bind.annotation.InitBinder;
 
 import java.beans.PropertyEditorSupport;
 import java.util.Date;
-import java.util.List;
 
 /**
  * web层通用数据处理
@@ -46,13 +40,6 @@ public class BaseController<T extends BaseEntity> {
     }
 
     /**
-     * 设置请求分页数据
-     */
-    protected void startPage() {
-        PageUtils.startPage();
-    }
-
-    /**
      * 设置请求排序数据
      */
     protected void startOrderBy() {
@@ -67,32 +54,7 @@ public class BaseController<T extends BaseEntity> {
      * 清理分页的线程变量
      */
     protected void clearPage() {
-        PageUtils.clearPage();
-    }
-
-    /**
-     * 响应请求分页数据
-     */
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    protected <T> TableDataInfo<T> getDataTable(List<T> list) {
-        TableDataInfo rspData = new TableDataInfo();
-        rspData.setCode(HttpStatus.SUCCESS);
-        rspData.setMsg("查询成功");
-        rspData.setRows(list);
-        rspData.setTotal(new PageInfo(list).getTotal());
-        return rspData;
-    }
-
-    /**
-     * 响应请求分页数据
-     */
-    protected <T> TableDataInfo<T> getFlexTable(Page<T> page) {
-        TableDataInfo rspData = new TableDataInfo();
-        rspData.setCode(HttpStatus.SUCCESS);
-        rspData.setMsg("查询成功");
-        rspData.setRows(page.getRecords());
-        rspData.setTotal(page.getTotalRow());
-        return rspData;
+        PageHelper.clearPage();;
     }
 
     /**

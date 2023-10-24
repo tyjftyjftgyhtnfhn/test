@@ -1,11 +1,13 @@
 package com.hh.test.domain;
 
-import com.mybatisflex.annotation.Column;
-import com.mybatisflex.annotation.Table;
+import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.Version;
+import com.hh.common.core.domain.TreeEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import javax.validation.constraints.*;
-import com.hh.common.core.domain.TreeEntity;
+
+import javax.validation.constraints.Size;
 
 /**
  * 测试树对象 test_tree
@@ -15,7 +17,7 @@ import com.hh.common.core.domain.TreeEntity;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@Table(value = "test_tree")
+@TableName(value = "test_tree")
 public class TestTree extends TreeEntity
 {
     private static final long serialVersionUID = 1L;
@@ -25,11 +27,11 @@ public class TestTree extends TreeEntity
     private String treeName;
 
     /** 版本 */
-    @Column(version = true)
+    @Version
     private Long version;
 
     /** 删除标志 */
-    @Column(isLogicDelete = true)
+    @TableLogic
     private Long delFlag;
 
 }

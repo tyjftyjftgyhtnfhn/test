@@ -2,7 +2,7 @@ package com.hh.system.controller.system;
 
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.StringUtils;
-import com.hh.mybatisflex.controller.BaseController;
+import com.hh.common.core.controller.BaseController;
 import com.hh.system.api.model.RegisterBody;
 import com.hh.system.service.ISysConfigService;
 import com.hh.system.service.SysRegisterService;

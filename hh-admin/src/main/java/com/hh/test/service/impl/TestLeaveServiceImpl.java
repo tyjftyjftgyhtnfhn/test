@@ -2,11 +2,15 @@ package com.hh.test.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.hh.common.core.page.PageDomain;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.uuid.IdUtils;
-import com.hh.mybatisflex.service.impl.BaseServiceImpl;
-import com.hh.mybatisflex.utils.PageUtils;
+import com.hh.mybatis.domain.QueryParam;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysRole;
@@ -14,8 +18,6 @@ import com.hh.test.domain.TestLeave;
 import com.hh.test.enums.FlowType;
 import com.hh.test.mapper.TestLeaveMapper;
 import com.hh.test.service.ITestLeaveService;
-import com.mybatisflex.core.paginate.Page;
-import com.mybatisflex.core.query.QueryChain;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import com.warm.flow.core.enums.SkipType;
@@ -27,8 +29,6 @@ import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static com.hh.test.domain.table.TestLeaveTableDef.test_leave;
-
 /**
  * OA 请假申请Service业务层处理
  *
@@ -39,18 +39,22 @@ import static com.hh.test.domain.table.TestLeaveTableDef.test_leave;
 public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestLeave> implements ITestLeaveService {
 
     @Resource
+    private TestLeaveMapper testLeaveMapper;
+
+    @Resource
     private InsService insService;
 
 
     @Override
     public TestLeave selectById(Long id) {
-        return getMapper().selectOneById(id);
+        return testLeaveMapper.selectById(id);
 
     }
 
     @Override
-    public TableDataInfo<TestLeave> selectPage(PageDomain pageDomain, TestLeave testLeave) {
-        Page<TestLeave> page = buildQuery(testLeave).page(new Page<>(pageDomain.getPageNum(), pageDomain.getPageSize()));
+    public TableDataInfo<TestLeave> selectPage(QueryParam queryParam, TestLeave testLeave) {
+        LambdaQueryWrapper<TestLeave> qw = buildQuery(testLeave);
+        Page<TestLeave> page = testLeaveMapper.selectPage(QueryParam.getPage(queryParam, qw), qw);
         if (CollUtil.isEmpty(page.getRecords())) {
             page.setRecords(Collections.emptyList());
         }
@@ -59,19 +63,23 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
 
     @Override
     public List<TestLeave> selectList(TestLeave testLeave) {
-        return buildQuery(testLeave).list();
+        List<TestLeave> testLeaves = testLeaveMapper.selectList(buildQuery(testLeave));
+        if (CollUtil.isEmpty(testLeaves)) {
+            return Collections.emptyList();
+        }
+        return testLeaves;
     }
 
-    public QueryChain<TestLeave> buildQuery(TestLeave testLeave) {
+    public LambdaQueryWrapper<TestLeave> buildQuery(TestLeave testLeave) {
         Map<String, Object> params = testLeave.getParams();
-        return this.queryChain()
-                .where(test_leave.type.eq(testLeave.getType()))
-                .and(test_leave.day.eq(testLeave.getDay()))
-                .and(test_leave.flow_status.eq(testLeave.getFlowStatus()))
-                .and(test_leave.create_by.eq(testLeave.getCreateBy()))
-                .and(test_leave.create_time.between(params.get("beginCreateTime"), params.get("endCreateTime"))
-                        .when(!ObjectUtil.hasNull(params.get("beginCreateTime"), params.get("endCreateTime"))))
-                .orderBy(test_leave.create_time.desc());
+        return Wrappers.lambdaQuery(TestLeave.class)
+                .eq(testLeave.getType() != null, TestLeave::getType, testLeave.getType())
+                .eq(testLeave.getDay() != null, TestLeave::getDay, testLeave.getDay())
+                .eq(testLeave.getFlowStatus() != null, TestLeave::getFlowStatus, testLeave.getFlowStatus())
+                .eq(StringUtils.isNotBlank(testLeave.getCreateBy()), TestLeave::getCreateBy, testLeave.getCreateBy())
+                .between(!ObjectUtil.hasNull(params.get("beginCreateTime"), params.get("endCreateTime")),
+                    TestLeave::getCreateTime, params.get("beginCreateTime"), params.get("endCreateTime"))
+                .orderByDesc(TestLeave::getCreateTime);
     }
 
     @Override
@@ -95,7 +103,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
 
     @Override
     public boolean update(TestLeave testLeave) {
-        return getMapper().update(testLeave) > 0;
+        return testLeaveMapper.updateById(testLeave) > 0;
     }
 
     @Override

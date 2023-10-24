@@ -1,9 +1,9 @@
 package com.hh.test.service;
 
 import com.hh.test.domain.TestCommon;
-import com.hh.common.core.page.PageDomain;
+import com.hh.mybatis.domain.QueryParam;
 import com.hh.common.core.page.TableDataInfo;
-import com.hh.mybatisflex.service.IBaseService;
+import com.hh.mybatis.service.IBaseService;
 
 import java.util.List;
 
@@ -24,11 +24,11 @@ public interface ITestCommonService extends IBaseService<TestCommon> {
     /**
      * 分页查询常规演示列表
      *
-     * @param pageDomain 分页对象
+     * @param queryParam 分页对象
      * @param testCommon 常规演示
      * @return 分页对象
      */
-    TableDataInfo<TestCommon> selectPage(PageDomain pageDomain, TestCommon testCommon);
+    TableDataInfo<TestCommon> selectPage(QueryParam queryParam, TestCommon testCommon);
 
     /**
      * 查询常规演示列表
@@ -44,7 +44,7 @@ public interface ITestCommonService extends IBaseService<TestCommon> {
      * @param testCommon 常规演示
      * @return 结果
      */
-    public int insert(TestCommon testCommon);
+    public boolean insert(TestCommon testCommon);
 
     /**
      * 修改常规演示
@@ -52,7 +52,7 @@ public interface ITestCommonService extends IBaseService<TestCommon> {
      * @param testCommon 常规演示
      * @return 结果
      */
-    public int update(TestCommon testCommon);
+    public boolean update(TestCommon testCommon);
 
     /**
      * 批量删除常规演示
@@ -60,6 +60,13 @@ public interface ITestCommonService extends IBaseService<TestCommon> {
      * @param ids 需要删除的常规演示主键集合
      * @return 结果
      */
-    public int deleteByIds(Long[] ids);
+    public boolean deleteByIds(Long[] ids);
+
+	/**
+     * 提交审批
+     *
+     * @param id
+     * @return
+     */
 
 }

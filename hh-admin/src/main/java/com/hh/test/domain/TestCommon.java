@@ -1,16 +1,15 @@
 package com.hh.test.domain;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.hh.common.core.domain.BaseEntity;
-import com.hh.excel.poi.annotation.Excel;
-import com.mybatisflex.annotation.Column;
-import com.mybatisflex.annotation.Table;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-
-import javax.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.util.Date;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hh.excel.poi.annotation.Excel;
+import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import javax.validation.constraints.*;
+import com.hh.common.core.domain.BaseEntity;
 
 /**
  * 常规演示对象 test_common
@@ -20,7 +19,7 @@ import java.util.Date;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@Table(value = "test_common")
+@TableName(value = "test_common")
 public class TestCommon extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -28,7 +27,7 @@ public class TestCommon extends BaseEntity
     /** 删除标志（0代表存在 2代表删除） */
     @Excel(name = "删除标志", readConverterExp = "0=代表存在,2=代表删除")
     @Size(max = 1, message = "删除标志（0代表存在 2代表删除）长度不能超过1")
-    @Column(isLogicDelete = true)
+    @TableLogic
     private String delFlag;
 
     /** 标题 */

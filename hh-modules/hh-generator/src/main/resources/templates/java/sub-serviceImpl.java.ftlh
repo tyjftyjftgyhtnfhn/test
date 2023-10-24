@@ -1,6 +1,6 @@
 package ${packageName}.service.impl;
 
-import com.hh.mybatisflex.service.impl.BaseServiceImpl;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import org.springframework.stereotype.Service;
 import ${packageName}.mapper.${subClassName}Mapper;
 import ${packageName}.domain.${subClassName};

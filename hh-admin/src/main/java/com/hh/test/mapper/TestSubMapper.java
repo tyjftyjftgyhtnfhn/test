@@ -1,7 +1,7 @@
 package com.hh.test.mapper;
 
 import com.hh.test.domain.TestSub;
-import com.mybatisflex.core.BaseMapper;
+import com.hh.mybatis.mapper.BaseMapper;
 
 /**
  * 子Mapper接口 test_sub

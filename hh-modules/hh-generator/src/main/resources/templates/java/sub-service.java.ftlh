@@ -1,6 +1,6 @@
 package ${packageName}.service;
 
-import com.hh.mybatisflex.service.IBaseService;
+import com.hh.mybatis.service.IBaseService;
 import ${packageName}.domain.${subClassName};
 
 /**
