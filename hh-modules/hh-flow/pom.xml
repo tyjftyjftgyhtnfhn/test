@@ -22,7 +22,7 @@
         </dependency>
         <dependency>
             <groupId>com.hh</groupId>
-            <artifactId>hh-mybatis-plus</artifactId>
+            <artifactId>hh-mybatis</artifactId>
         </dependency>
         <dependency>
             <groupId>com.hh</groupId>

@@ -219,7 +219,7 @@
 
             <dependency>
                 <groupId>com.hh</groupId>
-                <artifactId>hh-mybatis-plus</artifactId>
+                <artifactId>hh-mybatis</artifactId>
                 <version>${hh.version}</version>
             </dependency>
 

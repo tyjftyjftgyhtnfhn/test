@@ -12,7 +12,7 @@
     <artifactId>hh-mybatis</artifactId>
 
     <description>
-        mybatis orm框架
+        mybatis-plus orm框架
     </description>
 
     <dependencies>
@@ -21,9 +21,41 @@
             <artifactId>hh-common</artifactId>
         </dependency>
 
+        <!-- Mysql驱动包 -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+        </dependency>
+
+        <!-- 多数据源-->
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-datasource</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- mybatis增强 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-extension</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.hh</groupId>
+            <artifactId>hh-security</artifactId>
         </dependency>
     </dependencies>
 </project>

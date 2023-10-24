@@ -1,9 +1,15 @@
 package com.hh.mybatis.utils;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.github.pagehelper.PageHelper;
-import com.hh.mybatis.core.dto.PageDomain;
-import com.hh.mybatis.core.dto.TableSupport;
+import com.github.pagehelper.PageInfo;
+import com.hh.common.constant.HttpStatus;
+import com.hh.common.core.page.PageDomain;
+import com.hh.common.core.page.TableDataInfo;
+import com.hh.common.core.page.TableSupport;
 import com.hh.common.utils.sql.SqlUtil;
+
+import java.util.List;
 
 /**
  * 分页工具类
@@ -24,9 +30,27 @@ public class PageUtils extends PageHelper {
     }
 
     /**
-     * 清理分页的线程变量
+     * 响应请求分页数据
      */
-    public static void clearPage() {
-        PageHelper.clearPage();
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public static <T> TableDataInfo<T> getDataTable(List<T> list) {
+        TableDataInfo rspData = new TableDataInfo();
+        rspData.setCode(HttpStatus.SUCCESS);
+        rspData.setMsg("查询成功");
+        rspData.setRows(list);
+        rspData.setTotal(new PageInfo(list).getTotal());
+        return rspData;
+    }
+
+    /**
+     * 响应请求分页数据
+     */
+    public static <T> TableDataInfo<T> build(IPage<T> page) {
+        TableDataInfo<T> rspData = new TableDataInfo<T>();
+        rspData.setCode(HttpStatus.SUCCESS);
+        rspData.setMsg("查询成功");
+        rspData.setRows(page.getRecords());
+        rspData.setTotal(page.getTotal());
+        return rspData;
     }
 }
