@@ -14,16 +14,16 @@ import LogicFlow from "@logicflow/core";
 import "@logicflow/core/dist/style/index.css";
 import {Control, DndPanel, Menu, SelectionSelect} from '@logicflow/extension';
 import '@logicflow/extension/lib/style/index.css'
-import Start from "@/views/flow/components/js/start";
-import Between from "@/views/flow/components/js/between";
-import Serial from "@/views/flow/components/js/serial";
-import Parallel from "@/views/flow/components/js/parallel";
-import End from "@/views/flow/components/js/end";
-import Skip from "@/views/flow/components/js/skip";
-import graphData from "@/views/flow/components/js/data";
-import PropertySetting from '@/views/flow/components/PropertySetting/index.vue'
+import Start from "@/components/WarmFlow/js/start";
+import Between from "@/components/WarmFlow/js/between";
+import Serial from "@/components/WarmFlow/js/serial";
+import Parallel from "@/components/WarmFlow/js/parallel";
+import End from "@/components/WarmFlow/js/end";
+import Skip from "@/components/WarmFlow/js/skip";
+import graphData from "@/components/WarmFlow/js/data";
+import PropertySetting from '@/components/WarmFlow/PropertySetting/index.vue'
 import {saveNode, saveXml, xmlString} from "@/api/flow/definition";
-import {logicFlowJsonToFlowXml, skipText, snakerXml2LogicFlowJson} from "@/views/flow/components/js/tool";
+import {logicFlowJsonToFlowXml, skipText, snakerXml2LogicFlowJson} from "@/components/WarmFlow/js/tool";
 
 
 export default {

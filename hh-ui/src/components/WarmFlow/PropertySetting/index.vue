@@ -24,7 +24,7 @@ import Serial from './serial.vue'
 import Parallel from './parallel.vue'
 import End from './end.vue'
 import Skip from './skip.vue'
-import {skipText} from "@/views/flow/components/js/tool";
+import {skipText} from "@/components/WarmFlow/js/tool";
 
 export default {
   components: {
