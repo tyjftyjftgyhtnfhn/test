@@ -28,7 +28,7 @@ import com.hh.common.core.page.TableDataInfo;
  * 常规演示Controller
  *
  * @author hh
- * @date 2023-10-24
+ * @date 2023-10-25
  */
 @Validated
 @RestController
@@ -74,7 +74,7 @@ public class TestCommonController extends BaseController<TestCommon>
     @PreAuthorize("@ss.hasPermi('test:common:add')")
     @Log(title = "常规演示", businessType = BusinessType.INSERT)
     @PostMapping
-    public R<Void> add(@RequestBody TestCommon testCommon) {
+    public R<Void> add(@Validated @RequestBody TestCommon testCommon) {
         return toR(testCommonService.insert(testCommon));
     }
 
@@ -84,7 +84,7 @@ public class TestCommonController extends BaseController<TestCommon>
     @PreAuthorize("@ss.hasPermi('test:common:edit')")
     @Log(title = "常规演示", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R<Void> edit(@RequestBody TestCommon testCommon) {
+    public R<Void> edit(@Validated @RequestBody TestCommon testCommon) {
         return toR(testCommonService.update(testCommon));
     }
 
@@ -97,6 +97,6 @@ public class TestCommonController extends BaseController<TestCommon>
     public R<Void> remove(@PathVariable Long[] ids) {
         return toR(testCommonService.deleteByIds(ids));
     }
-	
+
 
 }

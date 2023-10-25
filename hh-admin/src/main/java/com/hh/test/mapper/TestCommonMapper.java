@@ -7,7 +7,7 @@ import com.hh.mybatis.mapper.BaseMapper;
  * 常规演示Mapper接口
  *
  * @author hh
- * @date 2023-10-24
+ * @date 2023-10-25
  */
 public interface TestCommonMapper extends BaseMapper<TestCommon>
 {

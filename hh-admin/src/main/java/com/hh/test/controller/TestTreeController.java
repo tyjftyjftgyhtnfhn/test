@@ -25,7 +25,7 @@ import com.hh.test.service.ITestTreeService;
  * 测试树Controller
  *
  * @author hh
- * @date 2023-10-24
+ * @date 2023-10-25
  */
 @Validated
 @RestController
@@ -60,7 +60,7 @@ public class TestTreeController extends BaseController<TestTree>
     @PreAuthorize("@ss.hasPermi('test:tree:add')")
     @Log(title = "测试树", businessType = BusinessType.INSERT)
     @PostMapping
-    public R<Void> add(@RequestBody TestTree testTree) {
+    public R<Void> add(@Validated @RequestBody TestTree testTree) {
         return toR(testTreeService.insert(testTree));
     }
 
@@ -70,7 +70,7 @@ public class TestTreeController extends BaseController<TestTree>
     @PreAuthorize("@ss.hasPermi('test:tree:edit')")
     @Log(title = "测试树", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R<Void> edit(@RequestBody TestTree testTree) {
+    public R<Void> edit(@Validated @RequestBody TestTree testTree) {
         return toR(testTreeService.update(testTree));
     }
 
@@ -83,6 +83,6 @@ public class TestTreeController extends BaseController<TestTree>
     public R<Void> remove(@PathVariable Long[] ids) {
         return toR(testTreeService.deleteByIds(ids));
     }
-	
+
 
 }

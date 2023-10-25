@@ -7,7 +7,7 @@ import com.hh.test.domain.TestSub;
  * 子Service接口
  *
  * @author hh
- * @date 2023-10-24
+ * @date 2023-10-25
  */
 public interface ITestSubService extends IBaseService<TestSub>
 {

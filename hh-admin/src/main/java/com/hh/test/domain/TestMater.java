@@ -16,7 +16,7 @@ import com.hh.common.core.domain.BaseEntity;
  * 主子演示对象 test_mater
  *
  * @author hh
- * @date 2023-10-24
+ * @date 2023-10-25
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

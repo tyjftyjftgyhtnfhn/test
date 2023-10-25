@@ -7,7 +7,7 @@ import com.hh.mybatis.mapper.BaseMapper;
  * 子Mapper接口 test_sub
  *
  * @author hh
- * @date 2023-10-24
+ * @date 2023-10-25
  */
 public interface TestSubMapper extends BaseMapper<TestSub>
 {

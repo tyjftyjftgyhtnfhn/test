@@ -108,7 +108,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:add')")
     @Log(title = "${functionName}", businessType = BusinessType.INSERT)
     @PostMapping
-    public R<Void> add(@RequestBody ${ClassName} ${className}) {
+    public R<Void> add(@Validated @RequestBody ${ClassName} ${className}) {
         return toR(${className}Service.insert(${className}));
     }
 
@@ -121,7 +121,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:edit')")
     @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R<Void> edit(@RequestBody ${ClassName} ${className}) {
+    public R<Void> edit(@Validated @RequestBody ${ClassName} ${className}) {
         return toR(${className}Service.update(${className}));
     }
 
@@ -137,8 +137,8 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     public R<Void> remove(@PathVariable Long[] ${pkColumn.javaField}s) {
         return toR(${className}Service.deleteByIds(${pkColumn.javaField}s));
     }
-	
-<#if table.flowEnable == 'Y'>	
+
+<#if table.flowEnable == 'Y'>
     /**
      * 提交审批
      */
@@ -158,6 +158,6 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     public R<Void> handle(@RequestBody ${ClassName} ${className}, Long taskId, String skipType, String message) {
         return toR(${className}Service.handle(testLeave, taskId, skipType, message));
     }
-</#if>	
+</#if>
 
 }

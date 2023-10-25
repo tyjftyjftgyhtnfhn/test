@@ -26,7 +26,7 @@ import com.hh.common.core.page.TableDataInfo;
  * OA 请假申请Controller
  *
  * @author hh
- * @date 2023-10-24
+ * @date 2023-10-25
  */
 @Validated
 @RestController
@@ -61,7 +61,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('test:leave:add')")
     @Log(title = "OA 请假申请", businessType = BusinessType.INSERT)
     @PostMapping
-    public R<Void> add(@RequestBody TestLeave testLeave) {
+    public R<Void> add(@Validated @RequestBody TestLeave testLeave) {
         return toR(testLeaveService.insert(testLeave));
     }
 
@@ -71,7 +71,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     @PreAuthorize("@ss.hasPermi('test:leave:edit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R<Void> edit(@RequestBody TestLeave testLeave) {
+    public R<Void> edit(@Validated @RequestBody TestLeave testLeave) {
         return toR(testLeaveService.update(testLeave));
     }
 
@@ -84,7 +84,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     public R<Void> remove(@PathVariable Long[] ids) {
         return toR(testLeaveService.deleteByIds(ids));
     }
-	
+
     /**
      * 提交审批
      */

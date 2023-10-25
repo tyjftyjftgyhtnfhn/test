@@ -28,7 +28,7 @@ import com.hh.common.core.page.TableDataInfo;
  * 主子演示Controller
  *
  * @author hh
- * @date 2023-10-24
+ * @date 2023-10-25
  */
 @Validated
 @RestController
@@ -74,7 +74,7 @@ public class TestMaterController extends BaseController<TestMater>
     @PreAuthorize("@ss.hasPermi('test:mater:add')")
     @Log(title = "主子演示", businessType = BusinessType.INSERT)
     @PostMapping
-    public R<Void> add(@RequestBody TestMater testMater) {
+    public R<Void> add(@Validated @RequestBody TestMater testMater) {
         return toR(testMaterService.insert(testMater));
     }
 
@@ -84,7 +84,7 @@ public class TestMaterController extends BaseController<TestMater>
     @PreAuthorize("@ss.hasPermi('test:mater:edit')")
     @Log(title = "主子演示", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R<Void> edit(@RequestBody TestMater testMater) {
+    public R<Void> edit(@Validated @RequestBody TestMater testMater) {
         return toR(testMaterService.update(testMater));
     }
 
@@ -97,6 +97,6 @@ public class TestMaterController extends BaseController<TestMater>
     public R<Void> remove(@PathVariable Long[] ids) {
         return toR(testMaterService.deleteByIds(ids));
     }
-	
+
 
 }
