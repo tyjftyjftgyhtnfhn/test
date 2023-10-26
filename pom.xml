@@ -249,6 +249,12 @@
             </dependency>
 
             <dependency>
+                <groupId>com.warm</groupId>
+                <artifactId>hh-tenant</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <dependency>
                 <groupId>com.hh</groupId>
                 <artifactId>hh-excel</artifactId>
                 <version>${hh.version}</version>
