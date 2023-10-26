@@ -274,23 +274,21 @@ export default {
     async show(${pkColumn.javaField}, disabled) {
       this.reset();
       this.disabled = disabled
-      if (${pkColumn.javaField}) {
-        await get${BusinessName}(${pkColumn.javaField}).then(response => {
-          this.form = response.data;
-            <#list  columns as column>
-                <#if column.htmlType == "checkbox">
-                  this.form.${column.javaField} = this.form.${column.javaField}.split(",");
-                </#if>
-            </#list>
-            <#if table.sub>
-              this.${subclassName}List = response.data.${subclassName}List;
-            </#if>
-        });
-      }
       this.open = true
       if (this.disabled) {
         this.title = "详情"
       } else if (${pkColumn.javaField}) {
+        await get${BusinessName}(${pkColumn.javaField}).then(response => {
+            this.form = response.data;
+                <#list  columns as column>
+                    <#if column.htmlType == "checkbox">
+                this.form.${column.javaField} = this.form.${column.javaField}.split(",");
+                    </#if>
+            </#list>
+            <#if table.sub>
+                this.${subclassName}List = response.data.${subclassName}List;
+            </#if>
+        });
         this.title = "修改"
       } else {
         this.title = "新增"

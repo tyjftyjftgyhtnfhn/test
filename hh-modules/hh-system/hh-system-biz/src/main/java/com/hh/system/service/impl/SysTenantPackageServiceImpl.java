@@ -1,0 +1,81 @@
+package com.hh.system.service.impl;
+
+import cn.hutool.core.collection.CollUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.hh.system.domain.SysTenantPackage;
+import com.hh.system.mapper.SysTenantPackageMapper;
+import com.hh.system.service.ISysTenantPackageService;
+import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.domain.QueryParam;
+import com.hh.common.utils.StringUtils;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.mybatis.utils.PageUtils;
+import org.springframework.stereotype.Component;
+import javax.annotation.Resource;
+
+import java.util.*;
+
+/**
+ * 租户套餐Service业务层处理
+ *
+ * @author hh
+ * @date 2023-10-26
+ */
+@Component
+public class SysTenantPackageServiceImpl extends BaseServiceImpl<SysTenantPackageMapper, SysTenantPackage> implements ISysTenantPackageService {
+
+    @Resource
+    private SysTenantPackageMapper sysTenantPackageMapper;
+
+
+
+    @Override
+    public SysTenantPackage selectById(Long packageId) {
+        return sysTenantPackageMapper.selectById(packageId);
+
+    }
+
+    @Override
+    public TableDataInfo<SysTenantPackage> selectPage(QueryParam queryParam, SysTenantPackage sysTenantPackage) {
+        LambdaQueryWrapper<SysTenantPackage> qw = buildQuery(sysTenantPackage);
+        Page<SysTenantPackage> page = sysTenantPackageMapper.selectPage(QueryParam.getPage(queryParam, qw), qw);
+        if (CollUtil.isEmpty(page.getRecords())) {
+            page.setRecords(Collections.emptyList());
+        }
+        return PageUtils.build(page);
+    }
+
+    @Override
+    public List<SysTenantPackage> selectList(SysTenantPackage sysTenantPackage) {
+        List<SysTenantPackage> sysTenantPackages = sysTenantPackageMapper.selectList(buildQuery(sysTenantPackage));
+        if (CollUtil.isEmpty(sysTenantPackages)) {
+            return Collections.emptyList();
+        }
+        return sysTenantPackages;
+    }
+
+    public LambdaQueryWrapper<SysTenantPackage> buildQuery(SysTenantPackage sysTenantPackage) {
+        return Wrappers.lambdaQuery(SysTenantPackage.class)
+                .like(StringUtils.isNotBlank(sysTenantPackage.getPackageName()), SysTenantPackage::getPackageName, sysTenantPackage.getPackageName())
+                .orderByDesc(SysTenantPackage::getCreateTime);
+    }
+
+    @Override
+    public boolean insert(SysTenantPackage sysTenantPackage) {
+        return sysTenantPackageMapper.insert(sysTenantPackage) > 0;
+    }
+
+    @Override
+    public boolean update(SysTenantPackage sysTenantPackage) {
+        return sysTenantPackageMapper.updateById(sysTenantPackage) > 0;
+    }
+
+    @Override
+    public boolean deleteByIds(Long[] packageIds) {
+        return sysTenantPackageMapper.deleteBatchIds(Arrays.asList(packageIds)) > 0;
+    }
+
+
+}

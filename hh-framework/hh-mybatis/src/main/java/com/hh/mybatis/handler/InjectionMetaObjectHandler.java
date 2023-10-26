@@ -5,7 +5,6 @@ import cn.hutool.http.HttpStatus;
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.StringUtils;
 import com.hh.security.utils.SecurityUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.reflection.MetaObject;
@@ -31,10 +30,10 @@ public class InjectionMetaObjectHandler implements MetaObjectHandler {
                 entity.setCreateTime(date);
                 entity.setUpdateTime(date);
 
-                String username = StringUtils.isNotBlank(entity.getCreateBy())
-                        ? entity.getCreateBy() : SecurityUtils.getUsernameNe();
-                entity.setCreateBy(username);
-                entity.setUpdateBy(username);
+                // String username = StringUtils.isNotBlank(entity.getCreateBy())
+                //         ? entity.getCreateBy() : SecurityUtils.getUsernameNe();
+                // entity.setCreateBy(username);
+                // entity.setUpdateBy(username);
             }
         } catch (Exception e) {
             throw new ServiceException("新增自动注入异常 => " + e.getMessage(), HttpStatus.HTTP_UNAUTHORIZED);

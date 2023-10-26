@@ -195,4 +195,10 @@ public class GenConstants {
      * 需要
      */
     public static final String REQUIRE = "1";
+
+    /**
+     * 是否需要审批流 Y：是
+     */
+    public static final String FLOW_ENABLE_Y = "Y";
+
 }

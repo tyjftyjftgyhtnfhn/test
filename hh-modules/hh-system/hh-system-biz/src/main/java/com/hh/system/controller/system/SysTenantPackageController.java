@@ -1,0 +1,103 @@
+package com.hh.system.controller.system;
+
+import com.hh.common.core.controller.BaseController;
+import com.hh.common.core.domain.R;
+import com.hh.common.core.page.TableDataInfo;
+import com.hh.excel.poi.utils.ExcelUtil;
+import com.hh.log.annotaion.Log;
+import com.hh.log.enums.BusinessType;
+import com.hh.mybatis.domain.QueryParam;
+import com.hh.system.domain.SysTenantPackage;
+import com.hh.system.service.ISysTenantPackageService;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.util.List;
+
+/**
+ * 租户套餐Controller
+ *
+ * @author hh
+ * @date 2023-10-26
+ */
+@Validated
+@RestController
+@RequestMapping("/system/tenant/package")
+public class SysTenantPackageController extends BaseController<SysTenantPackage>
+{
+    @Resource
+    private ISysTenantPackageService sysTenantPackageService;
+
+    /**
+     * 分页查询租户套餐列表
+     */
+    @PreAuthorize("@ss.hasPermi('system:tenantPackage:list')")
+    @GetMapping("/list")
+    public TableDataInfo<SysTenantPackage> list(QueryParam queryParam, SysTenantPackage sysTenantPackage) {
+        return sysTenantPackageService.selectPage(queryParam, sysTenantPackage);
+    }
+
+    /**
+     * 导出租户套餐列表
+     */
+    @PreAuthorize("@ss.hasPermi('system:tenantPackage:export')")
+    @Log(title = "租户套餐", businessType = BusinessType.EXPORT)
+    @PostMapping("/export")
+    public void export(HttpServletResponse response, SysTenantPackage sysTenantPackage) {
+        List<SysTenantPackage> list = sysTenantPackageService.selectList(sysTenantPackage);
+        ExcelUtil<SysTenantPackage> util = new ExcelUtil<>(SysTenantPackage.class);
+        util.exportExcel(response, list, "租户套餐数据");
+    }
+
+    /**
+     * 获取租户套餐详细信息
+     */
+    @PreAuthorize("@ss.hasPermi('system:tenantPackage:query')")
+    @GetMapping(value = "/{packageId}")
+    public R<SysTenantPackage> getInfo(@PathVariable("packageId") Long packageId) {
+        return R.ok(sysTenantPackageService.selectById(packageId));
+    }
+
+    /**
+     * 新增租户套餐
+     */
+    @PreAuthorize("@ss.hasPermi('system:tenantPackage:add')")
+    @Log(title = "租户套餐", businessType = BusinessType.INSERT)
+    @PostMapping
+    public R<Void> add(@Validated @RequestBody SysTenantPackage sysTenantPackage) {
+        return toR(sysTenantPackageService.insert(sysTenantPackage));
+    }
+
+    /**
+     * 修改租户套餐
+     */
+    @PreAuthorize("@ss.hasPermi('system:tenantPackage:edit')")
+    @Log(title = "租户套餐", businessType = BusinessType.UPDATE)
+    @PutMapping
+    public R<Void> edit(@Validated @RequestBody SysTenantPackage sysTenantPackage) {
+        return toR(sysTenantPackageService.update(sysTenantPackage));
+    }
+
+    /**
+     * 删除租户套餐
+     */
+    @PreAuthorize("@ss.hasPermi('system:tenantPackage:remove')")
+    @Log(title = "租户套餐", businessType = BusinessType.DELETE)
+	@DeleteMapping("/{packageIds}")
+    public R<Void> remove(@PathVariable Long[] packageIds) {
+        return toR(sysTenantPackageService.deleteByIds(packageIds));
+    }
+
+    /**
+     * 删除租户套餐
+     */
+    @PreAuthorize("@ss.hasPermi('system:tenantPackage:remove')")
+    @Log(title = "租户套餐", businessType = BusinessType.DELETE)
+    @PutMapping("changeStatus")
+    public R<Void> changeStatus(@Validated @RequestBody SysTenantPackage sysTenantPackage) {
+        return toR(sysTenantPackageService.updateById(sysTenantPackage));
+    }
+}

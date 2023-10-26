@@ -62,6 +62,8 @@ public interface ISysMenuService {
      */
     public List<Long> selectMenuListByRoleId(Long roleId);
 
+    List<Long> selectMenuListByPackageId(Long roleId);
+
     /**
      * 构建前端路由所需要的菜单
      *

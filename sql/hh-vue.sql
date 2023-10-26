@@ -11,7 +11,7 @@
  Target Server Version : 50742
  File Encoding         : 65001
 
- Date: 24/10/2023 16:57:28
+ Date: 27/10/2023 01:51:14
 */
 
 SET NAMES utf8mb4;
@@ -33,7 +33,7 @@ CREATE TABLE `flow_definition`  (
                                     `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                     PRIMARY KEY (`id`) USING BTREE,
                                     UNIQUE INDEX `flow_code_version`(`flow_code`, `version`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '流程定义表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '流程定义表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of flow_definition
@@ -66,7 +66,7 @@ CREATE TABLE `flow_his_task`  (
                                   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                                   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '历史任务记录表' ROW_FORMAT = COMPACT;
+) ENGINE = InnoDB COMMENT = '历史任务记录表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of flow_his_task
@@ -114,6 +114,7 @@ INSERT INTO `flow_his_task` VALUES (1164851300337324032, 1164575944237780992, 11
 INSERT INTO `flow_his_task` VALUES (1164869974179844096, 1164867267142488064, 1164869974171455488, 103, '2', '中间节点', 1, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', '1', NULL, 2, NULL, NULL, '2023-10-20 10:17:27', '2023-10-20 10:17:27');
 INSERT INTO `flow_his_task` VALUES (1164869986863419392, 1164867267142488064, 1164869974171455488, 103, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', '1', NULL, 2, NULL, '321', '2023-10-20 10:17:37', '2023-10-20 10:17:37');
 INSERT INTO `flow_his_task` VALUES (1164870027183263744, 1164867267142488064, 1164869974171455488, 103, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 1, '2', '中间节点', '1', NULL, 9, NULL, '312', '2023-10-20 10:17:47', '2023-10-20 10:17:47');
+INSERT INTO `flow_his_task` VALUES (1164870071735160832, 1164867267142488064, 1164869974171455488, 103, '2', '中间节点', 1, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', '1', NULL, 2, NULL, '321', '2023-10-24 23:00:25', '2023-10-24 23:00:25');
 INSERT INTO `flow_his_task` VALUES (1166017691346145280, 1164575944237780992, 1166017691341950976, 103, '2', '待提交', 1, '3', '组长审批', '1', 'role:1,role:2', 2, NULL, NULL, '2023-10-23 14:18:05', '2023-10-23 14:18:05');
 INSERT INTO `flow_his_task` VALUES (1166017705711636480, 1164575944237780992, 1166017691341950976, 103, '3', '组长审批', 1, '4', '部门经理审批', '1', 'role:1,role:3', 2, NULL, 'undefined', '2023-10-23 14:19:56', '2023-10-23 14:19:56');
 INSERT INTO `flow_his_task` VALUES (1166018171459735552, 1164575944237780992, 1166017691341950976, 103, '4', '部门经理审批', 1, '4', '部门经理审批', '1', 'role:1,role:3', 2, NULL, NULL, '2023-10-23 14:23:17', '2023-10-23 14:23:17');
@@ -128,6 +129,18 @@ INSERT INTO `flow_his_task` VALUES (1166211257364254720, 1164575944237780992, 11
 INSERT INTO `flow_his_task` VALUES (1166211299433123840, 1164575944237780992, 1166210474862317568, 103, '4', '部门经理审批', 1, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', '1', 'role:1,role:3', 2, NULL, '321', '2023-10-24 03:07:24', '2023-10-24 03:07:24');
 INSERT INTO `flow_his_task` VALUES (1166404612589228032, 1164575944237780992, 1166404612568256512, 103, '2', '待提交', 1, '3', '组长审批', '1', 'role:1,role:2', 2, NULL, NULL, '2023-10-24 15:55:33', '2023-10-24 15:55:33');
 INSERT INTO `flow_his_task` VALUES (1166404623565721600, 1164575944237780992, 1166404612568256512, 103, '3', '组长审批', 1, '4', '部门经理审批', '1', 'role:1,role:3', 2, NULL, '312', '2023-10-24 15:55:45', '2023-10-24 15:55:45');
+INSERT INTO `flow_his_task` VALUES (1166404673855426560, 1164575944237780992, 1166404612568256512, 103, '4', '部门经理审批', 1, '2', '待提交', '1', 'role:1,role:3', 9, NULL, '132', '2023-10-24 22:25:25', '2023-10-24 22:25:25');
+INSERT INTO `flow_his_task` VALUES (1166511545103028224, 1164867267142488064, 1164869974171455488, 103, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', '1', NULL, 2, NULL, '1', '2023-10-24 23:00:46', '2023-10-24 23:00:46');
+INSERT INTO `flow_his_task` VALUES (1166511633661562880, 1164867267142488064, 1164869974171455488, 103, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 1, '3893b8ab-355a-483f-ac34-e781f1f5d4ca', '结束', '1', NULL, 8, NULL, 'undefined', '2023-10-24 23:00:53', '2023-10-24 23:00:53');
+INSERT INTO `flow_his_task` VALUES (1166511807687430145, 1164867267142488064, 1166511807687430144, 103, '2', '中间节点', 1, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', '1', NULL, 2, NULL, NULL, '2023-10-24 23:01:30', '2023-10-24 23:01:30');
+INSERT INTO `flow_his_task` VALUES (1166511816407388160, 1164867267142488064, 1166511807687430144, 103, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', '1', NULL, 2, NULL, '312', '2023-10-24 23:01:36', '2023-10-24 23:01:36');
+INSERT INTO `flow_his_task` VALUES (1166511841774538752, 1164867267142488064, 1166511807687430144, 103, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 1, '3893b8ab-355a-483f-ac34-e781f1f5d4ca', '结束', '1', NULL, 8, NULL, '321', '2023-10-24 23:01:39', '2023-10-24 23:01:39');
+INSERT INTO `flow_his_task` VALUES (1166511944237191169, 1164867267142488064, 1166511944237191168, 103, '2', '中间节点', 1, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', '1', NULL, 2, NULL, NULL, '2023-10-24 23:02:03', '2023-10-24 23:02:03');
+INSERT INTO `flow_his_task` VALUES (1166511956799131648, 1164867267142488064, 1166511944237191168, 103, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', '1', NULL, 2, NULL, 'undefined', '2023-10-24 23:02:08', '2023-10-24 23:02:08');
+INSERT INTO `flow_his_task` VALUES (1166511976747241472, 1164867267142488064, 1166511944237191168, 103, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 1, '3893b8ab-355a-483f-ac34-e781f1f5d4ca', '结束', '1', NULL, 8, NULL, '1', '2023-10-24 23:02:13', '2023-10-24 23:02:13');
+INSERT INTO `flow_his_task` VALUES (1166512335469285377, 1164867267142488064, 1166512335469285376, 103, '2', '中间节点', 1, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', '1', NULL, 2, NULL, NULL, '2023-10-24 23:03:36', '2023-10-24 23:03:36');
+INSERT INTO `flow_his_task` VALUES (1166512344382181376, 1164867267142488064, 1166512335469285376, 103, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', '1', NULL, 2, NULL, '1', '2023-10-24 23:03:47', '2023-10-24 23:03:47');
+INSERT INTO `flow_his_task` VALUES (1166512393673641984, 1164867267142488064, 1166512335469285376, 103, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 1, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', '1', NULL, 9, NULL, '321', '2023-10-24 23:04:04', '2023-10-24 23:04:04');
 
 -- ----------------------------
 -- Table structure for flow_instance
@@ -146,7 +159,7 @@ CREATE TABLE `flow_instance`  (
                                   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                   `ext` varchar(500) NULL DEFAULT NULL COMMENT '扩展字段',
                                   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '流程实例表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '流程实例表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of flow_instance
@@ -161,11 +174,14 @@ INSERT INTO `flow_instance` VALUES (1164597013522812928, 1164575944237780994, '1
 INSERT INTO `flow_instance` VALUES (1164599416678649856, 1164575944237780995, '1714919890160324608', 1, '6', '部门经理审批', 8, '1', '2023-10-19 16:22:18', '2023-10-19 16:22:48', NULL);
 INSERT INTO `flow_instance` VALUES (1164599637374537728, 1164575944237780995, '1714920110856212480', 1, '6', '部门经理审批', 8, '1', '2023-10-19 16:23:11', '2023-10-20 09:52:38', NULL);
 INSERT INTO `flow_instance` VALUES (1164659895476293632, 1164575944237780992, '1714980368781807616', 1, '4', '部门经理审批', 1, '1', '2023-10-19 20:22:37', '2023-10-20 09:33:56', NULL);
-INSERT INTO `flow_instance` VALUES (1164869974171455488, 1164867267142488064, '1715190447422443520', 1, '2', '中间节点', 9, '1', '2023-10-20 10:17:24', '2023-10-20 10:17:47', NULL);
+INSERT INTO `flow_instance` VALUES (1164869974171455488, 1164867267142488064, '1715190447422443520', 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, '1', '2023-10-20 10:17:24', '2023-10-24 23:00:53', NULL);
 INSERT INTO `flow_instance` VALUES (1166017691341950976, 1164575944237780992, '1716338164802654208', 1, '2', '待提交', 1, '1', '2023-10-23 14:18:01', '2023-10-23 14:27:00', NULL);
 INSERT INTO `flow_instance` VALUES (1166170768640446464, 1164575944237780992, '1716491242075983872', 1, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, '1', '2023-10-24 00:26:18', '2023-10-24 01:31:53', NULL);
 INSERT INTO `flow_instance` VALUES (1166210474862317568, 1164575944237780992, '1716530948151054336', 1, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, '1', '2023-10-24 03:04:04', '2023-10-24 03:07:24', NULL);
-INSERT INTO `flow_instance` VALUES (1166404612568256512, 1164575944237780992, '1716725085852798976', 1, '4', '部门经理审批', 1, '1', '2023-10-24 15:55:30', '2023-10-24 15:55:45', NULL);
+INSERT INTO `flow_instance` VALUES (1166404612568256512, 1164575944237780992, '1716725085852798976', 1, '2', '待提交', 9, '1', '2023-10-24 15:55:30', '2023-10-24 22:25:25', NULL);
+INSERT INTO `flow_instance` VALUES (1166511807687430144, 1164867267142488064, '1716832281156521984', 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, '1', '2023-10-24 23:01:28', '2023-10-24 23:01:39', NULL);
+INSERT INTO `flow_instance` VALUES (1166511944237191168, 1164867267142488064, '1716832417718865920', 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, '1', '2023-10-24 23:02:00', '2023-10-24 23:02:13', NULL);
+INSERT INTO `flow_instance` VALUES (1166512335469285376, 1164867267142488064, '1716832808955154432', 1, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 9, '1', '2023-10-24 23:03:34', '2023-10-24 23:04:04', NULL);
 
 -- ----------------------------
 -- Table structure for flow_node
@@ -185,7 +201,7 @@ CREATE TABLE `flow_node`  (
                               `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                               PRIMARY KEY (`id`) USING BTREE,
                               UNIQUE INDEX `info_id_code`(`definition_id`, `node_code`) USING BTREE COMMENT '保证一个流程中node_code是唯一的'
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '流程结点表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '流程结点表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of flow_node
@@ -248,7 +264,7 @@ CREATE TABLE `flow_skip`  (
                               `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                               `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                               PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '结点跳转关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '结点跳转关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of flow_skip
@@ -316,7 +332,7 @@ CREATE TABLE `flow_task`  (
                               `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                               `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                               PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '待办任务表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '待办任务表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of flow_task
@@ -327,11 +343,11 @@ INSERT INTO `flow_task` VALUES (1164597063250481152, 1164575944237780994, 116459
 INSERT INTO `flow_task` VALUES (1164597063250481153, 1164575944237780994, 1164597013522812928, 103, '7', 'hr审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '2023-10-19 16:12:57', '2023-10-19 16:12:57');
 INSERT INTO `flow_task` VALUES (1164622479663173632, 1164575944237780992, 1164581933066358784, 103, '3', '组长审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '2023-10-19 17:53:57', '2023-10-19 17:53:57');
 INSERT INTO `flow_task` VALUES (1164859036882046976, 1164575944237780992, 1164659895476293632, 103, '4', '部门经理审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '2023-10-20 09:33:56', '2023-10-20 09:33:56');
-INSERT INTO `flow_task` VALUES (1164870071735160832, 1164867267142488064, 1164869974171455488, 103, '2', '中间节点', 1, NULL, 9, '1', NULL, NULL, '2023-10-20 10:17:47', '2023-10-20 10:17:47');
 INSERT INTO `flow_task` VALUES (1166019949936906240, 1164575944237780992, 1166017691341950976, 103, '2', '待提交', 1, 'role:1,role:2', 1, '1', NULL, NULL, '2023-10-23 14:27:00', '2023-10-23 14:27:00');
 INSERT INTO `flow_task` VALUES (1166187273771945984, 1164575944237780992, 1166170768640446464, 103, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '2023-10-24 01:31:53', '2023-10-24 01:31:53');
 INSERT INTO `flow_task` VALUES (1166211312833925120, 1164575944237780992, 1166210474862317568, 103, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '2023-10-24 03:07:24', '2023-10-24 03:07:24');
-INSERT INTO `flow_task` VALUES (1166404673855426560, 1164575944237780992, 1166404612568256512, 103, '4', '部门经理审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '2023-10-24 15:55:45', '2023-10-24 15:55:45');
+INSERT INTO `flow_task` VALUES (1166502737580527616, 1164575944237780992, 1166404612568256512, 103, '2', '待提交', 1, 'role:1,role:2', 9, '1', NULL, NULL, '2023-10-24 22:25:25', '2023-10-24 22:25:25');
+INSERT INTO `flow_task` VALUES (1166512464096006144, 1164867267142488064, 1166512335469285376, 103, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 1, NULL, 9, '1', NULL, NULL, '2023-10-24 23:04:04', '2023-10-24 23:04:04');
 
 -- ----------------------------
 -- Table structure for gen_table
@@ -363,7 +379,7 @@ CREATE TABLE `gen_table`  (
                               `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                               `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                               PRIMARY KEY (`table_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 29 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 32 COMMENT = '代码生成业务表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of gen_table
@@ -378,7 +394,7 @@ INSERT INTO `gen_table` VALUES (22, 'flow_skip', '结点跳转关联表', NULL, 
 INSERT INTO `gen_table` VALUES (23, 'flow_instance', '流程实例表', NULL, NULL, 'FlowInstance', 'crud', 'com.hh.flow', 'flow', 'instance', '流程实例', 'hh', '0', 'N', 'N', 'N', NULL, '/', '{\"parentMenuId\":\"1106\"}', 'admin', '2023-04-18 13:38:28', '', '2023-04-22 11:27:04', NULL);
 INSERT INTO `gen_table` VALUES (26, 'test_common', '常规表演示', NULL, NULL, 'TestCommon', 'crud', 'com.hh.test', 'test', 'common', '常规演示', 'hh', '0', 'Y', 'N', 'Y', 'N', '/', '{}', 'admin', '2023-05-05 16:16:39', '', '2023-10-24 01:13:00', NULL);
 INSERT INTO `gen_table` VALUES (27, 'flow_his_task', '历史任务记录表', NULL, NULL, 'FlowHisTask', 'crud', 'com.hh.test', 'test', 'task', '历史任务记录', 'hh', '0', 'Y', 'N', 'Y', NULL, '/', '{}', 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30', NULL);
-INSERT INTO `gen_table` VALUES (28, 'report', '报表', NULL, NULL, 'Report', 'crud', 'com.hh.test', 'test', 'report', '报表', 'hh', '0', 'Y', 'N', 'Y', NULL, '/', '{}', 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24', NULL);
+INSERT INTO `gen_table` VALUES (29, 'sys_tenant_package', '租户套餐表', NULL, NULL, 'SysTenantPackage', 'crud', 'com.hh.system', 'system', 'tenant/package', '租户套餐', 'hh', '0', 'N', 'N', 'Y', 'N', '/', '{\"parentMenuId\":\"1125\"}', 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:33:58', NULL);
 
 -- ----------------------------
 -- Table structure for gen_table_column
@@ -408,7 +424,7 @@ CREATE TABLE `gen_table_column`  (
                                      `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
                                      `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                      PRIMARY KEY (`column_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 355 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 409 COMMENT = '代码生成业务表字段' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of gen_table_column
@@ -537,18 +553,21 @@ INSERT INTO `gen_table_column` VALUES (339, 27, 'message', '审批意见', 'varc
 INSERT INTO `gen_table_column` VALUES (340, 27, 'condition_value', '跳转条件', 'varchar(40)', 'String', 'conditionValue', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'input', '', 13, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (341, 27, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', NULL, '1', '1', NULL, NULL, 'EQ', 'datetime', '', 14, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
 INSERT INTO `gen_table_column` VALUES (342, 27, 'update_time', '更新时间', 'datetime', 'Date', 'updateTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 15, 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30');
-INSERT INTO `gen_table_column` VALUES (343, 28, 'id', NULL, 'int(20)', 'Long', 'id', '1', '1', NULL, NULL, NULL, NULL, NULL, 'EQ', 'inputNumber', '', 1, 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24');
-INSERT INTO `gen_table_column` VALUES (344, 28, 'time', NULL, 'varchar(255)', 'String', 'time', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 2, 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24');
-INSERT INTO `gen_table_column` VALUES (345, 28, 'report_time', NULL, 'datetime', 'Date', 'reportTime', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'datetime', '', 3, 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24');
-INSERT INTO `gen_table_column` VALUES (346, 28, 'user_id', NULL, 'int(20)', 'Long', 'userId', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'inputNumber', '', 4, 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24');
-INSERT INTO `gen_table_column` VALUES (347, 28, 'text', NULL, 'text', 'String', 'text', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'textarea', '', 5, 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24');
-INSERT INTO `gen_table_column` VALUES (348, 28, 'blocker', NULL, 'varchar(255)', 'String', 'blocker', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 6, 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24');
-INSERT INTO `gen_table_column` VALUES (349, 28, 'plan', NULL, 'varchar(255)', 'String', 'plan', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 7, 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24');
-INSERT INTO `gen_table_column` VALUES (350, 28, 'is_sent', NULL, 'tinyint(1)', 'Integer', 'isSent', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'inputNumber', '', 8, 'admin', '2023-08-14 12:08:59', '', '2023-08-14 14:41:24');
 INSERT INTO `gen_table_column` VALUES (351, 26, 'new_file_id', '附件', 'varchar(200)', 'String', 'newFileId', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 17, '', '2023-10-24 00:09:46', '', '2023-10-24 01:13:00');
 INSERT INTO `gen_table_column` VALUES (352, 26, 'image_id', '图片', 'varchar(200)', 'String', 'imageId', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'input', '', 18, '', '2023-10-24 00:09:46', '', '2023-10-24 01:13:00');
 INSERT INTO `gen_table_column` VALUES (353, 8, 'node_code', '节点编码', 'varchar(100)', 'String', 'nodeCode', '0', '0', NULL, '0', '0', '0', '0', 'EQ', 'input', '', 8, '', '2023-10-24 02:21:48', '', '2023-10-24 02:39:27');
 INSERT INTO `gen_table_column` VALUES (354, 8, 'node_name', '流程节点名称', 'varchar(100)', 'String', 'nodeName', '0', '0', NULL, '0', '0', '1', '0', 'LIKE', 'input', '', 9, '', '2023-10-24 02:21:48', '', '2023-10-24 02:39:27');
+INSERT INTO `gen_table_column` VALUES (355, 29, 'package_id', '租户套餐id', 'bigint(20)', 'Long', 'packageId', '1', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'inputNumber', '', 1, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (356, 29, 'package_name', '套餐名称', 'varchar(20)', 'String', 'packageName', '0', '0', NULL, '1', '1', '1', '1', 'LIKE', 'input', '', 2, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (357, 29, 'menu_ids', '关联菜单id', 'varchar(3000)', 'String', 'menuIds', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'textarea', '', 3, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (358, 29, 'remark', '备注', 'varchar(200)', 'String', 'remark', '0', '0', NULL, '1', '1', '1', NULL, 'EQ', 'input', '', 4, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (359, 29, 'menu_check_strictly', '菜单树选择项是否关联显示（0父子不互相关联显示 1父子互相关联显示）', 'tinyint(1)', 'Integer', 'menuCheckStrictly', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'inputNumber', '', 5, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (360, 29, 'status', '状态（0正常 1停用）', 'char(1)', 'String', 'status', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'radio', '', 6, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (361, 29, 'del_flag', '删除标志（0代表存在 2代表删除）', 'char(1)', 'String', 'delFlag', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 7, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (363, 29, 'create_by', '创建者', 'bigint(20)', 'String', 'createBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 8, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (364, 29, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 9, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (365, 29, 'update_by', '更新者', 'bigint(20)', 'String', 'updateBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 10, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (366, 29, 'update_time', '更新时间', 'datetime', 'Date', 'updateTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 11, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
 
 -- ----------------------------
 -- Table structure for qrtz_blob_triggers
@@ -561,7 +580,7 @@ CREATE TABLE `qrtz_blob_triggers`  (
                                        `blob_data` blob NULL COMMENT '存放持久化Trigger对象',
                                        PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
                                        CONSTRAINT `qrtz_blob_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'Blob类型的触发器表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = 'Blob类型的触发器表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_blob_triggers
@@ -576,7 +595,7 @@ CREATE TABLE `qrtz_calendars`  (
                                    `calendar_name` varchar(200) NOT NULL COMMENT '日历名称',
                                    `calendar` blob NOT NULL COMMENT '存放持久化calendar对象',
                                    PRIMARY KEY (`sched_name`, `calendar_name`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '日历信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '日历信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_calendars
@@ -594,7 +613,7 @@ CREATE TABLE `qrtz_cron_triggers`  (
                                        `time_zone_id` varchar(80) NULL DEFAULT NULL COMMENT '时区',
                                        PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
                                        CONSTRAINT `qrtz_cron_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'Cron类型的触发器表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = 'Cron类型的触发器表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_cron_triggers
@@ -622,7 +641,7 @@ CREATE TABLE `qrtz_fired_triggers`  (
                                         `is_nonconcurrent` varchar(1) NULL DEFAULT NULL COMMENT '是否并发',
                                         `requests_recovery` varchar(1) NULL DEFAULT NULL COMMENT '是否接受恢复执行',
                                         PRIMARY KEY (`sched_name`, `entry_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '已触发的触发器表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '已触发的触发器表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_fired_triggers
@@ -644,7 +663,7 @@ CREATE TABLE `qrtz_job_details`  (
                                      `requests_recovery` varchar(1) NOT NULL COMMENT '是否接受恢复执行',
                                      `job_data` blob NULL COMMENT '存放持久化job对象',
                                      PRIMARY KEY (`sched_name`, `job_name`, `job_group`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '任务详细信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '任务详细信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_job_details
@@ -661,7 +680,7 @@ CREATE TABLE `qrtz_locks`  (
                                `sched_name` varchar(120) NOT NULL COMMENT '调度名称',
                                `lock_name` varchar(40) NOT NULL COMMENT '悲观锁名称',
                                PRIMARY KEY (`sched_name`, `lock_name`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '存储的悲观锁信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '存储的悲观锁信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_locks
@@ -677,7 +696,7 @@ CREATE TABLE `qrtz_paused_trigger_grps`  (
                                              `sched_name` varchar(120) NOT NULL COMMENT '调度名称',
                                              `trigger_group` varchar(200) NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
                                              PRIMARY KEY (`sched_name`, `trigger_group`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '暂停的触发器表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '暂停的触发器表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_paused_trigger_grps
@@ -693,7 +712,7 @@ CREATE TABLE `qrtz_scheduler_state`  (
                                          `last_checkin_time` bigint(13) NOT NULL COMMENT '上次检查时间',
                                          `checkin_interval` bigint(13) NOT NULL COMMENT '检查间隔时间',
                                          PRIMARY KEY (`sched_name`, `instance_name`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '调度器状态表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '调度器状态表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_scheduler_state
@@ -713,7 +732,7 @@ CREATE TABLE `qrtz_simple_triggers`  (
                                          `times_triggered` bigint(10) NOT NULL COMMENT '已经触发的次数',
                                          PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
                                          CONSTRAINT `qrtz_simple_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '简单触发器的信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '简单触发器的信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_simple_triggers
@@ -740,7 +759,7 @@ CREATE TABLE `qrtz_simprop_triggers`  (
                                           `bool_prop_2` varchar(1) NULL DEFAULT NULL COMMENT 'Boolean类型的trigger的第二个参数',
                                           PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
                                           CONSTRAINT `qrtz_simprop_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '同步机制的行锁表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '同步机制的行锁表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_simprop_triggers
@@ -770,7 +789,7 @@ CREATE TABLE `qrtz_triggers`  (
                                   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
                                   INDEX `sched_name`(`sched_name`, `job_name`, `job_group`) USING BTREE,
                                   CONSTRAINT `qrtz_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `job_name`, `job_group`) REFERENCES `qrtz_job_details` (`sched_name`, `job_name`, `job_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '触发器详细信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '触发器详细信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_triggers
@@ -795,7 +814,7 @@ CREATE TABLE `sys_config`  (
                                `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                                PRIMARY KEY (`config_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '参数配置表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 7 COMMENT = '参数配置表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_config
@@ -827,7 +846,7 @@ CREATE TABLE `sys_dept`  (
                              `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              PRIMARY KEY (`dept_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 110 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '部门表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 110 COMMENT = '部门表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_dept
@@ -863,7 +882,7 @@ CREATE TABLE `sys_dict_data`  (
                                   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                   `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                                   PRIMARY KEY (`dict_code`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 52 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '字典数据表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 52 COMMENT = '字典数据表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_dict_data
@@ -936,7 +955,7 @@ CREATE TABLE `sys_dict_type`  (
                                   `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                                   PRIMARY KEY (`dict_id`) USING BTREE,
                                   UNIQUE INDEX `dict_type`(`dict_type`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 16 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '字典类型表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 16 COMMENT = '字典类型表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_dict_type
@@ -976,7 +995,7 @@ CREATE TABLE `sys_job`  (
                             `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                             `remark` varchar(500) NULL DEFAULT '' COMMENT '备注信息',
                             PRIMARY KEY (`job_id`, `job_name`, `job_group`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '定时任务调度表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 COMMENT = '定时任务调度表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_job
@@ -999,7 +1018,7 @@ CREATE TABLE `sys_job_log`  (
                                 `exception_info` varchar(2000) NULL DEFAULT '' COMMENT '异常信息',
                                 `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                                 PRIMARY KEY (`job_log_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '定时任务调度日志表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 COMMENT = '定时任务调度日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_job_log
@@ -1022,8 +1041,7 @@ CREATE TABLE `sys_logininfor`  (
                                    PRIMARY KEY (`info_id`) USING BTREE,
                                    INDEX `idx_sys_logininfor_s`(`status`) USING BTREE,
                                    INDEX `idx_sys_logininfor_lt`(`login_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 185 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
-
+) ENGINE = InnoDB AUTO_INCREMENT = 211 COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Table structure for sys_menu
@@ -1050,14 +1068,14 @@ CREATE TABLE `sys_menu`  (
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              `remark` varchar(500) NULL DEFAULT '' COMMENT '备注',
                              PRIMARY KEY (`menu_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1125 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '菜单权限表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1133 COMMENT = '菜单权限表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_menu
 -- ----------------------------
-INSERT INTO `sys_menu` VALUES (1, '系统管理', 0, 1, 'system', NULL, '', 1, 0, 'M', '0', '0', '', 'system', 'admin', '2023-03-16 13:18:52', '', NULL, '系统管理目录');
-INSERT INTO `sys_menu` VALUES (2, '系统监控', 0, 2, 'monitor', NULL, '', 1, 0, 'M', '0', '0', '', 'monitor', 'admin', '2023-03-16 13:18:52', '', NULL, '系统监控目录');
-INSERT INTO `sys_menu` VALUES (3, '系统工具', 0, 3, 'tool', NULL, '', 1, 0, 'M', '0', '0', '', 'tool', 'admin', '2023-03-16 13:18:52', '', NULL, '系统工具目录');
+INSERT INTO `sys_menu` VALUES (1, '系统管理', 0, 10, 'system', NULL, '', 1, 0, 'M', '0', '0', '', 'system', 'admin', '2023-03-16 13:18:52', 'admin', '2023-10-26 17:21:07', '系统管理目录');
+INSERT INTO `sys_menu` VALUES (2, '系统监控', 0, 30, 'monitor', NULL, '', 1, 0, 'M', '0', '0', '', 'monitor', 'admin', '2023-03-16 13:18:52', 'admin', '2023-10-26 17:21:20', '系统监控目录');
+INSERT INTO `sys_menu` VALUES (3, '系统工具', 0, 40, 'tool', NULL, '', 1, 0, 'M', '0', '0', '', 'tool', 'admin', '2023-03-16 13:18:52', 'admin', '2023-10-26 17:21:26', '系统工具目录');
 INSERT INTO `sys_menu` VALUES (100, '用户管理', 1, 1, 'user', 'system/user/index', '', 1, 0, 'C', '0', '0', 'system:user:list', 'user', 'admin', '2023-03-16 13:18:52', '', NULL, '用户管理菜单');
 INSERT INTO `sys_menu` VALUES (101, '角色管理', 1, 2, 'role', 'system/role/index', '', 1, 0, 'C', '0', '0', 'system:role:list', 'peoples', 'admin', '2023-03-16 13:18:52', '', NULL, '角色管理菜单');
 INSERT INTO `sys_menu` VALUES (102, '菜单管理', 1, 3, 'menu', 'system/menu/index', '', 1, 0, 'C', '0', '0', 'system:menu:list', 'tree-table', 'admin', '2023-03-16 13:18:52', '', NULL, '菜单管理菜单');
@@ -1139,7 +1157,7 @@ INSERT INTO `sys_menu` VALUES (1057, '生成删除', 116, 3, '#', '', '', 1, 0, 
 INSERT INTO `sys_menu` VALUES (1058, '导入代码', 116, 4, '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:import', '#', 'admin', '2023-03-16 13:18:53', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1059, '预览代码', 116, 5, '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:preview', '#', 'admin', '2023-03-16 13:18:53', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1060, '生成代码', 116, 6, '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code', '#', 'admin', '2023-03-16 13:18:53', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (1061, '测试菜单', 0, 40, 'test', NULL, NULL, 1, 0, 'M', '0', '0', NULL, 'example', 'admin', '2023-03-17 18:15:12', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1061, '测试菜单', 0, 60, 'test', NULL, NULL, 1, 0, 'M', '0', '0', '', 'example', 'admin', '2023-03-17 18:15:12', 'admin', '2023-10-26 17:21:45', '');
 INSERT INTO `sys_menu` VALUES (1074, '测试树', 1061, 1, 'tree', 'test/tree/index', NULL, 1, 0, 'C', '0', '0', 'test:tree:list', '#', 'admin', '2023-03-25 00:21:02', '', NULL, '测试树菜单');
 INSERT INTO `sys_menu` VALUES (1075, '测试树查询', 1074, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:tree:query', '#', 'admin', '2023-03-25 00:21:02', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1076, '测试树新增', 1074, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:tree:add', '#', 'admin', '2023-03-25 00:21:02', '', NULL, '');
@@ -1166,7 +1184,7 @@ INSERT INTO `sys_menu` VALUES (1102, '主子演示详情', 1099, 3, '#', '', NUL
 INSERT INTO `sys_menu` VALUES (1103, '主子演示修改', 1099, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:mater:edit', '#', 'admin', '2023-04-07 12:59:45', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1104, '主子演示删除', 1099, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:mater:remove', '#', 'admin', '2023-04-07 12:59:45', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1105, '主子演示导出', 1099, 6, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:mater:export', '#', 'admin', '2023-04-07 12:59:45', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (1106, '流程管理', 0, 4, 'flow', NULL, NULL, 1, 0, 'M', '0', '0', '', 'cascader', 'admin', '2023-04-11 11:02:28', 'admin', '2023-04-11 11:02:42', '');
+INSERT INTO `sys_menu` VALUES (1106, '流程管理', 0, 50, 'flow', NULL, NULL, 1, 0, 'M', '0', '0', '', 'cascader', 'admin', '2023-04-11 11:02:28', 'admin', '2023-10-26 17:21:32', '');
 INSERT INTO `sys_menu` VALUES (1107, '流程定义', 1106, 1, 'definition', 'flow/definition/index', NULL, 1, 0, 'C', '0', '0', 'flow:definition:list', 'online', 'admin', '2023-04-11 13:06:38', 'admin', '2023-04-13 13:00:05', '流程定义菜单');
 INSERT INTO `sys_menu` VALUES (1108, '流程定义查询', 1107, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'flow:definition:query', '#', 'admin', '2023-04-11 13:06:38', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1109, '流程定义新增', 1107, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'flow:definition:add', '#', 'admin', '2023-04-11 13:06:38', '', NULL, '');
@@ -1184,6 +1202,14 @@ INSERT INTO `sys_menu` VALUES (1120, '提交审批', 1092, 7, '', NULL, NULL, 1,
 INSERT INTO `sys_menu` VALUES (1122, '已办任务', 1106, 3, '1', 'flow/task/done/index', NULL, 1, 0, 'C', '0', '0', 'flow:execute:donePage', 'druid', 'admin', '2023-05-06 13:01:37', 'admin', '2023-06-02 08:59:50', '');
 INSERT INTO `sys_menu` VALUES (1123, '已办任务历史记录', 1122, 1, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:execute:doneList', '#', 'admin', '2023-06-02 13:12:11', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1124, '导入流程定义', 1107, 11, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:definition:importDefinition', '#', 'admin', '2023-06-04 23:52:33', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1125, '租户管理', 0, 20, 'tenant', NULL, NULL, 1, 0, 'M', '0', '0', '', 'chart', 'admin', '2023-10-26 15:49:05', 'admin', '2023-10-26 17:21:15', '');
+INSERT INTO `sys_menu` VALUES (1126, '租户套餐管理', 1125, 1, 'tenant/package', 'system/tenant/package/index', NULL, 1, 0, 'C', '0', '0', 'system:tenantPackage:list', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 23:13:55', '租户套餐菜单');
+INSERT INTO `sys_menu` VALUES (1127, '租户套餐查询', 1126, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:query', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:00:32', '');
+INSERT INTO `sys_menu` VALUES (1128, '租户套餐新增', 1126, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:add', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:00:41', '');
+INSERT INTO `sys_menu` VALUES (1129, '租户套餐详情', 1126, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:detail', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:00:48', '');
+INSERT INTO `sys_menu` VALUES (1130, '租户套餐修改', 1126, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:edit', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:00:54', '');
+INSERT INTO `sys_menu` VALUES (1131, '租户套餐删除', 1126, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:remove', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:01:00', '');
+INSERT INTO `sys_menu` VALUES (1132, '租户套餐导出', 1126, 6, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:export', '#', 'admin', '2023-10-27 01:35:04', '', NULL, '');
 
 -- ----------------------------
 -- Table structure for sys_notice
@@ -1201,7 +1227,7 @@ CREATE TABLE `sys_notice`  (
                                `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                `remark` varchar(255) NULL DEFAULT NULL COMMENT '备注',
                                PRIMARY KEY (`notice_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '通知公告表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 5 COMMENT = '通知公告表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_notice
@@ -1237,7 +1263,7 @@ CREATE TABLE `sys_oper_log`  (
                                  INDEX `idx_sys_oper_log_bt`(`business_type`) USING BTREE,
                                  INDEX `idx_sys_oper_log_s`(`status`) USING BTREE,
                                  INDEX `idx_sys_oper_log_ot`(`oper_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1369 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1462 COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Table structure for sys_post
@@ -1255,7 +1281,7 @@ CREATE TABLE `sys_post`  (
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                              PRIMARY KEY (`post_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '岗位信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 5 COMMENT = '岗位信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_post
@@ -1285,14 +1311,14 @@ CREATE TABLE `sys_role`  (
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                              PRIMARY KEY (`role_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 5 COMMENT = '角色信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_role
 -- ----------------------------
 INSERT INTO `sys_role` VALUES (1, '超级管理员', 'admin', 1, '1', 1, 1, '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL, '超级管理员');
 INSERT INTO `sys_role` VALUES (2, '普通角色', 'common', 2, '2', 1, 1, '0', '0', 'admin', '2023-03-16 13:18:52', 'admin', '2023-04-02 18:14:45', '普通角色');
-INSERT INTO `sys_role` VALUES (3, '领导', 'leader', 3, '1', 1, 1, '0', '0', 'admin', '2023-05-27 16:43:20', 'admin', '2023-06-02 13:12:30', NULL);
+INSERT INTO `sys_role` VALUES (3, '领导', 'leader', 3, '1', 1, 1, '0', '0', 'admin', '2023-05-27 16:43:20', 'admin', '2023-10-26 23:47:32', NULL);
 INSERT INTO `sys_role` VALUES (4, '员工', 'staff', 0, '1', 1, 1, '0', '0', 'admin', '2023-05-27 16:44:05', 'admin', '2023-09-03 16:11:17', NULL);
 
 -- ----------------------------
@@ -1303,7 +1329,7 @@ CREATE TABLE `sys_role_dept`  (
                                   `role_id` bigint(20) NOT NULL COMMENT '角色ID',
                                   `dept_id` bigint(20) NOT NULL COMMENT '部门ID',
                                   PRIMARY KEY (`role_id`, `dept_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色和部门关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '角色和部门关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_role_dept
@@ -1320,7 +1346,7 @@ CREATE TABLE `sys_role_menu`  (
                                   `role_id` bigint(20) NOT NULL COMMENT '角色ID',
                                   `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
                                   PRIMARY KEY (`role_id`, `menu_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色和菜单关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '角色和菜单关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_role_menu
@@ -1429,6 +1455,13 @@ INSERT INTO `sys_role_menu` VALUES (2, 1095);
 INSERT INTO `sys_role_menu` VALUES (2, 1096);
 INSERT INTO `sys_role_menu` VALUES (2, 1097);
 INSERT INTO `sys_role_menu` VALUES (2, 1098);
+INSERT INTO `sys_role_menu` VALUES (3, 1);
+INSERT INTO `sys_role_menu` VALUES (3, 101);
+INSERT INTO `sys_role_menu` VALUES (3, 1007);
+INSERT INTO `sys_role_menu` VALUES (3, 1008);
+INSERT INTO `sys_role_menu` VALUES (3, 1009);
+INSERT INTO `sys_role_menu` VALUES (3, 1010);
+INSERT INTO `sys_role_menu` VALUES (3, 1011);
 INSERT INTO `sys_role_menu` VALUES (3, 1061);
 INSERT INTO `sys_role_menu` VALUES (3, 1092);
 INSERT INTO `sys_role_menu` VALUES (3, 1093);
@@ -1482,6 +1515,62 @@ INSERT INTO `sys_role_menu` VALUES (4, 1123);
 INSERT INTO `sys_role_menu` VALUES (4, 1124);
 
 -- ----------------------------
+-- Table structure for sys_tenant
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_tenant`;
+CREATE TABLE `sys_tenant`  (
+                               `id` bigint(20) NOT NULL COMMENT 'id',
+                               `tenant_id` varchar(20) NOT NULL COMMENT '租户编号',
+                               `contact_user_name` varchar(20) NULL DEFAULT NULL COMMENT '联系人',
+                               `contact_phone` varchar(20) NULL DEFAULT NULL COMMENT '联系电话',
+                               `company_name` varchar(50) NULL DEFAULT NULL COMMENT '企业名称',
+                               `license_number` varchar(30) NULL DEFAULT NULL COMMENT '统一社会信用代码',
+                               `address` varchar(200) NULL DEFAULT NULL COMMENT '地址',
+                               `intro` varchar(200) NULL DEFAULT NULL COMMENT '企业简介',
+                               `domain` varchar(200) NULL DEFAULT NULL COMMENT '域名',
+                               `remark` varchar(200) NULL DEFAULT NULL COMMENT '备注',
+                               `package_id` bigint(20) NULL DEFAULT NULL COMMENT '租户套餐编号',
+                               `expire_time` datetime NULL DEFAULT NULL COMMENT '过期时间',
+                               `account_count` int(11) NULL DEFAULT -1 COMMENT '用户数量（-1不限制）',
+                               `status` char(1) NULL DEFAULT '0' COMMENT '租户状态（0正常 1停用）',
+                               `del_flag` char(1) NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+                               `create_by` varchar(64) NULL DEFAULT NULL COMMENT '创建者',
+                               `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+                               `update_by` varchar(64) NULL DEFAULT NULL COMMENT '更新者',
+                               `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+                               PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB COMMENT = '租户表' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of sys_tenant
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for sys_tenant_package
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_tenant_package`;
+CREATE TABLE `sys_tenant_package`  (
+                                       `package_id` bigint(20) NOT NULL COMMENT '租户套餐id',
+                                       `package_name` varchar(20) NULL DEFAULT NULL COMMENT '套餐名称',
+                                       `menu_ids` varchar(3000) NULL DEFAULT NULL COMMENT '关联菜单id',
+                                       `remark` varchar(200) NULL DEFAULT NULL COMMENT '备注',
+                                       `menu_check_strictly` tinyint(1) NULL DEFAULT 1 COMMENT '菜单树选择项是否关联显示（0父子不互相关联显示 1父子互相关联显示）',
+                                       `status` char(1) NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
+                                       `del_flag` char(1) NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+                                       `create_by` varchar(64) NULL DEFAULT NULL COMMENT '创建者',
+                                       `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+                                       `update_by` varchar(64) NULL DEFAULT NULL COMMENT '更新者',
+                                       `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+                                       PRIMARY KEY (`package_id`) USING BTREE
+) ENGINE = InnoDB COMMENT = '租户套餐表' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of sys_tenant_package
+-- ----------------------------
+INSERT INTO `sys_tenant_package` VALUES (1717467764031721474, '闵老板', '1106,1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,1117,1124,1118,1119,1122,1123', NULL, 1, '0', '0', 'admin', '2023-10-26 17:06:39', 'admin', '2023-10-27 01:31:57');
+INSERT INTO `sys_tenant_package` VALUES (1717594985660497922, '秦老板', '1125,2', NULL, 1, '0', '0', 'admin', '2023-10-27 01:32:11', 'admin', '2023-10-27 01:32:11');
+
+-- ----------------------------
 -- Table structure for sys_user
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user`;
@@ -1506,16 +1595,16 @@ CREATE TABLE `sys_user`  (
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                              PRIMARY KEY (`user_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 6 COMMENT = '用户信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 103, 'admin', '超级管理员', '00', 'ry@163.com', '15888888888', '1', '/profile/avatar/2023/10/19/blob_20231019174605A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-10-24 16:31:38', 'admin', '2023-03-16 13:18:52', '', '2023-10-24 16:31:38', '管理员');
-INSERT INTO `sys_user` VALUES (2, 105, 'staff', '普通角色', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-10-24 10:35:35', 'admin', '2023-03-16 13:18:52', 'admin', '2023-10-24 10:35:34', '测试员');
+INSERT INTO `sys_user` VALUES (1, 103, 'admin', '超级管理员', '00', 'ry@163.com', '15888888888', '1', '/profile/avatar/2023/10/19/blob_20231019174605A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-10-27 01:42:05', 'admin', '2023-03-16 13:18:52', '', '2023-10-27 01:42:05', '管理员');
+INSERT INTO `sys_user` VALUES (2, 105, 'staff', '普通角色', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-10-24 10:35:35', 'admin', '2023-03-16 13:18:52', 'admin', '2023-10-25 09:56:57', '测试员');
 INSERT INTO `sys_user` VALUES (3, 100, 'sss', 'sss', '00', '', '', '0', '', '$2a$10$CxVZh5odoL9EoknGczQapeD10dS9UBh/vpOOuZXRT9HVZ/1utwyDG', '0', '2', '', NULL, 'admin', '2023-03-23 15:19:22', '', NULL, '1312');
 INSERT INTO `sys_user` VALUES (4, 105, 'leaveStaff', '请假员工', '00', '', '', '0', '', '$2a$10$8tbCSBjTljk5vUbKvfibE.OSWufn72coFuZb74b.qQTeqDWMcO/KK', '0', '0', '127.0.0.1', '2023-09-03 23:54:05', 'admin', '2023-05-27 16:45:07', 'admin', '2023-09-03 23:54:30', NULL);
-INSERT INTO `sys_user` VALUES (5, 103, 'leader', '领导', '00', '', '', '0', '', '$2a$10$UEwQowgXD7amXAFiRklex.zqihZOaUdQpf.uO0BWPSoR1MuZI8/Zq', '0', '0', '127.0.0.1', '2023-09-03 23:54:16', 'admin', '2023-05-27 16:45:22', 'admin', '2023-09-03 23:54:16', NULL);
+INSERT INTO `sys_user` VALUES (5, 103, 'leader', '领导', '00', '', '', '0', '', '$2a$10$UEwQowgXD7amXAFiRklex.zqihZOaUdQpf.uO0BWPSoR1MuZI8/Zq', '0', '0', '127.0.0.1', '2023-10-26 23:47:48', 'admin', '2023-05-27 16:45:22', 'admin', '2023-10-26 23:47:48', NULL);
 
 -- ----------------------------
 -- Table structure for sys_user_post
@@ -1525,7 +1614,7 @@ CREATE TABLE `sys_user_post`  (
                                   `user_id` bigint(20) NOT NULL COMMENT '用户ID',
                                   `post_id` bigint(20) NOT NULL COMMENT '岗位ID',
                                   PRIMARY KEY (`user_id`, `post_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户与岗位关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '用户与岗位关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_user_post
@@ -1541,7 +1630,7 @@ CREATE TABLE `sys_user_role`  (
                                   `user_id` bigint(20) NOT NULL COMMENT '用户ID',
                                   `role_id` bigint(20) NOT NULL COMMENT '角色ID',
                                   PRIMARY KEY (`user_id`, `role_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户和角色关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '用户和角色关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_user_role
@@ -1576,17 +1665,11 @@ CREATE TABLE `test_common`  (
                                 `new_file_id` varchar(200) NULL DEFAULT NULL COMMENT '附件',
                                 `image_id` varchar(200) NULL DEFAULT NULL COMMENT '图片',
                                 PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '常规表演示' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '常规表演示' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of test_common
 -- ----------------------------
-INSERT INTO `test_common` VALUES (132, '32', NULL, 'admin', '2023-10-24 00:13:51', '2', '1232', NULL, NULL, NULL, NULL, NULL, NULL, '<p>3321</p>', NULL, NULL, NULL, NULL);
-INSERT INTO `test_common` VALUES (74233995491786752, 'admin', '2023-10-24 09:20:24', 'admin', '2023-10-24 09:20:24', '0', '12312', 0, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0, NULL, NULL);
-INSERT INTO `test_common` VALUES (74234023069335552, 'admin', '2023-10-24 09:20:30', 'admin', '2023-10-24 09:20:30', '2', '4444', 0, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0, NULL, NULL);
-INSERT INTO `test_common` VALUES (1714939800009707520, 'admin', '2023-10-19 17:41:25', 'admin', '2023-10-19 17:41:25', '0', NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0, NULL, NULL);
-INSERT INTO `test_common` VALUES (1716488077851103232, 'admin', '2023-10-24 00:13:43', 'admin', '2023-10-24 00:13:43', '0', '213', 0, NULL, NULL, NULL, NULL, NULL, '<p>312</p>', 0.00, 0, NULL, NULL);
-INSERT INTO `test_common` VALUES (1716723143899074561, 'admin', '2023-10-24 15:47:47', 'admin', '2023-10-24 15:48:29', '2', '555', 0, NULL, NULL, NULL, NULL, NULL, '<p>321</p>', 0.00, 0, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for test_leave
@@ -1598,7 +1681,7 @@ CREATE TABLE `test_leave`  (
                                `reason` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '请假原因',
                                `start_time` datetime NOT NULL COMMENT '开始时间',
                                `end_time` datetime NOT NULL COMMENT '结束时间',
-                               `day` tinyint(4) NOT NULL COMMENT '请假天数',
+                               `day` tinyint(4) NULL DEFAULT NULL COMMENT '请假天数',
                                `instance_id` bigint(20) NULL DEFAULT NULL COMMENT '流程实例的id',
                                `node_code` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '节点编码',
                                `node_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '流程节点名称',
@@ -1624,12 +1707,15 @@ INSERT INTO `test_leave` VALUES (1714917487008681984, 2, '321', '2023-10-19 16:1
 INSERT INTO `test_leave` VALUES (1714919890160324608, 3, '312', '2023-10-19 16:19:50', '2023-10-19 16:19:51', 1, 1164599416678649856, '6', '部门经理审批', 8, 'admin', '2023-10-19 16:22:18', 'admin', '2023-10-19 16:22:48', '0');
 INSERT INTO `test_leave` VALUES (1714920110856212480, 3, '312', '2023-10-19 16:23:08', '2023-10-19 16:23:10', 1, 1164599637374537728, '6', '部门经理审批', 8, 'admin', '2023-10-19 16:23:11', 'admin', '2023-10-20 09:52:38', '0');
 INSERT INTO `test_leave` VALUES (1714980368781807616, 0, 'cscs', '2023-10-19 00:00:00', '2023-10-26 00:00:00', 3, 1164659895476293632, '4', '部门经理审批', 1, 'admin', '2023-10-19 20:22:37', 'admin', '2023-10-20 09:33:56', '0');
-INSERT INTO `test_leave` VALUES (1715190447422443520, 4, '312', '2023-10-20 10:17:21', '2023-10-20 10:17:22', 1, 1164869974171455488, '2', '中间节点', 9, 'admin', '2023-10-20 10:17:24', 'admin', '2023-10-20 10:17:47', '0');
+INSERT INTO `test_leave` VALUES (1715190447422443520, 4, '312', '2023-10-20 10:17:21', '2023-10-20 10:17:22', 5, 1164869974171455488, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, 'admin', '2023-10-20 10:17:24', 'admin', '2023-10-24 23:00:53', '0');
 INSERT INTO `test_leave` VALUES (1716338164802654208, 0, 'ewqe', '2023-10-23 14:17:57', '2023-10-23 14:17:59', 1, 1166017691341950976, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'admin', '2023-10-23 14:18:01', 'admin', '2023-10-23 14:26:36', '0');
 INSERT INTO `test_leave` VALUES (1716491177085243392, 0, '3213', '2023-10-24 00:25:59', '2023-10-24 00:26:01', 1, 1166170703901364224, '2', '待提交', 0, 'admin', '2023-10-24 00:26:02', 'admin', '2023-10-24 00:26:05', '2');
 INSERT INTO `test_leave` VALUES (1716491242075983872, 0, '321', '2023-10-24 00:26:13', '2023-10-24 00:26:16', 1, 1166170768640446464, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'admin', '2023-10-24 00:26:18', 'admin', '2023-10-24 01:31:53', '0');
 INSERT INTO `test_leave` VALUES (1716530948151054336, 0, '3123', '2023-10-24 03:03:59', '2023-10-24 03:04:00', 1, 1166210474862317568, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'admin', '2023-10-24 03:04:04', 'admin', '2023-10-24 03:07:24', '0');
-INSERT INTO `test_leave` VALUES (1716725085852798976, 0, '312', '2023-10-24 15:55:26', '2023-10-24 15:55:28', 1, 1166404612568256512, '4', '部门经理审批', 1, 'admin', '2023-10-24 15:55:30', 'admin', '2023-10-24 15:55:45', '0');
+INSERT INTO `test_leave` VALUES (1716725085852798976, 0, '312', '2023-10-24 15:55:26', '2023-10-24 15:55:28', NULL, 1166404612568256512, '2', '待提交', 9, 'admin', '2023-10-24 15:55:30', 'admin', '2023-10-25 10:11:43', '0');
+INSERT INTO `test_leave` VALUES (1716832281156521984, 4, '2·1', '2023-10-24 23:01:20', '2023-10-24 23:01:22', 1, 1166511807687430144, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, 'admin', '2023-10-24 23:01:28', 'admin', '2023-10-24 23:01:39', '0');
+INSERT INTO `test_leave` VALUES (1716832417718865920, 4, '321', '2023-10-24 23:01:56', '2023-10-24 23:01:58', 5, 1166511944237191168, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, 'admin', '2023-10-24 23:02:00', 'admin', '2023-10-24 23:02:13', '0');
+INSERT INTO `test_leave` VALUES (1716832808955154432, 4, '321', '2023-10-24 23:03:30', '2023-10-24 23:03:31', 5, 1166512335469285376, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 9, 'admin', '2023-10-24 23:03:34', 'admin', '2023-10-24 23:04:04', '0');
 
 -- ----------------------------
 -- Table structure for test_mater
@@ -1648,7 +1734,7 @@ CREATE TABLE `test_mater`  (
                                `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
                                `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1716723890996891650 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '主子表演示' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1716723890996891650 COMMENT = '主子表演示' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of test_mater
@@ -1671,7 +1757,7 @@ CREATE TABLE `test_sub`  (
                              `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1716724051571625987 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '子表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1716724051571625987 COMMENT = '子表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of test_sub
@@ -1694,7 +1780,7 @@ CREATE TABLE `test_tree`  (
                               `update_by` varchar(64) NULL DEFAULT NULL COMMENT '更新人',
                               `del_flag` char(1) NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
                               PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '测试树表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = '测试树表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of test_tree

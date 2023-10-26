@@ -71,6 +71,21 @@ public class SysMenuController extends BaseController {
     }
 
     /**
+     * 加载对应租户套餐菜单列表树
+     *
+     * @param packageId 租户套餐ID
+     */
+    @GetMapping(value = "/tenantPackageMenuTreeselect/{packageId}")
+    public AjaxResult tenantPackageMenuTreeselect(@PathVariable("packageId") Long packageId) {
+        Long userId = SecurityUtils.getUserId();
+        List<SysMenu> menus = menuService.selectMenuList(userId);
+        AjaxResult ajax = AjaxResult.success();
+        ajax.put("checkedKeys", menuService.selectMenuListByPackageId(packageId));
+        ajax.put("menus", menuService.buildMenuTreeSelect(menus));
+        return ajax;
+    }
+
+    /**
      * 新增菜单
      */
     @PreAuthorize("@ss.hasPermi('system:menu:add')")

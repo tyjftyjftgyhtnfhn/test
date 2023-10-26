@@ -75,6 +75,15 @@ public interface SysMenuMapper {
     public List<Long> selectMenuListByRoleId(@Param("roleId") Long roleId, @Param("menuCheckStrictly") boolean menuCheckStrictly);
 
     /**
+     * 加载对应租户套餐菜单列表树
+     *
+     * @param menuIds 菜单ids
+     * @param menuCheckStrictly 菜单树选择项是否关联显示
+     * @return 选中菜单列表
+     */
+    public List<Long> selectMenuListByPackageId(@Param("menuIds") List<Long> menuIds, @Param("menuCheckStrictly") boolean menuCheckStrictly);
+
+    /**
      * 根据菜单ID查询信息
      *
      * @param menuId 菜单ID

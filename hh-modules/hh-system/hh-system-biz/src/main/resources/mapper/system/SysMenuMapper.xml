@@ -144,6 +144,22 @@
         order by m.parent_id, m.order_num
     </select>
 
+    <select id="selectMenuListByPackageId" resultType="Long">
+        select m.menu_id
+        from sys_menu m
+        where m.menu_id in
+        <foreach collection="menuIds" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        <if test="menuCheckStrictly">
+            and m.menu_id not in (select m.parent_id from sys_menu m where m.menu_id in
+            <foreach collection="menuIds" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>)
+        </if>
+        order by m.parent_id, m.order_num
+    </select>
+
     <select id="selectMenuPerms" resultType="String">
         select distinct m.perms
         from sys_menu m
@@ -255,4 +271,4 @@
         where menu_id = #{menuId}
     </delete>
 
-</mapper> 
+</mapper>

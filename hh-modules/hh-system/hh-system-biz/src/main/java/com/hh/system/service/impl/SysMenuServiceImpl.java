@@ -1,5 +1,8 @@
 package com.hh.system.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.collection.ListUtil;
+import cn.hutool.core.convert.Convert;
 import com.hh.common.constant.Constants;
 import com.hh.common.constant.UserConstants;
 import com.hh.common.utils.StringUtils;
@@ -11,9 +14,11 @@ import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.vo.MetaVo;
 import com.hh.system.api.domain.vo.RouterVo;
 import com.hh.system.api.domain.vo.TreeSelect;
+import com.hh.system.domain.SysTenantPackage;
 import com.hh.system.mapper.SysMenuMapper;
 import com.hh.system.mapper.SysRoleMapper;
 import com.hh.system.mapper.SysRoleMenuMapper;
+import com.hh.system.service.ISysTenantPackageService;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -37,6 +42,9 @@ public class SysMenuServiceImpl implements ISysMenuService {
 
     @Resource
     private SysRoleMenuMapper roleMenuMapper;
+
+    @Resource
+    private ISysTenantPackageService sysTenantPackageService;
 
     /**
      * 根据用户查询系统菜单列表
@@ -131,6 +139,22 @@ public class SysMenuServiceImpl implements ISysMenuService {
     public List<Long> selectMenuListByRoleId(Long roleId) {
         SysRole role = roleMapper.selectRoleById(roleId);
         return menuMapper.selectMenuListByRoleId(roleId, role.isMenuCheckStrictly());
+    }
+
+    /**
+     * 加载对应租户套餐菜单列表树
+     *
+     * @param packageId 租户套餐ID
+     * @return 选中菜单列表
+     */
+    @Override
+    public List<Long> selectMenuListByPackageId(Long packageId) {
+        SysTenantPackage tenantPackage = sysTenantPackageService.getById(packageId);
+        List<Long> menuIds = StringUtils.splitTo(tenantPackage.getMenuIds(), Convert::toLong);
+        if (CollUtil.isEmpty(menuIds)) {
+            return ListUtil.of();
+        }
+        return menuMapper.selectMenuListByPackageId(menuIds, tenantPackage.getMenuCheckStrictly());
     }
 
     /**

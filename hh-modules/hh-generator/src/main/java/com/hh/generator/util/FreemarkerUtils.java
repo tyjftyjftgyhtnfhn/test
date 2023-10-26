@@ -4,6 +4,7 @@ import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.hh.common.utils.DateUtils;
 import com.hh.common.utils.StringUtils;
+import com.hh.generator.config.GenConfig;
 import com.hh.generator.constant.GenConstants;
 import com.hh.generator.domain.GenTable;
 import com.hh.generator.domain.GenTableColumn;
@@ -138,13 +139,17 @@ public class FreemarkerUtils {
         if (GenConstants.TPL_CRUD.equals(tplCategory)) {
             templates.add("templates/vue/index.vue.ftlh");
             templates.add("templates/vue/dialog.vue.ftlh");
-            templates.add("templates/vue/approve.vue.ftlh");
+            if (GenConstants.FLOW_ENABLE_Y.equals(GenConfig.getFlowEnable())) {
+                templates.add("templates/vue/approve.vue.ftlh");
+            }
         } else if (GenConstants.TPL_TREE.equals(tplCategory)) {
             templates.add("templates/vue/index-tree.vue.ftlh");
         } else if (GenConstants.TPL_SUB.equals(tplCategory)) {
             templates.add("templates/vue/index.vue.ftlh");
             templates.add("templates/vue/dialog.vue.ftlh");
-            templates.add("templates/vue/approve.vue.ftlh");
+            if (GenConstants.FLOW_ENABLE_Y.equals(GenConfig.getFlowEnable())) {
+                templates.add("templates/vue/approve.vue.ftlh");
+            }
             templates.add("templates/java/sub-domain.java.ftlh");
             templates.add("templates/java/sub-mapper.java.ftlh");
             templates.add("templates/java/sub-service.java.ftlh");

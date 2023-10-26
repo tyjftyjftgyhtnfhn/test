@@ -1,0 +1,72 @@
+package com.hh.system.service;
+
+import com.hh.system.domain.SysTenantPackage;
+import com.hh.mybatis.domain.QueryParam;
+import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.service.IBaseService;
+
+import java.util.List;
+
+/**
+ * 租户套餐Service接口
+ *
+ * @author hh
+ */
+public interface ISysTenantPackageService extends IBaseService<SysTenantPackage> {
+    /**
+     * 查询租户套餐
+     *
+     * @param packageId 租户套餐主键
+     * @return 租户套餐
+     */
+    public SysTenantPackage selectById(Long packageId);
+
+    /**
+     * 分页查询租户套餐列表
+     *
+     * @param queryParam 分页对象
+     * @param sysTenantPackage 租户套餐
+     * @return 分页对象
+     */
+    TableDataInfo<SysTenantPackage> selectPage(QueryParam queryParam, SysTenantPackage sysTenantPackage);
+
+    /**
+     * 查询租户套餐列表
+     *
+     * @param sysTenantPackage 租户套餐
+     * @return 租户套餐集合
+     */
+    public List<SysTenantPackage> selectList(SysTenantPackage sysTenantPackage);
+
+    /**
+     * 新增租户套餐
+     *
+     * @param sysTenantPackage 租户套餐
+     * @return 结果
+     */
+    public boolean insert(SysTenantPackage sysTenantPackage);
+
+    /**
+     * 修改租户套餐
+     *
+     * @param sysTenantPackage 租户套餐
+     * @return 结果
+     */
+    public boolean update(SysTenantPackage sysTenantPackage);
+
+    /**
+     * 批量删除租户套餐
+     *
+     * @param packageIds 需要删除的租户套餐主键集合
+     * @return 结果
+     */
+    public boolean deleteByIds(Long[] packageIds);
+
+	/**
+     * 提交审批
+     *
+     * @param id
+     * @return
+     */
+
+}
