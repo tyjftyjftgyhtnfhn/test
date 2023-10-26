@@ -28,7 +28,7 @@
         <bitwalker.version>1.21</bitwalker.version>
         <swagger.version>3.0.0</swagger.version>
         <kaptcha.version>2.3.3</kaptcha.version>
-        <pagehelper.version>5.3.2</pagehelper.version>
+        <pagehelper.boot.version>1.4.6</pagehelper.boot.version>
         <fastjson.version>2.0.34</fastjson.version>
         <oshi.version>6.4.3</oshi.version>
         <commons.io.version>2.11.0</commons.io.version>
@@ -39,7 +39,7 @@
         <hutool.version>5.8.15</hutool.version>
         <flatten-version>1.2.7</flatten-version>
         <lombok.version>1.18.24</lombok.version>
-        <mybatis-plus.version>3.5.3.2</mybatis-plus.version>
+        <mybatis-plus.version>3.5.4</mybatis-plus.version>
         <warm-flow>0.5.3</warm-flow>
     </properties>
 
@@ -70,10 +70,29 @@
                 <version>${bitwalker.version}</version>
             </dependency>
 
+            <!-- pagehelper 分页插件 -->
             <dependency>
                 <groupId>com.github.pagehelper</groupId>
-                <artifactId>pagehelper</artifactId>
-                <version>${pagehelper.version}</version>
+                <artifactId>pagehelper-spring-boot-starter</artifactId>
+                <version>${pagehelper.boot.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-annotation</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-extension</artifactId>
+                <version>${mybatis-plus.version}</version>
             </dependency>
 
             <!-- 获取系统信息 -->
@@ -224,24 +243,6 @@
             </dependency>
 
             <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
-                <version>${mybatis-plus.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-annotation</artifactId>
-                <version>${mybatis-plus.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-extension</artifactId>
-                <version>${mybatis-plus.version}</version>
-            </dependency>
-
-            <dependency>
                 <groupId>com.hh</groupId>
                 <artifactId>hh-thread</artifactId>
                 <version>${hh.version}</version>
@@ -261,15 +262,22 @@
 
             <dependency>
                 <groupId>com.hh</groupId>
-                <artifactId>hh-flow</artifactId>
+                <artifactId>hh-banner</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.warm</groupId>
+                <artifactId>hh-tenant</artifactId>
                 <version>${hh.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>com.hh</groupId>
-                <artifactId>hh-banner</artifactId>
+                <artifactId>hh-flow</artifactId>
                 <version>${hh.version}</version>
             </dependency>
+
 
             <!-- 定时任务-->
             <dependency>

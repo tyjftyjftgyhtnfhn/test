@@ -86,9 +86,6 @@ token:
 
 # MyBatis-plus配置
 mybatis-plus:
-  # 不支持多包, 如有需要可在注解配置 或 提升扫包等级
-  # 例如 com.**.**.mapper
-  mapperPackage: org.hh.**.mapper
   # 搜索指定包别名
   typeAliasesPackage: com.hh.**.domain
   # 配置mapper的扫描，找到所有的mapper.xml映射文件
@@ -117,7 +114,7 @@ mybatis-plus:
       # 逻辑未删除值
       logicNotDeleteValue: 0
       insertStrategy: NOT_NULL
-      updateStrategy: ALWAYS
+      updateStrategy: NOT_NULL
       whereStrategy: NOT_NULL
 
 # PageHelper分页插件
@@ -134,3 +131,19 @@ xss:
   excludes: /system/notice
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
+
+# 多租户配置
+tenant:
+  # 是否开启
+  enable: false
+  # 排除表
+  excludes:
+    - sys_menu
+    - sys_tenant
+    - sys_tenant_package
+    - sys_role_dept
+    - sys_role_menu
+    - sys_user_post
+    - sys_user_role
+    - gen_table
+    - gen_table_column

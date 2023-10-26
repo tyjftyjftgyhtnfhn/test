@@ -1,5 +1,6 @@
 package com.hh.test.domain;
 
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.Version;
@@ -13,7 +14,7 @@ import javax.validation.constraints.Size;
  * 测试树对象 test_tree
  *
  * @author hh
- * @date 2023-10-25
+ * @date 2023-10-26
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -21,6 +22,9 @@ import javax.validation.constraints.Size;
 public class TestTree extends TreeEntity
 {
     private static final long serialVersionUID = 1L;
+
+    @TableId
+    private Long id;
 
     /** 值 */
     @Size(max = 255, message = "值长度不能超过255")

@@ -220,8 +220,8 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
 <#if table.flowEnable == 'Y'>
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean submit(Long id) {
-        ${ClassName} testLeave = getById(id);
+    public boolean submit(${pkColumn.javaType} ${pkColumn.javaField}) {
+        ${ClassName} testLeave = getById(${pkColumn.javaField});
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
@@ -237,7 +237,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
         ${className}.setFlowStatus(instance.getFlowStatus());
         return updateById(${className});
     }
-	
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean handle(${ClassName} ${className}, Long taskId, String skipType, String message) {

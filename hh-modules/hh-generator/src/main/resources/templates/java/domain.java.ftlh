@@ -13,6 +13,7 @@ import io.swagger.annotations.ApiModelProperty;
 <#if table.sub>
 import com.baomidou.mybatisplus.annotation.TableField;
 </#if>
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -46,9 +47,9 @@ public class ${ClassName} extends ${Entity}
     private static final long serialVersionUID = 1L;
 
 <#list columns as column>
-    <#if column.columnName != pkColumn.columnName>
         <#if !table.isSuperColumn(column.javaField)>
     /** ${column.columnComment} */
+            <#if column.columnName != pkColumn.columnName>
                 <#assign parentheseIndex = column.columnComment?index_of("（")>
                 <#if parentheseIndex != -1>
                     <#assign comment = column.columnComment?substring(0, parentheseIndex)>
@@ -102,16 +103,18 @@ public class ${ClassName} extends ${Entity}
     @Range(Max="${map["first"]}", message = "${column.columnComment}的范围是0-${map["first"]}")
                     </#if>-->
                 </#if>
-<#if column.javaField=='delFlag'>
+                <#if column.javaField=='delFlag'>
     @TableLogic
-</#if>
-<#if column.javaField=='version'>
+                </#if>
+                <#if column.javaField=='version'>
     @Version
-</#if>
+                </#if>
+            <#else>
+    @TableId
+            </#if>
     private ${column.javaType} ${column.javaField};
 
         </#if>
-    </#if>
 </#list>
 <#if table.sub>
     /** ${table.subTable.functionName}信息 */

@@ -2,6 +2,7 @@ package com.hh.test.domain;
 
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -13,7 +14,7 @@ import com.hh.common.core.domain.BaseEntity;
  * OA 请假申请对象 test_leave
  *
  * @author hh
- * @date 2023-10-25
+ * @date 2023-10-26
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -21,6 +22,9 @@ import com.hh.common.core.domain.BaseEntity;
 public class TestLeave extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
+
+    @TableId
+    private Long id;
 
     /** 请假类型 */
     @NotNull(message = "请假类型不能为空")

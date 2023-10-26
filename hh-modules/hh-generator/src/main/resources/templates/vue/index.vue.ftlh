@@ -107,7 +107,7 @@
       <el-table-column type="selection" width="55" align="center" fixed />
       <el-table-column label="序号" width="50" align="center" key="${pkColumn.javaField}" prop="${pkColumn.javaField}">
           <template slot-scope="scope">
-              {{ scope.$index + 1 }}
+              <span>{{(queryParams.pageNum - 1) * queryParams.pageSize + scope.$index + 1}}</span>
           </template>
       </el-table-column>
 <#list columns as column>
@@ -193,7 +193,7 @@
       @pagination="getList"
     />
     <Dialog ref="dialog" @refresh="getList"></Dialog>
-	
+
 	<#if table.flowEnable == 'Y'>
 	<el-dialog title="流程图" :visible.sync="flowChart" width="80%">
       <img :src="imgUrl" width="100%" style="margin:0 auto"/>
@@ -225,7 +225,7 @@ export default {
       ids: [],
 	  <#if table.flowEnable == 'Y'>
       flowChart: false,
-      imgUrl: "",	  
+      imgUrl: "",
 	  </#if>
       // 非单个禁用
       single: true,
@@ -319,7 +319,7 @@ export default {
       const ${pkColumn.javaField} = row.${pkColumn.javaField} || this.ids
       this.$refs.dialog.show(${pkColumn.javaField});
     },
-	
+
 	<#if table.flowEnable == 'Y'>
 	/** 提交审批按钮操作 */
     handleSubmit(id){
@@ -337,7 +337,7 @@ export default {
       });
     },
 	</#if>
-	
+
     /** 删除按钮操作 */
     handleDelete(row) {
       const ${pkColumn.javaField}s = row.${pkColumn.javaField} || this.ids;

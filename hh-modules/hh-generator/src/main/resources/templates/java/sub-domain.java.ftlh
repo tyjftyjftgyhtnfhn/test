@@ -24,32 +24,34 @@ public class ${subClassName} extends BaseEntity
     private static final long serialVersionUID = 1L;
 
 <#list subTable.columns as column>
-    <#if column.columnName != pkColumn.columnName>
         <#if !table.isSuperColumn(column.javaField)>
     /** ${column.columnComment} */
-            <#assign parentheseIndex = column.columnComment?indexOf("（")>
-            <#if parentheseIndex != -1>
-                <#assign comment = column.columnComment?substring(0, parentheseIndex)>
-            <#else>
-                <#assign comment = column.columnComment>
-            </#if>
-            <#if parentheseIndex != -1>
+            <#if column.columnName != pkColumn.columnName>
+                <#assign parentheseIndex = column.columnComment?indexOf("（")>
+                <#if parentheseIndex != -1>
+                    <#assign comment = column.columnComment?substring(0, parentheseIndex)>
+                <#else>
+                    <#assign comment = column.columnComment>
+                </#if>
+                <#if parentheseIndex != -1>
     @Excel(name = "${comment}", readConverterExp = "${column.readConverterExp()}")
-            <#elseIf column.javaType == 'Date'>
+                <#elseIf column.javaType == 'Date'>
     @JsonFormat(pattern = "yyyy-MM-dd")
     @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd")
-            <#else>
+                <#else>
     @Excel(name = "${comment}")
-            </#if>
-<#if column.javaField=='delFlag'>
+                </#if>
+                <#if column.javaField=='delFlag'>
     @TableLogic
-</#if>
-<#if column.javaField=='version'>
+                </#if>
+                <#if column.javaField=='version'>
     @Version
-</#if>
+                </#if>
+            <#else>
+    @TableId
+            </#if>
     private ${column.javaType} ${column.javaField};
 
         </#if>
-    </#if>
 </#list>
 }

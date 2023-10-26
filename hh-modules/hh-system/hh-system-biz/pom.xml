@@ -34,14 +34,15 @@
         </dependency>
 
         <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-web</artifactId>
+            <groupId>com.warm</groupId>
+            <artifactId>hh-tenant</artifactId>
         </dependency>
 
         <dependency>
             <groupId>com.hh</groupId>
-            <artifactId>hh-mybatis</artifactId>
+            <artifactId>hh-web</artifactId>
         </dependency>
+
         <dependency>
             <groupId>com.hh</groupId>
             <artifactId>hh-operatelog</artifactId>

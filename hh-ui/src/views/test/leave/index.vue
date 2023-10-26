@@ -94,7 +94,7 @@
       <el-table-column type="selection" width="55" align="center" fixed />
       <el-table-column label="序号" width="50" align="center" key="id" prop="id">
         <template slot-scope="scope">
-          {{ scope.$index + 1 }}
+          <span>{{(queryParams.pageNum - 1) * queryParams.pageSize + scope.$index + 1}}</span>
         </template>
       </el-table-column>
       <el-table-column label="请假类型" align="center" prop="type" :show-overflow-tooltip="true">

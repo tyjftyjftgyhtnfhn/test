@@ -73,8 +73,8 @@ public interface I${ClassName}Service extends IBaseService<${ClassName}> {
      * @return
      */
 <#if table.flowEnable == 'Y'>
-    public boolean submit(Long id);
-	
+    public boolean submit(${pkColumn.javaType} ${pkColumn.javaField});
+
 	/**
      * 办理
      *
@@ -85,6 +85,6 @@ public interface I${ClassName}Service extends IBaseService<${ClassName}> {
      * @return
      */
     Boolean handle(${ClassName} ${className}, Long taskId, String skipType, String message);
-</#if>	
+</#if>
 
 }

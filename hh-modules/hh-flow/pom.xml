@@ -20,10 +20,12 @@
             <groupId>io.github.minliuhua</groupId>
             <artifactId>warm-flow-spring-boot-starter</artifactId>
         </dependency>
+
         <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-mybatis</artifactId>
+            <groupId>com.warm</groupId>
+            <artifactId>hh-tenant</artifactId>
         </dependency>
+
         <dependency>
             <groupId>com.hh</groupId>
             <artifactId>hh-operatelog</artifactId>

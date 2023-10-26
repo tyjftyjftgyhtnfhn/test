@@ -1,5 +1,6 @@
 package com.hh.test.domain;
 
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.hh.common.core.domain.BaseEntity;
@@ -11,7 +12,7 @@ import lombok.EqualsAndHashCode;
  * 子对象 test_sub
  *
  * @author hh
- * @date 2023-10-25
+ * @date 2023-10-26
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -19,6 +20,9 @@ import lombok.EqualsAndHashCode;
 public class TestSub extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
+
+    @TableId
+    private Long id;
 
     /** 事务所id */
     @Excel(name = "事务所id")

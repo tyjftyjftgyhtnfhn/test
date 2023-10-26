@@ -5,6 +5,7 @@ import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hh.excel.poi.annotation.Excel;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -16,7 +17,7 @@ import com.hh.common.core.domain.BaseEntity;
  * 主子演示对象 test_mater
  *
  * @author hh
- * @date 2023-10-25
+ * @date 2023-10-26
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -24,6 +25,9 @@ import com.hh.common.core.domain.BaseEntity;
 public class TestMater extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
+
+    @TableId
+    private Long id;
 
     /** 律师所名称 */
     @Excel(name = "律师所名称")

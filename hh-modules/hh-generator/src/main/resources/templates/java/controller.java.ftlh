@@ -134,7 +134,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:remove')")
     @Log(title = "${functionName}", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{${pkColumn.javaField}s}")
-    public R<Void> remove(@PathVariable Long[] ${pkColumn.javaField}s) {
+    public R<Void> remove(@PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
         return toR(${className}Service.deleteByIds(${pkColumn.javaField}s));
     }
 
@@ -145,7 +145,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:submit')")
     @Log(title = "${functionName}", businessType = BusinessType.OTHER)
     @GetMapping(value = "/submit/{id}")
-    public R<Void> submit(@PathVariable("id") Long id) {
+    public R<Void> submit(@PathVariable("id") ${pkColumn.javaType} ${pkColumn.javaField}) {
         return toR(${className}Service.submit(id));
     }
 

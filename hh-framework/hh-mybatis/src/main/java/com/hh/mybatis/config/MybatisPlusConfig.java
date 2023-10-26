@@ -20,7 +20,6 @@ import org.springframework.context.annotation.Configuration;
  * @author hh
  */
 @Configuration
-@MapperScan("${mybatis-plus.mapperPackage}")
 @MapperScan("com.hh.**.mapper")
 public class MybatisPlusConfig {
 

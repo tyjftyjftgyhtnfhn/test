@@ -2,7 +2,6 @@ package com.hh.common.core.domain;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -19,12 +18,6 @@ import java.util.Map;
  */
 public class BaseEntity implements Serializable {
     private static final long serialVersionUID = 1L;
-
-    /**
-     * 主键
-     */
-    @TableId
-    private Long id;
 
     /**
      * 搜索值
@@ -65,14 +58,6 @@ public class BaseEntity implements Serializable {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     @TableField(exist = false)
     private Map<String, Object> params;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public String getSearchValue() {
         return searchValue;
