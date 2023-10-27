@@ -4,6 +4,7 @@ import com.hh.common.constant.UserConstants;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
 import com.hh.dict.utils.DictUtils;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.system.api.domain.SysDictData;
 import com.hh.system.domain.SysDictType;
 import com.hh.system.mapper.SysDictDataMapper;
@@ -25,7 +26,7 @@ import java.util.stream.Collectors;
  * @author hh
  */
 @Service
-public class SysDictTypeServiceImpl implements ISysDictTypeService {
+public class SysDictTypeServiceImpl extends BaseServiceImpl<SysDictTypeMapper, SysDictType> implements ISysDictTypeService {
     @Resource
     private SysDictTypeMapper dictTypeMapper;
 

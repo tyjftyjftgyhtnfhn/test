@@ -1,5 +1,6 @@
 package com.hh.system.service;
 
+import com.hh.mybatis.service.IBaseService;
 import com.hh.system.domain.SysPost;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface ISysPostService {
+public interface ISysPostService extends IBaseService<SysPost> {
     /**
      * 查询岗位信息集合
      *

@@ -1,5 +1,6 @@
 package com.hh.system.service;
 
+import com.hh.mybatis.service.IBaseService;
 import com.hh.system.api.domain.SysDictData;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface ISysDictDataService {
+public interface ISysDictDataService extends IBaseService<SysDictData> {
     /**
      * 根据条件分页查询字典数据
      *

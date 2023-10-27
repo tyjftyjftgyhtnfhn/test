@@ -1,6 +1,7 @@
 package com.hh.system.service.impl;
 
 import com.hh.dict.utils.DictUtils;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.system.api.domain.SysDictData;
 import com.hh.system.mapper.SysDictDataMapper;
 import com.hh.system.service.ISysDictDataService;
@@ -15,7 +16,7 @@ import java.util.List;
  * @author hh
  */
 @Service
-public class SysDictDataServiceImpl implements ISysDictDataService {
+public class SysDictDataServiceImpl extends BaseServiceImpl<SysDictDataMapper, SysDictData> implements ISysDictDataService {
     @Resource
     private SysDictDataMapper dictDataMapper;
 

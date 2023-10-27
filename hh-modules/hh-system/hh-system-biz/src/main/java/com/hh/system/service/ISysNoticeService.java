@@ -1,5 +1,6 @@
 package com.hh.system.service;
 
+import com.hh.mybatis.service.IBaseService;
 import com.hh.system.domain.SysNotice;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface ISysNoticeService {
+public interface ISysNoticeService extends IBaseService<SysNotice> {
     /**
      * 查询公告信息
      *

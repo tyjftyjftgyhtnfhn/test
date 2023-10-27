@@ -7,6 +7,7 @@ import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
 import com.hh.datasource.annotation.DataSource;
 import com.hh.datasource.enums.DataSourceType;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.redis.cache.RedisCache;
 import com.hh.system.domain.SysConfig;
 import com.hh.system.mapper.SysConfigMapper;
@@ -24,7 +25,7 @@ import java.util.List;
  * @author hh
  */
 @Service
-public class SysConfigServiceImpl implements ISysConfigService {
+public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysConfig> implements ISysConfigService {
     @Resource
     private SysConfigMapper configMapper;
 

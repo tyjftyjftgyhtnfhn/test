@@ -6,6 +6,7 @@ import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.spring.SpringUtils;
 import com.hh.datascope.annotaion.DataScope;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.domain.SysDept;
 import com.hh.system.api.domain.SysRole;
@@ -28,7 +29,7 @@ import java.util.stream.Collectors;
  * @author hh
  */
 @Service
-public class SysDeptServiceImpl implements ISysDeptService {
+public class SysDeptServiceImpl extends BaseServiceImpl<SysDeptMapper, SysDept> implements ISysDeptService {
     @Resource
     private SysDeptMapper deptMapper;
 

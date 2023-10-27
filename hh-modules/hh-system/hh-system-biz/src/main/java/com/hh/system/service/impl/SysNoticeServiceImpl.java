@@ -1,5 +1,6 @@
 package com.hh.system.service.impl;
 
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.system.domain.SysNotice;
 import com.hh.system.mapper.SysNoticeMapper;
 import com.hh.system.service.ISysNoticeService;
@@ -14,7 +15,7 @@ import java.util.List;
  * @author hh
  */
 @Service
-public class SysNoticeServiceImpl implements ISysNoticeService {
+public class SysNoticeServiceImpl extends BaseServiceImpl<SysNoticeMapper, SysNotice> implements ISysNoticeService {
     @Resource
     private SysNoticeMapper noticeMapper;
 

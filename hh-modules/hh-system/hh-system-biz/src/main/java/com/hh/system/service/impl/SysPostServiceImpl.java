@@ -3,6 +3,7 @@ package com.hh.system.service.impl;
 import com.hh.common.constant.UserConstants;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.system.domain.SysPost;
 import com.hh.system.mapper.SysPostMapper;
 import com.hh.system.mapper.SysUserPostMapper;
@@ -18,7 +19,7 @@ import java.util.List;
  * @author hh
  */
 @Service
-public class SysPostServiceImpl implements ISysPostService {
+public class SysPostServiceImpl extends BaseServiceImpl<SysPostMapper, SysPost> implements ISysPostService {
     @Resource
     private SysPostMapper postMapper;
 

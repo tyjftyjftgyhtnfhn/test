@@ -1,5 +1,6 @@
 package com.hh.system.service;
 
+import com.hh.mybatis.service.IBaseService;
 import com.hh.system.domain.SysConfig;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface ISysConfigService {
+public interface ISysConfigService extends IBaseService<SysConfig> {
     /**
      * 查询参数配置信息
      *
