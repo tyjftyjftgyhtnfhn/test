@@ -1,5 +1,6 @@
 package com.hh.system.mapper;
 
+import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.system.api.domain.SysDictData;
 import org.apache.ibatis.annotations.Param;
 
@@ -10,7 +11,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface SysDictDataMapper {
+public interface SysDictDataMapper extends BaseMapper<SysDictData> {
     /**
      * 根据条件分页查询字典数据
      *

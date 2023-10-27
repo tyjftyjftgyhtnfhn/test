@@ -1,5 +1,6 @@
 package com.hh.system.mapper;
 
+import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.system.domain.SysDictType;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface SysDictTypeMapper {
+public interface SysDictTypeMapper extends BaseMapper<SysDictType> {
     /**
      * 根据条件分页查询字典类型
      *

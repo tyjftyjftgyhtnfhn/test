@@ -3,7 +3,6 @@ package com.hh.mybatis.mapper;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.toolkit.Db;
-import com.hh.common.core.domain.BaseEntity;
 
 import java.util.Collection;
 import java.util.List;
@@ -17,7 +16,7 @@ import java.util.stream.Collectors;
  * @author hh
  * @date 2023-03-17
  */
-public interface BaseMapper<T extends BaseEntity> extends com.baomidou.mybatisplus.core.mapper.BaseMapper<T> {
+public interface BaseMapper<T> extends com.baomidou.mybatisplus.core.mapper.BaseMapper<T> {
 
     default List<T> selectList() {
         return this.selectList(new QueryWrapper<>());

@@ -1,5 +1,6 @@
 package com.hh.system.mapper;
 
+import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.system.domain.SysPost;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface SysPostMapper {
+public interface SysPostMapper extends BaseMapper<SysPost> {
     /**
      * 查询岗位数据集合
      *

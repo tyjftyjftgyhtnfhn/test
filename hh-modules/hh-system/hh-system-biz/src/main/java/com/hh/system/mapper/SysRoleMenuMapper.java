@@ -1,5 +1,6 @@
 package com.hh.system.mapper;
 
+import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.system.domain.SysRoleMenu;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface SysRoleMenuMapper {
+public interface SysRoleMenuMapper extends BaseMapper<SysRoleMenu> {
     /**
      * 查询菜单使用数量
      *

@@ -1,5 +1,6 @@
 package com.hh.system.mapper;
 
+import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.system.api.domain.SysMenu;
 import org.apache.ibatis.annotations.Param;
 
@@ -10,7 +11,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface SysMenuMapper {
+public interface SysMenuMapper extends BaseMapper<SysMenu> {
     /**
      * 查询系统菜单列表
      *

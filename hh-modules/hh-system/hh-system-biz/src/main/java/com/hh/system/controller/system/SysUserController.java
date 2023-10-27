@@ -2,6 +2,7 @@ package com.hh.system.controller.system;
 
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.common.utils.StreamUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
@@ -99,7 +100,7 @@ public class SysUserController extends BaseController {
             SysUser sysUser = userService.selectUserById(userId);
             ajax.put(AjaxResult.DATA_TAG, sysUser);
             ajax.put("postIds", postService.selectPostListByUserId(userId));
-            ajax.put("roleIds", sysUser.getRoles().stream().map(SysRole::getRoleId).collect(Collectors.toList()));
+            ajax.put("roleIds", StreamUtils.toList(sysUser.getRoles(), SysRole::getRoleId));
         }
         return ajax;
     }

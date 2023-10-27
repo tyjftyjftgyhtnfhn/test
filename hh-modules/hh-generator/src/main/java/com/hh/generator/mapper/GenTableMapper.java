@@ -2,6 +2,7 @@ package com.hh.generator.mapper;
 
 import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.hh.generator.domain.GenTable;
+import com.hh.mybatis.mapper.BaseMapper;
 
 import java.util.List;
 
@@ -11,7 +12,7 @@ import java.util.List;
  * @author hh
  */
 @InterceptorIgnore(tenantLine = "true")
-public interface GenTableMapper {
+public interface GenTableMapper extends BaseMapper<GenTable> {
     /**
      * 查询业务列表
      *

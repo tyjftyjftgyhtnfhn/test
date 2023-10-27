@@ -1,5 +1,6 @@
 package com.hh.quartz.mapper;
 
+import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.quartz.domain.SysJobLog;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface SysJobLogMapper {
+public interface SysJobLogMapper extends BaseMapper<SysJobLog> {
     /**
      * 获取quartz调度器日志的计划任务
      *
