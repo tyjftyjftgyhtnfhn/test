@@ -137,13 +137,13 @@
                         v-model="form.${field}"
                         placeholder="请输入${comment}"
                         controls-position="right"
-                        :min="0"
+                        :min="0"/>
                         <#--<#if map?? && (map?size>0)>
                         :max="${map["first"]}"
                             <#if map["isFloat"] == "true">
                         :precision="${map["second"]}"
                             </#if>
-                        </#if>-->/>
+                        </#if>-->
             </el-form-item>
             </#if>
         <#if table.twoColumn == 'Y' && formNum % 2 == 0>

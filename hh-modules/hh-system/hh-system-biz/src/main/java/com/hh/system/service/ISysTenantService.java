@@ -1,0 +1,72 @@
+package com.hh.system.service;
+
+import com.hh.system.domain.SysTenant;
+import com.hh.mybatis.domain.QueryParam;
+import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.service.IBaseService;
+
+import java.util.List;
+
+/**
+ * 租户Service接口
+ *
+ * @author hh
+ */
+public interface ISysTenantService extends IBaseService<SysTenant> {
+    /**
+     * 查询租户
+     *
+     * @param id 租户主键
+     * @return 租户
+     */
+    public SysTenant selectById(Long id);
+
+    /**
+     * 分页查询租户列表
+     *
+     * @param queryParam 分页对象
+     * @param sysTenant 租户
+     * @return 分页对象
+     */
+    TableDataInfo<SysTenant> selectPage(QueryParam queryParam, SysTenant sysTenant);
+
+    /**
+     * 查询租户列表
+     *
+     * @param sysTenant 租户
+     * @return 租户集合
+     */
+    public List<SysTenant> selectList(SysTenant sysTenant);
+
+    /**
+     * 新增租户
+     *
+     * @param sysTenant 租户
+     * @return 结果
+     */
+    public boolean insert(SysTenant sysTenant);
+
+    /**
+     * 修改租户
+     *
+     * @param sysTenant 租户
+     * @return 结果
+     */
+    public boolean update(SysTenant sysTenant);
+
+    /**
+     * 批量删除租户
+     *
+     * @param ids 需要删除的租户主键集合
+     * @return 结果
+     */
+    public boolean deleteByIds(Long[] ids);
+
+	/**
+     * 提交审批
+     *
+     * @param id
+     * @return
+     */
+
+}

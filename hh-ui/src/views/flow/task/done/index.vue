@@ -27,7 +27,7 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item label="审批时间" prop="createTime">
         <el-date-picker
           clearable size="small"
           v-model="queryParams.createTime"
@@ -57,7 +57,7 @@
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
+      <el-table-column label="审批时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>

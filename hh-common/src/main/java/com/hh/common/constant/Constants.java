@@ -138,4 +138,9 @@ public class Constants {
      */
     public static final String[] JOB_ERROR_STR = {"java.net.URL", "javax.naming.InitialContext", "org.yaml.snakeyaml",
             "org.springframework", "org.apache", "com.hh.common.utils.file", "com.hh.common.config"};
+
+    /**
+     * 顶级部门id
+     */
+    public Long TOP_PARENT_ID = 0L;
 }

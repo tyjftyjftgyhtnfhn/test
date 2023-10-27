@@ -46,6 +46,11 @@ public class SysTenantPackage extends BaseEntity
     @Size(max = 1, message = "状态（0正常 1停用）长度不能超过1")
     private String status;
 
+    /** 备注 */
+    @Excel(name = "备注")
+    @Size(max = 200, message = "备注长度不能超过200")
+    private String remark;
+
     /** 删除标志（0代表存在 2代表删除） */
     @Excel(name = "删除标志", readConverterExp = "0=代表存在,2=代表删除")
     @Size(max = 1, message = "删除标志（0代表存在 2代表删除）长度不能超过1")

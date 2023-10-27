@@ -1,11 +1,15 @@
 package com.hh.mybatis.mapper;
 
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.toolkit.Db;
 import com.hh.common.core.domain.BaseEntity;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * BaseMapper接口
@@ -66,5 +70,9 @@ public interface BaseMapper<T extends BaseEntity> extends com.baomidou.mybatispl
      */
     default boolean insertOrUpdate(T entity) {
         return Db.saveOrUpdate(entity);
+    }
+
+    default <C> List<C> selectObjs(Wrapper<T> wrapper, Function<? super Object, C> mapper) {
+        return this.selectObjs(wrapper).stream().filter(Objects::nonNull).map(mapper).collect(Collectors.toList());
     }
 }
