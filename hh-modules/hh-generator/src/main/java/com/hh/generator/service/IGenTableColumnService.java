@@ -1,6 +1,7 @@
 package com.hh.generator.service;
 
 import com.hh.generator.domain.GenTableColumn;
+import com.hh.mybatis.service.IBaseService;
 
 import java.util.List;
 
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface IGenTableColumnService {
+public interface IGenTableColumnService extends IBaseService<GenTableColumn> {
     /**
      * 查询业务字段列表
      *

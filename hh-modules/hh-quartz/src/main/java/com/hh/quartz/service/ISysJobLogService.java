@@ -1,5 +1,6 @@
 package com.hh.quartz.service;
 
+import com.hh.mybatis.service.IBaseService;
 import com.hh.quartz.domain.SysJobLog;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface ISysJobLogService {
+public interface ISysJobLogService extends IBaseService<SysJobLog> {
     /**
      * 获取quartz调度器日志的计划任务
      *

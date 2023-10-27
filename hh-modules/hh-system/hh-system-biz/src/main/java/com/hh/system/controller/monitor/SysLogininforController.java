@@ -1,15 +1,15 @@
 package com.hh.system.controller.monitor;
 
+import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.core.controller.BaseController;
 import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.web.service.SysPasswordService;
-import com.hh.system.api.ISysLogininforService;
 import com.hh.system.api.domain.SysLogininfor;
+import com.hh.system.service.ISysLogininforServeice;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,7 +26,7 @@ import java.util.List;
 @RequestMapping("/monitor/logininfor")
 public class SysLogininforController extends BaseController {
     @Resource
-    private ISysLogininforService logininforService;
+    private ISysLogininforServeice logininforService;
 
     @Resource
     private SysPasswordService passwordService;

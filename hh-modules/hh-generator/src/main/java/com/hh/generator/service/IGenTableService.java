@@ -1,6 +1,7 @@
 package com.hh.generator.service;
 
 import com.hh.generator.domain.GenTable;
+import com.hh.mybatis.service.IBaseService;
 
 import java.util.List;
 import java.util.Map;
@@ -10,7 +11,7 @@ import java.util.Map;
  *
  * @author hh
  */
-public interface IGenTableService {
+public interface IGenTableService extends IBaseService<GenTable> {
     /**
      * 查询业务列表
      *

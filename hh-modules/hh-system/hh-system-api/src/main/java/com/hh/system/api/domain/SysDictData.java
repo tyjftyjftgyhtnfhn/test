@@ -31,6 +31,8 @@ public class SysDictData extends BaseEntity {
     @TableId
     private Long dictCode;
 
+    private String tenantId;
+
     /**
      * 字典排序
      */

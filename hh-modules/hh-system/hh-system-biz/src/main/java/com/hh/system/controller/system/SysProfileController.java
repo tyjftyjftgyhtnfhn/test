@@ -1,18 +1,18 @@
 package com.hh.system.controller.system;
 
 import com.hh.common.config.HhConfig;
+import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.file.FileUploadUtils;
 import com.hh.common.utils.file.MimeTypeUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.core.controller.BaseController;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.ISysUserService;
 import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysUser;
+import com.hh.system.service.ISysUserServeice;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -27,7 +27,7 @@ import javax.annotation.Resource;
 @RequestMapping("/system/user/profile")
 public class SysProfileController extends BaseController {
     @Resource
-    private ISysUserService userService;
+    private ISysUserServeice userService;
 
     @Resource
     private TokenService tokenService;

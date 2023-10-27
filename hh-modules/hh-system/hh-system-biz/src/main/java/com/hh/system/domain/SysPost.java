@@ -33,6 +33,9 @@ public class SysPost extends BaseEntity {
     @TableId
     private Long postId;
 
+    @Excel(name = "租户编号")
+    private String tenantId;
+
     /**
      * 岗位编码
      */

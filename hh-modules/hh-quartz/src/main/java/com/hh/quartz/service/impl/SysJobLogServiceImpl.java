@@ -1,5 +1,6 @@
 package com.hh.quartz.service.impl;
 
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.quartz.domain.SysJobLog;
 import com.hh.quartz.mapper.SysJobLogMapper;
 import com.hh.quartz.service.ISysJobLogService;
@@ -14,7 +15,7 @@ import java.util.List;
  * @author hh
  */
 @Service
-public class SysJobLogServiceImpl implements ISysJobLogService {
+public class SysJobLogServiceImpl extends BaseServiceImpl<SysJobLogMapper, SysJobLog> implements ISysJobLogService {
     @Resource
     private SysJobLogMapper jobLogMapper;
 

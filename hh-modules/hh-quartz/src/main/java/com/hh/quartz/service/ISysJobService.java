@@ -1,6 +1,7 @@
 package com.hh.quartz.service;
 
 import com.hh.common.exception.job.TaskException;
+import com.hh.mybatis.service.IBaseService;
 import com.hh.quartz.domain.SysJob;
 import org.quartz.SchedulerException;
 
@@ -11,7 +12,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface ISysJobService {
+public interface ISysJobService extends IBaseService<SysJob> {
     /**
      * 获取quartz调度器的计划任务
      *

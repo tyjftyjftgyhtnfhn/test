@@ -1,5 +1,6 @@
-package com.hh.system.api;
+package com.hh.system.service;
 
+import com.hh.mybatis.service.IBaseService;
 import com.hh.system.api.domain.SysMenu;
 import com.hh.system.api.domain.vo.RouterVo;
 import com.hh.system.api.domain.vo.TreeSelect;
@@ -12,7 +13,7 @@ import java.util.Set;
  *
  * @author hh
  */
-public interface ISysMenuService {
+public interface ISysMenuServeice extends IBaseService<SysMenu> {
     /**
      * 根据用户查询系统菜单列表
      *

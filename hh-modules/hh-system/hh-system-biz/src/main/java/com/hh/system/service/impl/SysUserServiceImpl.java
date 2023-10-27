@@ -6,8 +6,8 @@ import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.bean.BeanValidators;
 import com.hh.common.utils.spring.SpringUtils;
 import com.hh.datascope.annotaion.DataScope;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.ISysUserService;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.SysUserRole;
@@ -15,6 +15,7 @@ import com.hh.system.domain.SysPost;
 import com.hh.system.domain.SysUserPost;
 import com.hh.system.mapper.*;
 import com.hh.system.service.ISysConfigService;
+import com.hh.system.service.ISysUserServeice;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -33,7 +34,7 @@ import java.util.stream.Collectors;
  * @author hh
  */
 @Service
-public class SysUserServiceImpl implements ISysUserService {
+public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> implements ISysUserServeice {
     private static final Logger log = LoggerFactory.getLogger(SysUserServiceImpl.class);
 
     @Resource

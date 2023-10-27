@@ -1,14 +1,14 @@
 package com.hh.system.controller.system;
 
 import com.hh.common.constant.UserConstants;
+import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.StringUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.core.controller.BaseController;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.ISysMenuService;
 import com.hh.system.api.domain.SysMenu;
+import com.hh.system.service.ISysMenuServeice;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +25,7 @@ import java.util.List;
 @RequestMapping("/system/menu")
 public class SysMenuController extends BaseController {
     @Resource
-    private ISysMenuService menuService;
+    private ISysMenuServeice menuService;
 
     /**
      * 获取菜单列表

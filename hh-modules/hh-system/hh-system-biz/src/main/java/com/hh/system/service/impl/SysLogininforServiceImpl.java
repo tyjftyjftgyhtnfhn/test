@@ -1,8 +1,9 @@
 package com.hh.system.service.impl;
 
-import com.hh.system.api.ISysLogininforService;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.system.api.domain.SysLogininfor;
 import com.hh.system.mapper.SysLogininforMapper;
+import com.hh.system.service.ISysLogininforServeice;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -14,7 +15,7 @@ import java.util.List;
  * @author hh
  */
 @Service
-public class SysLogininforServiceImpl implements ISysLogininforService {
+public class SysLogininforServiceImpl extends BaseServiceImpl<SysLogininforMapper, SysLogininfor> implements ISysLogininforServeice {
 
     @Resource
     private SysLogininforMapper logininforMapper;

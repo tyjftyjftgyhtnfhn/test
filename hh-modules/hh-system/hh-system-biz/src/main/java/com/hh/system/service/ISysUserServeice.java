@@ -1,5 +1,6 @@
-package com.hh.system.api;
+package com.hh.system.service;
 
+import com.hh.mybatis.service.IBaseService;
 import com.hh.system.api.domain.SysUser;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface ISysUserService {
+public interface ISysUserServeice extends IBaseService<SysUser> {
     /**
      * 根据条件分页查询用户列表
      *

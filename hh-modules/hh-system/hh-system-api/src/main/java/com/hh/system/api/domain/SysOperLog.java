@@ -32,6 +32,8 @@ public class SysOperLog extends BaseEntity {
     @TableId
     private Long operId;
 
+    private String tenantId;
+
     /**
      * 操作模块
      */

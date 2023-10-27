@@ -4,7 +4,7 @@ import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.security.enums.UserStatus;
-import com.hh.system.api.ISysUserService;
+import com.hh.system.api.ISysUserApi;
 import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysUser;
 import org.slf4j.Logger;
@@ -26,7 +26,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     private static final Logger log = LoggerFactory.getLogger(UserDetailsServiceImpl.class);
 
     @Resource
-    private ISysUserService userService;
+    private ISysUserApi userService;
 
     @Resource
     private SysPasswordService passwordService;

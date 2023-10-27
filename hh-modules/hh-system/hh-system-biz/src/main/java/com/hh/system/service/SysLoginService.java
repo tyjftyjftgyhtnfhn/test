@@ -13,7 +13,7 @@ import com.hh.common.utils.sign.RsaUtils;
 import com.hh.redis.cache.RedisCache;
 import com.hh.security.security.context.AuthenticationContextHolder;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.ISysUserService;
+import com.hh.system.api.SysUserApiImpl;
 import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysUser;
 import com.hh.thread.manager.AsyncManager;
@@ -46,7 +46,7 @@ public class SysLoginService {
     private RedisCache redisCache;
 
     @Resource
-    private ISysUserService userService;
+    private SysUserApiImpl userService;
 
     @Resource
     private ISysConfigService configService;

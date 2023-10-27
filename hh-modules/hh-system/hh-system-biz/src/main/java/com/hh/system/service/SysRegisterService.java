@@ -9,7 +9,7 @@ import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.redis.cache.RedisCache;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.ISysUserService;
+import com.hh.system.api.SysUserApiImpl;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.RegisterBody;
 import com.hh.thread.manager.AsyncManager;
@@ -26,7 +26,7 @@ import javax.annotation.Resource;
 @Component
 public class SysRegisterService {
     @Resource
-    private ISysUserService userService;
+    private SysUserApiImpl userService;
 
     @Resource
     private ISysConfigService configService;

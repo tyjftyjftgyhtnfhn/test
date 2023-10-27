@@ -3,6 +3,7 @@ package com.hh.generator.service;
 import com.hh.common.core.text.Convert;
 import com.hh.generator.domain.GenTableColumn;
 import com.hh.generator.mapper.GenTableColumnMapper;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -14,7 +15,7 @@ import java.util.List;
  * @author hh
  */
 @Service
-public class GenTableColumnServiceImpl implements IGenTableColumnService {
+public class GenTableColumnServiceImpl extends BaseServiceImpl<GenTableColumnMapper, GenTableColumn> implements IGenTableColumnService {
     @Resource
     private GenTableColumnMapper genTableColumnMapper;
 

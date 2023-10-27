@@ -31,6 +31,8 @@ public class SysLogininfor extends BaseEntity {
     @TableId
     private Long infoId;
 
+    private String tenantId;
+
     /**
      * 用户账号
      */

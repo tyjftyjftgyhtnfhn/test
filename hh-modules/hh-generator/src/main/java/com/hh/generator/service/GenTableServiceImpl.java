@@ -15,6 +15,7 @@ import com.hh.generator.mapper.GenTableColumnMapper;
 import com.hh.generator.mapper.GenTableMapper;
 import com.hh.generator.util.FreemarkerUtils;
 import com.hh.generator.util.GenUtils;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
 import freemarker.template.Configuration;
 import freemarker.template.TemplateException;
@@ -44,7 +45,7 @@ import java.util.zip.ZipOutputStream;
  * @author hh
  */
 @Service
-public class GenTableServiceImpl implements IGenTableService {
+public class GenTableServiceImpl extends BaseServiceImpl<GenTableMapper, GenTable> implements IGenTableService {
     private static final Logger log = LoggerFactory.getLogger(GenTableServiceImpl.class);
 
     @Resource

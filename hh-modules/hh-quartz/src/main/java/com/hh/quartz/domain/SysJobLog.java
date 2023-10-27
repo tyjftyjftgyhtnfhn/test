@@ -30,6 +30,8 @@ public class SysJobLog extends BaseEntity {
     @TableId
     private Long jobLogId;
 
+    private String tenantId;
+
     /**
      * 任务名称
      */

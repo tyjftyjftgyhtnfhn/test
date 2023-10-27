@@ -38,6 +38,8 @@ public class SysJob extends BaseEntity {
     @TableId
     private Long jobId;
 
+    private String tenantId;
+
     /**
      * 任务名称
      */

@@ -6,8 +6,8 @@ import cn.hutool.core.convert.Convert;
 import com.hh.common.constant.Constants;
 import com.hh.common.constant.UserConstants;
 import com.hh.common.utils.StringUtils;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.ISysMenuService;
 import com.hh.system.api.domain.SysMenu;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
@@ -18,6 +18,7 @@ import com.hh.system.domain.SysTenantPackage;
 import com.hh.system.mapper.SysMenuMapper;
 import com.hh.system.mapper.SysRoleMapper;
 import com.hh.system.mapper.SysRoleMenuMapper;
+import com.hh.system.service.ISysMenuServeice;
 import com.hh.system.service.ISysTenantPackageService;
 import org.springframework.stereotype.Service;
 
@@ -31,7 +32,7 @@ import java.util.stream.Collectors;
  * @author hh
  */
 @Service
-public class SysMenuServiceImpl implements ISysMenuService {
+public class SysMenuServiceImpl extends BaseServiceImpl<SysMenuMapper, SysMenu> implements ISysMenuServeice {
     public static final String PREMISSION_STRING = "perms[\"{0}\"]";
 
     @Resource

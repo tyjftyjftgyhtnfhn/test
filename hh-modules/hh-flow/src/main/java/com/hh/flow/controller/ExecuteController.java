@@ -10,7 +10,7 @@ import com.hh.common.utils.ExceptionUtil;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.core.controller.BaseController;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.ISysUserService;
+import com.hh.system.api.ISysUserApi;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.warm.flow.core.domain.entity.FlowHisTask;
@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/flow/execute")
 public class ExecuteController extends BaseController {
     @Resource
-    private ISysUserService userService;
+    private ISysUserApi userService;
 
     @Resource
     private HisTaskService hisTaskService;

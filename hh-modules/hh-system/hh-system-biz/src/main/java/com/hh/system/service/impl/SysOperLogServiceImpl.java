@@ -1,8 +1,9 @@
 package com.hh.system.service.impl;
 
-import com.hh.system.api.ISysOperLogService;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.system.api.domain.SysOperLog;
 import com.hh.system.mapper.SysOperLogMapper;
+import com.hh.system.service.ISysOperLogServeice;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -14,7 +15,7 @@ import java.util.List;
  * @author hh
  */
 @Service
-public class SysOperLogServiceImpl implements ISysOperLogService {
+public class SysOperLogServiceImpl extends BaseServiceImpl<SysOperLogMapper, SysOperLog> implements ISysOperLogServeice {
     @Resource
     private SysOperLogMapper operLogMapper;
 

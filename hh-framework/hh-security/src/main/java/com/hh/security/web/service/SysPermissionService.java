@@ -1,7 +1,7 @@
 package com.hh.security.web.service;
 
-import com.hh.system.api.ISysMenuService;
-import com.hh.system.api.ISysRoleService;
+import com.hh.system.api.ISysMenuApi;
+import com.hh.system.api.ISysRoleApi;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import org.springframework.stereotype.Component;
@@ -20,10 +20,10 @@ import java.util.Set;
 @Component
 public class SysPermissionService {
     @Resource
-    private ISysRoleService roleService;
+    private ISysRoleApi roleService;
 
     @Resource
-    private ISysMenuService menuService;
+    private ISysMenuApi menuService;
 
     /**
      * 获取角色数据权限

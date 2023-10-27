@@ -38,6 +38,8 @@ public class SysUser extends BaseEntity {
     @TableId
     private Long userId;
 
+    private String tenantId;
+
     /**
      * 部门ID
      */

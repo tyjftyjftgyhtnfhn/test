@@ -1,5 +1,6 @@
 package com.hh.system.controller.system;
 
+import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.StreamUtils;
@@ -7,16 +8,15 @@ import com.hh.common.utils.StringUtils;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.core.controller.BaseController;
 import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.ISysRoleService;
-import com.hh.system.api.ISysUserService;
 import com.hh.system.api.domain.SysDept;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.service.ISysDeptService;
 import com.hh.system.service.ISysPostService;
+import com.hh.system.service.ISysRoleServeice;
+import com.hh.system.service.ISysUserServeice;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -37,10 +37,10 @@ import java.util.stream.Collectors;
 @RequestMapping("/system/user")
 public class SysUserController extends BaseController {
     @Resource
-    private ISysUserService userService;
+    private ISysUserServeice userService;
 
     @Resource
-    private ISysRoleService roleService;
+    private ISysRoleServeice roleService;
 
     @Resource
     private ISysDeptService deptService;

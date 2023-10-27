@@ -1,5 +1,6 @@
-package com.hh.system.api;
+package com.hh.system.service;
 
+import com.hh.mybatis.service.IBaseService;
 import com.hh.system.api.domain.SysOperLog;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author hh
  */
-public interface ISysOperLogService {
+public interface ISysOperLogServeice extends IBaseService<SysOperLog> {
     /**
      * 新增操作日志
      *

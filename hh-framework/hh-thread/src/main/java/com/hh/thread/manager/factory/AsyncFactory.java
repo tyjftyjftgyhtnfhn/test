@@ -7,8 +7,8 @@ import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.AddressUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.common.utils.spring.SpringUtils;
-import com.hh.system.api.ISysLogininforService;
-import com.hh.system.api.ISysOperLogService;
+import com.hh.system.api.ISysLogininforApi;
+import com.hh.system.api.ISysOperLogApi;
 import com.hh.system.api.domain.SysLogininfor;
 import com.hh.system.api.domain.SysOperLog;
 import eu.bitwalker.useragentutils.UserAgent;
@@ -69,7 +69,7 @@ public class AsyncFactory {
                     logininfor.setStatus(Constants.FAIL);
                 }
                 // 插入数据
-                SpringUtils.getBean(ISysLogininforService.class).insertLogininfor(logininfor);
+                SpringUtils.getBean(ISysLogininforApi.class).insertLogininfor(logininfor);
             }
         };
     }
@@ -86,7 +86,7 @@ public class AsyncFactory {
             public void run() {
                 // 远程查询操作地点
                 operLog.setOperLocation(AddressUtils.getRealAddressByIP(operLog.getOperIp()));
-                SpringUtils.getBean(ISysOperLogService.class).insertOperlog(operLog);
+                SpringUtils.getBean(ISysOperLogApi.class).insertOperlog(operLog);
             }
         };
     }

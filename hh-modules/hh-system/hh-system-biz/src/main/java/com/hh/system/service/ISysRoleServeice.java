@@ -1,5 +1,6 @@
-package com.hh.system.api;
+package com.hh.system.service;
 
+import com.hh.mybatis.service.IBaseService;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUserRole;
 
@@ -11,7 +12,7 @@ import java.util.Set;
  *
  * @author hh
  */
-public interface ISysRoleService {
+public interface ISysRoleServeice extends IBaseService<SysRole> {
     /**
      * 根据条件分页查询角色数据
      *

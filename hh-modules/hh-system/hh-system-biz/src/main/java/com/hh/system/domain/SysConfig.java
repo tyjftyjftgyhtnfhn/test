@@ -31,6 +31,9 @@ public class SysConfig extends BaseEntity {
     @TableId
     private Long configId;
 
+    @Excel(name = "租户编号")
+    private String tenantId;
+
     /**
      * 参数名称
      */

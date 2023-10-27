@@ -1,6 +1,7 @@
 package com.hh.quartz.service.impl;
 
 import com.hh.common.exception.job.TaskException;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.quartz.constant.ScheduleConstants;
 import com.hh.quartz.domain.SysJob;
 import com.hh.quartz.mapper.SysJobMapper;
@@ -24,7 +25,7 @@ import java.util.List;
  * @author hh
  */
 @Service
-public class SysJobServiceImpl implements ISysJobService {
+public class SysJobServiceImpl extends BaseServiceImpl<SysJobMapper, SysJob> implements ISysJobService {
     @Resource
     private Scheduler scheduler;
 

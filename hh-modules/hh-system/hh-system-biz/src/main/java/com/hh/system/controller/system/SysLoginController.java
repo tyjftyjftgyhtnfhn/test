@@ -4,10 +4,10 @@ import com.hh.common.constant.Constants;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.SysPermissionService;
-import com.hh.system.api.ISysMenuService;
 import com.hh.system.api.domain.SysMenu;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.LoginBody;
+import com.hh.system.service.ISysMenuServeice;
 import com.hh.system.service.SysLoginService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,7 +29,7 @@ public class SysLoginController {
     private SysLoginService loginService;
 
     @Resource
-    private ISysMenuService menuService;
+    private ISysMenuServeice menuService;
 
     @Resource
     private SysPermissionService permissionService;

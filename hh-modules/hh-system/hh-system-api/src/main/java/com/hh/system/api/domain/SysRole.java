@@ -34,6 +34,8 @@ public class SysRole extends BaseEntity {
     @TableId
     private Long roleId;
 
+    private String tenantId;
+
     /**
      * 角色名称
      */

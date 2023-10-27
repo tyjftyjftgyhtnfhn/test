@@ -5,8 +5,8 @@ import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.spring.SpringUtils;
 import com.hh.datascope.annotaion.DataScope;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.ISysRoleService;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.SysUserRole;
@@ -16,6 +16,7 @@ import com.hh.system.mapper.SysRoleDeptMapper;
 import com.hh.system.mapper.SysRoleMapper;
 import com.hh.system.mapper.SysRoleMenuMapper;
 import com.hh.system.mapper.SysUserRoleMapper;
+import com.hh.system.service.ISysRoleServeice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,7 +29,7 @@ import java.util.*;
  * @author hh
  */
 @Service
-public class SysRoleServiceImpl implements ISysRoleService {
+public class SysRoleServiceImpl extends BaseServiceImpl<SysRoleMapper, SysRole> implements ISysRoleServeice {
     @Resource
     private SysRoleMapper roleMapper;
 

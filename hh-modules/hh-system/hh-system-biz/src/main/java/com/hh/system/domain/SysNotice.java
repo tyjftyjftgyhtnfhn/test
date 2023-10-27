@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.xss.Xss;
+import com.hh.excel.poi.annotation.Excel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -28,6 +29,9 @@ public class SysNotice extends BaseEntity {
      */
     @TableId
     private Long noticeId;
+
+    @Excel(name = "租户编号")
+    private String tenantId;
 
     /**
      * 公告标题

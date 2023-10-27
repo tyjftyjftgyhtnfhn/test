@@ -1,24 +1,24 @@
 package com.hh.system.controller.system;
 
+import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.StringUtils;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.common.core.controller.BaseController;
 import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.ISysRoleService;
-import com.hh.system.api.ISysUserService;
 import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysDept;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.SysUserRole;
 import com.hh.system.service.ISysDeptService;
+import com.hh.system.service.ISysRoleServeice;
+import com.hh.system.service.ISysUserServeice;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -36,7 +36,7 @@ import java.util.List;
 @RequestMapping("/system/role")
 public class SysRoleController extends BaseController {
     @Resource
-    private ISysRoleService roleService;
+    private ISysRoleServeice roleService;
 
     @Resource
     private TokenService tokenService;
@@ -45,7 +45,7 @@ public class SysRoleController extends BaseController {
     private SysPermissionService permissionService;
 
     @Resource
-    private ISysUserService userService;
+    private ISysUserServeice userService;
 
     @Resource
     private ISysDeptService deptService;

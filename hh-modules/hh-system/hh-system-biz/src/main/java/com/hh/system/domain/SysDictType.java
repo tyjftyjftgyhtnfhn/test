@@ -32,6 +32,9 @@ public class SysDictType extends BaseEntity {
     @TableId
     private Long dictId;
 
+    @Excel(name = "租户编号")
+    private String tenantId;
+
     /**
      * 字典名称
      */

@@ -33,6 +33,8 @@ public class SysDept extends BaseEntity {
     @TableId
     private Long deptId;
 
+    private String tenantId;
+
     /**
      * 父部门ID
      */
