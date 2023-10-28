@@ -121,7 +121,9 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="负责人" prop="leader">
-              <el-input v-model="form.leader" placeholder="请输入负责人" maxlength="20" />
+              <el-select v-model="form.leader" placeholder="请选择负责人">
+                <el-option v-for="item in deptUserList" :key="item.userId" :label="item.nickName" :value="item.userId" />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -158,7 +160,15 @@
 </template>
 
 <script>
-import { listDept, getDept, delDept, addDept, updateDept, listDeptExcludeChild } from "@/api/system/dept";
+import {
+  listDept,
+  getDept,
+  delDept,
+  addDept,
+  updateDept,
+  listDeptExcludeChild,
+  listUserByDeptId
+} from "@/api/system/dept";
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 
@@ -174,6 +184,8 @@ export default {
       showSearch: true,
       // 表格树数据
       deptList: [],
+      // 部门所有人
+      deptUserList: [],
       // 部门树选项
       deptOptions: [],
       // 弹出层标题
@@ -293,6 +305,7 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
+      this.getDeptAllUser(row.deptId)
       getDept(row.deptId).then(response => {
         this.form = response.data;
         this.open = true;
@@ -334,6 +347,15 @@ export default {
         this.getList();
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
+    },
+    /** 查询当前部门的所有用户 */
+    getDeptAllUser(deptId) {
+      if (deptId !== null && deptId !== "" && deptId !== undefined) {
+        listUserByDeptId(deptId).then(res => {
+          this.deptUserList = res.data;
+        });
+
+      }
     }
   }
 };

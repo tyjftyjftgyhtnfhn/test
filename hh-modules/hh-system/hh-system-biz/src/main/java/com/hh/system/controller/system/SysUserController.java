@@ -2,6 +2,7 @@ package com.hh.system.controller.system;
 
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
+import com.hh.common.core.domain.R;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.utils.StreamUtils;
 import com.hh.common.utils.StringUtils;
@@ -13,10 +14,8 @@ import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.domain.SysDept;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
-import com.hh.system.service.ISysDeptService;
-import com.hh.system.service.ISysPostService;
-import com.hh.system.service.ISysRoleServeice;
-import com.hh.system.service.ISysUserServeice;
+import com.hh.system.service.*;
+import com.hh.tenant.helper.TenantHelper;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -25,6 +24,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
+import javax.validation.constraints.NotNull;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -47,6 +47,9 @@ public class SysUserController extends BaseController {
 
     @Resource
     private ISysPostService postService;
+
+    @Resource
+    private ISysTenantService tenantService;
 
     /**
      * 获取用户列表
@@ -118,6 +121,11 @@ public class SysUserController extends BaseController {
             return error("新增用户'" + user.getUserName() + "'失败，手机号码已存在");
         } else if (StringUtils.isNotEmpty(user.getEmail()) && !userService.checkEmailUnique(user)) {
             return error("新增用户'" + user.getUserName() + "'失败，邮箱账号已存在");
+        }
+        if (TenantHelper.isEnable()) {
+            if (!tenantService.checkAccountBalance(TenantHelper.getTenantId())) {
+                return error("当前租户下用户名额不足，请联系管理员");
+            }
         }
         user.setCreateBy(SecurityUtils.getUsername());
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
@@ -218,5 +226,14 @@ public class SysUserController extends BaseController {
     @GetMapping("/deptTree")
     public AjaxResult deptTree(SysDept dept) {
         return success(deptService.selectDeptTreeList(dept));
+    }
+
+    /**
+     * 获取部门下的所有用户信息
+     */
+    @PreAuthorize("@ss.hasPermi('system:user:list')")
+    @GetMapping("/list/dept/{deptId}")
+    public R<List<SysUser>> listByDept(@PathVariable @NotNull Long deptId) {
+        return R.ok(userService.selectUserListByDept(deptId));
     }
 }

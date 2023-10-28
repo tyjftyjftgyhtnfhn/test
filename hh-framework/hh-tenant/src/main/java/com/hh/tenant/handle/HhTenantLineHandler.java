@@ -3,6 +3,7 @@ package com.hh.tenant.handle;
 import com.baomidou.mybatisplus.extension.plugins.handler.TenantLineHandler;
 import com.hh.common.utils.StringUtils;
 import com.hh.security.utils.SecurityUtils;
+import com.hh.tenant.helper.TenantHelper;
 import com.hh.tenant.properties.TenantProperties;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +16,7 @@ import java.util.List;
 /**
  * 自定义租户处理器
  *
- * @author Lion Li
+ * @author hh
  */
 @Slf4j
 @AllArgsConstructor
@@ -25,10 +26,15 @@ public class HhTenantLineHandler implements TenantLineHandler {
 
     @Override
     public Expression getTenantId() {
-        String tenantId = SecurityUtils.getUsernameNe();
+        String tenantId = SecurityUtils.getTenantId();
         if (StringUtils.isBlank(tenantId)) {
             log.error("无法获取有效的租户id -> Null");
             return new NullValue();
+        }
+        String dynamicTenantId = TenantHelper.getDynamic();
+        if (StringUtils.isNotBlank(dynamicTenantId)) {
+            // 返回动态租户
+            return new StringValue(dynamicTenantId);
         }
         // 返回固定租户
         return new StringValue(tenantId);
@@ -36,7 +42,7 @@ public class HhTenantLineHandler implements TenantLineHandler {
 
     @Override
     public boolean ignoreTable(String tableName) {
-        String tenantId = SecurityUtils.getUsernameNe();
+        String tenantId = SecurityUtils.getTenantId();
         // 判断是否有租户
         if (StringUtils.isNotBlank(tenantId)) {
             // 不需要过滤租户的表

@@ -95,12 +95,6 @@ mybatis-plus:
   configuration:
     # 自动驼峰命名规则（camel case）映射
     mapUnderscoreToCamelCase: true
-    # MyBatis 自动映射策略
-    # NONE：不启用 PARTIAL：只对非嵌套 resultMap 自动映射 FULL：对所有 resultMap 自动映射
-    autoMappingBehavior: FULL
-    # MyBatis 自动映射时未知列或未知属性处理策
-    # NONE：不做处理 WARNING：打印相关警告 FAILING：抛出异常和详细信息
-    autoMappingUnknownColumnBehavior: NONE
   global-config:
     # 是否打印 Logo banner
     banner: false
@@ -135,7 +129,7 @@ xss:
 # 多租户配置
 tenant:
   # 是否开启
-  enable: false
+  enable: true
   # 排除表
   excludes:
     - sys_menu
@@ -147,3 +141,20 @@ tenant:
     - sys_user_role
     - gen_table
     - gen_table_column
+    - flow_definition
+    - flow_node
+    - flow_skip
+    - flow_instance
+    - flow_his_task
+    - flow_task
+    - qrtz_blob_triggers
+    - qrtz_calendars
+    - qrtz_cron_triggers
+    - qrtz_fired_triggers
+    - qrtz_job_details
+    - qrtz_locks
+    - qrtz_paused_trigger_grps
+    - qrtz_scheduler_state
+    - qrtz_simple_triggers
+    - qrtz_simprop_triggers
+    - qrtz_triggers

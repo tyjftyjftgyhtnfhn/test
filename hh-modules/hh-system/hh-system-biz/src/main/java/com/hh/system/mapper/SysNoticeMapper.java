@@ -1,7 +1,7 @@
 package com.hh.system.mapper;
 
 import com.hh.mybatis.mapper.BaseMapper;
-import com.hh.system.domain.SysNotice;
+import com.hh.system.api.domain.SysNotice;
 
 import java.util.List;
 

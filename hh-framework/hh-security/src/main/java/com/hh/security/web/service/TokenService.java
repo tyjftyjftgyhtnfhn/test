@@ -7,8 +7,8 @@ import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.AddressUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.common.utils.uuid.IdUtils;
-import com.hh.redis.cache.RedisCache;
-import com.hh.system.api.LoginUser;
+import com.hh.redis.cache.RedisUtil;
+import com.hh.system.api.model.LoginUser;
 import eu.bitwalker.useragentutils.UserAgent;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -16,7 +16,6 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
@@ -47,9 +46,6 @@ public class TokenService {
 
     private static final Long MILLIS_MINUTE_TEN = 20 * 60 * 1000L;
 
-    @Resource
-    private RedisCache redisCache;
-
     /**
      * 获取用户身份信息
      *
@@ -64,8 +60,7 @@ public class TokenService {
                 // 解析对应的权限以及用户信息
                 String uuid = (String) claims.get(Constants.LOGIN_USER_KEY);
                 String userKey = getTokenKey(uuid);
-                LoginUser user = redisCache.getCacheObject(userKey);
-                return user;
+                return RedisUtil.getCacheObject(userKey);
             } catch (Exception e) {
             }
         }
@@ -87,7 +82,7 @@ public class TokenService {
     public void delLoginUser(String token) {
         if (StringUtils.isNotEmpty(token)) {
             String userKey = getTokenKey(token);
-            redisCache.deleteObject(userKey);
+            RedisUtil.deleteObject(userKey);
         }
     }
 
@@ -132,7 +127,7 @@ public class TokenService {
         loginUser.setExpireTime(loginUser.getLoginTime() + expireTime * MILLIS_MINUTE);
         // 根据uuid将loginUser缓存
         String userKey = getTokenKey(loginUser.getToken());
-        redisCache.setCacheObject(userKey, loginUser, expireTime, TimeUnit.MINUTES);
+        RedisUtil.setCacheObject(userKey, loginUser, expireTime, TimeUnit.MINUTES);
     }
 
     /**

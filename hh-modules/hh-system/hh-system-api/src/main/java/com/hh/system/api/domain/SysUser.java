@@ -127,7 +127,7 @@ public class SysUser extends BaseEntity {
      */
     @Excels({
             @Excel(name = "部门名称", targetAttr = "deptName", type = Type.EXPORT),
-            @Excel(name = "部门负责人", targetAttr = "leader", type = Type.EXPORT)
+            @Excel(name = "部门负责人", targetAttr = "leaderName", type = Type.EXPORT)
     })
     @TableField(exist = false)
     private SysDept dept;
@@ -142,7 +142,6 @@ public class SysUser extends BaseEntity {
      * 角色组
      */
     @TableField(exist = false)
-    @Size(min = 1, message = "用户角色不能为空")
     private Long[] roleIds;
 
     /**

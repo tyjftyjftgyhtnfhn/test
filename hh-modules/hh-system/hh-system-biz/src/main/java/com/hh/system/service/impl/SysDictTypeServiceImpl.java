@@ -6,14 +6,13 @@ import com.hh.common.utils.StringUtils;
 import com.hh.dict.utils.DictUtils;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.system.api.domain.SysDictData;
-import com.hh.system.domain.SysDictType;
+import com.hh.system.api.domain.SysDictType;
 import com.hh.system.mapper.SysDictDataMapper;
 import com.hh.system.mapper.SysDictTypeMapper;
 import com.hh.system.service.ISysDictTypeService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
 import java.util.Comparator;
 import java.util.List;
@@ -36,7 +35,7 @@ public class SysDictTypeServiceImpl extends BaseServiceImpl<SysDictTypeMapper, S
     /**
      * 项目启动时，初始化字典到缓存
      */
-    @PostConstruct
+    // @PostConstruct
     public void init() {
         loadingDictCache();
     }

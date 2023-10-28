@@ -254,12 +254,15 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除常规演示编号为"' + ids + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除常规演示编号为"' + ids + '"的数据项？').then(() => {
+        this.loading = true;
         return delCommon(ids);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      }).catch(() => {
+        this.loading = false;
+      });
     },
     /** 导出按钮操作 */
     handleExport() {

@@ -3,7 +3,7 @@ package com.hh.security.security.filter;
 import com.hh.common.utils.StringUtils;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.LoginUser;
+import com.hh.system.api.model.LoginUser;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;

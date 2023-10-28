@@ -2,9 +2,10 @@ import request from '@/utils/request'
 import {encrypt} from '@/utils/jsencrypt'
 
 // 登录方法
-export function login(username, password, code, uuid) {
+export function login(tenantId, username, password, code, uuid) {
   password = encrypt(password);
   const data = {
+    tenantId,
     username,
     password,
     code,
@@ -59,3 +60,14 @@ export function getCodeImg() {
     timeout: 20000
   })
 }
+// 获取租户列表
+export function getTenantList() {
+  return request({
+    url: '/tenant/list',
+    headers: {
+      isToken: false
+    },
+    method: 'get'
+  });
+}
+

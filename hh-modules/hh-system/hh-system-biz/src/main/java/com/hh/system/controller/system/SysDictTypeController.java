@@ -8,7 +8,7 @@ import com.hh.log.enums.BusinessType;
 import com.hh.common.core.controller.BaseController;
 import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.domain.SysDictType;
+import com.hh.system.api.domain.SysDictType;
 import com.hh.system.service.ISysDictTypeService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;

@@ -14,7 +14,7 @@ import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.vo.MetaVo;
 import com.hh.system.api.domain.vo.RouterVo;
 import com.hh.system.api.domain.vo.TreeSelect;
-import com.hh.system.domain.SysTenantPackage;
+import com.hh.system.api.domain.SysTenantPackage;
 import com.hh.system.mapper.SysMenuMapper;
 import com.hh.system.mapper.SysRoleMapper;
 import com.hh.system.mapper.SysRoleMenuMapper;

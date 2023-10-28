@@ -7,7 +7,7 @@ import com.hh.common.exception.user.CaptchaException;
 import com.hh.common.exception.user.CaptchaExpireException;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
-import com.hh.redis.cache.RedisCache;
+import com.hh.redis.cache.RedisUtil;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.SysUserApiImpl;
 import com.hh.system.api.domain.SysUser;
@@ -30,9 +30,6 @@ public class SysRegisterService {
 
     @Resource
     private ISysConfigService configService;
-
-    @Resource
-    private RedisCache redisCache;
 
     /**
      * 注册
@@ -83,8 +80,8 @@ public class SysRegisterService {
      */
     public void validateCaptcha(String username, String code, String uuid) {
         String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + StringUtils.nvl(uuid, "");
-        String captcha = redisCache.getCacheObject(verifyKey);
-        redisCache.deleteObject(verifyKey);
+        String captcha = RedisUtil.getCacheObject(verifyKey);
+        RedisUtil.deleteObject(verifyKey);
         if (captcha == null) {
             throw new CaptchaExpireException();
         }

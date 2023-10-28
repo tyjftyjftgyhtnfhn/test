@@ -3,7 +3,7 @@ package com.hh.common.validate;
 /**
  * 校验分组 edit
  *
- * @author Lion Li
+ * @author hh
  */
 public interface EditGroup {
 }

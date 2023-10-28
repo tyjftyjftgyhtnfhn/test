@@ -1,8 +1,8 @@
 package com.hh.system.service.impl;
 
 import com.hh.common.utils.StringUtils;
-import com.hh.system.api.LoginUser;
-import com.hh.system.domain.SysUserOnline;
+import com.hh.system.api.model.LoginUser;
+import com.hh.system.api.domain.SysUserOnline;
 import com.hh.system.service.ISysUserOnlineService;
 import org.springframework.stereotype.Service;
 

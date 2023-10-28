@@ -1,7 +1,7 @@
 package com.hh.system.service;
 
-import com.hh.system.api.LoginUser;
-import com.hh.system.domain.SysUserOnline;
+import com.hh.system.api.model.LoginUser;
+import com.hh.system.api.domain.SysUserOnline;
 
 /**
  * 在线用户 服务层

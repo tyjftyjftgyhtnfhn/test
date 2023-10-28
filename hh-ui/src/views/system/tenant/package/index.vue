@@ -195,12 +195,15 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const packageIds = row.packageId || this.ids;
-      this.$modal.confirm('是否确认删除租户套餐编号为"' + packageIds + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除租户套餐编号为"' + packageIds + '"的数据项？').then(() => {
+        this.loading = true;
         return delTenantPackage(packageIds);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      }).catch(() => {
+        this.loading = false;
+      });
     },
 
     /** 导出按钮操作 */
@@ -210,15 +213,17 @@ export default {
       }, `租户套餐_${new Date().getTime()}.xlsx`)
     },
 
-    // 租户状态修改
+    // 租户套餐状态修改
     handleStatusChange(row) {
       let text = row.status === "0" ? "启用" : "停用";
-      this.$modal.confirm('确认要"' + text + '""' + row.packageName + '"租户吗？').then(function() {
+      this.$modal.confirm('确认要"' + text + '""' + row.packageName + '"租户套餐吗？').then(() => {
+        this.loading = true;
         return changeStatus(row.packageId, row.status);
       }).then(() => {
         this.$modal.msgSuccess(text + "成功");
       }).catch(function() {
         row.status = row.status === "0" ? "1" : "0";
+        this.loading = false;
       });
     },
   }

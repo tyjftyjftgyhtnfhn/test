@@ -6,7 +6,7 @@ import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.ServletUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.LoginUser;
+import com.hh.system.api.model.LoginUser;
 import com.hh.thread.manager.AsyncManager;
 import com.hh.thread.manager.factory.AsyncFactory;
 import org.springframework.context.annotation.Configuration;

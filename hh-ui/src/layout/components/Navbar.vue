@@ -7,6 +7,20 @@
 
     <div class="right-menu">
       <template v-if="device!=='mobile'">
+        <el-select
+          v-model="companyName"
+          clearable
+          filterable
+          reserve-keyword
+          placeholder="选择租户"
+          v-if="userId === '1'"
+          @change="dynamicTenantEvent"
+          @clear="dynamicClearEvent"
+        >
+          <el-option v-for="item in tenantList" :key="item.tenantId" :label="item.companyName" :value="item.tenantId"> </el-option>
+          <svg-icon slot="prefix" icon-class="company" class="el-input__icon input-icon" />
+        </el-select>
+
         <search id="header-search" class="right-menu-item" />
 
         <screenfull id="screenfull" class="right-menu-item hover-effect" />
@@ -46,6 +60,9 @@ import Hamburger from '@/components/Hamburger'
 import Screenfull from '@/components/Screenfull'
 import SizeSelect from '@/components/SizeSelect'
 import Search from '@/components/HeaderSearch'
+import {dynamicClear, dynamicTenant} from "@/api/system/tenant";
+import store from "@/store";
+import {getTenantList} from "@/api/login";
 
 export default {
   components: {
@@ -55,6 +72,18 @@ export default {
     Screenfull,
     SizeSelect,
     Search
+  },
+  data() {
+    return {
+      companyName: "",
+      userId: store.getters.userId,
+      // 多租户开关
+      tenantEnabled: true,
+      // 是否切换了租户
+      dynamic: false,
+      // 多租户列表
+      tenantList: [],
+    }
   },
   computed: {
     ...mapGetters([
@@ -93,6 +122,35 @@ export default {
           location.href = '/index';
         })
       }).catch(() => {});
+    },
+    /**
+     * 获取租户列表
+     */
+    initTenantList() {
+      getTenantList().then(res => {
+        this.tenantEnabled = res.data.tenantEnabled === undefined ? true : res.data.tenantEnabled;
+        if (this.tenantEnabled) {
+          this.tenantList = res.data.voList;
+        }
+      })
+    },
+    // 动态切换
+    dynamicTenantEvent(tenantId) {
+      if (this.companyName != null && this.companyName !== '') {
+        dynamicTenant(tenantId).then(res => {
+          this.dynamic = true;
+          this.$tab.closeAllPage();
+          this.$router.push('/');
+        })
+      }
+    },
+
+    dynamicClearEvent() {
+      dynamicClear().then(res => {
+        this.dynamic = false;
+        this.$tab.closeAllPage();
+        this.$router.push('/');
+      })
     }
   }
 }

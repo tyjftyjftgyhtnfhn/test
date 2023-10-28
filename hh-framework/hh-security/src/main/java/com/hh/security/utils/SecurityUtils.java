@@ -2,7 +2,7 @@ package com.hh.security.utils;
 
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.exception.ServiceException;
-import com.hh.system.api.LoginUser;
+import com.hh.system.api.model.LoginUser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
@@ -26,6 +26,17 @@ public class SecurityUtils {
             return getLoginUser().getUserId();
         } catch (Exception e) {
             throw new ServiceException("获取用户ID异常", HttpStatus.UNAUTHORIZED);
+        }
+    }
+
+    /**
+     * 租户ID
+     **/
+    public static String getTenantId() {
+        try {
+            return getLoginUser().getTenantId();
+        } catch (Exception e) {
+            return null;
         }
     }
 

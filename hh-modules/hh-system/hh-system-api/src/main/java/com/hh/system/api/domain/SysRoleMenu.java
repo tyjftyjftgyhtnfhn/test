@@ -1,4 +1,4 @@
-package com.hh.system.domain;
+package com.hh.system.api.domain;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -7,23 +7,23 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 用户和岗位关联 sys_user_post
+ * 角色和菜单关联 sys_role_menu
  *
  * @author hh
  */
 @Data
 @NoArgsConstructor
-@TableName("sys_user_post")
-public class SysUserPost {
+@TableName("sys_role_menu")
+public class SysRoleMenu {
     /**
-     * 用户ID
+     * 角色ID
      */
     @TableId(type = IdType.INPUT)
-    private Long userId;
+    private Long roleId;
 
     /**
-     * 岗位ID
+     * 菜单ID
      */
-    private Long postId;
+    private Long menuId;
 
 }

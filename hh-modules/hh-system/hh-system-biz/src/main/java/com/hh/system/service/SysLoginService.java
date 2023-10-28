@@ -1,7 +1,9 @@
 package com.hh.system.service;
 
+import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
+import com.hh.common.constant.TenantConstants;
 import com.hh.common.constant.UserConstants;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.exception.user.*;
@@ -10,12 +12,17 @@ import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.common.utils.sign.RsaUtils;
-import com.hh.redis.cache.RedisCache;
+import com.hh.redis.cache.RedisUtil;
 import com.hh.security.security.context.AuthenticationContextHolder;
 import com.hh.security.web.service.TokenService;
+import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.SysUserApiImpl;
-import com.hh.system.api.LoginUser;
 import com.hh.system.api.domain.SysUser;
+import com.hh.system.api.model.LoginBody;
+import com.hh.system.api.domain.SysTenant;
+import com.hh.tenant.enums.TenantStatus;
+import com.hh.tenant.exception.TenantException;
+import com.hh.tenant.helper.TenantHelper;
 import com.hh.thread.manager.AsyncManager;
 import com.hh.thread.manager.factory.AsyncFactory;
 import org.slf4j.Logger;
@@ -27,6 +34,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
+import java.util.Date;
 
 /**
  * 登录校验方法
@@ -43,58 +51,71 @@ public class SysLoginService {
     private AuthenticationManager authenticationManager;
 
     @Resource
-    private RedisCache redisCache;
-
-    @Resource
     private SysUserApiImpl userService;
 
     @Resource
     private ISysConfigService configService;
 
+    @Resource
+    private ISysTenantService tenantService;
+
     /**
      * 登录验证
      *
-     * @param username 用户名
-     * @param password 密码
-     * @param code     验证码
-     * @param uuid     唯一标识
+     * @param loginBody 用户名
      * @return 结果
      */
-    public String login(String username, String password, String code, String uuid) {
+    public String login(LoginBody loginBody) {
         // 验证码校验
-        validateCaptcha(username, code, uuid);
+        validateCaptcha(loginBody.getUsername(), loginBody.getCode(), loginBody.getUuid());
         try {
-            password = RsaUtils.decryptByPrivateKey(password);
+            loginBody.setPassword(RsaUtils.decryptByPrivateKey(loginBody.getPassword()));
         } catch (Exception e) {
             log.error("密码解密失败！");
             throw new UserLoginException();
         }
+        // 校验租户
+        checkTenant(loginBody.getTenantId());
         // 登录前置校验
-        loginPreCheck(username, password);
+        loginPreCheck(loginBody.getUsername(), loginBody.getPassword());
         // 用户验证
-        Authentication authentication = null;
+        Authentication authentication = getAuthentication(loginBody);
+        AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginBody.getUsername()
+                , Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));
+        LoginUser loginUser = (LoginUser) authentication.getPrincipal();
+        recordLoginInfo(loginUser.getUserId());
+        loginUser.setTenantId(loginBody.getTenantId());
+        // 生成token
+        return tokenService.createToken(loginUser);
+    }
+
+    /**
+     * 用户验证
+     * @param loginBody
+     * @return
+     */
+    private Authentication getAuthentication(LoginBody loginBody) {
+        Authentication authentication;
         try {
             UsernamePasswordAuthenticationToken authenticationToken =
-                    new UsernamePasswordAuthenticationToken(username, password);
+                    new UsernamePasswordAuthenticationToken(loginBody.getUsername(), loginBody.getPassword());
             AuthenticationContextHolder.setContext(authenticationToken);
             // 该方法会去调用UserDetailsServiceImpl.loadUserByUsername
             authentication = authenticationManager.authenticate(authenticationToken);
         } catch (Exception e) {
             if (e instanceof BadCredentialsException) {
-                AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.password.not.match")));
+                AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginBody.getUsername()
+                        , Constants.LOGIN_FAIL, MessageUtils.message("user.password.not.match")));
                 throw new UserPasswordNotMatchException();
             } else {
-                AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, e.getMessage()));
+                AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginBody.getUsername()
+                        , Constants.LOGIN_FAIL, e.getMessage()));
                 throw new ServiceException(e.getMessage());
             }
         } finally {
             AuthenticationContextHolder.clearContext();
         }
-        AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));
-        LoginUser loginUser = (LoginUser) authentication.getPrincipal();
-        recordLoginInfo(loginUser.getUserId());
-        // 生成token
-        return tokenService.createToken(loginUser);
+        return authentication;
     }
 
     /**
@@ -109,8 +130,8 @@ public class SysLoginService {
         boolean captchaEnabled = configService.selectCaptchaEnabled();
         if (captchaEnabled) {
             String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + StringUtils.nvl(uuid, "");
-            String captcha = redisCache.getCacheObject(verifyKey);
-            redisCache.deleteObject(verifyKey);
+            String captcha = RedisUtil.getCacheObject(verifyKey);
+            RedisUtil.deleteObject(verifyKey);
             if (captcha == null) {
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.jcaptcha.expire")));
                 throw new CaptchaExpireException();
@@ -165,5 +186,34 @@ public class SysLoginService {
         sysUser.setLoginIp(IpUtils.getIpAddr());
         sysUser.setLoginDate(DateUtils.getNowDate());
         userService.updateUserProfile(sysUser);
+    }
+
+    /**
+     * 校验租户
+     *
+     * @param tenantId 租户ID
+     */
+    public void checkTenant(String tenantId) {
+        if (!TenantHelper.isEnable()) {
+            return;
+        }
+        if (TenantConstants.DEFAULT_TENANT_ID.equals(tenantId)) {
+            return;
+        }
+        if (StringUtils.isBlank(tenantId)) {
+            throw new TenantException("tenant.number.not.blank");
+        }
+        SysTenant tenant = tenantService.queryByTenantId(tenantId);
+        if (ObjectUtil.isNull(tenant)) {
+            log.info("登录租户：{} 不存在.", tenantId);
+            throw new TenantException("tenant.not.exists");
+        } else if (TenantStatus.DISABLE.getCode().equals(tenant.getStatus())) {
+            log.info("登录租户：{} 已被停用.", tenantId);
+            throw new TenantException("tenant.blocked");
+        } else if (ObjectUtil.isNotNull(tenant.getExpireTime())
+                && new Date().after(tenant.getExpireTime())) {
+            log.info("登录租户：{} 已超过有效期.", tenantId);
+            throw new TenantException("tenant.expired");
+        }
     }
 }

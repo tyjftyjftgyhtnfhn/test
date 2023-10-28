@@ -2,6 +2,12 @@
   <div class="login">
     <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form">
       <h3 class="title">管理系统</h3>
+      <el-form-item prop="tenantId" v-if="tenantEnabled">
+        <el-select v-model="loginForm.tenantId" filterable placeholder="请选择/输入公司名称" style="width: 100%">
+          <el-option v-for="item in tenantList" :key="item.tenantId" :label="item.companyName" :value="item.tenantId"></el-option>
+          <svg-icon slot="prefix" icon-class="company" class="el-input__icon input-icon" />
+        </el-select>
+      </el-form-item>
       <el-form-item prop="username">
         <el-input
           v-model="loginForm.username"
@@ -62,7 +68,7 @@
 </template>
 
 <script>
-import { getCodeImg } from "@/api/login";
+import {getCodeImg, getTenantList} from "@/api/login";
 import Cookies from "js-cookie";
 import { encrypt, decrypt } from '@/utils/jsencrypt'
 
@@ -72,6 +78,7 @@ export default {
     return {
       codeUrl: "",
       loginForm: {
+        tenantId: '000000',
         username: "admin",
         password: "admin123",
         rememberMe: false,
@@ -79,6 +86,9 @@ export default {
         uuid: ""
       },
       loginRules: {
+        tenantId: [
+          { required: true, trigger: "blur", message: "请输入您的租户编号" }
+        ],
         username: [
           { required: true, trigger: "blur", message: "请输入您的账号" }
         ],
@@ -90,6 +100,10 @@ export default {
       loading: false,
       // 验证码开关
       captchaEnabled: true,
+      // 多租户开关
+      tenantEnabled: true,
+      // 多租户列表
+      tenantList: [],
       // 注册开关
       register: false,
       redirect: undefined
@@ -105,9 +119,24 @@ export default {
   },
   created() {
     this.getCode();
+    this.initTenantList()
     this.getCookie();
   },
   methods: {
+    /**
+     * 获取租户列表
+     */
+    initTenantList() {
+      getTenantList().then(res => {
+        this.tenantEnabled = res.data.tenantEnabled === undefined ? true : res.data.tenantEnabled;
+        if (this.tenantEnabled) {
+          this.tenantList = res.data.voList;
+          if (this.tenantList != null && this.tenantList.length !== 0) {
+            this.loginForm.tenantId = this.tenantList[0].tenantId;
+          }
+        }
+      })
+    },
     getCode() {
       getCodeImg().then(res => {
         this.captchaEnabled = res.captchaEnabled === undefined ? true : res.captchaEnabled;
@@ -118,10 +147,12 @@ export default {
       });
     },
     getCookie() {
+      const tenantId = Cookies.get("tenantId");
       const username = Cookies.get("username");
       const password = Cookies.get("password");
       const rememberMe = Cookies.get('rememberMe')
       this.loginForm = {
+        tenantId: tenantId === undefined ? this.loginForm.tenantId : tenantId,
         username: username === undefined ? this.loginForm.username : username,
         password: password === undefined ? this.loginForm.password : decrypt(password),
         rememberMe: rememberMe === undefined ? false : Boolean(rememberMe)
@@ -132,10 +163,12 @@ export default {
         if (valid) {
           this.loading = true;
           if (this.loginForm.rememberMe) {
+            Cookies.set("tenantId", this.loginForm.tenantId, { expires: 30 });
             Cookies.set("username", this.loginForm.username, { expires: 30 });
             Cookies.set("password", encrypt(this.loginForm.password), { expires: 30 });
             Cookies.set('rememberMe', this.loginForm.rememberMe, { expires: 30 });
           } else {
+            Cookies.remove("tenantId");
             Cookies.remove("username");
             Cookies.remove("password");
             Cookies.remove('rememberMe');

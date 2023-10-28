@@ -274,7 +274,6 @@ export default {
     async show(${pkColumn.javaField}, disabled) {
       this.reset();
       this.disabled = disabled
-      this.open = true
       if (this.disabled) {
         this.title = "详情"
       } else if (${pkColumn.javaField}) {
@@ -293,6 +292,7 @@ export default {
       } else {
         this.title = "新增"
       }
+      this.open = true
     },
     // 取消按钮
     cancel() {

@@ -7,7 +7,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.domain.QueryParam;
-import com.hh.system.domain.SysTenantPackage;
+import com.hh.system.api.domain.SysTenantPackage;
 import com.hh.system.service.ISysTenantPackageService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -39,6 +39,16 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     public TableDataInfo<SysTenantPackage> list(QueryParam queryParam, SysTenantPackage sysTenantPackage) {
         return sysTenantPackageService.selectPage(queryParam, sysTenantPackage);
     }
+
+    /**
+     * 查询租户套餐下拉选列表
+     */
+    @PreAuthorize("@ss.hasRole('admin')")
+    @GetMapping("/selectList")
+    public R<List<SysTenantPackage>> selectList() {
+        return R.ok(sysTenantPackageService.selectList());
+    }
+
 
     /**
      * 导出租户套餐列表
@@ -92,12 +102,12 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     }
 
     /**
-     * 删除租户套餐
+     * 修改租户套餐状态
      */
     @PreAuthorize("@ss.hasPermi('system:tenantPackage:remove')")
     @Log(title = "租户套餐", businessType = BusinessType.DELETE)
     @PutMapping("changeStatus")
-    public R<Void> changeStatus(@Validated @RequestBody SysTenantPackage sysTenantPackage) {
+    public R<Void> changeStatus(@RequestBody SysTenantPackage sysTenantPackage) {
         return toR(sysTenantPackageService.updateById(sysTenantPackage));
     }
 }

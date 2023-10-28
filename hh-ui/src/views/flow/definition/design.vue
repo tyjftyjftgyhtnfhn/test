@@ -22,7 +22,7 @@ import End from "@/components/WarmFlow/js/end";
 import Skip from "@/components/WarmFlow/js/skip";
 import graphData from "@/components/WarmFlow/js/data";
 import PropertySetting from '@/components/WarmFlow/PropertySetting/index.vue'
-import {saveNode, saveXml, xmlString} from "@/api/flow/definition";
+import {saveXml, xmlString} from "@/api/flow/definition";
 import {logicFlowJsonToFlowXml, skipText, snakerXml2LogicFlowJson} from "@/components/WarmFlow/js/tool";
 
 

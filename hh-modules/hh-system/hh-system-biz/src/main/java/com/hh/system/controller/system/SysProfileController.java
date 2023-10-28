@@ -10,7 +10,7 @@ import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.LoginUser;
+import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.service.ISysUserServeice;
 import org.springframework.web.bind.annotation.*;

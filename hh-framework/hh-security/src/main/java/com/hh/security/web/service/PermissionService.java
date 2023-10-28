@@ -3,7 +3,7 @@ package com.hh.security.web.service;
 import com.hh.common.utils.StringUtils;
 import com.hh.security.context.PermissionContextHolder;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.LoginUser;
+import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysRole;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;

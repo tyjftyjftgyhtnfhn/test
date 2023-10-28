@@ -11,7 +11,7 @@ import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.LoginUser;
+import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysDept;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;

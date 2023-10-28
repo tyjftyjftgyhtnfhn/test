@@ -5,7 +5,7 @@ import com.hh.common.constant.Constants;
 import com.hh.common.exception.user.UserPasswordNotMatchException;
 import com.hh.common.exception.user.UserPasswordRetryLimitExceedException;
 import com.hh.common.utils.MessageUtils;
-import com.hh.redis.cache.RedisCache;
+import com.hh.redis.cache.RedisUtil;
 import com.hh.security.security.context.AuthenticationContextHolder;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.domain.SysUser;
@@ -15,7 +15,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -25,8 +24,6 @@ import java.util.concurrent.TimeUnit;
  */
 @Component
 public class SysPasswordService {
-    @Resource
-    private RedisCache redisCache;
 
     @Value(value = "${user.password.maxRetryCount}")
     private int maxRetryCount;
@@ -49,7 +46,7 @@ public class SysPasswordService {
         String username = usernamePasswordAuthenticationToken.getName();
         String password = usernamePasswordAuthenticationToken.getCredentials().toString();
 
-        Integer retryCount = redisCache.getCacheObject(getCacheKey(username));
+        Integer retryCount = RedisUtil.getCacheObject(getCacheKey(username));
 
         if (retryCount == null) {
             retryCount = 0;
@@ -65,7 +62,7 @@ public class SysPasswordService {
             retryCount = retryCount + 1;
             AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL,
                     MessageUtils.message("user.password.retry.limit.count", retryCount)));
-            redisCache.setCacheObject(getCacheKey(username), retryCount, lockTime, TimeUnit.MINUTES);
+            RedisUtil.setCacheObject(getCacheKey(username), retryCount, lockTime, TimeUnit.MINUTES);
             throw new UserPasswordNotMatchException();
         } else {
             clearLoginRecordCache(username);
@@ -77,8 +74,8 @@ public class SysPasswordService {
     }
 
     public void clearLoginRecordCache(String loginName) {
-        if (redisCache.hasKey(getCacheKey(loginName))) {
-            redisCache.deleteObject(getCacheKey(loginName));
+        if (RedisUtil.hasKey(getCacheKey(loginName))) {
+            RedisUtil.deleteObject(getCacheKey(loginName));
         }
     }
 }

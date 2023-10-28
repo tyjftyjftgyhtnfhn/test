@@ -2,7 +2,7 @@ package com.hh.system.service;
 
 import com.hh.mybatis.service.IBaseService;
 import com.hh.system.api.domain.SysDictData;
-import com.hh.system.domain.SysDictType;
+import com.hh.system.api.domain.SysDictType;
 
 import java.util.List;
 

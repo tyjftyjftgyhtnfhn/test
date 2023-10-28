@@ -4,7 +4,7 @@ import com.hh.common.utils.uuid.IdUtils;
 import com.hh.flow.domain.Flow;
 import com.hh.flow.service.ExecuteService;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.LoginUser;
+import com.hh.system.api.model.LoginUser;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import com.warm.flow.core.service.InsService;

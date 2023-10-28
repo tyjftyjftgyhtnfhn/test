@@ -8,6 +8,13 @@ export function listTenantPackage(query) {
     params: query
   })
 }
+// 查询租户套餐下拉选列表
+export function selectTenantPackage(){
+  return request({
+    url: '/system/tenant/package/selectList',
+    method: 'get'
+  });
+}
 
 // 查询租户套餐详细
 export function getTenantPackage(packageId) {

@@ -4,7 +4,7 @@ import com.hh.common.constant.UserConstants;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.system.domain.SysPost;
+import com.hh.system.api.domain.SysPost;
 import com.hh.system.mapper.SysPostMapper;
 import com.hh.system.mapper.SysUserPostMapper;
 import com.hh.system.service.ISysPostService;

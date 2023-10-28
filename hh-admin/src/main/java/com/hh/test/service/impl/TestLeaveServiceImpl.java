@@ -12,7 +12,7 @@ import com.hh.mybatis.domain.QueryParam;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.LoginUser;
+import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysRole;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.enums.FlowType;

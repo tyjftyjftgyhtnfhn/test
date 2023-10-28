@@ -1,4 +1,4 @@
-package com.hh.system.domain;
+package com.hh.system.api.domain;
 
 import com.hh.common.utils.StringUtils;
 

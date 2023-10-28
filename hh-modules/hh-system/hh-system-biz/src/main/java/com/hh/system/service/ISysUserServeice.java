@@ -204,4 +204,12 @@ public interface ISysUserServeice extends IBaseService<SysUser> {
      * @return 结果
      */
     public String importUser(List<SysUser> userList, Boolean isUpdateSupport, String operName);
+
+    /**
+     * 通过部门id查询当前部门所有用户
+     *
+     * @param deptId
+     * @return
+     */
+    List<SysUser> selectUserListByDept(Long deptId);
 }

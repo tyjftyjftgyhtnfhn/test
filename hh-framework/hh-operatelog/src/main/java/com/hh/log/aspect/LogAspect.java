@@ -9,7 +9,7 @@ import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessStatus;
 import com.hh.log.filter.PropertyPreExcludeFilter;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.LoginUser;
+import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysOperLog;
 import com.hh.thread.manager.AsyncManager;
 import com.hh.thread.manager.factory.AsyncFactory;

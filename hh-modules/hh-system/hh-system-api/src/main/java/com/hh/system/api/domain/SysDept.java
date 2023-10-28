@@ -61,7 +61,12 @@ public class SysDept extends BaseEntity {
     /**
      * 负责人
      */
-    private String leader;
+    private Long leader;
+
+    /**
+     * 部门负责人
+     */
+    private String leaderName;
 
     /**
      * 联系电话

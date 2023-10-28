@@ -27,6 +27,15 @@
             </el-form-item>
           </el-col>
         </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="租户套餐" prop="packageId">
+              <el-select v-model="form.packageId" :disabled="!!form.tenantId" placeholder="请选择租户套餐" clearable style="width: 100%">
+                <el-option v-for="item in packageList" :key="item.packageId" :label="item.packageName" :value="item.packageId" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-row v-if="!form.id">
           <el-col :span="12">
             <el-form-item label="用户名" prop="username">
@@ -99,7 +108,8 @@
 </template>
 
 <script>
-import { getTenant, addTenant, updateTenant } from "@/api/system/tenant";
+import {getTenant, addTenant, updateTenant} from "@/api/system/tenant";
+import {selectTenantPackage} from "@/api/system/package";
 
 export default {
   name: "Dialog",
@@ -113,6 +123,8 @@ export default {
       open: false,
       // 表单参数
       form: {},
+      // 租户套餐
+      packageList: [],
       // 表单校验
       rules: {
         tenantId: [
@@ -135,7 +147,7 @@ export default {
     async show(id, disabled) {
       this.reset();
       this.disabled = disabled
-      this.open = true
+      this.getTenantPackage()
       if (this.disabled) {
         this.title = "详情"
       } else if (id) {
@@ -146,6 +158,7 @@ export default {
       } else {
         this.title = "新增"
       }
+      this.open = true
     },
     // 取消按钮
     cancel() {
@@ -197,6 +210,12 @@ export default {
         }
       });
     },
+    /** 查询所有租户套餐 */
+    getTenantPackage() {
+      selectTenantPackage().then(res => {
+        this.packageList = res.data;
+      })
+    }
   }
 };
 </script>

@@ -142,5 +142,5 @@ public class Constants {
     /**
      * 顶级部门id
      */
-    public Long TOP_PARENT_ID = 0L;
+    public static final Long TOP_PARENT_ID = 0L;
 }

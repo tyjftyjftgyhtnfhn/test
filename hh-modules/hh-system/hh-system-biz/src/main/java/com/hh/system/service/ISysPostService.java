@@ -1,7 +1,7 @@
 package com.hh.system.service;
 
 import com.hh.mybatis.service.IBaseService;
-import com.hh.system.domain.SysPost;
+import com.hh.system.api.domain.SysPost;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.hh.system.domain;
+package com.hh.system.api.domain;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;

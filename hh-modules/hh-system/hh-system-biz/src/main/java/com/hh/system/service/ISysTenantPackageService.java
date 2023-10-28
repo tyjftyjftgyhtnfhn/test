@@ -1,6 +1,6 @@
 package com.hh.system.service;
 
-import com.hh.system.domain.SysTenantPackage;
+import com.hh.system.api.domain.SysTenantPackage;
 import com.hh.mybatis.domain.QueryParam;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.mybatis.service.IBaseService;
@@ -29,6 +29,11 @@ public interface ISysTenantPackageService extends IBaseService<SysTenantPackage>
      * @return 分页对象
      */
     TableDataInfo<SysTenantPackage> selectPage(QueryParam queryParam, SysTenantPackage sysTenantPackage);
+
+    /**
+     * 查询租户套餐已启用列表
+     */
+    List<SysTenantPackage> selectList();
 
     /**
      * 查询租户套餐列表

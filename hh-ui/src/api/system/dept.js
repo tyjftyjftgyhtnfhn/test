@@ -50,3 +50,11 @@ export function delDept(deptId) {
     method: 'delete'
   })
 }
+
+// 删除部门
+export function listUserByDeptId(deptId) {
+  return request({
+    url: '/system/user/list/dept/' + deptId,
+    method: 'get'
+  })
+}

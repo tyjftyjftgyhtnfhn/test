@@ -47,7 +47,7 @@ public class SysUserApiImpl implements ISysUserApi {
      */
     @Override
     public boolean checkUserNameUnique(SysUser user) {
-        return userServeice.checkEmailUnique(user);
+        return userServeice.checkUserNameUnique(user);
     }
 
     /**
@@ -69,7 +69,7 @@ public class SysUserApiImpl implements ISysUserApi {
      */
     @Override
     public int updateUserProfile(SysUser user) {
-        return userServeice.updateUser(user);
+        return userServeice.updateUserProfile(user);
     }
 
 }

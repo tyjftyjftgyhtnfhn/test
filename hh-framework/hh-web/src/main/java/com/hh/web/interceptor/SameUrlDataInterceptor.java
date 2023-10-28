@@ -4,13 +4,12 @@ import com.alibaba.fastjson2.JSON;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.http.HttpHelper;
-import com.hh.redis.cache.RedisCache;
+import com.hh.redis.cache.RedisUtil;
 import com.hh.web.anaotation.RepeatSubmit;
 import com.hh.web.filter.RepeatedlyRequestWrapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
@@ -31,9 +30,6 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
     // 令牌自定义标识
     @Value("${token.header}")
     private String header;
-
-    @Resource
-    private RedisCache redisCache;
 
     @SuppressWarnings("unchecked")
     @Override
@@ -61,7 +57,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
         // 唯一标识（指定key + url + 消息头）
         String cacheRepeatKey = CacheConstants.REPEAT_SUBMIT_KEY + url + submitKey;
 
-        Object sessionObj = redisCache.getCacheObject(cacheRepeatKey);
+        Object sessionObj = RedisUtil.getCacheObject(cacheRepeatKey);
         if (sessionObj != null) {
             Map<String, Object> sessionMap = (Map<String, Object>) sessionObj;
             if (sessionMap.containsKey(url)) {
@@ -73,7 +69,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
         }
         Map<String, Object> cacheMap = new HashMap<String, Object>();
         cacheMap.put(url, nowDataMap);
-        redisCache.setCacheObject(cacheRepeatKey, cacheMap, annotation.interval(), TimeUnit.MILLISECONDS);
+        RedisUtil.setCacheObject(cacheRepeatKey, cacheMap, annotation.interval(), TimeUnit.MILLISECONDS);
         return false;
     }
 

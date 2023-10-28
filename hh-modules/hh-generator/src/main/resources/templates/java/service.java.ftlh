@@ -66,13 +66,13 @@ public interface I${ClassName}Service extends IBaseService<${ClassName}> {
      */
     public boolean deleteByIds(${pkColumn.javaType}[] ${pkColumn.javaField}s);
 
-	/**
+<#if table.flowEnable == 'Y'>
+    /**
      * 提交审批
      *
      * @param id
      * @return
      */
-<#if table.flowEnable == 'Y'>
     public boolean submit(${pkColumn.javaType} ${pkColumn.javaField});
 
 	/**

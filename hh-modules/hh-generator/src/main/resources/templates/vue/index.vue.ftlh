@@ -323,12 +323,15 @@ export default {
 	<#if table.flowEnable == 'Y'>
 	/** 提交审批按钮操作 */
     handleSubmit(id){
-      this.$modal.confirm('你确定提交审批吗').then(function() {
+      this.$modal.confirm('你确定提交审批吗').then(() => {
+        this.loading = true;
         return submit(id);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("提交审批成功");
-      }).catch(() => {});
+      }).catch(() => {
+        this.loading = true;
+      });
     },
 	toFlowImage(instanceId) {
       flowImage(instanceId).then(response => {
@@ -341,12 +344,15 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ${pkColumn.javaField}s = row.${pkColumn.javaField} || this.ids;
-      this.$modal.confirm('是否确认删除${functionName}编号为"' + ${pkColumn.javaField}s + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除${functionName}编号为"' + ${pkColumn.javaField}s + '"的数据项？').then(() => {
+        this.loading = true;
         return del${BusinessName}(${pkColumn.javaField}s);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      }).catch(() => {
+        this.loading = true;
+      });
     },
 <#if table.exportEnable == 'Y'>
     /** 导出按钮操作 */

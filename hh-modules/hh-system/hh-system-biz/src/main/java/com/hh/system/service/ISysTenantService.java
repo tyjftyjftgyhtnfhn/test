@@ -1,9 +1,9 @@
 package com.hh.system.service;
 
-import com.hh.system.domain.SysTenant;
-import com.hh.mybatis.domain.QueryParam;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.domain.QueryParam;
 import com.hh.mybatis.service.IBaseService;
+import com.hh.system.api.domain.SysTenant;
 
 import java.util.List;
 
@@ -39,6 +39,11 @@ public interface ISysTenantService extends IBaseService<SysTenant> {
     public List<SysTenant> selectList(SysTenant sysTenant);
 
     /**
+     * 基于租户ID查询租户
+     */
+    SysTenant queryByTenantId(String tenantId);
+
+    /**
      * 新增租户
      *
      * @param sysTenant 租户
@@ -62,11 +67,30 @@ public interface ISysTenantService extends IBaseService<SysTenant> {
      */
     public boolean deleteByIds(Long[] ids);
 
-	/**
-     * 提交审批
+    /**
+     * 校验租户是否允许操作
      *
-     * @param id
-     * @return
+     * @param tenantId 租户ID
      */
+    void checkTenantAllowed(String tenantId);
 
+    /**
+     * 校验企业名称是否唯一
+     */
+    boolean checkCompanyNameUnique(SysTenant sysTenant);
+
+    /**
+     * 校验账号余额
+     */
+    boolean checkAccountBalance(String tenantId);
+
+    /**
+     * 校验有效期
+     */
+    boolean checkExpireTime(String tenantId);
+
+    /**
+     * 同步租户套餐
+     */
+    Boolean syncTenantPackage(String tenantId, Long packageId);
 }

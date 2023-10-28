@@ -102,7 +102,16 @@
                 <span>{{ parseTime(scope.row.expireTime) }}</span>
             </template>
         </el-table-column>
-      <el-table-column label="租户状态" align="center" prop="status" :show-overflow-tooltip="true"/>
+      <el-table-column label="租户状态" align="center" prop="status" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <el-switch
+            v-model="scope.row.status"
+            active-value="0"
+            inactive-value="1"
+            @change="handleStatusChange(scope.row)"
+          ></el-switch>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -117,6 +126,12 @@
             @click="handleUpdate(scope.row)"
             v-hasPermi="['system:tenant:edit']"
           >修改</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="handleSyncTenantPackage(scope.row)"
+            v-hasPermi="['system:tenant:edit']"
+          >同步套餐</el-button>
           <el-button
             size="mini"
             type="text"
@@ -140,7 +155,7 @@
 </template>
 
 <script>
-import { listTenant, delTenant } from "@/api/system/tenant";
+import {listTenant, delTenant, changeStatus, syncTenantPackage} from "@/api/system/tenant";
 import Dialog from "@/views/system/tenant/dialog";
 
 export default {
@@ -218,22 +233,50 @@ export default {
       this.$refs.dialog.show(id);
     },
 
+    /** 同步租户套餐按钮操作 */
+    handleSyncTenantPackage(row) {
+      this.$modal.confirm('是否确认同步租户套餐租户编号为"' + row.tenantId + '"的数据项？').then(() => {
+        this.loading = true;
+        return syncTenantPackage(row.tenantId, row.packageId);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("删除成功");
+      }).catch(() => {
+        this.loading = false;
+      });
+    },
 
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除租户编号为"' + ids + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除租户编号为"' + ids + '"的数据项？').then(() => {
+        this.loading = true;
         return delTenant(ids);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      }).catch(() => {
+        this.loading = false;
+      });
     },
     /** 导出按钮操作 */
     handleExport() {
       this.download('system/tenant/export', {
         ...this.queryParams
       }, `租户_${new Date().getTime()}.xlsx`)
+    },
+    // 租户状态修改
+    handleStatusChange(row) {
+      let text = row.status === "0" ? "启用" : "停用";
+      this.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？').then(() => {
+        this.loading = true;
+        return changeStatus(row.id, row.tenantId, row.status)
+      }).then(() => {
+        this.$modal.msgSuccess(text + "成功");
+      }).catch(function() {
+        row.status = row.status === "0" ? "1" : "0";
+        this.loading = false;
+      });
     },
   }
 };

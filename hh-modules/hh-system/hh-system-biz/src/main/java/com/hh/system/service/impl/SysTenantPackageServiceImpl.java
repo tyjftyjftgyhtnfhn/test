@@ -4,18 +4,24 @@ import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.hh.system.domain.SysTenantPackage;
-import com.hh.system.mapper.SysTenantPackageMapper;
-import com.hh.system.service.ISysTenantPackageService;
+import com.hh.common.constant.TenantConstants;
 import com.hh.common.core.page.TableDataInfo;
-import com.hh.mybatis.domain.QueryParam;
+import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
+import com.hh.mybatis.domain.QueryParam;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.mybatis.utils.PageUtils;
+import com.hh.system.api.domain.SysTenant;
+import com.hh.system.api.domain.SysTenantPackage;
+import com.hh.system.mapper.SysTenantMapper;
+import com.hh.system.mapper.SysTenantPackageMapper;
+import com.hh.system.service.ISysTenantPackageService;
 import org.springframework.stereotype.Component;
-import javax.annotation.Resource;
 
-import java.util.*;
+import javax.annotation.Resource;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * 租户套餐Service业务层处理
@@ -28,6 +34,9 @@ public class SysTenantPackageServiceImpl extends BaseServiceImpl<SysTenantPackag
 
     @Resource
     private SysTenantPackageMapper sysTenantPackageMapper;
+
+    @Resource
+    private SysTenantMapper tenantMapper;
 
 
 
@@ -45,6 +54,12 @@ public class SysTenantPackageServiceImpl extends BaseServiceImpl<SysTenantPackag
             page.setRecords(Collections.emptyList());
         }
         return PageUtils.build(page);
+    }
+
+    @Override
+    public List<SysTenantPackage> selectList() {
+        return sysTenantPackageMapper.selectList(new LambdaQueryWrapper<SysTenantPackage>()
+                .eq(SysTenantPackage::getStatus, TenantConstants.NORMAL));
     }
 
     @Override
@@ -74,6 +89,11 @@ public class SysTenantPackageServiceImpl extends BaseServiceImpl<SysTenantPackag
 
     @Override
     public boolean deleteByIds(Long[] packageIds) {
+        boolean exists = tenantMapper.exists(new LambdaQueryWrapper<SysTenant>()
+                .in(SysTenant::getPackageId, Arrays.asList(packageIds)));
+        if (exists) {
+            throw new ServiceException("租户套餐已被使用");
+        }
         return sysTenantPackageMapper.deleteBatchIds(Arrays.asList(packageIds)) > 0;
     }
 

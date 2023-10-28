@@ -3,7 +3,7 @@ package com.hh.system.controller.monitor;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.StringUtils;
-import com.hh.system.domain.SysCache;
+import com.hh.system.api.domain.SysCache;
 import org.springframework.data.redis.core.RedisCallback;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;

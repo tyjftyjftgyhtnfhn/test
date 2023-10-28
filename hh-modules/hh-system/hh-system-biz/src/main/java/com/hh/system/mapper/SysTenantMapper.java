@@ -1,6 +1,6 @@
 package com.hh.system.mapper;
 
-import com.hh.system.domain.SysTenant;
+import com.hh.system.api.domain.SysTenant;
 import com.hh.mybatis.mapper.BaseMapper;
 
 /**

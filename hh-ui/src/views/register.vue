@@ -2,6 +2,12 @@
   <div class="register">
     <el-form ref="registerForm" :model="registerForm" :rules="registerRules" class="register-form">
       <h3 class="title">后台管理系统</h3>
+      <el-form-item prop="tenantId" v-if="tenantEnabled">
+        <el-select v-model="loginForm.tenantId" filterable placeholder="请选择/输入公司名称" style="width: 100%">
+          <el-option v-for="item in tenantList" :key="item.tenantId" :label="item.companyName" :value="item.tenantId"></el-option>
+          <svg-icon slot="prefix" icon-class="company" class="el-input__icon input-icon" />
+        </el-select>
+      </el-form-item>
       <el-form-item prop="username">
         <el-input v-model="registerForm.username" type="text" auto-complete="off" placeholder="账号">
           <svg-icon slot="prefix" icon-class="user" class="el-input__icon input-icon" />
@@ -67,7 +73,7 @@
 </template>
 
 <script>
-import { getCodeImg, register } from "@/api/login";
+import {getCodeImg, getTenantList, register} from "@/api/login";
 
 export default {
   name: "Register",
@@ -82,6 +88,7 @@ export default {
     return {
       codeUrl: "",
       registerForm: {
+        tenantId: "",
         username: "",
         password: "",
         confirmPassword: "",
@@ -89,6 +96,9 @@ export default {
         uuid: ""
       },
       registerRules: {
+        tenantId: [
+          { required: true, trigger: "blur", message: "请输入您的租户编号" }
+        ],
         username: [
           { required: true, trigger: "blur", message: "请输入您的账号" },
           { min: 2, max: 20, message: '用户账号长度必须介于 2 和 20 之间', trigger: 'blur' }
@@ -104,11 +114,16 @@ export default {
         code: [{ required: true, trigger: "change", message: "请输入验证码" }]
       },
       loading: false,
-      captchaEnabled: true
+      captchaEnabled: true,
+      // 多租户开关
+      tenantEnabled: true,
+      // 多租户列表
+      tenantList: [],
     };
   },
   created() {
     this.getCode();
+    this.initTenantList()
   },
   methods: {
     getCode() {
@@ -119,6 +134,20 @@ export default {
           this.registerForm.uuid = res.uuid;
         }
       });
+    },
+    /**
+     * 获取租户列表
+     */
+    initTenantList() {
+      getTenantList().then(res => {
+        this.tenantEnabled = res.data.tenantEnabled === undefined ? true : res.data.tenantEnabled;
+        if (this.tenantEnabled) {
+          this.tenantList = res.data.voList;
+          if (this.tenantList != null && this.tenantList.length !== 0) {
+            this.loginForm.tenantId = this.tenantList[0].tenantId;
+          }
+        }
+      })
     },
     handleRegister() {
       this.$refs.registerForm.validate(valid => {

@@ -1,5 +1,7 @@
 package com.hh.system.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.hh.common.constant.UserConstants;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
@@ -11,8 +13,8 @@ import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.SysUserRole;
-import com.hh.system.domain.SysPost;
-import com.hh.system.domain.SysUserPost;
+import com.hh.system.api.domain.SysPost;
+import com.hh.system.api.domain.SysUserPost;
 import com.hh.system.mapper.*;
 import com.hh.system.service.ISysConfigService;
 import com.hh.system.service.ISysUserServeice;
@@ -484,5 +486,20 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> 
             successMsg.insert(0, "恭喜您，数据已全部导入成功！共 " + successNum + " 条，数据如下：");
         }
         return successMsg.toString();
+    }
+
+    /**
+     * 通过部门id查询当前部门所有用户
+     *
+     * @param deptId
+     * @return
+     */
+    @Override
+    public List<SysUser> selectUserListByDept(Long deptId) {
+        LambdaQueryWrapper<SysUser> lqw = Wrappers.lambdaQuery();
+        lqw.eq(SysUser::getDeptId, deptId);
+        lqw.orderByAsc(SysUser::getUserId);
+        List<SysUser> sysUsers = userMapper.selectList(lqw);
+        return sysUsers;
     }
 }

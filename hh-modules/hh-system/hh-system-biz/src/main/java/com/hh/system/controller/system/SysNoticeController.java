@@ -7,7 +7,7 @@ import com.hh.log.enums.BusinessType;
 import com.hh.common.core.controller.BaseController;
 import com.hh.mybatis.utils.PageUtils;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.domain.SysNotice;
+import com.hh.system.api.domain.SysNotice;
 import com.hh.system.service.ISysNoticeService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;

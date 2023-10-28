@@ -7,7 +7,7 @@ import com.hh.common.constant.Constants;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.sign.Base64;
 import com.hh.common.utils.uuid.IdUtils;
-import com.hh.redis.cache.RedisCache;
+import com.hh.redis.cache.RedisUtil;
 import com.hh.system.service.ISysConfigService;
 import org.springframework.util.FastByteArrayOutputStream;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,9 +32,6 @@ public class CaptchaController {
 
     @Resource(name = "captchaProducerMath")
     private Producer captchaProducerMath;
-
-    @Resource
-    private RedisCache redisCache;
 
     @Resource
     private ISysConfigService configService;
@@ -70,7 +67,7 @@ public class CaptchaController {
             image = captchaProducer.createImage(capStr);
         }
 
-        redisCache.setCacheObject(verifyKey, code, Constants.CAPTCHA_EXPIRATION, TimeUnit.MINUTES);
+        RedisUtil.setCacheObject(verifyKey, code, Constants.CAPTCHA_EXPIRATION, TimeUnit.MINUTES);
         // 转换流信息写出
         FastByteArrayOutputStream os = new FastByteArrayOutputStream();
         try {
