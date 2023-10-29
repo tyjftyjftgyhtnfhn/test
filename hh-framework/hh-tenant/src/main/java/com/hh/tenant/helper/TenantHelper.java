@@ -6,14 +6,19 @@ import com.baomidou.mybatisplus.core.plugins.IgnoreStrategy;
 import com.baomidou.mybatisplus.core.plugins.InterceptorIgnoreHelper;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.StringUtils;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.common.utils.spring.SpringUtils;
 import com.hh.security.utils.SecurityUtils;
+import com.hh.security.web.service.TokenService;
+import com.hh.system.api.model.LoginUser;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.NamedThreadLocal;
+import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.function.Supplier;
 
 /**
@@ -24,6 +29,8 @@ import java.util.function.Supplier;
 @Slf4j
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class TenantHelper {
+
+    private static final TokenService tokenService = SpringUtils.getBean(TokenService.class);
 
     private static final String DYNAMIC_TENANT_KEY = CacheConstants.DYNAMIC_TENANT_KEY;
 
@@ -84,13 +91,16 @@ public class TenantHelper {
      * 如果为非web环境 那么只在当前线程内生效
      */
     public static void setDynamic(String tenantId) {
-        if (RequestContextHolder.getRequestAttributes() == null) {
+        RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+        if (requestAttributes == null) {
             TEMP_DYNAMIC_TENANT.set(tenantId);
             return;
         }
-        String cacheKey = DYNAMIC_TENANT_KEY + ":" + SecurityUtils.getUserId();
-        RedisUtil.setCacheObject(cacheKey, tenantId);
-        // SaHolder.getStorage().set(cacheKey, tenantId);
+        HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
+
+        LoginUser loginUser = tokenService.getLoginUser(request);
+        loginUser.setTenantId(tenantId);
+        tokenService.setLoginUser(loginUser);
     }
 
     /**
@@ -99,30 +109,26 @@ public class TenantHelper {
      * 如果为非web环境 那么只在当前线程内生效
      */
     public static String getDynamic() {
-        if (RequestContextHolder.getRequestAttributes() == null) {
+        RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+        if (requestAttributes == null) {
             return TEMP_DYNAMIC_TENANT.get();
         }
-        String cacheKey = DYNAMIC_TENANT_KEY + ":" + SecurityUtils.getUserId();
-        String tenantId = SecurityUtils.getTenantId();
-            if (StringUtils.isNotBlank(tenantId)) {
-            return tenantId;
-        }
-        tenantId = RedisUtil.getCacheObject(cacheKey);
-        // SaHolder.getStorage().set(cacheKey, tenantId);
-        return tenantId;
+        HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
+        return tokenService.getLoginUser(request).getTenantId();
     }
 
     /**
      * 清除动态租户
      */
     public static void clearDynamic() {
-        if (RequestContextHolder.getRequestAttributes() == null) {
+        RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+        if (requestAttributes == null) {
             TEMP_DYNAMIC_TENANT.remove();
             return;
         }
-        String cacheKey = DYNAMIC_TENANT_KEY + ":" + SecurityUtils.getUserId();
-        RedisUtil.deleteObject(cacheKey);
-        // SaHolder.getStorage().delete(cacheKey);
+        HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
+        LoginUser loginUser = tokenService.getLoginUser(request);
+        tokenService.delLoginUser(loginUser.getToken());
     }
 
     /**
