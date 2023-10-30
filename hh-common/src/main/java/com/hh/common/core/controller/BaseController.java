@@ -2,7 +2,6 @@ package com.hh.common.core.controller;
 
 import com.github.pagehelper.PageHelper;
 import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.core.domain.R;
 import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableSupport;
@@ -22,7 +21,7 @@ import java.util.Date;
  *
  * @author hh
  */
-public class BaseController<T extends BaseEntity> {
+public class BaseController {
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     /**

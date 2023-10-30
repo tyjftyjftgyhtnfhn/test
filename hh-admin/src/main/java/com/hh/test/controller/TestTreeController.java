@@ -22,8 +22,7 @@ import java.util.List;
 @Validated
 @RestController
 @RequestMapping("/test/tree")
-public class TestTreeController extends BaseController<TestTree>
-{
+public class TestTreeController extends BaseController {
     @Resource
     private ITestTreeService testTreeService;
 

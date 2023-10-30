@@ -29,8 +29,7 @@ import java.util.List;
 @Validated
 @RestController
 @RequestMapping("/system/tenant/package")
-public class SysTenantPackageController extends BaseController<SysTenantPackage>
-{
+public class SysTenantPackageController extends BaseController {
     @Resource
     private ISysTenantPackageService sysTenantPackageService;
 

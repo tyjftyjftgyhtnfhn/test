@@ -113,7 +113,7 @@ public class SysRoleController extends BaseController {
         if (roleService.updateRole(role) > 0) {
             // 更新缓存用户权限
             LoginUser loginUser = LoginUtil.get();
-            if (StringUtils.isNotNull(loginUser.getUser()) && !loginUser.getUser().isAdmin()) {
+            if (StringUtils.isNotNull(loginUser.getUser()) && !LoginUtil.isAdmin(loginUser.getUser().getUserId())) {
                 loginUser.setPermissions(permissionService.getMenuPermission(loginUser.getUser()));
                 loginUser.setUser(userService.selectUserByUserName(loginUser.getUser().getUserName()));
                 LoginUtil.set(loginUser);

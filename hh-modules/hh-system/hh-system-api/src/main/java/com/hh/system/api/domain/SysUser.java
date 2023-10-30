@@ -164,14 +164,4 @@ public class SysUser extends BaseEntity {
     public SysUser(Long userId) {
         this.userId = userId;
     }
-
-
-    public boolean isAdmin() {
-        return isAdmin(this.userId);
-    }
-
-    public static boolean isAdmin(Long userId) {
-        return userId != null && 1L == userId;
-    }
-
 }

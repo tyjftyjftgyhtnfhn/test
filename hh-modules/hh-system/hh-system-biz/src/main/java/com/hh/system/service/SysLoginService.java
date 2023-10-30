@@ -14,12 +14,11 @@ import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.common.utils.sign.RsaUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.security.enums.UserStatus;
 import com.hh.satoken.utils.LoginUtil;
+import com.hh.security.enums.UserStatus;
 import com.hh.security.web.service.SysPasswordService;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.SysUserApiImpl;
 import com.hh.system.api.domain.SysTenant;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.LoginBody;
@@ -48,7 +47,7 @@ public class SysLoginService {
     private TokenService tokenService;
 
     @Resource
-    private SysUserApiImpl userService;
+    private ISysUserServeice userService;
 
     @Resource
     private SysPasswordService passwordService;
@@ -103,6 +102,10 @@ public class SysLoginService {
     public void logout() {
         try {
             LoginUser loginUser = LoginUtil.get();
+            if (TenantHelper.isEnable() && LoginUtil.isAdmin()) {
+                // 超级管理员 登出清除动态租户
+                TenantHelper.clearDynamic();
+            }
             if (ObjectUtil.isNotNull(loginUser)) {
                 String userName = loginUser.getUsername();
                 // 记录用户退出日志

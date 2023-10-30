@@ -26,8 +26,7 @@ import java.util.List;
 @Validated
 @RestController
 @RequestMapping("/test/common")
-public class TestCommonController extends BaseController<TestCommon>
-{
+public class TestCommonController extends BaseController {
     @Resource
     private ITestCommonService testCommonService;
 

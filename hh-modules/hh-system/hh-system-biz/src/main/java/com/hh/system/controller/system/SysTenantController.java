@@ -32,8 +32,7 @@ import java.util.List;
 @Validated
 @RestController
 @RequestMapping("/system/tenant")
-public class SysTenantController extends BaseController<SysTenant>
-{
+public class SysTenantController extends BaseController {
     @Resource
     private ISysTenantService tenantService;
 

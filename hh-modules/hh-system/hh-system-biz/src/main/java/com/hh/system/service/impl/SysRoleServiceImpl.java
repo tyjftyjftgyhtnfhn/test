@@ -8,7 +8,6 @@ import com.hh.datascope.annotaion.DataScope;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.satoken.utils.LoginUtil;
 import com.hh.system.api.domain.SysRole;
-import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.SysUserRole;
 import com.hh.system.api.domain.SysRoleDept;
 import com.hh.system.api.domain.SysRoleMenu;
@@ -164,7 +163,7 @@ public class SysRoleServiceImpl extends BaseServiceImpl<SysRoleMapper, SysRole> 
      */
     @Override
     public void checkRoleAllowed(SysRole role) {
-        if (StringUtils.isNotNull(role.getRoleId()) && role.isAdmin()) {
+        if (StringUtils.isNotNull(role.getRoleId()) && LoginUtil.isAdmin(role.getRoleId())) {
             throw new ServiceException("不允许操作超级管理员角色");
         }
     }
@@ -176,7 +175,7 @@ public class SysRoleServiceImpl extends BaseServiceImpl<SysRoleMapper, SysRole> 
      */
     @Override
     public void checkRoleDataScope(Long roleId) {
-        if (!SysUser.isAdmin(LoginUtil.getUserId())) {
+        if (!LoginUtil.isAdmin()) {
             SysRole role = new SysRole();
             role.setRoleId(roleId);
             List<SysRole> roles = SpringUtils.getAopProxy(this).selectRoleList(role);

@@ -6,8 +6,8 @@ import com.hh.common.constant.HttpStatus;
 import com.hh.common.exception.ServiceException;
 import com.hh.common.utils.StringUtils;
 import com.hh.system.api.model.LoginUser;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
+import java.util.Objects;
 
 /**
  * 安全服务工具类
@@ -16,24 +16,22 @@ import org.slf4j.LoggerFactory;
  */
 public class LoginUtil {
 
-    private static final Logger log = LoggerFactory.getLogger(LoginUtil.class);
-
     public static final String LOGIN_USER = "LOGIN_USER";
 
     public static void set(LoginUser loginUser) {
         if (StringUtils.isNotNull(loginUser)) {
-            StpUtil.getTokenSession().set(LOGIN_USER, loginUser);
+            StpUtil.getSession().set(LOGIN_USER, loginUser);
         }
     }
-    public static void delete(LoginUser loginUser) {
-        StpUtil.getTokenSession().delete(LOGIN_USER);
+    public static void delete() {
+        StpUtil.getSession().delete(LOGIN_USER);
     }
 
     /**
      * 获取用户
      **/
     public static LoginUser get() {
-        Object object = StpUtil.getTokenSession().get(LOGIN_USER);
+        Object object = StpUtil.getSession().get(LOGIN_USER);
         if (StringUtils.isNotNull(object)) {
             return (LoginUser) object;
         }
@@ -45,7 +43,7 @@ public class LoginUtil {
      **/
     public static Long getUserId() {
         try {
-            return get().getUserId();
+            return Objects.requireNonNull(get()).getUserId();
         } catch (Exception e) {
             throw new ServiceException("获取用户ID异常", HttpStatus.UNAUTHORIZED);
         }
@@ -56,7 +54,7 @@ public class LoginUtil {
      **/
     public static String getTenantId() {
         try {
-            return get().getTenantId();
+            return Objects.requireNonNull(get()).getTenantId();
         } catch (Exception e) {
             return null;
         }
@@ -67,7 +65,7 @@ public class LoginUtil {
      **/
     public static Long getDeptId() {
         try {
-            return get().getDeptId();
+            return Objects.requireNonNull(get()).getDeptId();
         } catch (Exception e) {
             throw new ServiceException("获取部门ID异常", HttpStatus.UNAUTHORIZED);
         }
@@ -78,7 +76,7 @@ public class LoginUtil {
      **/
     public static String getUsernameNe() {
         try {
-            return get().getUsername();
+            return Objects.requireNonNull(get()).getUsername();
         } catch (Exception e) {
             return null;
         }
@@ -89,7 +87,7 @@ public class LoginUtil {
      **/
     public static String getUsername() {
         try {
-            return get().getUsername();
+            return Objects.requireNonNull(get()).getUsername();
         } catch (Exception e) {
             throw new ServiceException("获取用户账户异常", HttpStatus.UNAUTHORIZED);
         }
@@ -119,22 +117,22 @@ public class LoginUtil {
 
 
     /**
-     * 通过用户id是否为管理员
+     * 通过用户或者角色id是否为管理员
      *
-     * @param userId 用户id
+     * @param id userId或者RoleId
      * @return 结果
      */
-    public static boolean isAdminU(Long userId) {
-        return userId != null && 1L == userId;
+    public static boolean isAdmin(Long id) {
+        return id != null && 1L == id;
     }
 
     /**
-     * 通过角色id是否为管理员
+     * 通过用户id是否为管理员
      *
-     * @param roleId 角色id
      * @return 结果
      */
-    public static boolean isAdminR(Long roleId) {
-        return roleId != null && 1L == roleId;
+    public static boolean isAdmin() {
+        return isAdmin(getUserId());
     }
+
 }

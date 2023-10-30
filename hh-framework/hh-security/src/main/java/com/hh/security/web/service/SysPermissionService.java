@@ -36,7 +36,7 @@ public class SysPermissionService {
     public Set<String> getRolePermission(SysUser user) {
         Set<String> roles = new HashSet<String>();
         // 管理员拥有所有权限
-        if (LoginUtil.isAdminU(user.getUserId())) {
+        if (LoginUtil.isAdmin(user.getUserId())) {
             roles.add(UserConstants.SUPER_ADMIN);
         } else {
             roles.addAll(roleService.selectRolePermissionByUserId(user.getUserId()));
@@ -53,7 +53,7 @@ public class SysPermissionService {
     public Set<String> getMenuPermission(SysUser user) {
         Set<String> perms = new HashSet<String>();
         // 管理员拥有所有权限
-        if (LoginUtil.isAdminU(user.getUserId())) {
+        if (LoginUtil.isAdmin(user.getUserId())) {
             perms.add("*");
         } else {
             List<SysRole> roles = user.getRoles();

@@ -23,8 +23,7 @@ import javax.annotation.Resource;
 @Validated
 @RestController
 @RequestMapping("/test/leave")
-public class TestLeaveController extends BaseController<TestLeave>
-{
+public class TestLeaveController extends BaseController {
     @Resource
     private ITestLeaveService testLeaveService;
 
