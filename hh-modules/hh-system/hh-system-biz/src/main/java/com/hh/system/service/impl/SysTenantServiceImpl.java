@@ -2,9 +2,9 @@ package com.hh.system.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.convert.Convert;
+import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.RandomUtil;
-import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -63,6 +63,10 @@ public class SysTenantServiceImpl extends BaseServiceImpl<SysTenantMapper, SysTe
         return tenantMapper.selectById(id);
 
     }
+    @Override
+    public SysTenant queryByTenantId(String tenantId) {
+        return baseMapper.selectOne(new LambdaQueryWrapper<SysTenant>().eq(SysTenant::getTenantId, tenantId));
+    }
 
     @Override
     public TableDataInfo<SysTenant> selectPage(QueryParam queryParam, SysTenant sysTenant) {
@@ -93,15 +97,8 @@ public class SysTenantServiceImpl extends BaseServiceImpl<SysTenantMapper, SysTe
     }
 
     @Override
-    public SysTenant queryByTenantId(String tenantId) {
-        return baseMapper.selectOne(new LambdaQueryWrapper<SysTenant>().eq(SysTenant::getTenantId, tenantId));
-    }
-
-    @Override
+    @Transactional(rollbackFor = Exception.class)
     public boolean insert(SysTenant sysTenant) {
-        if (StrUtil.isAllNotEmpty(sysTenant.getUsername(), sysTenant.getPassword())) {
-            throw new ServiceException("租户账号密码不能为空");
-        }
         // 获取所有租户编号
         List<String> tenantIds = tenantMapper.selectObjs(
                 new LambdaQueryWrapper<SysTenant>().select(SysTenant::getTenantId), x -> {return Convert.toStr(x);});
@@ -156,10 +153,18 @@ public class SysTenantServiceImpl extends BaseServiceImpl<SysTenantMapper, SysTe
                 new LambdaQueryWrapper<SysDictData>().eq(SysDictData::getTenantId, defaultTenantId));
         for (SysDictType dictType : dictTypeList) {
             dictType.setDictId(null);
+            dictType.setCreateBy(null);
+            dictType.setCreateTime(null);
+            dictType.setUpdateBy(null);
+            dictType.setUpdateTime(null);
             dictType.setTenantId(tenantId);
         }
         for (SysDictData dictData : dictDataList) {
             dictData.setDictCode(null);
+            dictData.setCreateBy(null);
+            dictData.setCreateTime(null);
+            dictData.setUpdateBy(null);
+            dictData.setUpdateTime(null);
             dictData.setTenantId(tenantId);
         }
         dictTypeMapper.insertBatch(dictTypeList);
@@ -177,11 +182,17 @@ public class SysTenantServiceImpl extends BaseServiceImpl<SysTenantMapper, SysTe
 
     @Override
     public boolean update(SysTenant sysTenant) {
+        sysTenant.setTenantId(null);
+        sysTenant.setPackageId(null);
         return tenantMapper.updateById(sysTenant) > 0;
     }
 
     @Override
     public boolean deleteByIds(Long[] ids) {
+        // 做一些业务上的校验,判断是否需要校验
+        if (ArrayUtil.contains(ids, TenantConstants.SUPER_ADMIN_ID)) {
+            throw new ServiceException("超管租户不能删除");
+        }
         return tenantMapper.deleteBatchIds(Arrays.asList(ids)) > 0;
     }
 

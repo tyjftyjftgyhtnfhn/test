@@ -105,7 +105,7 @@ export default {
       // 多租户列表
       tenantList: [],
       // 注册开关
-      register: false,
+      register: true,
       redirect: undefined
     };
   },

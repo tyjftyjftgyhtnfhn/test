@@ -22,6 +22,11 @@ public interface ISysTenantService extends IBaseService<SysTenant> {
     public SysTenant selectById(Long id);
 
     /**
+     * 基于租户ID查询租户
+     */
+    SysTenant queryByTenantId(String tenantId);
+
+    /**
      * 分页查询租户列表
      *
      * @param queryParam 分页对象
@@ -37,11 +42,6 @@ public interface ISysTenantService extends IBaseService<SysTenant> {
      * @return 租户集合
      */
     public List<SysTenant> selectList(SysTenant sysTenant);
-
-    /**
-     * 基于租户ID查询租户
-     */
-    SysTenant queryByTenantId(String tenantId);
 
     /**
      * 新增租户

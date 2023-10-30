@@ -11,7 +11,7 @@
  Target Server Version : 50742
  File Encoding         : 65001
 
- Date: 27/10/2023 01:51:14
+ Date: 30/10/2023 17:12:57
 */
 
 SET NAMES utf8mb4;
@@ -379,7 +379,7 @@ CREATE TABLE `gen_table`  (
                               `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                               `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                               PRIMARY KEY (`table_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 32 COMMENT = '代码生成业务表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 31 COMMENT = '代码生成业务表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of gen_table
@@ -395,6 +395,7 @@ INSERT INTO `gen_table` VALUES (23, 'flow_instance', '流程实例表', NULL, NU
 INSERT INTO `gen_table` VALUES (26, 'test_common', '常规表演示', NULL, NULL, 'TestCommon', 'crud', 'com.hh.test', 'test', 'common', '常规演示', 'hh', '0', 'Y', 'N', 'Y', 'N', '/', '{}', 'admin', '2023-05-05 16:16:39', '', '2023-10-24 01:13:00', NULL);
 INSERT INTO `gen_table` VALUES (27, 'flow_his_task', '历史任务记录表', NULL, NULL, 'FlowHisTask', 'crud', 'com.hh.test', 'test', 'task', '历史任务记录', 'hh', '0', 'Y', 'N', 'Y', NULL, '/', '{}', 'admin', '2023-06-01 13:16:27', '', '2023-06-01 13:21:30', NULL);
 INSERT INTO `gen_table` VALUES (29, 'sys_tenant_package', '租户套餐表', NULL, NULL, 'SysTenantPackage', 'crud', 'com.hh.system', 'system', 'tenant/package', '租户套餐', 'hh', '0', 'N', 'N', 'Y', 'N', '/', '{\"parentMenuId\":\"1125\"}', 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:33:58', NULL);
+INSERT INTO `gen_table` VALUES (30, 'sys_tenant', '租户表', NULL, NULL, 'SysTenant', 'crud', 'com.hh.system', 'system', 'tenant', '租户', 'hh', '0', 'Y', 'N', 'Y', 'N', '/', '{\"parentMenuId\":\"1125\"}', 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11', NULL);
 
 -- ----------------------------
 -- Table structure for gen_table_column
@@ -424,7 +425,7 @@ CREATE TABLE `gen_table_column`  (
                                      `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
                                      `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                      PRIMARY KEY (`column_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 409 COMMENT = '代码生成业务表字段' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 386 COMMENT = '代码生成业务表字段' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of gen_table_column
@@ -568,6 +569,25 @@ INSERT INTO `gen_table_column` VALUES (363, 29, 'create_by', '创建者', 'bigin
 INSERT INTO `gen_table_column` VALUES (364, 29, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 9, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
 INSERT INTO `gen_table_column` VALUES (365, 29, 'update_by', '更新者', 'bigint(20)', 'String', 'updateBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 10, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
 INSERT INTO `gen_table_column` VALUES (366, 29, 'update_time', '更新时间', 'datetime', 'Date', 'updateTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 11, 'admin', '2023-10-26 14:32:16', '', '2023-10-27 01:50:01');
+INSERT INTO `gen_table_column` VALUES (367, 30, 'id', 'id', 'bigint(20)', 'Long', 'id', '1', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'inputNumber', '', 1, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (368, 30, 'tenant_id', '租户编号', 'varchar(20)', 'String', 'tenantId', '0', '0', '1', '0', '0', '1', '1', 'LIKE', 'input', '', 2, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (369, 30, 'contact_user_name', '联系人', 'varchar(20)', 'String', 'contactUserName', '0', '0', '1', '1', '1', '1', '1', 'LIKE', 'input', '', 3, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (370, 30, 'contact_phone', '联系电话', 'varchar(20)', 'String', 'contactPhone', '0', '0', '1', '1', '1', '1', '1', 'LIKE', 'input', '', 4, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (371, 30, 'company_name', '企业名称', 'varchar(50)', 'String', 'companyName', '0', '0', '1', '1', '1', '1', '1', 'LIKE', 'input', '', 5, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (372, 30, 'license_number', '统一社会信用代码', 'varchar(30)', 'String', 'licenseNumber', '0', '0', NULL, '1', '1', '1', '0', 'EQ', 'input', '', 6, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (373, 30, 'address', '地址', 'varchar(200)', 'String', 'address', '0', '0', NULL, '1', '1', '0', '0', 'EQ', 'input', '', 7, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (374, 30, 'intro', '企业简介', 'varchar(200)', 'String', 'intro', '0', '0', NULL, '1', '1', '0', '0', 'EQ', 'input', '', 8, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (375, 30, 'domain', '域名', 'varchar(200)', 'String', 'domain', '0', '0', NULL, '1', '1', '0', '0', 'EQ', 'input', '', 9, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (376, 30, 'remark', '备注', 'varchar(200)', 'String', 'remark', '0', '0', NULL, '1', '1', '1', '1', 'EQ', 'textarea', '', 10, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (377, 30, 'package_id', '租户套餐编号', 'bigint(20)', 'Long', 'packageId', '0', '0', NULL, '1', '1', '0', '0', 'EQ', 'select', '', 11, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (378, 30, 'expire_time', '过期时间', 'datetime', 'Date', 'expireTime', '0', '0', NULL, '1', '1', '1', '0', 'EQ', 'datetime', '', 12, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (379, 30, 'account_count', '用户数量（-1不限制）', 'int(11)', 'Long', 'accountCount', '0', '0', NULL, '1', '1', '0', '0', 'EQ', 'inputNumber', '', 13, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (380, 30, 'status', '租户状态（0正常 1停用）', 'char(1)', 'String', 'status', '0', '0', NULL, '1', '1', '1', '0', 'EQ', 'select', '', 14, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (381, 30, 'del_flag', '删除标志（0代表存在 2代表删除）', 'char(1)', 'String', 'delFlag', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 15, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (382, 30, 'create_by', '创建者', 'varchar(64)', 'String', 'createBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 16, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (383, 30, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 17, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (384, 30, 'update_by', '更新者', 'varchar(64)', 'String', 'updateBy', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'input', '', 18, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
+INSERT INTO `gen_table_column` VALUES (385, 30, 'update_time', '更新时间', 'datetime', 'Date', 'updateTime', '0', '0', NULL, NULL, NULL, NULL, NULL, 'EQ', 'datetime', '', 19, 'admin', '2023-10-27 11:18:34', '', '2023-10-27 12:20:11');
 
 -- ----------------------------
 -- Table structure for qrtz_blob_triggers
@@ -803,7 +823,8 @@ INSERT INTO `qrtz_triggers` VALUES ('HhScheduler', 'TASK_CLASS_NAME3', 'DEFAULT'
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_config`;
 CREATE TABLE `sys_config`  (
-                               `config_id` int(5) NOT NULL AUTO_INCREMENT COMMENT '参数主键',
+                               `config_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '参数主键',
+                               `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                `config_name` varchar(100) NULL DEFAULT '' COMMENT '参数名称',
                                `config_key` varchar(100) NULL DEFAULT '' COMMENT '参数键名',
                                `config_value` varchar(500) NULL DEFAULT '' COMMENT '参数键值',
@@ -814,17 +835,17 @@ CREATE TABLE `sys_config`  (
                                `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                                PRIMARY KEY (`config_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 7 COMMENT = '参数配置表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1718909989194125319 COMMENT = '参数配置表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_config
 -- ----------------------------
-INSERT INTO `sys_config` VALUES (1, '主框架页-默认皮肤样式名称', 'sys.index.skinName', 'skin-blue', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow');
-INSERT INTO `sys_config` VALUES (2, '用户管理-账号初始密码', 'sys.user.initPassword', '123456', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '初始化密码 123456');
-INSERT INTO `sys_config` VALUES (3, '主框架页-侧边栏主题', 'sys.index.sideTheme', 'theme-dark', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '深色主题theme-dark，浅色主题theme-light');
-INSERT INTO `sys_config` VALUES (4, '账号自助-验证码开关', 'sys.account.captchaEnabled', 'true', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '是否开启验证码功能（true开启，false关闭）');
-INSERT INTO `sys_config` VALUES (5, '账号自助-是否开启用户注册功能', 'sys.account.registerUser', 'false', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '是否开启注册用户功能（true开启，false关闭）');
-INSERT INTO `sys_config` VALUES (6, '用户登录-黑名单列表', 'sys.login.blackIPList', '', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '设置登录IP黑名单限制，多个匹配项以;分隔，支持匹配（*通配、网段）');
+INSERT INTO `sys_config` VALUES (1, '000000', '主框架页-默认皮肤样式名称', 'sys.index.skinName', 'skin-blue', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow');
+INSERT INTO `sys_config` VALUES (2, '000000', '用户管理-账号初始密码', 'sys.user.initPassword', '123456', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '初始化密码 123456');
+INSERT INTO `sys_config` VALUES (3, '000000', '主框架页-侧边栏主题', 'sys.index.sideTheme', 'theme-dark', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '深色主题theme-dark，浅色主题theme-light');
+INSERT INTO `sys_config` VALUES (4, '000000', '账号自助-验证码开关', 'sys.account.captchaEnabled', 'false', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '是否开启验证码功能（true开启，false关闭）');
+INSERT INTO `sys_config` VALUES (5, '000000', '账号自助-是否开启用户注册功能', 'sys.account.registerUser', 'true', 'Y', 'admin', '2023-03-16 13:18:55', 'admin', '2023-10-29 17:11:35', '是否开启注册用户功能（true开启，false关闭）');
+INSERT INTO `sys_config` VALUES (6, '000000', '用户登录-黑名单列表', 'sys.login.blackIPList', '', 'Y', 'admin', '2023-03-16 13:18:55', '', NULL, '设置登录IP黑名单限制，多个匹配项以;分隔，支持匹配（*通配、网段）');
 
 -- ----------------------------
 -- Table structure for sys_dept
@@ -832,11 +853,12 @@ INSERT INTO `sys_config` VALUES (6, '用户登录-黑名单列表', 'sys.login.b
 DROP TABLE IF EXISTS `sys_dept`;
 CREATE TABLE `sys_dept`  (
                              `dept_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '部门id',
+                             `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                              `parent_id` bigint(20) NULL DEFAULT 0 COMMENT '父部门id',
                              `ancestors` varchar(50) NULL DEFAULT '' COMMENT '祖级列表',
                              `dept_name` varchar(30) NULL DEFAULT '' COMMENT '部门名称',
                              `order_num` int(4) NULL DEFAULT 0 COMMENT '显示顺序',
-                             `leader` varchar(20) NULL DEFAULT NULL COMMENT '负责人',
+                             `leader` bigint(20) NULL DEFAULT NULL COMMENT '负责人',
                              `phone` varchar(11) NULL DEFAULT NULL COMMENT '联系电话',
                              `email` varchar(50) NULL DEFAULT NULL COMMENT '邮箱',
                              `status` char(1) NULL DEFAULT '0' COMMENT '部门状态（0正常 1停用）',
@@ -846,21 +868,21 @@ CREATE TABLE `sys_dept`  (
                              `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              PRIMARY KEY (`dept_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 110 COMMENT = '部门表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1718909988149743618 COMMENT = '部门表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_dept
 -- ----------------------------
-INSERT INTO `sys_dept` VALUES (100, 0, '0', 'A科技', 0, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
-INSERT INTO `sys_dept` VALUES (101, 100, '0,100', '深圳总公司', 1, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', 'admin', '2023-06-12 08:54:22');
-INSERT INTO `sys_dept` VALUES (102, 100, '0,100', '长沙分公司', 2, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
-INSERT INTO `sys_dept` VALUES (103, 101, '0,100,101', '研发部门', 1, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
-INSERT INTO `sys_dept` VALUES (104, 101, '0,100,101', '市场部门', 2, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
-INSERT INTO `sys_dept` VALUES (105, 101, '0,100,101', '测试部门', 3, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
-INSERT INTO `sys_dept` VALUES (106, 101, '0,100,101', '财务部门', 4, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
-INSERT INTO `sys_dept` VALUES (107, 101, '0,100,101', '运维部门', 5, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
-INSERT INTO `sys_dept` VALUES (108, 102, '0,100,102', '市场部门', 1, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
-INSERT INTO `sys_dept` VALUES (109, 102, '0,100,102', '财务部门', 2, '董事长', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
+INSERT INTO `sys_dept` VALUES (100, '000000', 0, '0', 'A科技', 0, NULL, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
+INSERT INTO `sys_dept` VALUES (101, '000000', 100, '0,100', '深圳总公司', 1, NULL, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', 'admin', '2023-06-12 08:54:22');
+INSERT INTO `sys_dept` VALUES (102, '000000', 100, '0,100', '长沙分公司', 2, NULL, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
+INSERT INTO `sys_dept` VALUES (103, '000000', 101, '0,100,101', '研发部门', 1, 5, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', 'admin', '2023-10-27 23:57:44');
+INSERT INTO `sys_dept` VALUES (104, '000000', 101, '0,100,101', '市场部门', 2, NULL, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
+INSERT INTO `sys_dept` VALUES (105, '000000', 101, '0,100,101', '测试部门', 3, NULL, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
+INSERT INTO `sys_dept` VALUES (106, '000000', 101, '0,100,101', '财务部门', 4, NULL, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
+INSERT INTO `sys_dept` VALUES (107, '000000', 101, '0,100,101', '运维部门', 5, NULL, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
+INSERT INTO `sys_dept` VALUES (108, '000000', 102, '0,100,102', '市场部门', 1, NULL, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
+INSERT INTO `sys_dept` VALUES (109, '000000', 102, '0,100,102', '财务部门', 2, NULL, '15888888888', 'ry@qq.com', '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL);
 
 -- ----------------------------
 -- Table structure for sys_dict_data
@@ -868,6 +890,7 @@ INSERT INTO `sys_dept` VALUES (109, 102, '0,100,102', '财务部门', 2, '董事
 DROP TABLE IF EXISTS `sys_dict_data`;
 CREATE TABLE `sys_dict_data`  (
                                   `dict_code` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典编码',
+                                  `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                   `dict_sort` int(4) NULL DEFAULT 0 COMMENT '字典排序',
                                   `dict_label` varchar(100) NULL DEFAULT '' COMMENT '字典标签',
                                   `dict_value` varchar(100) NULL DEFAULT '' COMMENT '字典键值',
@@ -882,62 +905,62 @@ CREATE TABLE `sys_dict_data`  (
                                   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                   `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                                   PRIMARY KEY (`dict_code`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 52 COMMENT = '字典数据表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1718909988866969622 COMMENT = '字典数据表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_dict_data
 -- ----------------------------
-INSERT INTO `sys_dict_data` VALUES (1, 1, '男', '0', 'sys_user_sex', '', '', 'Y', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '性别男');
-INSERT INTO `sys_dict_data` VALUES (2, 2, '女', '1', 'sys_user_sex', '', '', 'N', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '性别女');
-INSERT INTO `sys_dict_data` VALUES (3, 3, '未知', '2', 'sys_user_sex', '', '', 'N', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '性别未知');
-INSERT INTO `sys_dict_data` VALUES (4, 1, '显示', '0', 'sys_show_hide', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '显示菜单');
-INSERT INTO `sys_dict_data` VALUES (5, 2, '隐藏', '1', 'sys_show_hide', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '隐藏菜单');
-INSERT INTO `sys_dict_data` VALUES (6, 1, '正常', '0', 'sys_normal_disable', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '正常状态');
-INSERT INTO `sys_dict_data` VALUES (7, 2, '停用', '1', 'sys_normal_disable', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '停用状态');
-INSERT INTO `sys_dict_data` VALUES (8, 1, '正常', '0', 'sys_job_status', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '正常状态');
-INSERT INTO `sys_dict_data` VALUES (9, 2, '暂停', '1', 'sys_job_status', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '停用状态');
-INSERT INTO `sys_dict_data` VALUES (10, 1, '默认', 'DEFAULT', 'sys_job_group', '', '', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '默认分组');
-INSERT INTO `sys_dict_data` VALUES (11, 2, '系统', 'SYSTEM', 'sys_job_group', '', '', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '系统分组');
-INSERT INTO `sys_dict_data` VALUES (12, 1, '是', 'Y', 'sys_yes_no', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '系统默认是');
-INSERT INTO `sys_dict_data` VALUES (13, 2, '否', 'N', 'sys_yes_no', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '系统默认否');
-INSERT INTO `sys_dict_data` VALUES (14, 1, '通知', '1', 'sys_notice_type', '', 'warning', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '通知');
-INSERT INTO `sys_dict_data` VALUES (15, 2, '公告', '2', 'sys_notice_type', '', 'success', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '公告');
-INSERT INTO `sys_dict_data` VALUES (16, 1, '正常', '0', 'sys_notice_status', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '正常状态');
-INSERT INTO `sys_dict_data` VALUES (17, 2, '关闭', '1', 'sys_notice_status', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '关闭状态');
-INSERT INTO `sys_dict_data` VALUES (18, 99, '其他', '0', 'sys_oper_type', '', 'info', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '其他操作');
-INSERT INTO `sys_dict_data` VALUES (19, 1, '新增', '1', 'sys_oper_type', '', 'info', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '新增操作');
-INSERT INTO `sys_dict_data` VALUES (20, 2, '修改', '2', 'sys_oper_type', '', 'info', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '修改操作');
-INSERT INTO `sys_dict_data` VALUES (21, 3, '删除', '3', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '删除操作');
-INSERT INTO `sys_dict_data` VALUES (22, 4, '授权', '4', 'sys_oper_type', '', 'primary', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '授权操作');
-INSERT INTO `sys_dict_data` VALUES (23, 5, '导出', '5', 'sys_oper_type', '', 'warning', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '导出操作');
-INSERT INTO `sys_dict_data` VALUES (24, 6, '导入', '6', 'sys_oper_type', '', 'warning', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '导入操作');
-INSERT INTO `sys_dict_data` VALUES (25, 7, '强退', '7', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '强退操作');
-INSERT INTO `sys_dict_data` VALUES (26, 8, '生成代码', '8', 'sys_oper_type', '', 'warning', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '生成操作');
-INSERT INTO `sys_dict_data` VALUES (27, 9, '清空数据', '9', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '清空操作');
-INSERT INTO `sys_dict_data` VALUES (28, 1, '成功', '0', 'sys_common_status', '', 'primary', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '正常状态');
-INSERT INTO `sys_dict_data` VALUES (29, 2, '失败', '1', 'sys_common_status', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '停用状态');
-INSERT INTO `sys_dict_data` VALUES (30, 0, '串行-简单', '0', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:32:40', 'admin', '2023-10-20 10:04:55', NULL);
-INSERT INTO `sys_dict_data` VALUES (31, 1, '串行-通过互斥', '1', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:33:14', 'admin', '2023-10-20 10:04:59', NULL);
-INSERT INTO `sys_dict_data` VALUES (32, 0, '待审批', '0', 'leave_status', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:38:43', '', NULL, NULL);
-INSERT INTO `sys_dict_data` VALUES (33, 1, '审批中', '1', 'leave_status', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:38:56', '', NULL, NULL);
-INSERT INTO `sys_dict_data` VALUES (34, 2, '审批结束', '2', 'leave_status', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:39:09', '', NULL, NULL);
-INSERT INTO `sys_dict_data` VALUES (35, 0, '未发布', '0', 'is_publish', NULL, 'default', 'N', '0', 'admin', '2023-04-11 11:09:04', 'admin', '2023-04-11 13:26:51', '未发布');
-INSERT INTO `sys_dict_data` VALUES (36, 1, '已发布', '1', 'is_publish', NULL, 'default', 'N', '0', 'admin', '2023-04-11 11:09:13', 'admin', '2023-04-11 13:27:02', '已发布');
-INSERT INTO `sys_dict_data` VALUES (37, 9, '已失效', '9', 'is_publish', '9', 'default', 'N', '0', 'admin', '2023-04-11 13:26:32', 'admin', '2023-04-14 18:23:05', '失效');
-INSERT INTO `sys_dict_data` VALUES (38, 0, '开始节点', '0', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:46:56', 'admin', '2023-10-09 11:44:44', '开始节点');
-INSERT INTO `sys_dict_data` VALUES (39, 1, '中间节点', '1', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:47:05', 'admin', '2023-10-09 11:44:49', '中间节点');
-INSERT INTO `sys_dict_data` VALUES (40, 2, '结束节点', '2', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:47:18', 'admin', '2023-10-09 11:44:54', '结束节点');
-INSERT INTO `sys_dict_data` VALUES (41, 0, '待提交', '0', 'flow_status', NULL, 'info', 'N', '0', 'admin', '2023-05-07 00:48:15', 'admin', '2023-05-07 00:50:24', '待提交');
-INSERT INTO `sys_dict_data` VALUES (42, 1, '审批中', '1', 'flow_status', NULL, 'primary', 'N', '0', 'admin', '2023-05-07 00:49:27', 'admin', '2023-05-07 00:50:33', '审批中');
-INSERT INTO `sys_dict_data` VALUES (43, 8, '已完成', '8', 'flow_status', NULL, 'success', 'N', '0', 'admin', '2023-05-07 00:49:59', 'admin', '2023-09-04 00:28:38', '已完成');
-INSERT INTO `sys_dict_data` VALUES (44, 9, '驳回', '9', 'flow_status', NULL, 'warning', 'N', '0', 'admin', '2023-05-07 00:50:56', '', NULL, '驳回');
-INSERT INTO `sys_dict_data` VALUES (45, 2, '审批通过', '2', 'flow_status', NULL, 'primary', 'N', '0', 'admin', '2023-09-04 00:29:04', 'admin', '2023-09-18 14:53:17', '审批通过');
-INSERT INTO `sys_dict_data` VALUES (46, 2, '并行-汇聚', '2', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 00:17:44', 'admin', '2023-10-20 10:05:03', NULL);
-INSERT INTO `sys_dict_data` VALUES (47, 3, '互斥网关', '3', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 15:25:40', '', NULL, NULL);
-INSERT INTO `sys_dict_data` VALUES (48, 4, '并行网关', '4', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 15:25:59', '', NULL, NULL);
-INSERT INTO `sys_dict_data` VALUES (49, 3, '并行-分开', '3', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 15:34:39', 'admin', '2023-10-20 10:05:07', NULL);
-INSERT INTO `sys_dict_data` VALUES (50, 10, '失效', '10', 'flow_status', NULL, 'info', 'N', '0', 'admin', '2023-09-20 11:24:32', 'admin', '2023-09-20 11:25:51', '失效');
-INSERT INTO `sys_dict_data` VALUES (51, 0, '串行-驳回互斥', '4', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-10-20 10:11:57', '', NULL, '串行-驳回互斥');
+INSERT INTO `sys_dict_data` VALUES (1, '000000', 1, '男', '0', 'sys_user_sex', '', '', 'Y', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '性别男');
+INSERT INTO `sys_dict_data` VALUES (2, '000000', 2, '女', '1', 'sys_user_sex', '', '', 'N', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '性别女');
+INSERT INTO `sys_dict_data` VALUES (3, '000000', 3, '未知', '2', 'sys_user_sex', '', '', 'N', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '性别未知');
+INSERT INTO `sys_dict_data` VALUES (4, '000000', 1, '显示', '0', 'sys_show_hide', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '显示菜单');
+INSERT INTO `sys_dict_data` VALUES (5, '000000', 2, '隐藏', '1', 'sys_show_hide', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '隐藏菜单');
+INSERT INTO `sys_dict_data` VALUES (6, '000000', 1, '正常', '0', 'sys_normal_disable', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '正常状态');
+INSERT INTO `sys_dict_data` VALUES (7, '000000', 2, '停用', '1', 'sys_normal_disable', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '停用状态');
+INSERT INTO `sys_dict_data` VALUES (8, '000000', 1, '正常', '0', 'sys_job_status', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '正常状态');
+INSERT INTO `sys_dict_data` VALUES (9, '000000', 2, '暂停', '1', 'sys_job_status', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '停用状态');
+INSERT INTO `sys_dict_data` VALUES (10, '000000', 1, '默认', 'DEFAULT', 'sys_job_group', '', '', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '默认分组');
+INSERT INTO `sys_dict_data` VALUES (11, '000000', 2, '系统', 'SYSTEM', 'sys_job_group', '', '', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '系统分组');
+INSERT INTO `sys_dict_data` VALUES (12, '000000', 1, '是', 'Y', 'sys_yes_no', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '系统默认是');
+INSERT INTO `sys_dict_data` VALUES (13, '000000', 2, '否', 'N', 'sys_yes_no', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '系统默认否');
+INSERT INTO `sys_dict_data` VALUES (14, '000000', 1, '通知', '1', 'sys_notice_type', '', 'warning', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '通知');
+INSERT INTO `sys_dict_data` VALUES (15, '000000', 2, '公告', '2', 'sys_notice_type', '', 'success', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '公告');
+INSERT INTO `sys_dict_data` VALUES (16, '000000', 1, '正常', '0', 'sys_notice_status', '', 'primary', 'Y', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '正常状态');
+INSERT INTO `sys_dict_data` VALUES (17, '000000', 2, '关闭', '1', 'sys_notice_status', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '关闭状态');
+INSERT INTO `sys_dict_data` VALUES (18, '000000', 99, '其他', '0', 'sys_oper_type', '', 'info', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '其他操作');
+INSERT INTO `sys_dict_data` VALUES (19, '000000', 1, '新增', '1', 'sys_oper_type', '', 'info', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '新增操作');
+INSERT INTO `sys_dict_data` VALUES (20, '000000', 2, '修改', '2', 'sys_oper_type', '', 'info', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '修改操作');
+INSERT INTO `sys_dict_data` VALUES (21, '000000', 3, '删除', '3', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '删除操作');
+INSERT INTO `sys_dict_data` VALUES (22, '000000', 4, '授权', '4', 'sys_oper_type', '', 'primary', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '授权操作');
+INSERT INTO `sys_dict_data` VALUES (23, '000000', 5, '导出', '5', 'sys_oper_type', '', 'warning', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '导出操作');
+INSERT INTO `sys_dict_data` VALUES (24, '000000', 6, '导入', '6', 'sys_oper_type', '', 'warning', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '导入操作');
+INSERT INTO `sys_dict_data` VALUES (25, '000000', 7, '强退', '7', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '强退操作');
+INSERT INTO `sys_dict_data` VALUES (26, '000000', 8, '生成代码', '8', 'sys_oper_type', '', 'warning', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '生成操作');
+INSERT INTO `sys_dict_data` VALUES (27, '000000', 9, '清空数据', '9', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '清空操作');
+INSERT INTO `sys_dict_data` VALUES (28, '000000', 1, '成功', '0', 'sys_common_status', '', 'primary', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '正常状态');
+INSERT INTO `sys_dict_data` VALUES (29, '000000', 2, '失败', '1', 'sys_common_status', '', 'danger', 'N', '0', 'admin', '2023-03-16 13:18:55', '', NULL, '停用状态');
+INSERT INTO `sys_dict_data` VALUES (30, '000000', 0, '串行-简单', '0', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:32:40', 'admin', '2023-10-20 10:04:55', NULL);
+INSERT INTO `sys_dict_data` VALUES (31, '000000', 1, '串行-通过互斥', '1', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:33:14', 'admin', '2023-10-20 10:04:59', NULL);
+INSERT INTO `sys_dict_data` VALUES (32, '000000', 0, '待审批', '0', 'leave_status', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:38:43', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (33, '000000', 1, '审批中', '1', 'leave_status', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:38:56', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (34, '000000', 2, '审批结束', '2', 'leave_status', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:39:09', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (35, '000000', 0, '未发布', '0', 'is_publish', NULL, 'default', 'N', '0', 'admin', '2023-04-11 11:09:04', 'admin', '2023-04-11 13:26:51', '未发布');
+INSERT INTO `sys_dict_data` VALUES (36, '000000', 1, '已发布', '1', 'is_publish', NULL, 'default', 'N', '0', 'admin', '2023-04-11 11:09:13', 'admin', '2023-04-11 13:27:02', '已发布');
+INSERT INTO `sys_dict_data` VALUES (37, '000000', 9, '已失效', '9', 'is_publish', '9', 'default', 'N', '0', 'admin', '2023-04-11 13:26:32', 'admin', '2023-04-14 18:23:05', '失效');
+INSERT INTO `sys_dict_data` VALUES (38, '000000', 0, '开始节点', '0', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:46:56', 'admin', '2023-10-09 11:44:44', '开始节点');
+INSERT INTO `sys_dict_data` VALUES (39, '000000', 1, '中间节点', '1', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:47:05', 'admin', '2023-10-09 11:44:49', '中间节点');
+INSERT INTO `sys_dict_data` VALUES (40, '000000', 2, '结束节点', '2', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-04-12 12:47:18', 'admin', '2023-10-09 11:44:54', '结束节点');
+INSERT INTO `sys_dict_data` VALUES (41, '000000', 0, '待提交', '0', 'flow_status', NULL, 'info', 'N', '0', 'admin', '2023-05-07 00:48:15', 'admin', '2023-05-07 00:50:24', '待提交');
+INSERT INTO `sys_dict_data` VALUES (42, '000000', 1, '审批中', '1', 'flow_status', NULL, 'primary', 'N', '0', 'admin', '2023-05-07 00:49:27', 'admin', '2023-05-07 00:50:33', '审批中');
+INSERT INTO `sys_dict_data` VALUES (43, '000000', 8, '已完成', '8', 'flow_status', NULL, 'success', 'N', '0', 'admin', '2023-05-07 00:49:59', 'admin', '2023-09-04 00:28:38', '已完成');
+INSERT INTO `sys_dict_data` VALUES (44, '000000', 9, '驳回', '9', 'flow_status', NULL, 'warning', 'N', '0', 'admin', '2023-05-07 00:50:56', '', NULL, '驳回');
+INSERT INTO `sys_dict_data` VALUES (45, '000000', 2, '审批通过', '2', 'flow_status', NULL, 'primary', 'N', '0', 'admin', '2023-09-04 00:29:04', 'admin', '2023-09-18 14:53:17', '审批通过');
+INSERT INTO `sys_dict_data` VALUES (46, '000000', 2, '并行-汇聚', '2', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 00:17:44', 'admin', '2023-10-20 10:05:03', NULL);
+INSERT INTO `sys_dict_data` VALUES (47, '000000', 3, '互斥网关', '3', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 15:25:40', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (48, '000000', 4, '并行网关', '4', 'node_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 15:25:59', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (49, '000000', 3, '并行-分开', '3', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 15:34:39', 'admin', '2023-10-20 10:05:07', NULL);
+INSERT INTO `sys_dict_data` VALUES (50, '000000', 10, '失效', '10', 'flow_status', NULL, 'info', 'N', '0', 'admin', '2023-09-20 11:24:32', 'admin', '2023-09-20 11:25:51', '失效');
+INSERT INTO `sys_dict_data` VALUES (51, '000000', 0, '串行-驳回互斥', '4', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-10-20 10:11:57', '', NULL, '串行-驳回互斥');
 
 -- ----------------------------
 -- Table structure for sys_dict_type
@@ -945,6 +968,7 @@ INSERT INTO `sys_dict_data` VALUES (51, 0, '串行-驳回互斥', '4', 'leave_ty
 DROP TABLE IF EXISTS `sys_dict_type`;
 CREATE TABLE `sys_dict_type`  (
                                   `dict_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典主键',
+                                  `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                   `dict_name` varchar(100) NULL DEFAULT '' COMMENT '字典名称',
                                   `dict_type` varchar(100) NULL DEFAULT '' COMMENT '字典类型',
                                   `status` char(1) NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
@@ -954,27 +978,27 @@ CREATE TABLE `sys_dict_type`  (
                                   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                   `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                                   PRIMARY KEY (`dict_id`) USING BTREE,
-                                  UNIQUE INDEX `dict_type`(`dict_type`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 16 COMMENT = '字典类型表' ROW_FORMAT = DYNAMIC;
+                                  UNIQUE INDEX ```tenant_id``, ``dict_type```(`tenant_id`, `dict_type`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1718909988736946193 COMMENT = '字典类型表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_dict_type
 -- ----------------------------
-INSERT INTO `sys_dict_type` VALUES (1, '用户性别', 'sys_user_sex', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '用户性别列表');
-INSERT INTO `sys_dict_type` VALUES (2, '菜单状态', 'sys_show_hide', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '菜单状态列表');
-INSERT INTO `sys_dict_type` VALUES (3, '系统开关', 'sys_normal_disable', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '系统开关列表');
-INSERT INTO `sys_dict_type` VALUES (4, '任务状态', 'sys_job_status', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '任务状态列表');
-INSERT INTO `sys_dict_type` VALUES (5, '任务分组', 'sys_job_group', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '任务分组列表');
-INSERT INTO `sys_dict_type` VALUES (6, '系统是否', 'sys_yes_no', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '系统是否列表');
-INSERT INTO `sys_dict_type` VALUES (7, '通知类型', 'sys_notice_type', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '通知类型列表');
-INSERT INTO `sys_dict_type` VALUES (8, '通知状态', 'sys_notice_status', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '通知状态列表');
-INSERT INTO `sys_dict_type` VALUES (9, '操作类型', 'sys_oper_type', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '操作类型列表');
-INSERT INTO `sys_dict_type` VALUES (10, '系统状态', 'sys_common_status', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '登录状态列表');
-INSERT INTO `sys_dict_type` VALUES (11, '请假类型', 'leave_type', '0', 'admin', '2023-04-01 23:32:00', 'admin', '2023-04-11 11:07:24', '请假类型列表');
-INSERT INTO `sys_dict_type` VALUES (12, '请假状态', 'leave_status', '0', 'admin', '2023-04-01 23:35:00', 'admin', '2023-04-11 11:07:18', '请假状态列表');
-INSERT INTO `sys_dict_type` VALUES (13, '是否发布', 'is_publish', '0', 'admin', '2023-04-11 11:08:03', 'admin', '2023-04-14 18:23:14', '是否开启流程列表');
-INSERT INTO `sys_dict_type` VALUES (14, '节点类型', 'node_type', '0', 'admin', '2023-04-12 12:46:44', 'admin', '2023-10-09 11:44:27', '结点类型');
-INSERT INTO `sys_dict_type` VALUES (15, '流程状态', 'flow_status', '0', 'admin', '2023-05-07 00:47:03', 'admin', '2023-05-07 00:47:38', '流程状态');
+INSERT INTO `sys_dict_type` VALUES (1, '000000', '用户性别', 'sys_user_sex', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '用户性别列表');
+INSERT INTO `sys_dict_type` VALUES (2, '000000', '菜单状态', 'sys_show_hide', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '菜单状态列表');
+INSERT INTO `sys_dict_type` VALUES (3, '000000', '系统开关', 'sys_normal_disable', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '系统开关列表');
+INSERT INTO `sys_dict_type` VALUES (4, '000000', '任务状态', 'sys_job_status', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '任务状态列表');
+INSERT INTO `sys_dict_type` VALUES (5, '000000', '任务分组', 'sys_job_group', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '任务分组列表');
+INSERT INTO `sys_dict_type` VALUES (6, '000000', '系统是否', 'sys_yes_no', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '系统是否列表');
+INSERT INTO `sys_dict_type` VALUES (7, '000000', '通知类型', 'sys_notice_type', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '通知类型列表');
+INSERT INTO `sys_dict_type` VALUES (8, '000000', '通知状态', 'sys_notice_status', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '通知状态列表');
+INSERT INTO `sys_dict_type` VALUES (9, '000000', '操作类型', 'sys_oper_type', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '操作类型列表');
+INSERT INTO `sys_dict_type` VALUES (10, '000000', '系统状态', 'sys_common_status', '0', 'admin', '2023-03-16 13:18:54', '', NULL, '登录状态列表');
+INSERT INTO `sys_dict_type` VALUES (11, '000000', '请假类型', 'leave_type', '0', 'admin', '2023-04-01 23:32:00', 'admin', '2023-04-11 11:07:24', '请假类型列表');
+INSERT INTO `sys_dict_type` VALUES (12, '000000', '请假状态', 'leave_status', '0', 'admin', '2023-04-01 23:35:00', 'admin', '2023-04-11 11:07:18', '请假状态列表');
+INSERT INTO `sys_dict_type` VALUES (13, '000000', '是否发布', 'is_publish', '0', 'admin', '2023-04-11 11:08:03', 'admin', '2023-04-14 18:23:14', '是否开启流程列表');
+INSERT INTO `sys_dict_type` VALUES (14, '000000', '节点类型', 'node_type', '0', 'admin', '2023-04-12 12:46:44', 'admin', '2023-10-27 16:50:27', '结点类型');
+INSERT INTO `sys_dict_type` VALUES (15, '000000', '流程状态', 'flow_status', '0', 'admin', '2023-05-07 00:47:03', 'admin', '2023-10-27 16:50:23', '流程状态');
 
 -- ----------------------------
 -- Table structure for sys_job
@@ -982,6 +1006,7 @@ INSERT INTO `sys_dict_type` VALUES (15, '流程状态', 'flow_status', '0', 'adm
 DROP TABLE IF EXISTS `sys_job`;
 CREATE TABLE `sys_job`  (
                             `job_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '任务ID',
+                            `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                             `job_name` varchar(64) NOT NULL DEFAULT '' COMMENT '任务名称',
                             `job_group` varchar(64) NOT NULL DEFAULT 'DEFAULT' COMMENT '任务组名',
                             `invoke_target` varchar(500) NOT NULL COMMENT '调用目标字符串',
@@ -1000,9 +1025,9 @@ CREATE TABLE `sys_job`  (
 -- ----------------------------
 -- Records of sys_job
 -- ----------------------------
-INSERT INTO `sys_job` VALUES (1, '系统默认（无参）', 'DEFAULT', 'hhTask.ryNoParams', '0/1 * * * * ?', '1', '1', '1', 'admin', '2023-03-16 13:18:55', 'admin', '2023-03-17 18:26:24', '');
-INSERT INTO `sys_job` VALUES (2, '系统默认（有参）', 'DEFAULT', 'hhTask.ryParams(\'hh\')', '0/15 * * * * ?', '3', '1', '1', 'admin', '2023-03-16 13:18:55', '', NULL, '');
-INSERT INTO `sys_job` VALUES (3, '系统默认（多参）', 'DEFAULT', 'hhTask.ryMultipleParams(\'hh\', true, 2000L, 316.50D, 100)', '0/20 * * * * ?', '3', '1', '1', 'admin', '2023-03-16 13:18:55', '', NULL, '');
+INSERT INTO `sys_job` VALUES (1, '000000', '系统默认（无参）', 'DEFAULT', 'hhTask.ryNoParams', '0/1 * * * * ?', '1', '1', '1', 'admin', '2023-03-16 13:18:55', 'admin', '2023-03-17 18:26:24', '');
+INSERT INTO `sys_job` VALUES (2, '000000', '系统默认（有参）', 'DEFAULT', 'hhTask.ryParams(\'hh\')', '0/15 * * * * ?', '3', '1', '1', 'admin', '2023-03-16 13:18:55', '', NULL, '');
+INSERT INTO `sys_job` VALUES (3, '000000', '系统默认（多参）', 'DEFAULT', 'hhTask.ryMultipleParams(\'hh\', true, 2000L, 316.50D, 100)', '0/20 * * * * ?', '3', '1', '1', 'admin', '2023-03-16 13:18:55', '', NULL, '');
 
 -- ----------------------------
 -- Table structure for sys_job_log
@@ -1010,19 +1035,26 @@ INSERT INTO `sys_job` VALUES (3, '系统默认（多参）', 'DEFAULT', 'hhTask.
 DROP TABLE IF EXISTS `sys_job_log`;
 CREATE TABLE `sys_job_log`  (
                                 `job_log_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '任务日志ID',
+                                `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                 `job_name` varchar(64) NOT NULL COMMENT '任务名称',
                                 `job_group` varchar(64) NOT NULL COMMENT '任务组名',
                                 `invoke_target` varchar(500) NOT NULL COMMENT '调用目标字符串',
                                 `job_message` varchar(500) NULL DEFAULT NULL COMMENT '日志信息',
                                 `status` char(1) NULL DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
                                 `exception_info` varchar(2000) NULL DEFAULT '' COMMENT '异常信息',
+                                `create_by` varchar(64) NULL DEFAULT '' COMMENT '创建者',
                                 `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+                                `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
+                                `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                                 PRIMARY KEY (`job_log_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 COMMENT = '定时任务调度日志表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 COMMENT = '定时任务调度日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_job_log
 -- ----------------------------
+INSERT INTO `sys_job_log` VALUES (1, '000000', '系统默认（无参）', 'DEFAULT', 'hhTask.ryNoParams', '系统默认（无参） 总共耗时：3毫秒', '0', '', '', '2023-10-27 17:38:42', '', NULL);
+INSERT INTO `sys_job_log` VALUES (2, '000000', '系统默认（有参）', 'DEFAULT', 'hhTask.ryParams(\'hh\')', '系统默认（有参） 总共耗时：2毫秒', '0', '', '', '2023-10-27 17:38:54', '', NULL);
+INSERT INTO `sys_job_log` VALUES (3, '000000', '系统默认（无参）', 'DEFAULT', 'hhTask.ryNoParams', '系统默认（无参） 总共耗时：13毫秒', '0', '', '', '2023-10-30 15:48:32', '', NULL);
 
 -- ----------------------------
 -- Table structure for sys_logininfor
@@ -1030,6 +1062,7 @@ CREATE TABLE `sys_job_log`  (
 DROP TABLE IF EXISTS `sys_logininfor`;
 CREATE TABLE `sys_logininfor`  (
                                    `info_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '访问ID',
+                                   `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                    `user_name` varchar(50) NULL DEFAULT '' COMMENT '用户账号',
                                    `ipaddr` varchar(128) NULL DEFAULT '' COMMENT '登录IP地址',
                                    `login_location` varchar(255) NULL DEFAULT '' COMMENT '登录地点',
@@ -1041,7 +1074,8 @@ CREATE TABLE `sys_logininfor`  (
                                    PRIMARY KEY (`info_id`) USING BTREE,
                                    INDEX `idx_sys_logininfor_s`(`status`) USING BTREE,
                                    INDEX `idx_sys_logininfor_lt`(`login_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 211 COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 332 COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
+
 
 -- ----------------------------
 -- Table structure for sys_menu
@@ -1068,7 +1102,7 @@ CREATE TABLE `sys_menu`  (
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              `remark` varchar(500) NULL DEFAULT '' COMMENT '备注',
                              PRIMARY KEY (`menu_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1133 COMMENT = '菜单权限表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1141 COMMENT = '菜单权限表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_menu
@@ -1202,14 +1236,22 @@ INSERT INTO `sys_menu` VALUES (1120, '提交审批', 1092, 7, '', NULL, NULL, 1,
 INSERT INTO `sys_menu` VALUES (1122, '已办任务', 1106, 3, '1', 'flow/task/done/index', NULL, 1, 0, 'C', '0', '0', 'flow:execute:donePage', 'druid', 'admin', '2023-05-06 13:01:37', 'admin', '2023-06-02 08:59:50', '');
 INSERT INTO `sys_menu` VALUES (1123, '已办任务历史记录', 1122, 1, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:execute:doneList', '#', 'admin', '2023-06-02 13:12:11', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1124, '导入流程定义', 1107, 11, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:definition:importDefinition', '#', 'admin', '2023-06-04 23:52:33', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (1125, '租户管理', 0, 20, 'tenant', NULL, NULL, 1, 0, 'M', '0', '0', '', 'chart', 'admin', '2023-10-26 15:49:05', 'admin', '2023-10-26 17:21:15', '');
-INSERT INTO `sys_menu` VALUES (1126, '租户套餐管理', 1125, 1, 'tenant/package', 'system/tenant/package/index', NULL, 1, 0, 'C', '0', '0', 'system:tenantPackage:list', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 23:13:55', '租户套餐菜单');
+INSERT INTO `sys_menu` VALUES (1125, '租户管理', 0, 20, 'tenant', NULL, NULL, 1, 0, 'M', '0', '0', '', 'company', 'admin', '2023-10-26 15:49:05', 'admin', '2023-10-29 00:49:55', '');
+INSERT INTO `sys_menu` VALUES (1126, '租户套餐管理', 1125, 2, 'tenant/package', 'system/tenant/package/index', NULL, 1, 0, 'C', '0', '0', 'system:tenantPackage:list', 'money', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-29 00:52:05', '租户套餐菜单');
 INSERT INTO `sys_menu` VALUES (1127, '租户套餐查询', 1126, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:query', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:00:32', '');
 INSERT INTO `sys_menu` VALUES (1128, '租户套餐新增', 1126, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:add', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:00:41', '');
 INSERT INTO `sys_menu` VALUES (1129, '租户套餐详情', 1126, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:detail', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:00:48', '');
 INSERT INTO `sys_menu` VALUES (1130, '租户套餐修改', 1126, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:edit', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:00:54', '');
 INSERT INTO `sys_menu` VALUES (1131, '租户套餐删除', 1126, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:remove', '#', 'admin', '2023-10-26 15:53:02', 'admin', '2023-10-26 17:01:00', '');
 INSERT INTO `sys_menu` VALUES (1132, '租户套餐导出', 1126, 6, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenantPackage:export', '#', 'admin', '2023-10-27 01:35:04', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1133, '租户管理', 1125, 1, 'tenant', 'system/tenant/index', NULL, 1, 0, 'C', '0', '0', 'system:tenant:list', 'list', 'admin', '2023-10-27 11:27:20', 'admin', '2023-10-29 00:50:48', '租户菜单');
+INSERT INTO `sys_menu` VALUES (1134, '租户查询', 1133, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenant:query', '#', 'admin', '2023-10-27 11:27:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1135, '租户新增', 1133, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenant:add', '#', 'admin', '2023-10-27 11:27:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1136, '租户详情', 1133, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenant:detail', '#', 'admin', '2023-10-27 11:27:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1137, '租户修改', 1133, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenant:edit', '#', 'admin', '2023-10-27 11:27:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1138, '租户删除', 1133, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenant:remove', '#', 'admin', '2023-10-27 11:27:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1139, '租户导出', 1133, 6, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenant:export', '#', 'admin', '2023-10-27 11:27:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1140, '租户提交', 1133, 7, '#', '', NULL, 1, 0, 'F', '0', '0', 'system:tenant:submit', '#', 'admin', '2023-10-27 11:27:20', '', NULL, '');
 
 -- ----------------------------
 -- Table structure for sys_notice
@@ -1217,6 +1259,7 @@ INSERT INTO `sys_menu` VALUES (1132, '租户套餐导出', 1126, 6, '#', '', NUL
 DROP TABLE IF EXISTS `sys_notice`;
 CREATE TABLE `sys_notice`  (
                                `notice_id` int(4) NOT NULL AUTO_INCREMENT COMMENT '公告ID',
+                               `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                `notice_title` varchar(50) NOT NULL COMMENT '公告标题',
                                `notice_type` char(1) NOT NULL COMMENT '公告类型（1通知 2公告）',
                                `notice_content` longblob NULL COMMENT '公告内容',
@@ -1232,10 +1275,10 @@ CREATE TABLE `sys_notice`  (
 -- ----------------------------
 -- Records of sys_notice
 -- ----------------------------
-INSERT INTO `sys_notice` VALUES (1, '温馨提醒：2018-07-01 新版本发布啦', '2', 0xE696B0E78988E69CACE58685E5AEB9, '0', 'admin', '2023-03-16 13:18:55', '', NULL, '管理员');
-INSERT INTO `sys_notice` VALUES (2, '维护通知：2018-07-01 系统凌晨维护', '1', 0xE7BBB4E68AA4E58685E5AEB9, '0', 'admin', '2023-03-16 13:18:55', '', NULL, '管理员');
-INSERT INTO `sys_notice` VALUES (3, '啊实打实', '1', 0x3C703EE998BFE696AFE9A1BF20203C2F703E, '0', 'admin', '2023-05-05 08:51:43', '', NULL, NULL);
-INSERT INTO `sys_notice` VALUES (4, '<ewr', '1', NULL, '0', 'admin', '2023-08-28 16:25:53', 'admin', '2023-08-28 16:26:31', NULL);
+INSERT INTO `sys_notice` VALUES (1, '000000', '温馨提醒：2018-07-01 新版本发布啦', '2', 0xE696B0E78988E69CACE58685E5AEB9, '0', 'admin', '2023-03-16 13:18:55', '', NULL, '管理员');
+INSERT INTO `sys_notice` VALUES (2, '000000', '维护通知：2018-07-01 系统凌晨维护', '1', 0xE7BBB4E68AA4E58685E5AEB9, '0', 'admin', '2023-03-16 13:18:55', '', NULL, '管理员');
+INSERT INTO `sys_notice` VALUES (3, '000000', '啊实打实', '1', 0x3C703EE998BFE696AFE9A1BF20203C2F703E, '0', 'admin', '2023-05-05 08:51:43', '', NULL, NULL);
+INSERT INTO `sys_notice` VALUES (4, '000000', '<ewr', '1', NULL, '0', 'admin', '2023-08-28 16:25:53', 'admin', '2023-08-28 16:26:31', NULL);
 
 -- ----------------------------
 -- Table structure for sys_oper_log
@@ -1243,6 +1286,7 @@ INSERT INTO `sys_notice` VALUES (4, '<ewr', '1', NULL, '0', 'admin', '2023-08-28
 DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log`  (
                                  `oper_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '日志主键',
+                                 `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                  `title` varchar(50) NULL DEFAULT '' COMMENT '模块标题',
                                  `business_type` int(2) NULL DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
                                  `method` varchar(100) NULL DEFAULT '' COMMENT '方法名称',
@@ -1263,7 +1307,7 @@ CREATE TABLE `sys_oper_log`  (
                                  INDEX `idx_sys_oper_log_bt`(`business_type`) USING BTREE,
                                  INDEX `idx_sys_oper_log_s`(`status`) USING BTREE,
                                  INDEX `idx_sys_oper_log_ot`(`oper_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1462 COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1568 COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Table structure for sys_post
@@ -1271,6 +1315,7 @@ CREATE TABLE `sys_oper_log`  (
 DROP TABLE IF EXISTS `sys_post`;
 CREATE TABLE `sys_post`  (
                              `post_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '岗位ID',
+                             `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                              `post_code` varchar(64) NOT NULL COMMENT '岗位编码',
                              `post_name` varchar(50) NOT NULL COMMENT '岗位名称',
                              `post_sort` int(4) NOT NULL COMMENT '显示顺序',
@@ -1286,10 +1331,10 @@ CREATE TABLE `sys_post`  (
 -- ----------------------------
 -- Records of sys_post
 -- ----------------------------
-INSERT INTO `sys_post` VALUES (1, 'ceo', '董事长', 1, '0', 'admin', '2023-03-16 13:18:52', '', NULL, '');
-INSERT INTO `sys_post` VALUES (2, 'se', '项目经理', 2, '0', 'admin', '2023-03-16 13:18:52', '', NULL, '');
-INSERT INTO `sys_post` VALUES (3, 'hr', '人力资源', 3, '0', 'admin', '2023-03-16 13:18:52', '', NULL, '');
-INSERT INTO `sys_post` VALUES (4, 'user', '普通员工', 4, '0', 'admin', '2023-03-16 13:18:52', '', NULL, '');
+INSERT INTO `sys_post` VALUES (1, '000000', 'ceo', '董事长', 1, '0', 'admin', '2023-03-16 13:18:52', '', NULL, '');
+INSERT INTO `sys_post` VALUES (2, '000000', 'se', '项目经理', 2, '0', 'admin', '2023-03-16 13:18:52', '', NULL, '');
+INSERT INTO `sys_post` VALUES (3, '000000', 'hr', '人力资源', 3, '0', 'admin', '2023-03-16 13:18:52', '', NULL, '');
+INSERT INTO `sys_post` VALUES (4, '000000', 'user', '普通员工', 4, '0', 'admin', '2023-03-16 13:18:52', '', NULL, '');
 
 -- ----------------------------
 -- Table structure for sys_role
@@ -1297,6 +1342,7 @@ INSERT INTO `sys_post` VALUES (4, 'user', '普通员工', 4, '0', 'admin', '2023
 DROP TABLE IF EXISTS `sys_role`;
 CREATE TABLE `sys_role`  (
                              `role_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '角色ID',
+                             `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                              `role_name` varchar(30) NOT NULL COMMENT '角色名称',
                              `role_key` varchar(100) NOT NULL COMMENT '角色权限字符串',
                              `role_sort` int(4) NOT NULL COMMENT '显示顺序',
@@ -1311,15 +1357,15 @@ CREATE TABLE `sys_role`  (
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                              PRIMARY KEY (`role_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 5 COMMENT = '角色信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1718909988082634755 COMMENT = '角色信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_role
 -- ----------------------------
-INSERT INTO `sys_role` VALUES (1, '超级管理员', 'admin', 1, '1', 1, 1, '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL, '超级管理员');
-INSERT INTO `sys_role` VALUES (2, '普通角色', 'common', 2, '2', 1, 1, '0', '0', 'admin', '2023-03-16 13:18:52', 'admin', '2023-04-02 18:14:45', '普通角色');
-INSERT INTO `sys_role` VALUES (3, '领导', 'leader', 3, '1', 1, 1, '0', '0', 'admin', '2023-05-27 16:43:20', 'admin', '2023-10-26 23:47:32', NULL);
-INSERT INTO `sys_role` VALUES (4, '员工', 'staff', 0, '1', 1, 1, '0', '0', 'admin', '2023-05-27 16:44:05', 'admin', '2023-09-03 16:11:17', NULL);
+INSERT INTO `sys_role` VALUES (1, '000000', '超级管理员', 'admin', 1, '1', 1, 1, '0', '0', 'admin', '2023-03-16 13:18:52', '', NULL, '超级管理员');
+INSERT INTO `sys_role` VALUES (2, '000000', '普通角色', 'common', 2, '2', 1, 1, '0', '0', 'admin', '2023-03-16 13:18:52', 'admin', '2023-04-02 18:14:45', '普通角色');
+INSERT INTO `sys_role` VALUES (3, '000000', '领导', 'leader', 3, '1', 1, 1, '0', '0', 'admin', '2023-05-27 16:43:20', 'admin', '2023-10-26 23:47:32', NULL);
+INSERT INTO `sys_role` VALUES (4, '000000', '员工', 'staff', 0, '1', 1, 1, '0', '0', 'admin', '2023-05-27 16:44:05', 'admin', '2023-09-03 16:11:17', NULL);
 
 -- ----------------------------
 -- Table structure for sys_role_dept
@@ -1351,90 +1397,6 @@ CREATE TABLE `sys_role_menu`  (
 -- ----------------------------
 -- Records of sys_role_menu
 -- ----------------------------
-INSERT INTO `sys_role_menu` VALUES (2, 1);
-INSERT INTO `sys_role_menu` VALUES (2, 2);
-INSERT INTO `sys_role_menu` VALUES (2, 3);
-INSERT INTO `sys_role_menu` VALUES (2, 100);
-INSERT INTO `sys_role_menu` VALUES (2, 101);
-INSERT INTO `sys_role_menu` VALUES (2, 102);
-INSERT INTO `sys_role_menu` VALUES (2, 103);
-INSERT INTO `sys_role_menu` VALUES (2, 104);
-INSERT INTO `sys_role_menu` VALUES (2, 105);
-INSERT INTO `sys_role_menu` VALUES (2, 106);
-INSERT INTO `sys_role_menu` VALUES (2, 107);
-INSERT INTO `sys_role_menu` VALUES (2, 108);
-INSERT INTO `sys_role_menu` VALUES (2, 109);
-INSERT INTO `sys_role_menu` VALUES (2, 110);
-INSERT INTO `sys_role_menu` VALUES (2, 111);
-INSERT INTO `sys_role_menu` VALUES (2, 112);
-INSERT INTO `sys_role_menu` VALUES (2, 113);
-INSERT INTO `sys_role_menu` VALUES (2, 114);
-INSERT INTO `sys_role_menu` VALUES (2, 115);
-INSERT INTO `sys_role_menu` VALUES (2, 116);
-INSERT INTO `sys_role_menu` VALUES (2, 117);
-INSERT INTO `sys_role_menu` VALUES (2, 500);
-INSERT INTO `sys_role_menu` VALUES (2, 501);
-INSERT INTO `sys_role_menu` VALUES (2, 1000);
-INSERT INTO `sys_role_menu` VALUES (2, 1001);
-INSERT INTO `sys_role_menu` VALUES (2, 1002);
-INSERT INTO `sys_role_menu` VALUES (2, 1003);
-INSERT INTO `sys_role_menu` VALUES (2, 1004);
-INSERT INTO `sys_role_menu` VALUES (2, 1005);
-INSERT INTO `sys_role_menu` VALUES (2, 1006);
-INSERT INTO `sys_role_menu` VALUES (2, 1007);
-INSERT INTO `sys_role_menu` VALUES (2, 1008);
-INSERT INTO `sys_role_menu` VALUES (2, 1009);
-INSERT INTO `sys_role_menu` VALUES (2, 1010);
-INSERT INTO `sys_role_menu` VALUES (2, 1011);
-INSERT INTO `sys_role_menu` VALUES (2, 1012);
-INSERT INTO `sys_role_menu` VALUES (2, 1013);
-INSERT INTO `sys_role_menu` VALUES (2, 1014);
-INSERT INTO `sys_role_menu` VALUES (2, 1015);
-INSERT INTO `sys_role_menu` VALUES (2, 1016);
-INSERT INTO `sys_role_menu` VALUES (2, 1017);
-INSERT INTO `sys_role_menu` VALUES (2, 1018);
-INSERT INTO `sys_role_menu` VALUES (2, 1019);
-INSERT INTO `sys_role_menu` VALUES (2, 1020);
-INSERT INTO `sys_role_menu` VALUES (2, 1021);
-INSERT INTO `sys_role_menu` VALUES (2, 1022);
-INSERT INTO `sys_role_menu` VALUES (2, 1023);
-INSERT INTO `sys_role_menu` VALUES (2, 1024);
-INSERT INTO `sys_role_menu` VALUES (2, 1025);
-INSERT INTO `sys_role_menu` VALUES (2, 1026);
-INSERT INTO `sys_role_menu` VALUES (2, 1027);
-INSERT INTO `sys_role_menu` VALUES (2, 1028);
-INSERT INTO `sys_role_menu` VALUES (2, 1029);
-INSERT INTO `sys_role_menu` VALUES (2, 1030);
-INSERT INTO `sys_role_menu` VALUES (2, 1031);
-INSERT INTO `sys_role_menu` VALUES (2, 1032);
-INSERT INTO `sys_role_menu` VALUES (2, 1033);
-INSERT INTO `sys_role_menu` VALUES (2, 1034);
-INSERT INTO `sys_role_menu` VALUES (2, 1035);
-INSERT INTO `sys_role_menu` VALUES (2, 1036);
-INSERT INTO `sys_role_menu` VALUES (2, 1037);
-INSERT INTO `sys_role_menu` VALUES (2, 1038);
-INSERT INTO `sys_role_menu` VALUES (2, 1039);
-INSERT INTO `sys_role_menu` VALUES (2, 1040);
-INSERT INTO `sys_role_menu` VALUES (2, 1041);
-INSERT INTO `sys_role_menu` VALUES (2, 1042);
-INSERT INTO `sys_role_menu` VALUES (2, 1043);
-INSERT INTO `sys_role_menu` VALUES (2, 1044);
-INSERT INTO `sys_role_menu` VALUES (2, 1045);
-INSERT INTO `sys_role_menu` VALUES (2, 1046);
-INSERT INTO `sys_role_menu` VALUES (2, 1047);
-INSERT INTO `sys_role_menu` VALUES (2, 1048);
-INSERT INTO `sys_role_menu` VALUES (2, 1049);
-INSERT INTO `sys_role_menu` VALUES (2, 1050);
-INSERT INTO `sys_role_menu` VALUES (2, 1051);
-INSERT INTO `sys_role_menu` VALUES (2, 1052);
-INSERT INTO `sys_role_menu` VALUES (2, 1053);
-INSERT INTO `sys_role_menu` VALUES (2, 1054);
-INSERT INTO `sys_role_menu` VALUES (2, 1055);
-INSERT INTO `sys_role_menu` VALUES (2, 1056);
-INSERT INTO `sys_role_menu` VALUES (2, 1057);
-INSERT INTO `sys_role_menu` VALUES (2, 1058);
-INSERT INTO `sys_role_menu` VALUES (2, 1059);
-INSERT INTO `sys_role_menu` VALUES (2, 1060);
 INSERT INTO `sys_role_menu` VALUES (2, 1061);
 INSERT INTO `sys_role_menu` VALUES (2, 1074);
 INSERT INTO `sys_role_menu` VALUES (2, 1075);
@@ -1455,13 +1417,6 @@ INSERT INTO `sys_role_menu` VALUES (2, 1095);
 INSERT INTO `sys_role_menu` VALUES (2, 1096);
 INSERT INTO `sys_role_menu` VALUES (2, 1097);
 INSERT INTO `sys_role_menu` VALUES (2, 1098);
-INSERT INTO `sys_role_menu` VALUES (3, 1);
-INSERT INTO `sys_role_menu` VALUES (3, 101);
-INSERT INTO `sys_role_menu` VALUES (3, 1007);
-INSERT INTO `sys_role_menu` VALUES (3, 1008);
-INSERT INTO `sys_role_menu` VALUES (3, 1009);
-INSERT INTO `sys_role_menu` VALUES (3, 1010);
-INSERT INTO `sys_role_menu` VALUES (3, 1011);
 INSERT INTO `sys_role_menu` VALUES (3, 1061);
 INSERT INTO `sys_role_menu` VALUES (3, 1092);
 INSERT INTO `sys_role_menu` VALUES (3, 1093);
@@ -1544,6 +1499,7 @@ CREATE TABLE `sys_tenant`  (
 -- ----------------------------
 -- Records of sys_tenant
 -- ----------------------------
+INSERT INTO `sys_tenant` VALUES (1, '000000', '管理组', '15888888888', 'XXX有限公司', '1213', NULL, '多租户通用后台管理管理系统', NULL, NULL, NULL, NULL, 2, '0', '0', '1', '2023-10-28 10:43:44', 'admin', '2023-10-28 00:50:23');
 
 -- ----------------------------
 -- Table structure for sys_tenant_package
@@ -1567,8 +1523,8 @@ CREATE TABLE `sys_tenant_package`  (
 -- ----------------------------
 -- Records of sys_tenant_package
 -- ----------------------------
-INSERT INTO `sys_tenant_package` VALUES (1717467764031721474, '闵老板', '1106,1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,1117,1124,1118,1119,1122,1123', NULL, 1, '0', '0', 'admin', '2023-10-26 17:06:39', 'admin', '2023-10-27 01:31:57');
-INSERT INTO `sys_tenant_package` VALUES (1717594985660497922, '秦老板', '1125,2', NULL, 1, '0', '0', 'admin', '2023-10-27 01:32:11', 'admin', '2023-10-27 01:32:11');
+INSERT INTO `sys_tenant_package` VALUES (1717467764031721474, '系统工具租户', '3,115,116,1055,1056,1057,1058,1059,1060,117', NULL, 1, '0', '0', 'admin', '2023-10-26 17:06:39', 'admin', '2023-10-28 00:49:32');
+INSERT INTO `sys_tenant_package` VALUES (1717594985660497922, '测试菜单租户', '1106,1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,1117,1124,1118,1119,1122,1123,1061,1074,1075,1076,1077,1078,1079,1080,1081,1082,1083,1084,1085,1092,1093,1094,1095,1096,1097,1098,1120,1099,1100,1101,1102,1103,1104,1105', NULL, 1, '0', '0', 'admin', '2023-10-27 01:32:11', 'admin', '2023-10-28 00:49:17');
 
 -- ----------------------------
 -- Table structure for sys_user
@@ -1576,6 +1532,7 @@ INSERT INTO `sys_tenant_package` VALUES (1717594985660497922, '秦老板', '1125
 DROP TABLE IF EXISTS `sys_user`;
 CREATE TABLE `sys_user`  (
                              `user_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+                             `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                              `dept_id` bigint(20) NULL DEFAULT NULL COMMENT '部门ID',
                              `user_name` varchar(30) NOT NULL COMMENT '用户账号',
                              `nick_name` varchar(30) NOT NULL COMMENT '用户昵称',
@@ -1595,16 +1552,15 @@ CREATE TABLE `sys_user`  (
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              `remark` varchar(500) NULL DEFAULT NULL COMMENT '备注',
                              PRIMARY KEY (`user_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 COMMENT = '用户信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1718909988544008194 COMMENT = '用户信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 103, 'admin', '超级管理员', '00', 'ry@163.com', '15888888888', '1', '/profile/avatar/2023/10/19/blob_20231019174605A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-10-27 01:42:05', 'admin', '2023-03-16 13:18:52', '', '2023-10-27 01:42:05', '管理员');
-INSERT INTO `sys_user` VALUES (2, 105, 'staff', '普通角色', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-10-24 10:35:35', 'admin', '2023-03-16 13:18:52', 'admin', '2023-10-25 09:56:57', '测试员');
-INSERT INTO `sys_user` VALUES (3, 100, 'sss', 'sss', '00', '', '', '0', '', '$2a$10$CxVZh5odoL9EoknGczQapeD10dS9UBh/vpOOuZXRT9HVZ/1utwyDG', '0', '2', '', NULL, 'admin', '2023-03-23 15:19:22', '', NULL, '1312');
-INSERT INTO `sys_user` VALUES (4, 105, 'leaveStaff', '请假员工', '00', '', '', '0', '', '$2a$10$8tbCSBjTljk5vUbKvfibE.OSWufn72coFuZb74b.qQTeqDWMcO/KK', '0', '0', '127.0.0.1', '2023-09-03 23:54:05', 'admin', '2023-05-27 16:45:07', 'admin', '2023-09-03 23:54:30', NULL);
-INSERT INTO `sys_user` VALUES (5, 103, 'leader', '领导', '00', '', '', '0', '', '$2a$10$UEwQowgXD7amXAFiRklex.zqihZOaUdQpf.uO0BWPSoR1MuZI8/Zq', '0', '0', '127.0.0.1', '2023-10-26 23:47:48', 'admin', '2023-05-27 16:45:22', 'admin', '2023-10-26 23:47:48', NULL);
+INSERT INTO `sys_user` VALUES (1, '000000', 103, 'admin', '超级管理员', '00', 'ry@163.com', '15888888888', '1', '/profile/avatar/2023/10/19/blob_20231019174605A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-10-30 17:10:04', 'admin', '2023-03-16 13:18:52', '', '2023-10-30 17:10:04', '管理员');
+INSERT INTO `sys_user` VALUES (2, '000000', 105, 'staff', '普通角色', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-10-24 10:35:35', 'admin', '2023-03-16 13:18:52', 'admin', '2023-10-25 09:56:57', '测试员');
+INSERT INTO `sys_user` VALUES (4, '000000', 105, 'leaveStaff', '请假员工', '00', '', '', '0', '', '$2a$10$8tbCSBjTljk5vUbKvfibE.OSWufn72coFuZb74b.qQTeqDWMcO/KK', '0', '0', '127.0.0.1', '2023-09-03 23:54:05', 'admin', '2023-05-27 16:45:07', 'admin', '2023-10-27 13:16:56', NULL);
+INSERT INTO `sys_user` VALUES (5, '000000', 103, 'leader', '领导', '00', '', '', '0', '', '$2a$10$UEwQowgXD7amXAFiRklex.zqihZOaUdQpf.uO0BWPSoR1MuZI8/Zq', '0', '0', '127.0.0.1', '2023-10-26 23:47:48', 'admin', '2023-05-27 16:45:22', 'admin', '2023-10-29 00:24:44', NULL);
 
 -- ----------------------------
 -- Table structure for sys_user_post
@@ -1619,7 +1575,6 @@ CREATE TABLE `sys_user_post`  (
 -- ----------------------------
 -- Records of sys_user_post
 -- ----------------------------
-INSERT INTO `sys_user_post` VALUES (1, 1);
 INSERT INTO `sys_user_post` VALUES (2, 2);
 
 -- ----------------------------
@@ -1636,10 +1591,9 @@ CREATE TABLE `sys_user_role`  (
 -- Records of sys_user_role
 -- ----------------------------
 INSERT INTO `sys_user_role` VALUES (1, 1);
-INSERT INTO `sys_user_role` VALUES (1, 2);
 INSERT INTO `sys_user_role` VALUES (2, 2);
+INSERT INTO `sys_user_role` VALUES (4, 2);
 INSERT INTO `sys_user_role` VALUES (4, 4);
-INSERT INTO `sys_user_role` VALUES (5, 3);
 
 -- ----------------------------
 -- Table structure for test_common
@@ -1647,6 +1601,7 @@ INSERT INTO `sys_user_role` VALUES (5, 3);
 DROP TABLE IF EXISTS `test_common`;
 CREATE TABLE `test_common`  (
                                 `id` bigint(20) NOT NULL COMMENT '主键id',
+                                `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                 `create_by` varchar(64) NULL DEFAULT '' COMMENT '创建者',
                                 `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                                 `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
@@ -1677,6 +1632,7 @@ CREATE TABLE `test_common`  (
 DROP TABLE IF EXISTS `test_leave`;
 CREATE TABLE `test_leave`  (
                                `id` bigint(20) UNSIGNED NOT NULL COMMENT '主键',
+                               `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                `type` tinyint(4) NOT NULL COMMENT '请假类型',
                                `reason` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '请假原因',
                                `start_time` datetime NOT NULL COMMENT '开始时间',
@@ -1697,25 +1653,25 @@ CREATE TABLE `test_leave`  (
 -- ----------------------------
 -- Records of test_leave
 -- ----------------------------
-INSERT INTO `test_leave` VALUES (1714900822741094400, 0, '1', '2023-10-19 15:06:28', '2023-10-19 15:06:30', 1, 1164580349263613952, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 8, 'admin', '2023-10-19 15:06:32', 'admin', '2023-10-19 15:11:56', '0');
-INSERT INTO `test_leave` VALUES (1714902279766806528, 0, '312', '2023-10-19 15:12:16', '2023-10-19 15:12:17', 1, 1164581806301908992, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 8, 'admin', '2023-10-19 15:12:20', 'admin', '2023-10-19 15:12:38', '0');
-INSERT INTO `test_leave` VALUES (1714902406527062016, 0, '312', '2023-10-19 15:12:47', '2023-10-19 15:12:48', 1, 1164581933066358784, '3', '组长审批', 1, 'admin', '2023-10-19 15:12:50', 'admin', '2023-10-19 17:53:57', '0');
-INSERT INTO `test_leave` VALUES (1714907510969864192, 1, 'ewqe', '2023-10-19 15:33:04', '2023-10-19 15:33:05', 1, 1164587037500772352, '4', '大组长审批', 8, 'admin', '2023-10-19 15:33:07', 'admin', '2023-10-19 15:33:36', '0');
-INSERT INTO `test_leave` VALUES (1714907737898487808, 1, 'ewq', '2023-10-19 15:33:58', '2023-10-19 15:33:59', 1, 1164587264437784576, '4', '大组长审批', 9, 'admin', '2023-10-19 15:34:01', 'admin', '2023-10-19 15:37:53', '0');
-INSERT INTO `test_leave` VALUES (1714913994382381056, 2, '13', '2023-10-19 15:58:49', '2023-10-19 15:58:51', 1, 1164593520909094912, '43563e5c-42fb-4f46-936d-70f8727943bf', '董事长审批', 8, 'admin', '2023-10-19 15:58:52', 'admin', '2023-10-19 16:09:01', '0');
-INSERT INTO `test_leave` VALUES (1714917487008681984, 2, '321', '2023-10-19 16:12:42', '2023-10-19 16:12:44', 1, 1164597013522812928, '5', '大组长审批', 1, 'admin', '2023-10-19 16:12:45', 'admin', '2023-10-19 16:12:57', '0');
-INSERT INTO `test_leave` VALUES (1714919890160324608, 3, '312', '2023-10-19 16:19:50', '2023-10-19 16:19:51', 1, 1164599416678649856, '6', '部门经理审批', 8, 'admin', '2023-10-19 16:22:18', 'admin', '2023-10-19 16:22:48', '0');
-INSERT INTO `test_leave` VALUES (1714920110856212480, 3, '312', '2023-10-19 16:23:08', '2023-10-19 16:23:10', 1, 1164599637374537728, '6', '部门经理审批', 8, 'admin', '2023-10-19 16:23:11', 'admin', '2023-10-20 09:52:38', '0');
-INSERT INTO `test_leave` VALUES (1714980368781807616, 0, 'cscs', '2023-10-19 00:00:00', '2023-10-26 00:00:00', 3, 1164659895476293632, '4', '部门经理审批', 1, 'admin', '2023-10-19 20:22:37', 'admin', '2023-10-20 09:33:56', '0');
-INSERT INTO `test_leave` VALUES (1715190447422443520, 4, '312', '2023-10-20 10:17:21', '2023-10-20 10:17:22', 5, 1164869974171455488, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, 'admin', '2023-10-20 10:17:24', 'admin', '2023-10-24 23:00:53', '0');
-INSERT INTO `test_leave` VALUES (1716338164802654208, 0, 'ewqe', '2023-10-23 14:17:57', '2023-10-23 14:17:59', 1, 1166017691341950976, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'admin', '2023-10-23 14:18:01', 'admin', '2023-10-23 14:26:36', '0');
-INSERT INTO `test_leave` VALUES (1716491177085243392, 0, '3213', '2023-10-24 00:25:59', '2023-10-24 00:26:01', 1, 1166170703901364224, '2', '待提交', 0, 'admin', '2023-10-24 00:26:02', 'admin', '2023-10-24 00:26:05', '2');
-INSERT INTO `test_leave` VALUES (1716491242075983872, 0, '321', '2023-10-24 00:26:13', '2023-10-24 00:26:16', 1, 1166170768640446464, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'admin', '2023-10-24 00:26:18', 'admin', '2023-10-24 01:31:53', '0');
-INSERT INTO `test_leave` VALUES (1716530948151054336, 0, '3123', '2023-10-24 03:03:59', '2023-10-24 03:04:00', 1, 1166210474862317568, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'admin', '2023-10-24 03:04:04', 'admin', '2023-10-24 03:07:24', '0');
-INSERT INTO `test_leave` VALUES (1716725085852798976, 0, '312', '2023-10-24 15:55:26', '2023-10-24 15:55:28', NULL, 1166404612568256512, '2', '待提交', 9, 'admin', '2023-10-24 15:55:30', 'admin', '2023-10-25 10:11:43', '0');
-INSERT INTO `test_leave` VALUES (1716832281156521984, 4, '2·1', '2023-10-24 23:01:20', '2023-10-24 23:01:22', 1, 1166511807687430144, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, 'admin', '2023-10-24 23:01:28', 'admin', '2023-10-24 23:01:39', '0');
-INSERT INTO `test_leave` VALUES (1716832417718865920, 4, '321', '2023-10-24 23:01:56', '2023-10-24 23:01:58', 5, 1166511944237191168, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, 'admin', '2023-10-24 23:02:00', 'admin', '2023-10-24 23:02:13', '0');
-INSERT INTO `test_leave` VALUES (1716832808955154432, 4, '321', '2023-10-24 23:03:30', '2023-10-24 23:03:31', 5, 1166512335469285376, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 9, 'admin', '2023-10-24 23:03:34', 'admin', '2023-10-24 23:04:04', '0');
+INSERT INTO `test_leave` VALUES (1714900822741094400, '000000', 0, '1', '2023-10-19 15:06:28', '2023-10-19 15:06:30', 1, 1164580349263613952, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 8, 'admin', '2023-10-19 15:06:32', 'admin', '2023-10-19 15:11:56', '0');
+INSERT INTO `test_leave` VALUES (1714902279766806528, '000000', 0, '312', '2023-10-19 15:12:16', '2023-10-19 15:12:17', 1, 1164581806301908992, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 8, 'admin', '2023-10-19 15:12:20', 'admin', '2023-10-19 15:12:38', '0');
+INSERT INTO `test_leave` VALUES (1714902406527062016, '000000', 0, '312', '2023-10-19 15:12:47', '2023-10-19 15:12:48', 1, 1164581933066358784, '3', '组长审批', 1, 'admin', '2023-10-19 15:12:50', 'admin', '2023-10-19 17:53:57', '0');
+INSERT INTO `test_leave` VALUES (1714907510969864192, '000000', 1, 'ewqe', '2023-10-19 15:33:04', '2023-10-19 15:33:05', 1, 1164587037500772352, '4', '大组长审批', 8, 'admin', '2023-10-19 15:33:07', 'admin', '2023-10-19 15:33:36', '0');
+INSERT INTO `test_leave` VALUES (1714907737898487808, '000000', 1, 'ewq', '2023-10-19 15:33:58', '2023-10-19 15:33:59', 1, 1164587264437784576, '4', '大组长审批', 9, 'admin', '2023-10-19 15:34:01', 'admin', '2023-10-19 15:37:53', '0');
+INSERT INTO `test_leave` VALUES (1714913994382381056, '000000', 2, '13', '2023-10-19 15:58:49', '2023-10-19 15:58:51', 1, 1164593520909094912, '43563e5c-42fb-4f46-936d-70f8727943bf', '董事长审批', 8, 'admin', '2023-10-19 15:58:52', 'admin', '2023-10-19 16:09:01', '0');
+INSERT INTO `test_leave` VALUES (1714917487008681984, '000000', 2, '321', '2023-10-19 16:12:42', '2023-10-19 16:12:44', 1, 1164597013522812928, '5', '大组长审批', 1, 'admin', '2023-10-19 16:12:45', 'admin', '2023-10-19 16:12:57', '0');
+INSERT INTO `test_leave` VALUES (1714919890160324608, '000000', 3, '312', '2023-10-19 16:19:50', '2023-10-19 16:19:51', 1, 1164599416678649856, '6', '部门经理审批', 8, 'admin', '2023-10-19 16:22:18', 'admin', '2023-10-19 16:22:48', '0');
+INSERT INTO `test_leave` VALUES (1714920110856212480, '000000', 3, '312', '2023-10-19 16:23:08', '2023-10-19 16:23:10', 1, 1164599637374537728, '6', '部门经理审批', 8, 'admin', '2023-10-19 16:23:11', 'admin', '2023-10-20 09:52:38', '0');
+INSERT INTO `test_leave` VALUES (1714980368781807616, '000000', 0, 'cscs', '2023-10-19 00:00:00', '2023-10-26 00:00:00', 3, 1164659895476293632, '4', '部门经理审批', 1, 'admin', '2023-10-19 20:22:37', 'admin', '2023-10-20 09:33:56', '0');
+INSERT INTO `test_leave` VALUES (1715190447422443520, '000000', 4, '312', '2023-10-20 10:17:21', '2023-10-20 10:17:22', 5, 1164869974171455488, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, 'admin', '2023-10-20 10:17:24', 'admin', '2023-10-24 23:00:53', '0');
+INSERT INTO `test_leave` VALUES (1716338164802654208, '000000', 0, 'ewqe', '2023-10-23 14:17:57', '2023-10-23 14:17:59', 1, 1166017691341950976, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'admin', '2023-10-23 14:18:01', 'admin', '2023-10-23 14:26:36', '0');
+INSERT INTO `test_leave` VALUES (1716491177085243392, '000000', 0, '3213', '2023-10-24 00:25:59', '2023-10-24 00:26:01', 1, 1166170703901364224, '2', '待提交', 0, 'admin', '2023-10-24 00:26:02', 'admin', '2023-10-24 00:26:05', '2');
+INSERT INTO `test_leave` VALUES (1716491242075983872, '000000', 0, '321', '2023-10-24 00:26:13', '2023-10-24 00:26:16', 1, 1166170768640446464, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'admin', '2023-10-24 00:26:18', 'admin', '2023-10-24 01:31:53', '0');
+INSERT INTO `test_leave` VALUES (1716530948151054336, '000000', 0, '3123', '2023-10-24 03:03:59', '2023-10-24 03:04:00', 1, 1166210474862317568, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 1, 'admin', '2023-10-24 03:04:04', 'admin', '2023-10-24 03:07:24', '0');
+INSERT INTO `test_leave` VALUES (1716725085852798976, '000000', 0, '312', '2023-10-24 15:55:26', '2023-10-24 15:55:28', NULL, 1166404612568256512, '2', '待提交', 9, 'admin', '2023-10-24 15:55:30', 'admin', '2023-10-25 10:11:43', '0');
+INSERT INTO `test_leave` VALUES (1716832281156521984, '000000', 4, '2·1', '2023-10-24 23:01:20', '2023-10-24 23:01:22', 1, 1166511807687430144, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, 'admin', '2023-10-24 23:01:28', 'admin', '2023-10-24 23:01:39', '0');
+INSERT INTO `test_leave` VALUES (1716832417718865920, '000000', 4, '321', '2023-10-24 23:01:56', '2023-10-24 23:01:58', 5, 1166511944237191168, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点', 8, 'admin', '2023-10-24 23:02:00', 'admin', '2023-10-24 23:02:13', '0');
+INSERT INTO `test_leave` VALUES (1716832808955154432, '000000', 4, '321', '2023-10-24 23:03:30', '2023-10-24 23:03:31', 5, 1166512335469285376, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点', 9, 'admin', '2023-10-24 23:03:34', 'admin', '2023-10-24 23:04:04', '0');
 
 -- ----------------------------
 -- Table structure for test_mater
@@ -1723,6 +1679,7 @@ INSERT INTO `test_leave` VALUES (1716832808955154432, 4, '321', '2023-10-24 23:0
 DROP TABLE IF EXISTS `test_mater`;
 CREATE TABLE `test_mater`  (
                                `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '事务所id',
+                               `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                `law_firm_name` varchar(30) NULL DEFAULT '' COMMENT '律师所名称',
                                `address` varchar(255) NULL DEFAULT NULL COMMENT '地址',
                                `file_id` varchar(255) NULL DEFAULT NULL COMMENT 'logo图片id',
@@ -1739,7 +1696,7 @@ CREATE TABLE `test_mater`  (
 -- ----------------------------
 -- Records of test_mater
 -- ----------------------------
-INSERT INTO `test_mater` VALUES (1716723890996891649, '3213', NULL, NULL, '0', NULL, NULL, 'admin', '2023-10-24 15:50:45', 'admin', '2023-10-24 15:51:24');
+INSERT INTO `test_mater` VALUES (1716723890996891649, '000000', '3213', NULL, '/profile/upload/2023/10/30/测试_20231030143923A001.jpg', '0', NULL, NULL, 'admin', '2023-10-24 15:50:45', 'admin', '2023-10-30 14:39:25');
 
 -- ----------------------------
 -- Table structure for test_sub
@@ -1747,6 +1704,7 @@ INSERT INTO `test_mater` VALUES (1716723890996891649, '3213', NULL, NULL, '0', N
 DROP TABLE IF EXISTS `test_sub`;
 CREATE TABLE `test_sub`  (
                              `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '律师id',
+                             `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                              `legal_id` bigint(20) NOT NULL COMMENT '事务所id',
                              `lawyer_name` varchar(30) NULL DEFAULT NULL COMMENT '律师名称',
                              `phone` bigint(20) NULL DEFAULT NULL COMMENT '联系电话',
@@ -1757,13 +1715,14 @@ CREATE TABLE `test_sub`  (
                              `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
                              `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
                              PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1716724051571625987 COMMENT = '子表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1718880262618189826 COMMENT = '子表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of test_sub
 -- ----------------------------
-INSERT INTO `test_sub` VALUES (1716723890996891650, 1716723890996891649, '3213', 17688968436, '1', '2', 'admin', '2023-10-24 15:50:45', 'admin', '2023-10-24 15:50:45');
-INSERT INTO `test_sub` VALUES (1716724051571625986, 1716723890996891649, '3213', 17688968436, '4', '0', 'admin', '2023-10-24 15:50:45', 'admin', '2023-10-24 15:50:45');
+INSERT INTO `test_sub` VALUES (1716723890996891650, '000000', 1716723890996891649, '3213', 17688968436, '1', '2', 'admin', '2023-10-24 15:50:45', 'admin', '2023-10-24 15:50:45');
+INSERT INTO `test_sub` VALUES (1716724051571625986, '000000', 1716723890996891649, '3213', 17688968436, '4', '2', 'admin', '2023-10-24 15:50:45', 'admin', '2023-10-24 15:50:45');
+INSERT INTO `test_sub` VALUES (1718880262618189825, '000000', 1716723890996891649, '3213', 17688968436, '4', '0', 'admin', '2023-10-24 15:50:45', 'admin', '2023-10-24 15:50:45');
 
 -- ----------------------------
 -- Table structure for test_tree
@@ -1771,6 +1730,7 @@ INSERT INTO `test_sub` VALUES (1716724051571625986, 1716723890996891649, '3213',
 DROP TABLE IF EXISTS `test_tree`;
 CREATE TABLE `test_tree`  (
                               `id` bigint(20) NOT NULL COMMENT '主键',
+                              `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                               `parent_id` bigint(20) NULL DEFAULT 0 COMMENT '父id',
                               `tree_name` varchar(255) NULL DEFAULT NULL COMMENT '值',
                               `version` int(11) NULL DEFAULT 0 COMMENT '版本',
@@ -1785,9 +1745,9 @@ CREATE TABLE `test_tree`  (
 -- ----------------------------
 -- Records of test_tree
 -- ----------------------------
-INSERT INTO `test_tree` VALUES (1716488177943973888, 0, '4444', 324, '2023-10-24 00:14:07', 'admin', '2023-10-24 15:47:19', 'admin', '0');
-INSERT INTO `test_tree` VALUES (1716488197430710272, 1716488177943973888, '4324', 313, '2023-10-24 00:14:12', 'admin', '2023-10-24 00:17:51', 'admin', '2');
-INSERT INTO `test_tree` VALUES (1716721928788238338, 0, '321', 322, NULL, NULL, NULL, NULL, '2');
-INSERT INTO `test_tree` VALUES (1716722625936084993, 0, '3', 3, '2023-10-24 15:45:44', 'admin', '2023-10-24 15:45:44', 'admin', '0');
+INSERT INTO `test_tree` VALUES (1716488177943973888, '000000', 0, '4444', 324, '2023-10-24 00:14:07', 'admin', '2023-10-24 15:47:19', 'admin', '0');
+INSERT INTO `test_tree` VALUES (1716488197430710272, '000000', 1716488177943973888, '4324', 313, '2023-10-24 00:14:12', 'admin', '2023-10-24 00:17:51', 'admin', '2');
+INSERT INTO `test_tree` VALUES (1716721928788238338, '000000', 0, '321', 322, NULL, NULL, NULL, NULL, '2');
+INSERT INTO `test_tree` VALUES (1716722625936084993, '000000', 0, '3', 3, '2023-10-24 15:45:44', 'admin', '2023-10-24 15:45:44', 'admin', '0');
 
 SET FOREIGN_KEY_CHECKS = 1;

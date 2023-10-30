@@ -57,12 +57,14 @@ public class SysTenant extends BaseEntity
      * 用户名（创建系统用户）
      */
     @TableField(exist = false)
+    @NotBlank(message = "用户名不能为空")
     private String username;
 
     /**
      * 密码（创建系统用户）
      */
     @TableField(exist = false)
+    @NotBlank(message = "密码不能为空")
     private String password;
 
     /** 统一社会信用代码 */
