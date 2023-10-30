@@ -38,6 +38,7 @@ public class SysRegisterService {
         String msg = "", username = registerBody.getUsername(), password = registerBody.getPassword();
         SysUser sysUser = new SysUser();
         sysUser.setUserName(username);
+        sysUser.setTenantId(registerBody.getTenantId());
 
         // 验证码开关
         boolean captchaEnabled = configService.selectCaptchaEnabled();
@@ -45,7 +46,9 @@ public class SysRegisterService {
             validateCaptcha(username, registerBody.getCode(), registerBody.getUuid());
         }
 
-        if (StringUtils.isEmpty(username)) {
+        if (StringUtils.isEmpty(registerBody.getTenantId())) {
+            msg = "必须选择租户";
+        } else if (StringUtils.isEmpty(username)) {
             msg = "用户名不能为空";
         } else if (StringUtils.isEmpty(password)) {
             msg = "用户密码不能为空";

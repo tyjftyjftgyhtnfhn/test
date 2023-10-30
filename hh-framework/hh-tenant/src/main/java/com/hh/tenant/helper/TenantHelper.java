@@ -6,10 +6,8 @@ import com.baomidou.mybatisplus.core.plugins.IgnoreStrategy;
 import com.baomidou.mybatisplus.core.plugins.InterceptorIgnoreHelper;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.StringUtils;
-import com.hh.common.utils.spring.SpringUtils;
+import com.hh.redis.cache.RedisUtil;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.security.web.service.TokenService;
-import com.hh.system.api.model.LoginUser;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,8 +27,6 @@ import java.util.function.Supplier;
 @Slf4j
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class TenantHelper {
-
-    private static final TokenService tokenService = SpringUtils.getBean(TokenService.class);
 
     private static final String DYNAMIC_TENANT_KEY = CacheConstants.DYNAMIC_TENANT_KEY;
 
@@ -97,10 +93,9 @@ public class TenantHelper {
             return;
         }
         HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
-
-        LoginUser loginUser = tokenService.getLoginUser(request);
-        loginUser.setTenantId(tenantId);
-        tokenService.setLoginUser(loginUser);
+        String cacheKey = DYNAMIC_TENANT_KEY + ":" + SecurityUtils.getUserId();
+        RedisUtil.setCacheObject(cacheKey, tenantId);
+        request.setAttribute(cacheKey, tenantId);
     }
 
     /**
@@ -114,7 +109,14 @@ public class TenantHelper {
             return TEMP_DYNAMIC_TENANT.get();
         }
         HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
-        return tokenService.getLoginUser(request).getTenantId();
+        String cacheKey = DYNAMIC_TENANT_KEY + ":" + SecurityUtils.getUserId();
+        String tenantId = (String)request.getAttribute(cacheKey);
+        if (StringUtils.isNotBlank(tenantId)) {
+            return tenantId;
+        }
+        tenantId = RedisUtil.getCacheObject(cacheKey);
+        request.setAttribute(cacheKey, tenantId);
+        return tenantId;
     }
 
     /**
@@ -127,8 +129,9 @@ public class TenantHelper {
             return;
         }
         HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
-        LoginUser loginUser = tokenService.getLoginUser(request);
-        tokenService.delLoginUser(loginUser.getToken());
+        String cacheKey = DYNAMIC_TENANT_KEY + ":" + SecurityUtils.getUserId();
+        RedisUtil.deleteObject(cacheKey);
+        request.removeAttribute(cacheKey);
     }
 
     /**
