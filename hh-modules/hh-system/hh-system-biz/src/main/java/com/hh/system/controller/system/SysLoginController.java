@@ -1,5 +1,6 @@
 package com.hh.system.controller.system;
 
+import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.core.collection.CollUtil;
 import com.hh.common.constant.Constants;
 import com.hh.common.core.domain.AjaxResult;
@@ -7,7 +8,6 @@ import com.hh.common.core.domain.R;
 import com.hh.common.utils.MapstructUtils;
 import com.hh.common.utils.StreamUtils;
 import com.hh.common.utils.StringUtils;
-import com.hh.security.anaotation.Anonymous;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.system.api.domain.SysMenu;
@@ -56,6 +56,7 @@ public class SysLoginController {
      * @param loginBody 登录信息
      * @return 结果
      */
+    @SaIgnore
     @PostMapping("/login")
     public AjaxResult login(@RequestBody LoginBody loginBody) {
         AjaxResult ajax = AjaxResult.success();
@@ -63,6 +64,18 @@ public class SysLoginController {
         String token = loginService.login(loginBody);
         ajax.put(Constants.TOKEN, token);
         return ajax;
+    }
+
+    /**
+     * 登出
+     *
+     * @return
+     */
+    @SaIgnore
+    @PostMapping("logout")
+    public R<Void> logout() {
+        loginService.logout();
+        return R.ok();
     }
 
     /**
@@ -101,7 +114,7 @@ public class SysLoginController {
      *
      * @return 租户列表
      */
-    @Anonymous
+    @SaIgnore
     @GetMapping("/tenant/list")
     public R<LoginTenantVo> tenantList(HttpServletRequest request) throws Exception {
         List<SysTenant> tenantList = tenantService.selectList(new SysTenant());

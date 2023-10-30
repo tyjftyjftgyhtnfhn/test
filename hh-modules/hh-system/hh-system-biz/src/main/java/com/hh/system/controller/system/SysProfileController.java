@@ -10,8 +10,8 @@ import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysUser;
+import com.hh.system.api.model.LoginUser;
 import com.hh.system.service.ISysUserServeice;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -70,7 +70,7 @@ public class SysProfileController extends BaseController {
             sysUser.setPhonenumber(user.getPhonenumber());
             sysUser.setEmail(user.getEmail());
             sysUser.setSex(user.getSex());
-            tokenService.setLoginUser(loginUser);
+            SecurityUtils.setLoginUser(loginUser);
             return success();
         }
         return error("修改个人信息异常，请联系管理员");
@@ -94,7 +94,7 @@ public class SysProfileController extends BaseController {
         if (userService.resetUserPwd(userName, SecurityUtils.encryptPassword(newPassword)) > 0) {
             // 更新缓存用户密码
             loginUser.getUser().setPassword(SecurityUtils.encryptPassword(newPassword));
-            tokenService.setLoginUser(loginUser);
+            SecurityUtils.setLoginUser(loginUser);
             return success();
         }
         return error("修改密码异常，请联系管理员");
@@ -114,7 +114,7 @@ public class SysProfileController extends BaseController {
                 ajax.put("imgUrl", avatar);
                 // 更新缓存用户头像
                 loginUser.getUser().setAvatar(avatar);
-                tokenService.setLoginUser(loginUser);
+                SecurityUtils.setLoginUser(loginUser);
                 return ajax;
             }
         }

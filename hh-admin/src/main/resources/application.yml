@@ -75,14 +75,33 @@ spring:
       date_format: 'yyyy-MM-dd'
       datetime_format: 'yyyy-MM-dd HH:mm:ss'
 
-# token配置
-token:
-  # 令牌自定义标识
-  header: Authorization
-  # 令牌密钥
-  secret: abcdefghijklmnopqrstuvwxyz
-  # 令牌有效期（默认30分钟）
-  expireTime: 30
+sa-token:
+  # token 名称（同时也是 cookie 名称）
+  token-name: Authorization
+  # token前缀
+  token-prefix: Bearer
+  # token 风格（默认可取值：uuid、simple-uuid、random-32、random-64、random-128、tik）
+  token-style: uuid
+  # 是否在初始化配置时在控制台打印版本字符画
+  isPrint: false
+  # jwt秘钥
+  jwt-secret-key: abcdefghijklmnopqrstuvwxyz
+
+# security配置
+security:
+  # 排除路径
+  excludes:
+    # 静态资源
+    - /*.html
+    - /**/*.html
+    - /**/*.css
+    - /**/*.js
+    - /profile/**
+    # 公共路径
+    - /webjars/**"
+    # swagger 文档配置
+    - /*/api-docs
+    - /*/api-docs/**
 
 # MyBatis-plus配置
 mybatis-plus:

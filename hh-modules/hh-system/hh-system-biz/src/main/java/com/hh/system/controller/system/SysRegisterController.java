@@ -1,5 +1,6 @@
 package com.hh.system.controller.system;
 
+import cn.dev33.satoken.annotation.SaIgnore;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.core.controller.BaseController;
@@ -25,6 +26,7 @@ public class SysRegisterController extends BaseController {
     @Resource
     private ISysConfigService configService;
 
+    @SaIgnore
     @PostMapping("/register")
     public AjaxResult register(@RequestBody RegisterBody user) {
         if (!("true".equals(configService.selectConfigByKey("sys.account.registerUser")))) {

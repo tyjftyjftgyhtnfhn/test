@@ -1,5 +1,6 @@
 package com.hh.system.service;
 
+import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
@@ -13,13 +14,16 @@ import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.common.utils.sign.RsaUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.security.security.context.AuthenticationContextHolder;
+import com.hh.security.enums.UserStatus;
+import com.hh.security.utils.SecurityUtils;
+import com.hh.security.web.service.SysPasswordService;
+import com.hh.security.web.service.SysPermissionService;
 import com.hh.security.web.service.TokenService;
-import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.SysUserApiImpl;
+import com.hh.system.api.domain.SysTenant;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.LoginBody;
-import com.hh.system.api.domain.SysTenant;
+import com.hh.system.api.model.LoginUser;
 import com.hh.tenant.enums.TenantStatus;
 import com.hh.tenant.exception.TenantException;
 import com.hh.tenant.helper.TenantHelper;
@@ -27,10 +31,6 @@ import com.hh.thread.manager.AsyncManager;
 import com.hh.thread.manager.factory.AsyncFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
@@ -48,10 +48,13 @@ public class SysLoginService {
     private TokenService tokenService;
 
     @Resource
-    private AuthenticationManager authenticationManager;
+    private SysUserApiImpl userService;
 
     @Resource
-    private SysUserApiImpl userService;
+    private SysPasswordService passwordService;
+
+    @Resource
+    private SysPermissionService permissionService;
 
     @Resource
     private ISysConfigService configService;
@@ -79,43 +82,61 @@ public class SysLoginService {
         // 登录前置校验
         loginPreCheck(loginBody.getUsername(), loginBody.getPassword());
         // 用户验证
-        Authentication authentication = getAuthentication(loginBody);
-        AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginBody.getUsername()
-                , Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));
-        LoginUser loginUser = (LoginUser) authentication.getPrincipal();
-        recordLoginInfo(loginUser.getUserId());
-        loginUser.setTenantId(loginBody.getTenantId());
-        // 生成token
-        return tokenService.createToken(loginUser);
+        try {
+            LoginUser loginUser = loadUserByUsername(loginBody.getUsername(), loginBody.getPassword());
+
+            AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginBody.getUsername()
+                    , Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));
+            recordLoginInfo(loginUser.getUserId());
+            loginUser.setTenantId(loginBody.getTenantId());
+            StpUtil.login(loginUser.getUserId());
+            SecurityUtils.setLoginUser(loginUser);
+            // 生成token
+            return tokenService.createToken(loginUser);
+        } catch (Exception e) {
+            log.error("登录失败!", e);
+            AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginBody.getUsername(), Constants.LOGIN_FAIL, e.getMessage()));
+            throw new ServiceException(e.getMessage());
+        }
     }
 
-    /**
-     * 用户验证
-     * @param loginBody
-     * @return
-     */
-    private Authentication getAuthentication(LoginBody loginBody) {
-        Authentication authentication;
+    public void logout() {
         try {
-            UsernamePasswordAuthenticationToken authenticationToken =
-                    new UsernamePasswordAuthenticationToken(loginBody.getUsername(), loginBody.getPassword());
-            AuthenticationContextHolder.setContext(authenticationToken);
-            // 该方法会去调用UserDetailsServiceImpl.loadUserByUsername
-            authentication = authenticationManager.authenticate(authenticationToken);
-        } catch (Exception e) {
-            if (e instanceof BadCredentialsException) {
-                AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginBody.getUsername()
-                        , Constants.LOGIN_FAIL, MessageUtils.message("user.password.not.match")));
-                throw new UserPasswordNotMatchException();
-            } else {
-                AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginBody.getUsername()
-                        , Constants.LOGIN_FAIL, e.getMessage()));
-                throw new ServiceException(e.getMessage());
+            LoginUser loginUser = SecurityUtils.getLoginUser();
+            if (ObjectUtil.isNotNull(loginUser)) {
+                String userName = loginUser.getUsername();
+                // 记录用户退出日志
+                AsyncManager.me().execute(AsyncFactory.recordLogininfor(userName, Constants.LOGOUT, "退出成功"));
             }
+            StpUtil.logout();
+        } catch (Exception e) {
+            log.error("登出失败！", e);
         } finally {
-            AuthenticationContextHolder.clearContext();
+            StpUtil.logout();
         }
-        return authentication;
+    }
+
+    private LoginUser loadUserByUsername(String username, String password) {
+        SysUser user = userService.selectUserByUserName(username);
+        if (ObjectUtil.isNull(user)) {
+            log.info("登录用户：{} 不存在.", username);
+            throw new ServiceException(MessageUtils.message("user.not.exists"));
+        } else if (UserStatus.DELETED.getCode().equals(user.getDelFlag())) {
+            log.info("登录用户：{} 已被删除.", username);
+            throw new ServiceException(MessageUtils.message("user.password.delete"));
+        } else if (UserStatus.DISABLE.getCode().equals(user.getStatus())) {
+            log.info("登录用户：{} 已被停用.", username);
+            throw new ServiceException(MessageUtils.message("user.blocked"));
+        }
+
+        passwordService.validate(password, user);
+
+        return createLoginUser(user);
+    }
+
+    private LoginUser createLoginUser(SysUser user) {
+        return new LoginUser(user.getUserId(), user.getDeptId(), user
+                , permissionService.getMenuPermission(user), permissionService.getRolePermission(user));
     }
 
     /**

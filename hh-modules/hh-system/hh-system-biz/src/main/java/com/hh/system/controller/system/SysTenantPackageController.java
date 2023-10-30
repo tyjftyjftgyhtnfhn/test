@@ -1,5 +1,8 @@
 package com.hh.system.controller.system;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaCheckRole;
+import com.hh.common.constant.TenantConstants;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.R;
 import com.hh.common.core.page.TableDataInfo;
@@ -9,7 +12,6 @@ import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.domain.QueryParam;
 import com.hh.system.api.domain.SysTenantPackage;
 import com.hh.system.service.ISysTenantPackageService;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,6 +25,7 @@ import java.util.List;
  * @author hh
  * @date 2023-10-26
  */
+@SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
 @Validated
 @RestController
 @RequestMapping("/system/tenant/package")
@@ -34,7 +37,7 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     /**
      * 分页查询租户套餐列表
      */
-    @PreAuthorize("@ss.hasPermi('system:tenantPackage:list')")
+    @SaCheckPermission("system:tenantPackage:list")
     @GetMapping("/list")
     public TableDataInfo<SysTenantPackage> list(QueryParam queryParam, SysTenantPackage sysTenantPackage) {
         return sysTenantPackageService.selectPage(queryParam, sysTenantPackage);
@@ -43,7 +46,7 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     /**
      * 查询租户套餐下拉选列表
      */
-    @PreAuthorize("@ss.hasRole('admin')")
+    @SaCheckPermission("system:tenantPackage:list")
     @GetMapping("/selectList")
     public R<List<SysTenantPackage>> selectList() {
         return R.ok(sysTenantPackageService.selectList());
@@ -53,7 +56,7 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     /**
      * 导出租户套餐列表
      */
-    @PreAuthorize("@ss.hasPermi('system:tenantPackage:export')")
+    @SaCheckPermission("system:tenantPackage:export")
     @Log(title = "租户套餐", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, SysTenantPackage sysTenantPackage) {
@@ -65,7 +68,7 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     /**
      * 获取租户套餐详细信息
      */
-    @PreAuthorize("@ss.hasPermi('system:tenantPackage:query')")
+    @SaCheckPermission("system:tenantPackage:query")
     @GetMapping(value = "/{packageId}")
     public R<SysTenantPackage> getInfo(@PathVariable("packageId") Long packageId) {
         return R.ok(sysTenantPackageService.selectById(packageId));
@@ -74,7 +77,7 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     /**
      * 新增租户套餐
      */
-    @PreAuthorize("@ss.hasPermi('system:tenantPackage:add')")
+    @SaCheckPermission("system:tenantPackage:add")
     @Log(title = "租户套餐", businessType = BusinessType.INSERT)
     @PostMapping
     public R<Void> add(@Validated @RequestBody SysTenantPackage sysTenantPackage) {
@@ -84,7 +87,7 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     /**
      * 修改租户套餐
      */
-    @PreAuthorize("@ss.hasPermi('system:tenantPackage:edit')")
+    @SaCheckPermission("system:tenantPackage:edit")
     @Log(title = "租户套餐", businessType = BusinessType.UPDATE)
     @PutMapping
     public R<Void> edit(@Validated @RequestBody SysTenantPackage sysTenantPackage) {
@@ -94,7 +97,7 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     /**
      * 删除租户套餐
      */
-    @PreAuthorize("@ss.hasPermi('system:tenantPackage:remove')")
+    @SaCheckPermission("system:tenantPackage:remove")
     @Log(title = "租户套餐", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{packageIds}")
     public R<Void> remove(@PathVariable Long[] packageIds) {
@@ -104,7 +107,7 @@ public class SysTenantPackageController extends BaseController<SysTenantPackage>
     /**
      * 修改租户套餐状态
      */
-    @PreAuthorize("@ss.hasPermi('system:tenantPackage:remove')")
+    @SaCheckPermission("system:tenantPackage:remove")
     @Log(title = "租户套餐", businessType = BusinessType.DELETE)
     @PutMapping("changeStatus")
     public R<Void> changeStatus(@RequestBody SysTenantPackage sysTenantPackage) {

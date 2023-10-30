@@ -1,26 +1,18 @@
 package com.hh.test.controller;
 
-import java.util.List;
-import javax.annotation.Resource;
-
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import com.hh.log.annotaion.Log;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.R;
+import com.hh.common.core.page.TableDataInfo;
+import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.domain.QueryParam;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.service.ITestLeaveService;
-import com.hh.common.core.page.TableDataInfo;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
 
 /**
  * OA 请假申请Controller
@@ -39,7 +31,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     /**
      * 分页查询OA 请假申请列表
      */
-    @PreAuthorize("@ss.hasPermi('test:leave:list')")
+    @SaCheckPermission("test:leave:list")
     @GetMapping("/list")
     public TableDataInfo<TestLeave> list(QueryParam queryParam, TestLeave testLeave) {
         return testLeaveService.selectPage(queryParam, testLeave);
@@ -49,7 +41,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     /**
      * 获取OA 请假申请详细信息
      */
-    @PreAuthorize("@ss.hasPermi('test:leave:query')")
+    @SaCheckPermission("test:leave:query")
     @GetMapping(value = "/{id}")
     public R<TestLeave> getInfo(@PathVariable("id") Long id) {
         return R.ok(testLeaveService.selectById(id));
@@ -58,7 +50,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     /**
      * 新增OA 请假申请
      */
-    @PreAuthorize("@ss.hasPermi('test:leave:add')")
+    @SaCheckPermission("test:leave:add")
     @Log(title = "OA 请假申请", businessType = BusinessType.INSERT)
     @PostMapping
     public R<Void> add(@Validated @RequestBody TestLeave testLeave) {
@@ -68,7 +60,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     /**
      * 修改OA 请假申请
      */
-    @PreAuthorize("@ss.hasPermi('test:leave:edit')")
+    @SaCheckPermission("test:leave:edit")
     @Log(title = "OA 请假申请", businessType = BusinessType.UPDATE)
     @PutMapping
     public R<Void> edit(@Validated @RequestBody TestLeave testLeave) {
@@ -78,7 +70,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     /**
      * 删除OA 请假申请
      */
-    @PreAuthorize("@ss.hasPermi('test:leave:remove')")
+    @SaCheckPermission("test:leave:remove")
     @Log(title = "OA 请假申请", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
     public R<Void> remove(@PathVariable Long[] ids) {
@@ -88,7 +80,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     /**
      * 提交审批
      */
-    @PreAuthorize("@ss.hasPermi('test:leave:submit')")
+    @SaCheckPermission("test:leave:submit")
     @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
     @GetMapping(value = "/submit/{id}")
     public R<Void> submit(@PathVariable("id") Long id) {
@@ -98,7 +90,7 @@ public class TestLeaveController extends BaseController<TestLeave>
     /**
      * 办理
      */
-    @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
+    @SaCheckPermission("flow:execute:handle")
     @Log(title = "流程实例", businessType = BusinessType.OTHER)
     @PostMapping("/handle")
     public R<Void> handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message) {

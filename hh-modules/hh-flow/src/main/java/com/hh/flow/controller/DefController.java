@@ -1,5 +1,6 @@
 package com.hh.flow.controller;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.R;
@@ -18,7 +19,6 @@ import org.dom4j.io.OutputFormat;
 import org.dom4j.io.XMLWriter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -71,7 +71,7 @@ public class DefController extends BaseController {
     /**
      * 获取流程定义详细信息
      */
-    @PreAuthorize("@ss.hasPermi('flow:definition:query')")
+    @SaCheckPermission("flow:definition:query")
     @GetMapping(value = "/{id}")
     public R<FlowDefinition> getInfo(@PathVariable("id") Long id) {
         return R.ok(defService.getById(id));
@@ -80,7 +80,7 @@ public class DefController extends BaseController {
     /**
      * 新增流程定义
      */
-    @PreAuthorize("@ss.hasPermi('flow:definition:add')")
+    @SaCheckPermission("flow:definition:add")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @PostMapping
     @Transactional(rollbackFor = Exception.class)
@@ -91,7 +91,7 @@ public class DefController extends BaseController {
     /**
      * 发布流程定义
      */
-    @PreAuthorize("@ss.hasPermi('flow:definition:publish')")
+    @SaCheckPermission("flow:definition:publish")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @GetMapping("/publish/{id}")
     @Transactional(rollbackFor = Exception.class)
@@ -102,7 +102,7 @@ public class DefController extends BaseController {
     /**
      * 取消发布流程定义
      */
-    @PreAuthorize("@ss.hasPermi('flow:definition:publish')")
+    @SaCheckPermission("flow:definition:publish")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @GetMapping("/unPublish/{id}")
     @Transactional(rollbackFor = Exception.class)
@@ -114,7 +114,7 @@ public class DefController extends BaseController {
     /**
      * 修改流程定义
      */
-    @PreAuthorize("@ss.hasPermi('flow:definition:edit')")
+    @SaCheckPermission("flow:definition:edit")
     @Log(title = "流程定义", businessType = BusinessType.UPDATE)
     @PutMapping
     @Transactional(rollbackFor = Exception.class)
@@ -125,7 +125,7 @@ public class DefController extends BaseController {
     /**
      * 删除流程定义
      */
-    @PreAuthorize("@ss.hasPermi('flow:definition:remove')")
+    @SaCheckPermission("flow:definition:remove")
     @Log(title = "流程定义", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
     @Transactional(rollbackFor = Exception.class)
@@ -134,7 +134,7 @@ public class DefController extends BaseController {
     }
 
     @Log(title = "流程定义", businessType = BusinessType.IMPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
+    @SaCheckPermission("flow:definition:importDefinition")
     @PostMapping("/saveXml")
     @Transactional(rollbackFor = Exception.class)
     public R<Void> saveXml(@RequestBody FlowDefinition def) throws Exception {
@@ -143,7 +143,7 @@ public class DefController extends BaseController {
     }
 
     @Log(title = "流程定义", businessType = BusinessType.IMPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
+    @SaCheckPermission("flow:definition:importDefinition")
     @PostMapping("/importDefinition")
     public R<Void> importDefinition(MultipartFile file) throws Exception {
         defService.importXml(file.getInputStream());
@@ -151,7 +151,7 @@ public class DefController extends BaseController {
     }
 
     @Log(title = "流程定义", businessType = BusinessType.EXPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
+    @SaCheckPermission("flow:definition:exportDefinition")
     @PostMapping("/exportDefinition/{id}")
     public void exportDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
         Document document = defService.exportXml(id);
@@ -175,7 +175,7 @@ public class DefController extends BaseController {
     }
 
     @Log(title = "获取流程定义xml字符串", businessType = BusinessType.EXPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
+    @SaCheckPermission("flow:definition:exportDefinition")
     @GetMapping("/xmlString/{id}")
     public R<String> xmlString(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
         return R.ok(defService.xmlString(id));

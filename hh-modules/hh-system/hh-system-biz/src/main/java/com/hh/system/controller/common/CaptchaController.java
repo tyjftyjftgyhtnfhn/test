@@ -1,5 +1,6 @@
 package com.hh.system.controller.common;
 
+import cn.dev33.satoken.annotation.SaIgnore;
 import com.google.code.kaptcha.Producer;
 import com.hh.common.config.HhConfig;
 import com.hh.common.constant.CacheConstants;
@@ -39,6 +40,7 @@ public class CaptchaController {
     /**
      * 生成验证码
      */
+    @SaIgnore
     @GetMapping("/captchaImage")
     public AjaxResult getCode(HttpServletResponse response) throws IOException {
         AjaxResult ajax = AjaxResult.success();

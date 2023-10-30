@@ -1,5 +1,6 @@
 package com.hh.flow.controller;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.hutool.core.util.StrUtil;
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.controller.BaseController;
@@ -16,7 +17,6 @@ import com.warm.flow.core.domain.entity.FlowTask;
 import com.warm.flow.core.service.HisTaskService;
 import com.warm.flow.core.service.TaskService;
 import com.warm.mybatis.core.page.Page;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -49,7 +49,7 @@ public class ExecuteController extends BaseController {
     /**
      * 分页待办任务列表
      */
-    @PreAuthorize("@ss.hasPermi('flow:execute:toDoPage')")
+    @SaCheckPermission("flow:execute:toDoPage")
     @GetMapping("/toDoPage")
     public TableDataInfo<FlowTask> toDoPage(FlowTask flowTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
@@ -77,7 +77,7 @@ public class ExecuteController extends BaseController {
     /**
      * 分页已办任务列表
      */
-    @PreAuthorize("@ss.hasPermi('flow:execute:donePage')")
+    @SaCheckPermission("flow:execute:donePage")
     @GetMapping("/donePage")
     public TableDataInfo<FlowHisTask> donePage(FlowHisTask flowHisTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
@@ -101,7 +101,7 @@ public class ExecuteController extends BaseController {
     /**
      * 查询已办任务历史记录
      */
-    @PreAuthorize("@ss.hasPermi('flow:execute:doneList')")
+    @SaCheckPermission("flow:execute:doneList")
     @GetMapping("/doneList/{instanceId}")
     public R<List<FlowHisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
         List<FlowHisTask> flowHisTasks = hisTaskService.getByInsIds(instanceId);

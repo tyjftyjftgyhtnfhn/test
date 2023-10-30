@@ -1,9 +1,9 @@
 package com.hh.system.controller.monitor;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.hh.common.config.HhConfig;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.system.domain.Server;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,7 +21,7 @@ public class ServerController {
     @Resource
     private HhConfig hhConfig;
 
-    @PreAuthorize("@ss.hasPermi('monitor:server:list')")
+    @SaCheckPermission("monitor:server:list")
     @GetMapping()
     public AjaxResult getInfo() throws Exception {
         if (hhConfig.isDemoEnabled()) {

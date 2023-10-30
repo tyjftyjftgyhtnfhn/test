@@ -12,6 +12,11 @@ public class UserConstants {
     public static final String SYS_USER = "SYS_USER";
 
     /**
+     * 管理员角色权限标识
+     */
+    public static final String SUPER_ADMIN = "admin";
+
+    /**
      * 正常状态
      */
     public static final String NORMAL = "0";

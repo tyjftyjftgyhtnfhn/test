@@ -1,5 +1,6 @@
 package com.hh.system.controller.monitor;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
@@ -9,10 +10,9 @@ import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.utils.PageUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysUserOnline;
+import com.hh.system.api.model.LoginUser;
 import com.hh.system.service.ISysUserOnlineService;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -32,7 +32,7 @@ public class SysUserOnlineController extends BaseController {
     @Resource
     private ISysUserOnlineService userOnlineService;
 
-    @PreAuthorize("@ss.hasPermi('monitor:online:list')")
+    @SaCheckPermission("monitor:online:list")
     @GetMapping("/list")
     public TableDataInfo list(String ipaddr, String userName) {
         Collection<String> keys = RedisUtil.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");
@@ -57,7 +57,7 @@ public class SysUserOnlineController extends BaseController {
     /**
      * 强退用户
      */
-    @PreAuthorize("@ss.hasPermi('monitor:online:forceLogout')")
+    @SaCheckPermission("monitor:online:forceLogout")
     @Log(title = "在线用户", businessType = BusinessType.FORCE)
     @DeleteMapping("/{tokenId}")
     public AjaxResult forceLogout(@PathVariable String tokenId) {

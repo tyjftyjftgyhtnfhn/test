@@ -1,28 +1,21 @@
 package com.hh.test.controller;
 
-import java.util.List;
-import javax.servlet.http.HttpServletResponse;
-import javax.annotation.Resource;
-
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import com.hh.excel.poi.utils.ExcelUtil;
-import com.hh.log.annotaion.Log;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.R;
+import com.hh.common.core.page.TableDataInfo;
+import com.hh.excel.poi.utils.ExcelUtil;
+import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.domain.QueryParam;
 import com.hh.test.domain.TestMater;
 import com.hh.test.service.ITestMaterService;
-import com.hh.common.core.page.TableDataInfo;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.util.List;
 
 /**
  * 主子演示Controller
@@ -41,7 +34,7 @@ public class TestMaterController extends BaseController<TestMater>
     /**
      * 分页查询主子演示列表
      */
-    @PreAuthorize("@ss.hasPermi('test:mater:list')")
+    @SaCheckPermission("test:mater:list")
     @GetMapping("/list")
     public TableDataInfo<TestMater> list(QueryParam queryParam, TestMater testMater) {
         return testMaterService.selectPage(queryParam, testMater);
@@ -50,7 +43,7 @@ public class TestMaterController extends BaseController<TestMater>
     /**
      * 导出主子演示列表
      */
-    @PreAuthorize("@ss.hasPermi('test:mater:export')")
+    @SaCheckPermission("test:mater:export")
     @Log(title = "主子演示", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, TestMater testMater) {
@@ -62,7 +55,7 @@ public class TestMaterController extends BaseController<TestMater>
     /**
      * 获取主子演示详细信息
      */
-    @PreAuthorize("@ss.hasPermi('test:mater:query')")
+    @SaCheckPermission("test:mater:query")
     @GetMapping(value = "/{id}")
     public R<TestMater> getInfo(@PathVariable("id") Long id) {
         return R.ok(testMaterService.selectById(id));
@@ -71,7 +64,7 @@ public class TestMaterController extends BaseController<TestMater>
     /**
      * 新增主子演示
      */
-    @PreAuthorize("@ss.hasPermi('test:mater:add')")
+    @SaCheckPermission("test:mater:add")
     @Log(title = "主子演示", businessType = BusinessType.INSERT)
     @PostMapping
     public R<Void> add(@Validated @RequestBody TestMater testMater) {
@@ -81,7 +74,7 @@ public class TestMaterController extends BaseController<TestMater>
     /**
      * 修改主子演示
      */
-    @PreAuthorize("@ss.hasPermi('test:mater:edit')")
+    @SaCheckPermission("test:mater:edit")
     @Log(title = "主子演示", businessType = BusinessType.UPDATE)
     @PutMapping
     public R<Void> edit(@Validated @RequestBody TestMater testMater) {
@@ -91,7 +84,7 @@ public class TestMaterController extends BaseController<TestMater>
     /**
      * 删除主子演示
      */
-    @PreAuthorize("@ss.hasPermi('test:mater:remove')")
+    @SaCheckPermission("test:mater:remove")
     @Log(title = "主子演示", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
     public R<Void> remove(@PathVariable Long[] ids) {

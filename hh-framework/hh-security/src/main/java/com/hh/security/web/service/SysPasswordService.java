@@ -6,13 +6,11 @@ import com.hh.common.exception.user.UserPasswordNotMatchException;
 import com.hh.common.exception.user.UserPasswordRetryLimitExceedException;
 import com.hh.common.utils.MessageUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.security.security.context.AuthenticationContextHolder;
 import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.domain.SysUser;
 import com.hh.thread.manager.AsyncManager;
 import com.hh.thread.manager.factory.AsyncFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.TimeUnit;
@@ -41,24 +39,21 @@ public class SysPasswordService {
         return CacheConstants.PWD_ERR_CNT_KEY + username;
     }
 
-    public void validate(SysUser user) {
-        Authentication usernamePasswordAuthenticationToken = AuthenticationContextHolder.getContext();
-        String username = usernamePasswordAuthenticationToken.getName();
-        String password = usernamePasswordAuthenticationToken.getCredentials().toString();
-
+    public void validate(String password, SysUser user) {
+        String username = user.getUserName();
         Integer retryCount = RedisUtil.getCacheObject(getCacheKey(username));
 
         if (retryCount == null) {
             retryCount = 0;
         }
 
-        if (retryCount >= Integer.valueOf(maxRetryCount).intValue()) {
+        if (retryCount >= maxRetryCount) {
             AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL,
                     MessageUtils.message("user.password.retry.limit.exceed", maxRetryCount, lockTime)));
             throw new UserPasswordRetryLimitExceedException(maxRetryCount, lockTime);
         }
 
-        if (!matches(user, password)) {
+        if (!SecurityUtils.matchesPassword(password, user.getPassword())) {
             retryCount = retryCount + 1;
             AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL,
                     MessageUtils.message("user.password.retry.limit.count", retryCount)));
@@ -68,7 +63,6 @@ public class SysPasswordService {
             clearLoginRecordCache(username);
         }
     }
-
     public boolean matches(SysUser user, String rawPassword) {
         return SecurityUtils.matchesPassword(rawPassword, user.getPassword());
     }

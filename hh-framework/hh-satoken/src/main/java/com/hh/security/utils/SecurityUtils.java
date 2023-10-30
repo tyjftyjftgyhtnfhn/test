@@ -1,13 +1,13 @@
 package com.hh.security.utils;
 
+import cn.dev33.satoken.secure.BCrypt;
+import cn.dev33.satoken.stp.StpUtil;
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.exception.ServiceException;
+import com.hh.common.utils.StringUtils;
 import com.hh.system.api.model.LoginUser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 /**
  * 安全服务工具类
@@ -17,6 +17,28 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 public class SecurityUtils {
 
     private static final Logger log = LoggerFactory.getLogger(SecurityUtils.class);
+
+    public static final String LOGIN_USER = "LOGIN_USER";
+
+    public static void setLoginUser(LoginUser loginUser) {
+        if (StringUtils.isNotNull(loginUser)) {
+            StpUtil.getTokenSession().set(LOGIN_USER, loginUser);
+        }
+    }
+    public static void delLoginUser(LoginUser loginUser) {
+        StpUtil.getTokenSession().delete(LOGIN_USER);
+    }
+
+    /**
+     * 获取用户
+     **/
+    public static LoginUser getLoginUser() {
+        Object object = StpUtil.getTokenSession().get(LOGIN_USER);
+        if (StringUtils.isNotNull(object)) {
+            return (LoginUser) object;
+        }
+        return null;
+    }
 
     /**
      * 用户ID
@@ -58,7 +80,6 @@ public class SecurityUtils {
         try {
             return getLoginUser().getUsername();
         } catch (Exception e) {
-            log.warn("获取用户账户异常");
             return null;
         }
     }
@@ -75,32 +96,14 @@ public class SecurityUtils {
     }
 
     /**
-     * 获取用户
-     **/
-    public static LoginUser getLoginUser() {
-        try {
-            return (LoginUser) getAuthentication().getPrincipal();
-        } catch (Exception e) {
-            throw new ServiceException("获取用户信息异常", HttpStatus.UNAUTHORIZED);
-        }
-    }
-
-    /**
-     * 获取Authentication
-     */
-    public static Authentication getAuthentication() {
-        return SecurityContextHolder.getContext().getAuthentication();
-    }
-
-    /**
      * 生成BCryptPasswordEncoder密码
      *
      * @param password 密码
      * @return 加密字符串
      */
     public static String encryptPassword(String password) {
-        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-        return passwordEncoder.encode(password);
+        return BCrypt.hashpw(password);
+
     }
 
     /**
@@ -111,26 +114,27 @@ public class SecurityUtils {
      * @return 结果
      */
     public static boolean matchesPassword(String rawPassword, String encodedPassword) {
-        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-        return passwordEncoder.matches(rawPassword, encodedPassword);
+        return BCrypt.checkpw(rawPassword, encodedPassword);
     }
 
+
     /**
-     * 是否为管理员
+     * 通过用户id是否为管理员
      *
-     * @param userId 用户ID
+     * @param userId 用户id
      * @return 结果
      */
-    public static boolean isAdmin(Long userId) {
+    public static boolean isAdminU(Long userId) {
         return userId != null && 1L == userId;
     }
 
     /**
-     * 是否为管理员
+     * 通过角色id是否为管理员
      *
+     * @param roleId 角色id
      * @return 结果
      */
-    public static boolean isAdmin() {
-        return isAdmin(getUserId());
+    public static boolean isAdminR(Long roleId) {
+        return roleId != null && 1L == roleId;
     }
 }

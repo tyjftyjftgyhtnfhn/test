@@ -1,5 +1,8 @@
 package com.hh.system.controller.system;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaCheckRole;
+import com.hh.common.constant.TenantConstants;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.R;
 import com.hh.common.core.page.TableDataInfo;
@@ -10,7 +13,6 @@ import com.hh.mybatis.domain.QueryParam;
 import com.hh.system.api.domain.SysTenant;
 import com.hh.system.service.ISysTenantService;
 import com.hh.tenant.helper.TenantHelper;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,6 +28,7 @@ import java.util.List;
  * @author hh
  * @date 2023-10-27
  */
+@SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
 @Validated
 @RestController
 @RequestMapping("/system/tenant")
@@ -37,7 +40,7 @@ public class SysTenantController extends BaseController<SysTenant>
     /**
      * 分页查询租户列表
      */
-    @PreAuthorize("@ss.hasPermi('system:tenant:list')")
+    @SaCheckPermission("system:tenant:list")
     @GetMapping("/list")
     public TableDataInfo<SysTenant> list(QueryParam queryParam, SysTenant sysTenant) {
         return tenantService.selectPage(queryParam, sysTenant);
@@ -46,7 +49,7 @@ public class SysTenantController extends BaseController<SysTenant>
     /**
      * 导出租户列表
      */
-    @PreAuthorize("@ss.hasPermi('system:tenant:export')")
+    @SaCheckPermission("system:tenant:export")
     @Log(title = "租户", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, SysTenant sysTenant) {
@@ -58,7 +61,7 @@ public class SysTenantController extends BaseController<SysTenant>
     /**
      * 获取租户详细信息
      */
-    @PreAuthorize("@ss.hasPermi('system:tenant:query')")
+    @SaCheckPermission("system:tenant:query")
     @GetMapping(value = "/{id}")
     public R<SysTenant> getInfo(@PathVariable("id") Long id) {
         return R.ok(tenantService.selectById(id));
@@ -67,7 +70,7 @@ public class SysTenantController extends BaseController<SysTenant>
     /**
      * 新增租户
      */
-    @PreAuthorize("@ss.hasPermi('system:tenant:add')")
+    @SaCheckPermission("system:tenant:add")
     @Log(title = "租户", businessType = BusinessType.INSERT)
     @PostMapping
     public R<Void> add(@Validated @RequestBody SysTenant sysTenant) {
@@ -80,7 +83,7 @@ public class SysTenantController extends BaseController<SysTenant>
     /**
      * 修改租户
      */
-    @PreAuthorize("@ss.hasPermi('system:tenant:edit')")
+    @SaCheckPermission("system:tenant:edit")
     @Log(title = "租户", businessType = BusinessType.UPDATE)
     @PutMapping
     public R<Void> edit(@Validated @RequestBody SysTenant sysTenant) {
@@ -94,7 +97,7 @@ public class SysTenantController extends BaseController<SysTenant>
     /**
      * 删除租户
      */
-    @PreAuthorize("@ss.hasPermi('system:tenant:remove')")
+    @SaCheckPermission("system:tenant:remove")
     @Log(title = "租户", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
     public R<Void> remove(@PathVariable Long[] ids) {
@@ -104,7 +107,7 @@ public class SysTenantController extends BaseController<SysTenant>
     /**
      * 修改租户状态
      */
-    @PreAuthorize("@ss.hasPermi('system:tenantPackage:remove')")
+    @SaCheckPermission("system:tenantPackage:remove")
     @Log(title = "租户套餐", businessType = BusinessType.DELETE)
     @PutMapping("changeStatus")
     public R<Void> changeStatus(@RequestBody SysTenant sysTenant) {
@@ -117,7 +120,6 @@ public class SysTenantController extends BaseController<SysTenant>
      *
      * @param tenantId 租户ID
      */
-    @PreAuthorize("@ss.hasRole('admin')")
     @GetMapping("/dynamic/{tenantId}")
     public R<Void> dynamicTenant(@NotBlank(message = "租户ID不能为空") @PathVariable String tenantId) {
         TenantHelper.setDynamic(tenantId);
@@ -127,7 +129,6 @@ public class SysTenantController extends BaseController<SysTenant>
     /**
      * 清除动态租户
      */
-    @PreAuthorize("@ss.hasRole('admin')")
     @GetMapping("/dynamic/clear")
     public R<Void> dynamicClear() {
         TenantHelper.clearDynamic();
@@ -140,7 +141,7 @@ public class SysTenantController extends BaseController<SysTenant>
      * @param tenantId  租户id
      * @param packageId 套餐id
      */
-    @PreAuthorize("@ss.hasPermi('system:tenant:edit')")
+    @SaCheckPermission("system:tenant:edit")
     @Log(title = "租户", businessType = BusinessType.UPDATE)
     @GetMapping("/syncTenantPackage")
     public R<Void> syncTenantPackage(@NotBlank(message = "租户ID不能为空") String tenantId,

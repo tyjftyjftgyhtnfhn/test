@@ -6,7 +6,6 @@ import javax.servlet.http.HttpServletResponse;
 </#if>
 import javax.annotation.Resource;
 
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 <#if table.exportEnable == 'Y'>
 import com.hh.excel.poi.utils.ExcelUtil;
 </#if>
@@ -58,7 +58,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
 <#if table.swaggerEnable == 'Y'>
     @ApiOperation("分页查询${functionName}列表")
 </#if>
-    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:list')")
+    @SaCheckPermission("${permissionPrefix}:list")
     @GetMapping("/list")
 <#if table.crud || table.sub>
     public TableDataInfo<${ClassName}> list(QueryParam queryParam, ${ClassName} ${className}) {
@@ -77,7 +77,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     <#if table.swaggerEnable == 'Y'>
     @ApiOperation("导出${functionName}列表")
     </#if>
-    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:export')")
+    @SaCheckPermission("${permissionPrefix}:export")
     @Log(title = "${functionName}", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, ${ClassName} ${className}) {
@@ -93,7 +93,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
 <#if table.swaggerEnable == 'Y'>
     @ApiOperation("获取${functionName}详细信息")
 </#if>
-    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:query')")
+    @SaCheckPermission("${permissionPrefix}:query")
     @GetMapping(value = "/{${pkColumn.javaField}}")
     public R<${ClassName}> getInfo(@PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField}) {
         return R.ok(${className}Service.selectById(${pkColumn.javaField}));
@@ -105,7 +105,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
 <#if table.swaggerEnable == 'Y'>
     @ApiOperation("新增${functionName}")
 </#if>
-    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:add')")
+    @SaCheckPermission("${permissionPrefix}:add")
     @Log(title = "${functionName}", businessType = BusinessType.INSERT)
     @PostMapping
     public R<Void> add(@Validated @RequestBody ${ClassName} ${className}) {
@@ -118,7 +118,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
 <#if table.swaggerEnable == 'Y'>
     @ApiOperation("修改${functionName}")
 </#if>
-    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:edit')")
+    @SaCheckPermission("${permissionPrefix}:edit")
     @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @PutMapping
     public R<Void> edit(@Validated @RequestBody ${ClassName} ${className}) {
@@ -131,7 +131,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
 <#if table.swaggerEnable == 'Y'>
     @ApiOperation("删除${functionName}")
 </#if>
-    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:remove')")
+    @SaCheckPermission("${permissionPrefix}:remove")
     @Log(title = "${functionName}", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{${pkColumn.javaField}s}")
     public R<Void> remove(@PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
@@ -142,7 +142,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     /**
      * 提交审批
      */
-    @PreAuthorize("@ss.hasPermi('${permissionPrefix}:submit')")
+    @SaCheckPermission("${permissionPrefix}:submit")
     @Log(title = "${functionName}", businessType = BusinessType.OTHER)
     @GetMapping(value = "/submit/{id}")
     public R<Void> submit(@PathVariable("id") ${pkColumn.javaType} ${pkColumn.javaField}) {
@@ -152,7 +152,7 @@ public class ${ClassName}Controller extends BaseController<${ClassName}>
     /**
      * 办理
      */
-    @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
+    @SaCheckPermission("flow:execute:handle")
     @Log(title = "流程实例", businessType = BusinessType.OTHER)
     @PostMapping("/handle")
     public R<Void> handle(@RequestBody ${ClassName} ${className}, Long taskId, String skipType, String message) {

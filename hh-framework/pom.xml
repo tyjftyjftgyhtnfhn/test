@@ -31,5 +31,6 @@
         <module>hh-dict</module>
         <module>hh-banner</module>
         <module>hh-tenant</module>
+        <module>hh-satoken</module>
     </modules>
 </project>

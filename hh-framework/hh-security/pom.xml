@@ -16,19 +16,6 @@
     </description>
 
     <dependencies>
-
-        <!-- SpringBoot Web容器 -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-
-        <!-- SpringBoot 拦截器 -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-aop</artifactId>
-        </dependency>
-
         <!-- 获取系统信息 -->
         <dependency>
             <groupId>com.github.oshi</groupId>
@@ -38,6 +25,11 @@
         <dependency>
             <groupId>com.hh</groupId>
             <artifactId>hh-thread</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.warm</groupId>
+            <artifactId>hh-satoken</artifactId>
         </dependency>
     </dependencies>
 </project>

@@ -1,14 +1,12 @@
 package com.hh.datascope.aspect;
 
 import com.hh.common.core.domain.BaseEntity;
-import com.hh.common.core.text.Convert;
 import com.hh.common.utils.StringUtils;
 import com.hh.datascope.annotaion.DataScope;
-import com.hh.security.context.PermissionContextHolder;
 import com.hh.security.utils.SecurityUtils;
-import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
+import com.hh.system.api.model.LoginUser;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
@@ -68,9 +66,8 @@ public class DataScopeAspect {
             SysUser currentUser = loginUser.getUser();
             // 如果是超级管理员，则不过滤数据
             if (StringUtils.isNotNull(currentUser) && !currentUser.isAdmin()) {
-                String permission = StringUtils.defaultIfEmpty(controllerDataScope.permission(), PermissionContextHolder.getContext());
                 dataScopeFilter(joinPoint, currentUser, controllerDataScope.deptAlias(),
-                        controllerDataScope.userAlias(), permission);
+                        controllerDataScope.userAlias());
             }
         }
     }
@@ -82,19 +79,14 @@ public class DataScopeAspect {
      * @param user       用户
      * @param deptAlias  部门别名
      * @param userAlias  用户别名
-     * @param permission 权限字符
      */
-    public static void dataScopeFilter(JoinPoint joinPoint, SysUser user, String deptAlias, String userAlias, String permission) {
+    public static void dataScopeFilter(JoinPoint joinPoint, SysUser user, String deptAlias, String userAlias) {
         StringBuilder sqlString = new StringBuilder();
         List<String> conditions = new ArrayList<String>();
 
         for (SysRole role : user.getRoles()) {
             String dataScope = role.getDataScope();
             if (!DATA_SCOPE_CUSTOM.equals(dataScope) && conditions.contains(dataScope)) {
-                continue;
-            }
-            if (StringUtils.isNotEmpty(permission) && StringUtils.isNotEmpty(role.getPermissions())
-                    && !StringUtils.containsAny(role.getPermissions(), Convert.toStrArray(permission))) {
                 continue;
             }
             if (DATA_SCOPE_ALL.equals(dataScope)) {

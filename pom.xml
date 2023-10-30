@@ -41,6 +41,7 @@
         <lombok.version>1.18.24</lombok.version>
         <mybatis-plus.version>3.5.4</mybatis-plus.version>
         <warm-flow>0.5.3</warm-flow>
+        <satoken.version>1.37.0</satoken.version>
         <mapstruct-plus.version>1.3.5</mapstruct-plus.version>
         <mapstruct-plus.lombok.version>0.2.0</mapstruct-plus.lombok.version>
     </properties>
@@ -184,6 +185,25 @@
                 <version>${warm-flow}</version>
             </dependency>
 
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-spring-boot-starter</artifactId>
+                <version>${satoken.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-jwt</artifactId>
+                <version>${satoken.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-redis-jackson</artifactId>
+                <version>${satoken.version}</version>
+            </dependency>
+
+
             <!-- 通用工具-->
             <dependency>
                 <groupId>com.hh</groupId>
@@ -219,13 +239,6 @@
                 <version>${hh.version}</version>
             </dependency>
 
-            <!-- 安全模块-->
-            <dependency>
-                <groupId>com.hh</groupId>
-                <artifactId>hh-security</artifactId>
-                <version>${hh.version}</version>
-            </dependency>
-
             <!-- 缓存服务-->
             <dependency>
                 <groupId>com.hh</groupId>
@@ -236,6 +249,18 @@
             <dependency>
                 <groupId>com.hh</groupId>
                 <artifactId>hh-web</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.warm</groupId>
+                <artifactId>hh-satoken</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.hh</groupId>
+                <artifactId>hh-security</artifactId>
                 <version>${hh.version}</version>
             </dependency>
 

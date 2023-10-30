@@ -1,5 +1,7 @@
 package com.hh.security.web.service;
 
+import com.hh.common.constant.UserConstants;
+import com.hh.security.utils.SecurityUtils;
 import com.hh.system.api.ISysMenuApi;
 import com.hh.system.api.ISysRoleApi;
 import com.hh.system.api.domain.SysRole;
@@ -34,8 +36,8 @@ public class SysPermissionService {
     public Set<String> getRolePermission(SysUser user) {
         Set<String> roles = new HashSet<String>();
         // 管理员拥有所有权限
-        if (user.isAdmin()) {
-            roles.add("admin");
+        if (SecurityUtils.isAdminU(user.getUserId())) {
+            roles.add(UserConstants.SUPER_ADMIN);
         } else {
             roles.addAll(roleService.selectRolePermissionByUserId(user.getUserId()));
         }
@@ -51,8 +53,8 @@ public class SysPermissionService {
     public Set<String> getMenuPermission(SysUser user) {
         Set<String> perms = new HashSet<String>();
         // 管理员拥有所有权限
-        if (user.isAdmin()) {
-            perms.add("*:*:*");
+        if (SecurityUtils.isAdminU(user.getUserId())) {
+            perms.add("*");
         } else {
             List<SysRole> roles = user.getRoles();
             if (!CollectionUtils.isEmpty(roles)) {
