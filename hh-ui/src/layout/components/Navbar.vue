@@ -13,7 +13,7 @@
           filterable
           reserve-keyword
           placeholder="选择租户"
-          v-if="userId === '1'"
+          v-if="userId === '1' && tenantEnabled"
           @change="dynamicTenantEvent"
           @clear="dynamicClearEvent"
         >
