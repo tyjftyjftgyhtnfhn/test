@@ -1,4 +1,4 @@
-package com.hh.satoken.utils;
+package com.hh.satoken.helper;
 
 import cn.dev33.satoken.secure.BCrypt;
 import cn.dev33.satoken.stp.StpUtil;
@@ -14,7 +14,7 @@ import java.util.Objects;
  *
  * @author hh
  */
-public class LoginUtil {
+public class LoginHelper {
 
     public static final String LOGIN_USER = "LOGIN_USER";
 
@@ -122,7 +122,7 @@ public class LoginUtil {
      * @param id userId或者RoleId
      * @return 结果
      */
-    public static boolean isAdmin(Long id) {
+    public static boolean isSuperAdmin(Long id) {
         return id != null && 1L == id;
     }
 
@@ -131,8 +131,8 @@ public class LoginUtil {
      *
      * @return 结果
      */
-    public static boolean isAdmin() {
-        return isAdmin(getUserId());
+    public static boolean isSuperAdmin() {
+        return isSuperAdmin(getUserId());
     }
 
 }

@@ -7,7 +7,7 @@ import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.spring.SpringUtils;
 import com.hh.datascope.annotaion.DataScope;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysDept;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.vo.TreeSelect;
@@ -175,7 +175,7 @@ public class SysDeptServiceImpl extends BaseServiceImpl<SysDeptMapper, SysDept> 
      */
     @Override
     public void checkDeptDataScope(Long deptId) {
-        if (!LoginUtil.isAdmin(LoginUtil.getUserId())) {
+        if (!LoginHelper.isSuperAdmin(LoginHelper.getUserId())) {
             SysDept dept = new SysDept();
             dept.setDeptId(deptId);
             List<SysDept> depts = SpringUtils.getAopProxy(this).selectDeptList(dept);

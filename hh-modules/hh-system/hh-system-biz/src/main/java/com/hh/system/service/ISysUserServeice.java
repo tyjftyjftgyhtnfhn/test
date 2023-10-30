@@ -76,6 +76,14 @@ public interface ISysUserServeice extends IBaseService<SysUser> {
     public boolean checkUserNameUnique(SysUser user);
 
     /**
+     * 校验用户是否唯一
+     *
+     * @param user 用户信息
+     * @return 结果
+     */
+    public boolean checkUserUnique(SysUser user);
+
+    /**
      * 校验手机号码是否唯一
      *
      * @param user 用户信息

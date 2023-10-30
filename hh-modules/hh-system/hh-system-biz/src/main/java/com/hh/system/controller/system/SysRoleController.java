@@ -9,7 +9,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.utils.PageUtils;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.security.web.service.TokenService;
 import com.hh.system.api.domain.SysDept;
@@ -89,7 +89,7 @@ public class SysRoleController extends BaseController {
         } else if (!roleService.checkRoleKeyUnique(role)) {
             return error("新增角色'" + role.getRoleName() + "'失败，角色权限已存在");
         }
-        role.setCreateBy(LoginUtil.getUsername());
+        role.setCreateBy(LoginHelper.getUsername());
         return toAjax(roleService.insertRole(role));
 
     }
@@ -108,15 +108,15 @@ public class SysRoleController extends BaseController {
         } else if (!roleService.checkRoleKeyUnique(role)) {
             return error("修改角色'" + role.getRoleName() + "'失败，角色权限已存在");
         }
-        role.setUpdateBy(LoginUtil.getUsername());
+        role.setUpdateBy(LoginHelper.getUsername());
 
         if (roleService.updateRole(role) > 0) {
             // 更新缓存用户权限
-            LoginUser loginUser = LoginUtil.get();
-            if (StringUtils.isNotNull(loginUser.getUser()) && !LoginUtil.isAdmin(loginUser.getUser().getUserId())) {
+            LoginUser loginUser = LoginHelper.get();
+            if (StringUtils.isNotNull(loginUser.getUser()) && !LoginHelper.isSuperAdmin(loginUser.getUser().getUserId())) {
                 loginUser.setPermissions(permissionService.getMenuPermission(loginUser.getUser()));
                 loginUser.setUser(userService.selectUserByUserName(loginUser.getUser().getUserName()));
-                LoginUtil.set(loginUser);
+                LoginHelper.set(loginUser);
             }
             return success();
         }
@@ -144,7 +144,7 @@ public class SysRoleController extends BaseController {
     public AjaxResult changeStatus(@RequestBody SysRole role) {
         roleService.checkRoleAllowed(role);
         roleService.checkRoleDataScope(role.getRoleId());
-        role.setUpdateBy(LoginUtil.getUsername());
+        role.setUpdateBy(LoginHelper.getUsername());
         return toAjax(roleService.updateRoleStatus(role));
     }
 

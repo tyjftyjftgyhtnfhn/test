@@ -1,5 +1,7 @@
 package com.hh.system.service.impl;
 
+import cn.hutool.core.util.ObjectUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.UserConstants;
 import com.hh.common.core.text.Convert;
@@ -12,6 +14,7 @@ import com.hh.redis.cache.RedisUtil;
 import com.hh.system.api.domain.SysConfig;
 import com.hh.system.mapper.SysConfigMapper;
 import com.hh.system.service.ISysConfigService;
+import com.hh.tenant.helper.TenantHelper;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -202,5 +205,21 @@ public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysCo
      */
     private String getCacheKey(String configKey) {
         return CacheConstants.SYS_CONFIG_KEY + configKey;
+    }
+
+    /**
+     * 获取注册开关
+     * @param tenantId 租户id
+     * @return true开启，false关闭
+     */
+    @Override
+    public boolean selectRegisterEnabled(String tenantId) {
+        SysConfig retConfig = baseMapper.selectOne(new LambdaQueryWrapper<SysConfig>()
+                .eq(SysConfig::getConfigKey, "sys.account.registerUser")
+                .eq(TenantHelper.isEnable(),SysConfig::getTenantId, tenantId));
+        if (ObjectUtil.isNull(retConfig)) {
+            return false;
+        }
+        return cn.hutool.core.convert.Convert.toBool(retConfig.getConfigValue());
     }
 }

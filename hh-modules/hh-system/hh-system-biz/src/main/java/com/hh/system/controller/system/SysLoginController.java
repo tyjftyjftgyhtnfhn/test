@@ -8,7 +8,7 @@ import com.hh.common.core.domain.R;
 import com.hh.common.utils.MapstructUtils;
 import com.hh.common.utils.StreamUtils;
 import com.hh.common.utils.StringUtils;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.system.api.domain.SysMenu;
 import com.hh.system.api.domain.SysTenant;
@@ -85,7 +85,11 @@ public class SysLoginController {
      */
     @GetMapping("getInfo")
     public AjaxResult getInfo() {
-        SysUser user = LoginUtil.get().getUser();
+        SysUser user = LoginHelper.get().getUser();
+        if (TenantHelper.isEnable() && LoginHelper.isSuperAdmin()) {
+            // 超级管理员 如果重新加载用户信息需清除动态租户
+            TenantHelper.clearDynamic();
+        }
         // 角色集合
         Set<String> roles = permissionService.getRolePermission(user);
         // 权限集合
@@ -104,7 +108,7 @@ public class SysLoginController {
      */
     @GetMapping("getRouters")
     public AjaxResult getRouters() {
-        Long userId = LoginUtil.getUserId();
+        Long userId = LoginHelper.getUserId();
         List<SysMenu> menus = menuService.selectMenuTreeByUserId(userId);
         return AjaxResult.success(menuService.buildMenus(menus));
     }

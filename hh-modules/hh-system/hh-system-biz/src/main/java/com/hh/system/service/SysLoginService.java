@@ -14,7 +14,7 @@ import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.common.utils.sign.RsaUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.security.enums.UserStatus;
 import com.hh.security.web.service.SysPasswordService;
 import com.hh.security.web.service.SysPermissionService;
@@ -89,7 +89,7 @@ public class SysLoginService {
             recordLoginInfo(loginUser.getUserId());
             loginUser.setTenantId(loginBody.getTenantId());
             StpUtil.login(loginUser.getUserId());
-            LoginUtil.set(loginUser);
+            LoginHelper.set(loginUser);
             // 生成token
             return tokenService.createToken(loginUser);
         } catch (Exception e) {
@@ -101,8 +101,8 @@ public class SysLoginService {
 
     public void logout() {
         try {
-            LoginUser loginUser = LoginUtil.get();
-            if (TenantHelper.isEnable() && LoginUtil.isAdmin()) {
+            LoginUser loginUser = LoginHelper.get();
+            if (TenantHelper.isEnable() && LoginHelper.isSuperAdmin()) {
                 // 超级管理员 登出清除动态租户
                 TenantHelper.clearDynamic();
             }

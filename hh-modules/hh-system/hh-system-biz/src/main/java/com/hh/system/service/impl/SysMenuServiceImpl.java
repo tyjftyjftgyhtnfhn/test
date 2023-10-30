@@ -7,7 +7,7 @@ import com.hh.common.constant.Constants;
 import com.hh.common.constant.UserConstants;
 import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysMenu;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.vo.MetaVo;
@@ -67,7 +67,7 @@ public class SysMenuServiceImpl extends BaseServiceImpl<SysMenuMapper, SysMenu> 
     public List<SysMenu> selectMenuList(SysMenu menu, Long userId) {
         List<SysMenu> menuList;
         // 管理员显示所有菜单信息
-        if (LoginUtil.isAdmin(userId)) {
+        if (LoginHelper.isSuperAdmin(userId)) {
             menuList = menuMapper.selectMenuList(menu);
         } else {
             menu.getParams().put("userId", userId);
@@ -121,7 +121,7 @@ public class SysMenuServiceImpl extends BaseServiceImpl<SysMenuMapper, SysMenu> 
     @Override
     public List<SysMenu> selectMenuTreeByUserId(Long userId) {
         List<SysMenu> menus;
-        if (LoginUtil.isAdmin(userId)) {
+        if (LoginHelper.isSuperAdmin(userId)) {
             menus = menuMapper.selectMenuTreeAll();
         } else {
             menus = menuMapper.selectMenuTreeByUserId(userId);

@@ -11,7 +11,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 /**
  * sa-token 配置
  *
- * @author Lion Li
+ * @author hh
  */
 @Configuration
 public class SaTokenConfig implements WebMvcConfigurer {

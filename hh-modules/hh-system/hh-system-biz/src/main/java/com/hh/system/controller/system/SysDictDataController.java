@@ -9,7 +9,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.utils.PageUtils;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysDictData;
 import com.hh.system.service.ISysDictDataService;
 import com.hh.system.service.ISysDictTypeService;
@@ -80,7 +80,7 @@ public class SysDictDataController extends BaseController {
     @Log(title = "字典数据", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysDictData dict) {
-        dict.setCreateBy(LoginUtil.getUsername());
+        dict.setCreateBy(LoginHelper.getUsername());
         return toAjax(dictDataService.insertDictData(dict));
     }
 
@@ -91,7 +91,7 @@ public class SysDictDataController extends BaseController {
     @Log(title = "字典数据", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysDictData dict) {
-        dict.setUpdateBy(LoginUtil.getUsername());
+        dict.setUpdateBy(LoginHelper.getUsername());
         return toAjax(dictDataService.updateDictData(dict));
     }
 

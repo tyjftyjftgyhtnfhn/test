@@ -8,7 +8,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.utils.PageUtils;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysPost;
 import com.hh.system.service.ISysPostService;
 import org.springframework.validation.annotation.Validated;
@@ -70,7 +70,7 @@ public class SysPostController extends BaseController {
         } else if (!postService.checkPostCodeUnique(post)) {
             return error("新增岗位'" + post.getPostName() + "'失败，岗位编码已存在");
         }
-        post.setCreateBy(LoginUtil.getUsername());
+        post.setCreateBy(LoginHelper.getUsername());
         return toAjax(postService.insertPost(post));
     }
 
@@ -86,7 +86,7 @@ public class SysPostController extends BaseController {
         } else if (!postService.checkPostCodeUnique(post)) {
             return error("修改岗位'" + post.getPostName() + "'失败，岗位编码已存在");
         }
-        post.setUpdateBy(LoginUtil.getUsername());
+        post.setUpdateBy(LoginHelper.getUsername());
         return toAjax(postService.updatePost(post));
     }
 

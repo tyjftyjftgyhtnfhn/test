@@ -6,7 +6,7 @@ import com.hh.common.exception.user.UserPasswordNotMatchException;
 import com.hh.common.exception.user.UserPasswordRetryLimitExceedException;
 import com.hh.common.utils.MessageUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysUser;
 import com.hh.thread.manager.AsyncManager;
 import com.hh.thread.manager.factory.AsyncFactory;
@@ -53,7 +53,7 @@ public class SysPasswordService {
             throw new UserPasswordRetryLimitExceedException(maxRetryCount, lockTime);
         }
 
-        if (!LoginUtil.matchesPassword(password, user.getPassword())) {
+        if (!LoginHelper.matchesPassword(password, user.getPassword())) {
             retryCount = retryCount + 1;
             AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL,
                     MessageUtils.message("user.password.retry.limit.count", retryCount)));
@@ -64,7 +64,7 @@ public class SysPasswordService {
         }
     }
     public boolean matches(SysUser user, String rawPassword) {
-        return LoginUtil.matchesPassword(rawPassword, user.getPassword());
+        return LoginHelper.matchesPassword(rawPassword, user.getPassword());
     }
 
     public void clearLoginRecordCache(String loginName) {

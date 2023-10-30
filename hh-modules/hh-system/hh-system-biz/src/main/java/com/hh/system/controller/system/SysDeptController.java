@@ -7,7 +7,7 @@ import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.StringUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysDept;
 import com.hh.system.service.ISysDeptService;
 import org.apache.commons.lang3.ArrayUtils;
@@ -69,7 +69,7 @@ public class SysDeptController extends BaseController {
         if (!deptService.checkDeptNameUnique(dept)) {
             return error("新增部门'" + dept.getDeptName() + "'失败，部门名称已存在");
         }
-        dept.setCreateBy(LoginUtil.getUsername());
+        dept.setCreateBy(LoginHelper.getUsername());
         return toAjax(deptService.insertDept(dept));
     }
 
@@ -89,7 +89,7 @@ public class SysDeptController extends BaseController {
         } else if (StringUtils.equals(UserConstants.DEPT_DISABLE, dept.getStatus()) && deptService.selectNormalChildrenDeptById(deptId) > 0) {
             return error("该部门包含未停用的子部门！");
         }
-        dept.setUpdateBy(LoginUtil.getUsername());
+        dept.setUpdateBy(LoginHelper.getUsername());
         return toAjax(deptService.updateDept(dept));
     }
 

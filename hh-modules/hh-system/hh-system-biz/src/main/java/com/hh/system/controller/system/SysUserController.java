@@ -11,7 +11,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.utils.PageUtils;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysDept;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
@@ -77,7 +77,7 @@ public class SysUserController extends BaseController {
     public AjaxResult importData(MultipartFile file, boolean updateSupport) throws Exception {
         ExcelUtil<SysUser> util = new ExcelUtil<SysUser>(SysUser.class);
         List<SysUser> userList = util.importExcel(file.getInputStream());
-        String operName = LoginUtil.getUsername();
+        String operName = LoginHelper.getUsername();
         String message = userService.importUser(userList, updateSupport, operName);
         return success(message);
     }
@@ -97,7 +97,7 @@ public class SysUserController extends BaseController {
         userService.checkUserDataScope(userId);
         AjaxResult ajax = AjaxResult.success();
         List<SysRole> roles = roleService.selectRoleAll();
-        ajax.put("roles", LoginUtil.isAdmin(userId) ? roles : roles.stream().filter(r -> !LoginUtil.isAdmin(r.getRoleId())).collect(Collectors.toList()));
+        ajax.put("roles", LoginHelper.isSuperAdmin(userId) ? roles : roles.stream().filter(r -> !LoginHelper.isSuperAdmin(r.getRoleId())).collect(Collectors.toList()));
         ajax.put("posts", postService.selectPostAll());
         if (StringUtils.isNotNull(userId)) {
             SysUser sysUser = userService.selectUserById(userId);
@@ -127,8 +127,8 @@ public class SysUserController extends BaseController {
                 return error("当前租户下用户名额不足，请联系管理员");
             }
         }
-        user.setCreateBy(LoginUtil.getUsername());
-        user.setPassword(LoginUtil.encryptPassword(user.getPassword()));
+        user.setCreateBy(LoginHelper.getUsername());
+        user.setPassword(LoginHelper.encryptPassword(user.getPassword()));
         return toAjax(userService.insertUser(user));
     }
 
@@ -148,7 +148,7 @@ public class SysUserController extends BaseController {
         } else if (StringUtils.isNotEmpty(user.getEmail()) && !userService.checkEmailUnique(user)) {
             return error("修改用户'" + user.getUserName() + "'失败，邮箱账号已存在");
         }
-        user.setUpdateBy(LoginUtil.getUsername());
+        user.setUpdateBy(LoginHelper.getUsername());
         return toAjax(userService.updateUser(user));
     }
 
@@ -159,7 +159,7 @@ public class SysUserController extends BaseController {
     @Log(title = "用户管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{userIds}")
     public AjaxResult remove(@PathVariable Long[] userIds) {
-        Long userId = LoginUtil.getUserId();
+        Long userId = LoginHelper.getUserId();
         if (ArrayUtils.contains(userIds, userId)) {
             return error("当前用户不能删除");
         }
@@ -175,8 +175,8 @@ public class SysUserController extends BaseController {
     public AjaxResult resetPwd(@RequestBody SysUser user) {
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
-        user.setPassword(LoginUtil.encryptPassword(user.getPassword()));
-        user.setUpdateBy(LoginUtil.getUsername());
+        user.setPassword(LoginHelper.encryptPassword(user.getPassword()));
+        user.setUpdateBy(LoginHelper.getUsername());
         return toAjax(userService.resetPwd(user));
     }
 
@@ -189,7 +189,7 @@ public class SysUserController extends BaseController {
     public AjaxResult changeStatus(@RequestBody SysUser user) {
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
-        user.setUpdateBy(LoginUtil.getUsername());
+        user.setUpdateBy(LoginHelper.getUsername());
         return toAjax(userService.updateUserStatus(user));
     }
 
@@ -203,7 +203,7 @@ public class SysUserController extends BaseController {
         SysUser user = userService.selectUserById(userId);
         List<SysRole> roles = roleService.selectRolesByUserId(userId);
         ajax.put("user", user);
-        ajax.put("roles", LoginUtil.isAdmin(userId) ? roles : roles.stream().filter(r -> !LoginUtil.isAdmin(r.getRoleId())).collect(Collectors.toList()));
+        ajax.put("roles", LoginHelper.isSuperAdmin(userId) ? roles : roles.stream().filter(r -> !LoginHelper.isSuperAdmin(r.getRoleId())).collect(Collectors.toList()));
         return ajax;
     }
 

@@ -8,7 +8,7 @@ import com.hh.common.exception.user.CaptchaExpireException;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.RegisterBody;
 import com.hh.thread.manager.AsyncManager;
@@ -57,11 +57,11 @@ public class SysRegisterService {
         } else if (password.length() < UserConstants.PASSWORD_MIN_LENGTH
                 || password.length() > UserConstants.PASSWORD_MAX_LENGTH) {
             msg = "密码长度必须在5到20个字符之间";
-        } else if (!userService.checkUserNameUnique(sysUser)) {
+        } else if (!userService.checkUserUnique(sysUser)) {
             msg = "保存用户'" + username + "'失败，注册账号已存在";
         } else {
             sysUser.setNickName(username);
-            sysUser.setPassword(LoginUtil.encryptPassword(password));
+            sysUser.setPassword(LoginHelper.encryptPassword(password));
             boolean regFlag = userService.registerUser(sysUser);
             if (!regFlag) {
                 msg = "注册失败,请联系系统管理人员";

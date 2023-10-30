@@ -3,7 +3,7 @@ package com.hh.datascope.aspect;
 import com.hh.common.core.domain.BaseEntity;
 import com.hh.common.utils.StringUtils;
 import com.hh.datascope.annotaion.DataScope;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.LoginUser;
@@ -61,11 +61,11 @@ public class DataScopeAspect {
 
     protected void handleDataScope(final JoinPoint joinPoint, DataScope controllerDataScope) {
         // 获取当前的用户
-        LoginUser loginUser = LoginUtil.get();
+        LoginUser loginUser = LoginHelper.get();
         if (StringUtils.isNotNull(loginUser)) {
             SysUser currentUser = loginUser.getUser();
             // 如果是超级管理员，则不过滤数据
-            if (StringUtils.isNotNull(currentUser) && !LoginUtil.isAdmin(currentUser.getUserId())) {
+            if (StringUtils.isNotNull(currentUser) && !LoginHelper.isSuperAdmin(currentUser.getUserId())) {
                 dataScopeFilter(joinPoint, currentUser, controllerDataScope.deptAlias(),
                         controllerDataScope.userAlias());
             }

@@ -1,5 +1,6 @@
 package com.hh.system.service.impl;
 
+import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.hh.common.constant.UserConstants;
@@ -9,15 +10,12 @@ import com.hh.common.utils.bean.BeanValidators;
 import com.hh.common.utils.spring.SpringUtils;
 import com.hh.datascope.annotaion.DataScope;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.satoken.utils.LoginUtil;
-import com.hh.system.api.domain.SysRole;
-import com.hh.system.api.domain.SysUser;
-import com.hh.system.api.domain.SysUserRole;
-import com.hh.system.api.domain.SysPost;
-import com.hh.system.api.domain.SysUserPost;
+import com.hh.satoken.helper.LoginHelper;
+import com.hh.system.api.domain.*;
 import com.hh.system.mapper.*;
 import com.hh.system.service.ISysConfigService;
 import com.hh.system.service.ISysUserServeice;
+import com.hh.tenant.helper.TenantHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -165,6 +163,20 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> 
     }
 
     /**
+     * 校验用户是否唯一
+     *
+     * @param user 用户信息
+     * @return 结果
+     */
+    @Override
+    public boolean checkUserUnique(SysUser user) {
+        return userMapper.exists(new LambdaQueryWrapper<SysUser>()
+                .eq(TenantHelper.isEnable(), SysUser::getTenantId, user.getTenantId())
+                .eq(SysUser::getUserName, user.getUserName())
+                .ne(ObjectUtil.isNotNull(user.getUserId()), SysUser::getUserId, user.getUserId()));
+    }
+
+    /**
      * 校验手机号码是否唯一
      *
      * @param user 用户信息
@@ -203,7 +215,7 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> 
      */
     @Override
     public void checkUserAllowed(SysUser user) {
-        if (StringUtils.isNotNull(user.getUserId()) && LoginUtil.isAdmin(user.getUserId())) {
+        if (StringUtils.isNotNull(user.getUserId()) && LoginHelper.isSuperAdmin(user.getUserId())) {
             throw new ServiceException("不允许操作超级管理员用户");
         }
     }
@@ -215,7 +227,7 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> 
      */
     @Override
     public void checkUserDataScope(Long userId) {
-        if (!LoginUtil.isAdmin()) {
+        if (!LoginHelper.isSuperAdmin()) {
             SysUser user = new SysUser();
             user.setUserId(userId);
             List<SysUser> users = SpringUtils.getAopProxy(this).selectUserList(user);
@@ -454,7 +466,7 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> 
                 SysUser u = userMapper.selectUserByUserName(user.getUserName());
                 if (StringUtils.isNull(u)) {
                     BeanValidators.validateWithException(validator, user);
-                    user.setPassword(LoginUtil.encryptPassword(password));
+                    user.setPassword(LoginHelper.encryptPassword(password));
                     user.setCreateBy(operName);
                     userMapper.insertUser(user);
                     successNum++;

@@ -8,7 +8,7 @@ import com.hh.common.core.domain.R;
 import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.ISysUserApi;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
@@ -54,11 +54,11 @@ public class ExecuteController extends BaseController {
     public TableDataInfo<FlowTask> toDoPage(FlowTask flowTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
         Page<FlowTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
-        List<SysRole> roles = LoginUtil.get().getUser().getRoles();
+        List<SysRole> roles = LoginHelper.get().getUser().getRoles();
         List<String> roleKeyList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
         flowTask.setPermissionList(roleKeyList);
-        flowTask.setTenantId(LoginUtil.get().getDeptId());
+        flowTask.setTenantId(LoginHelper.get().getDeptId());
         page = taskService.toDoPage(flowTask, page);
         page.getList().forEach(instance -> {
             if (StrUtil.isNotBlank(instance.getApprover())) {
@@ -82,7 +82,7 @@ public class ExecuteController extends BaseController {
     public TableDataInfo<FlowHisTask> donePage(FlowHisTask flowHisTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
         Page<FlowHisTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
-        flowHisTask.setTenantId(LoginUtil.get().getDeptId());
+        flowHisTask.setTenantId(LoginHelper.get().getDeptId());
         page = hisTaskService.donePage(flowHisTask, page);
         page.getList().forEach(hisTask -> {
             if (StrUtil.isNotBlank(hisTask.getApprover())) {

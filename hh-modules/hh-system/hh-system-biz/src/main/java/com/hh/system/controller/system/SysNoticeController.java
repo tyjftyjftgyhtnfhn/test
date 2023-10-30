@@ -7,7 +7,7 @@ import com.hh.common.core.page.TableDataInfo;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.utils.PageUtils;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysNotice;
 import com.hh.system.service.ISysNoticeService;
 import org.springframework.validation.annotation.Validated;
@@ -54,7 +54,7 @@ public class SysNoticeController extends BaseController {
     @Log(title = "通知公告", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysNotice notice) {
-        notice.setCreateBy(LoginUtil.getUsername());
+        notice.setCreateBy(LoginHelper.getUsername());
         return toAjax(noticeService.insertNotice(notice));
     }
 
@@ -65,7 +65,7 @@ public class SysNoticeController extends BaseController {
     @Log(title = "通知公告", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysNotice notice) {
-        notice.setUpdateBy(LoginUtil.getUsername());
+        notice.setUpdateBy(LoginHelper.getUsername());
         return toAjax(noticeService.updateNotice(notice));
     }
 

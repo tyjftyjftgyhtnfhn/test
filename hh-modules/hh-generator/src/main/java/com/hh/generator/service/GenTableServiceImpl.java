@@ -16,7 +16,7 @@ import com.hh.generator.mapper.GenTableMapper;
 import com.hh.generator.util.FreemarkerUtils;
 import com.hh.generator.util.GenUtils;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import freemarker.template.Configuration;
 import freemarker.template.TemplateException;
 import org.apache.commons.io.FileUtils;
@@ -165,7 +165,7 @@ public class GenTableServiceImpl extends BaseServiceImpl<GenTableMapper, GenTabl
     @Override
     @Transactional
     public void importGenTable(List<GenTable> tableList) {
-        String operName = LoginUtil.getUsername();
+        String operName = LoginHelper.getUsername();
         try {
             for (GenTable table : tableList) {
                 String tableName = table.getTableName();

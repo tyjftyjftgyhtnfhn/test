@@ -8,7 +8,7 @@ import com.hh.common.utils.ip.IpUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessStatus;
 import com.hh.log.filter.PropertyPreExcludeFilter;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysOperLog;
 import com.hh.thread.manager.AsyncManager;
@@ -83,7 +83,7 @@ public class LogAspect {
     protected void handleLog(final JoinPoint joinPoint, Log controllerLog, final Exception e, Object jsonResult) {
         try {
             // 获取当前的用户
-            LoginUser loginUser = LoginUtil.get();
+            LoginUser loginUser = LoginHelper.get();
 
             // *========数据库日志=========*//
             SysOperLog operLog = new SysOperLog();

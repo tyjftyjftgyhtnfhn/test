@@ -11,7 +11,7 @@ import com.hh.common.utils.uuid.IdUtils;
 import com.hh.mybatis.domain.QueryParam;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.mybatis.utils.PageUtils;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysRole;
 import com.hh.test.domain.TestLeave;
@@ -87,11 +87,11 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     public boolean insert(TestLeave testLeave) {
         FlowType testLeaveSerial = getFlowType(testLeave);
         Long id = IdUtils.snowflakeId();
-        LoginUser user = LoginUtil.get();
+        LoginUser user = LoginHelper.get();
         FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
-                .tenantId(LoginUtil.get().getDeptId());
+                .tenantId(LoginHelper.get().getDeptId());
         FlowInstance instance = insService.start(String.valueOf(id), flowParams);
         testLeave.setId(id);
         testLeave.setInstanceId(instance.getId());
@@ -121,7 +121,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     @Transactional(rollbackFor = Exception.class)
     public boolean submit(Long id) {
         TestLeave testLeave = getById(id);
-        LoginUser user = LoginUtil.get();
+        LoginUser user = LoginHelper.get();
         FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
                 .skipType(SkipType.PASS.getKey());
@@ -141,7 +141,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     @Transactional(rollbackFor = Exception.class)
     public Boolean handle(TestLeave testLeave, Long taskId, String skipType, String message) {
         // 设置流转参数
-        LoginUser user = LoginUtil.get();
+        LoginUser user = LoginHelper.get();
         FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
                 .skipType(skipType)

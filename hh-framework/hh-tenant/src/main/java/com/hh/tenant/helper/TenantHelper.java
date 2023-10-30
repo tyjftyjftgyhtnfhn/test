@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.core.plugins.InterceptorIgnoreHelper;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.StringUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.satoken.utils.LoginUtil;
+import com.hh.satoken.helper.LoginHelper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -87,7 +87,7 @@ public class TenantHelper {
             TEMP_DYNAMIC_TENANT.set(tenantId);
             return;
         }
-        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + ":" + LoginUtil.getUserId();
+        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + ":" + LoginHelper.getUserId();
         RedisUtil.setCacheObject(cacheKey, tenantId);
         SaHolder.getStorage().set(cacheKey, tenantId);
     }
@@ -101,7 +101,7 @@ public class TenantHelper {
         if (RequestContextHolder.getRequestAttributes() == null) {
             return TEMP_DYNAMIC_TENANT.get();
         }
-        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + LoginUtil.getUserId();
+        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + LoginHelper.getUserId();
         String tenantId = (String) SaHolder.getStorage().get(cacheKey);
         if (StringUtils.isNotBlank(tenantId)) {
             return tenantId;
@@ -119,7 +119,7 @@ public class TenantHelper {
             TEMP_DYNAMIC_TENANT.remove();
             return;
         }
-        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + ":" + LoginUtil.getUserId();
+        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + ":" + LoginHelper.getUserId();
         RedisUtil.deleteObject(cacheKey);
         SaHolder.getStorage().delete(cacheKey);
     }
@@ -130,7 +130,7 @@ public class TenantHelper {
     public static String getTenantId() {
         String tenantId = TenantHelper.getDynamic();
         if (StringUtils.isBlank(tenantId)) {
-            tenantId = LoginUtil.getTenantId();
+            tenantId = LoginHelper.getTenantId();
         }
         return tenantId;
     }
