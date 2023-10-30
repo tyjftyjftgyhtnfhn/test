@@ -8,7 +8,7 @@ import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.utils.PageUtils;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import com.hh.system.api.domain.SysDictType;
 import com.hh.system.service.ISysDictTypeService;
 import org.springframework.validation.annotation.Validated;
@@ -65,7 +65,7 @@ public class SysDictTypeController extends BaseController {
         if (!dictTypeService.checkDictTypeUnique(dict)) {
             return error("新增字典'" + dict.getDictName() + "'失败，字典类型已存在");
         }
-        dict.setCreateBy(SecurityUtils.getUsername());
+        dict.setCreateBy(LoginUtil.getUsername());
         return toAjax(dictTypeService.insertDictType(dict));
     }
 
@@ -79,7 +79,7 @@ public class SysDictTypeController extends BaseController {
         if (!dictTypeService.checkDictTypeUnique(dict)) {
             return error("修改字典'" + dict.getDictName() + "'失败，字典类型已存在");
         }
-        dict.setUpdateBy(SecurityUtils.getUsername());
+        dict.setUpdateBy(LoginUtil.getUsername());
         return toAjax(dictTypeService.updateDictType(dict));
     }
 

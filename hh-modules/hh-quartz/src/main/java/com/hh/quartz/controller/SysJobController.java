@@ -15,7 +15,7 @@ import com.hh.quartz.domain.SysJob;
 import com.hh.quartz.service.ISysJobService;
 import com.hh.quartz.util.CronUtils;
 import com.hh.quartz.util.ScheduleUtils;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import org.quartz.SchedulerException;
 import org.springframework.web.bind.annotation.*;
 
@@ -86,7 +86,7 @@ public class SysJobController extends BaseController {
         } else if (!ScheduleUtils.whiteList(job.getInvokeTarget())) {
             return error("新增任务'" + job.getJobName() + "'失败，目标字符串不在白名单内");
         }
-        job.setCreateBy(SecurityUtils.getUsername());
+        job.setCreateBy(LoginUtil.getUsername());
         return toAjax(jobService.insertJob(job));
     }
 
@@ -110,7 +110,7 @@ public class SysJobController extends BaseController {
         } else if (!ScheduleUtils.whiteList(job.getInvokeTarget())) {
             return error("修改任务'" + job.getJobName() + "'失败，目标字符串不在白名单内");
         }
-        job.setUpdateBy(SecurityUtils.getUsername());
+        job.setUpdateBy(LoginUtil.getUsername());
         return toAjax(jobService.updateJob(job));
     }
 

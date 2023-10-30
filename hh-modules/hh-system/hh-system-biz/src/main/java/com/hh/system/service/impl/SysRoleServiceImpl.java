@@ -6,7 +6,7 @@ import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.spring.SpringUtils;
 import com.hh.datascope.annotaion.DataScope;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.SysUserRole;
@@ -176,7 +176,7 @@ public class SysRoleServiceImpl extends BaseServiceImpl<SysRoleMapper, SysRole> 
      */
     @Override
     public void checkRoleDataScope(Long roleId) {
-        if (!SysUser.isAdmin(SecurityUtils.getUserId())) {
+        if (!SysUser.isAdmin(LoginUtil.getUserId())) {
             SysRole role = new SysRole();
             role.setRoleId(roleId);
             List<SysRole> roles = SpringUtils.getAopProxy(this).selectRoleList(role);

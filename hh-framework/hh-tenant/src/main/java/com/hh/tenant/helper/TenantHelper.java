@@ -7,7 +7,7 @@ import com.baomidou.mybatisplus.core.plugins.InterceptorIgnoreHelper;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.StringUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -93,7 +93,7 @@ public class TenantHelper {
             return;
         }
         HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
-        String cacheKey = DYNAMIC_TENANT_KEY + ":" + SecurityUtils.getUserId();
+        String cacheKey = DYNAMIC_TENANT_KEY + ":" + LoginUtil.getUserId();
         RedisUtil.setCacheObject(cacheKey, tenantId);
         request.setAttribute(cacheKey, tenantId);
     }
@@ -109,7 +109,7 @@ public class TenantHelper {
             return TEMP_DYNAMIC_TENANT.get();
         }
         HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
-        String cacheKey = DYNAMIC_TENANT_KEY + ":" + SecurityUtils.getUserId();
+        String cacheKey = DYNAMIC_TENANT_KEY + ":" + LoginUtil.getUserId();
         String tenantId = (String)request.getAttribute(cacheKey);
         if (StringUtils.isNotBlank(tenantId)) {
             return tenantId;
@@ -129,7 +129,7 @@ public class TenantHelper {
             return;
         }
         HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
-        String cacheKey = DYNAMIC_TENANT_KEY + ":" + SecurityUtils.getUserId();
+        String cacheKey = DYNAMIC_TENANT_KEY + ":" + LoginUtil.getUserId();
         RedisUtil.deleteObject(cacheKey);
         request.removeAttribute(cacheKey);
     }
@@ -140,7 +140,7 @@ public class TenantHelper {
     public static String getTenantId() {
         String tenantId = TenantHelper.getDynamic();
         if (StringUtils.isBlank(tenantId)) {
-            tenantId = SecurityUtils.getTenantId();
+            tenantId = LoginUtil.getTenantId();
         }
         return tenantId;
     }

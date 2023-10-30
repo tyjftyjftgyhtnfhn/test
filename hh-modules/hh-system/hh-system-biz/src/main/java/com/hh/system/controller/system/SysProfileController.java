@@ -8,7 +8,7 @@ import com.hh.common.utils.file.FileUploadUtils;
 import com.hh.common.utils.file.MimeTypeUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import com.hh.security.web.service.TokenService;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.LoginUser;
@@ -37,7 +37,7 @@ public class SysProfileController extends BaseController {
      */
     @GetMapping
     public AjaxResult profile() {
-        LoginUser loginUser = SecurityUtils.getLoginUser();
+        LoginUser loginUser = LoginUtil.get();
         SysUser user = loginUser.getUser();
         AjaxResult ajax = AjaxResult.success(user);
         ajax.put("roleGroup", userService.selectUserRoleGroup(loginUser.getUsername()));
@@ -51,7 +51,7 @@ public class SysProfileController extends BaseController {
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult updateProfile(@RequestBody SysUser user) {
-        LoginUser loginUser = SecurityUtils.getLoginUser();
+        LoginUser loginUser = LoginUtil.get();
         SysUser sysUser = loginUser.getUser();
         user.setUserName(sysUser.getUserName());
         if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user)) {
@@ -70,7 +70,7 @@ public class SysProfileController extends BaseController {
             sysUser.setPhonenumber(user.getPhonenumber());
             sysUser.setEmail(user.getEmail());
             sysUser.setSex(user.getSex());
-            SecurityUtils.setLoginUser(loginUser);
+            LoginUtil.set(loginUser);
             return success();
         }
         return error("修改个人信息异常，请联系管理员");
@@ -82,19 +82,19 @@ public class SysProfileController extends BaseController {
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping("/updatePwd")
     public AjaxResult updatePwd(String oldPassword, String newPassword) {
-        LoginUser loginUser = SecurityUtils.getLoginUser();
+        LoginUser loginUser = LoginUtil.get();
         String userName = loginUser.getUsername();
         String password = loginUser.getPassword();
-        if (!SecurityUtils.matchesPassword(oldPassword, password)) {
+        if (!LoginUtil.matchesPassword(oldPassword, password)) {
             return error("修改密码失败，旧密码错误");
         }
-        if (SecurityUtils.matchesPassword(newPassword, password)) {
+        if (LoginUtil.matchesPassword(newPassword, password)) {
             return error("新密码不能与旧密码相同");
         }
-        if (userService.resetUserPwd(userName, SecurityUtils.encryptPassword(newPassword)) > 0) {
+        if (userService.resetUserPwd(userName, LoginUtil.encryptPassword(newPassword)) > 0) {
             // 更新缓存用户密码
-            loginUser.getUser().setPassword(SecurityUtils.encryptPassword(newPassword));
-            SecurityUtils.setLoginUser(loginUser);
+            loginUser.getUser().setPassword(LoginUtil.encryptPassword(newPassword));
+            LoginUtil.set(loginUser);
             return success();
         }
         return error("修改密码异常，请联系管理员");
@@ -107,14 +107,14 @@ public class SysProfileController extends BaseController {
     @PostMapping("/avatar")
     public AjaxResult avatar(@RequestParam("avatarfile") MultipartFile file) throws Exception {
         if (!file.isEmpty()) {
-            LoginUser loginUser = SecurityUtils.getLoginUser();
+            LoginUser loginUser = LoginUtil.get();
             String avatar = FileUploadUtils.upload(HhConfig.getAvatarPath(), file, MimeTypeUtils.IMAGE_EXTENSION);
             if (userService.updateUserAvatar(loginUser.getUsername(), avatar)) {
                 AjaxResult ajax = AjaxResult.success();
                 ajax.put("imgUrl", avatar);
                 // 更新缓存用户头像
                 loginUser.getUser().setAvatar(avatar);
-                SecurityUtils.setLoginUser(loginUser);
+                LoginUtil.set(loginUser);
                 return ajax;
             }
         }

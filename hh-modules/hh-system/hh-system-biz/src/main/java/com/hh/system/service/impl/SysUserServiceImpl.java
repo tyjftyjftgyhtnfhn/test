@@ -9,7 +9,7 @@ import com.hh.common.utils.bean.BeanValidators;
 import com.hh.common.utils.spring.SpringUtils;
 import com.hh.datascope.annotaion.DataScope;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.domain.SysUserRole;
@@ -215,7 +215,7 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> 
      */
     @Override
     public void checkUserDataScope(Long userId) {
-        if (!SysUser.isAdmin(SecurityUtils.getUserId())) {
+        if (!SysUser.isAdmin(LoginUtil.getUserId())) {
             SysUser user = new SysUser();
             user.setUserId(userId);
             List<SysUser> users = SpringUtils.getAopProxy(this).selectUserList(user);
@@ -454,7 +454,7 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> 
                 SysUser u = userMapper.selectUserByUserName(user.getUserName());
                 if (StringUtils.isNull(u)) {
                     BeanValidators.validateWithException(validator, user);
-                    user.setPassword(SecurityUtils.encryptPassword(password));
+                    user.setPassword(LoginUtil.encryptPassword(password));
                     user.setCreateBy(operName);
                     userMapper.insertUser(user);
                     successNum++;

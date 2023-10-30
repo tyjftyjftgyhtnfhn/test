@@ -97,11 +97,15 @@ security:
     - /**/*.css
     - /**/*.js
     - /profile/**
-    # 公共路径
-    - /webjars/**"
     # swagger 文档配置
+    - /swagger-ui.html
+    - /swagger-ui/**
+    - /swagger-resources/**
+    - /webjars/**"
     - /*/api-docs
     - /*/api-docs/**
+    - /druid/**
+
 
 # MyBatis-plus配置
 mybatis-plus:

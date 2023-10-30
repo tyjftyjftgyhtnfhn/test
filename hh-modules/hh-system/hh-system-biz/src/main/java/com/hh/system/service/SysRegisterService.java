@@ -8,7 +8,7 @@ import com.hh.common.exception.user.CaptchaExpireException;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import com.hh.system.api.SysUserApiImpl;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.RegisterBody;
@@ -62,7 +62,7 @@ public class SysRegisterService {
             msg = "保存用户'" + username + "'失败，注册账号已存在";
         } else {
             sysUser.setNickName(username);
-            sysUser.setPassword(SecurityUtils.encryptPassword(password));
+            sysUser.setPassword(LoginUtil.encryptPassword(password));
             boolean regFlag = userService.registerUser(sysUser);
             if (!regFlag) {
                 msg = "注册失败,请联系系统管理人员";

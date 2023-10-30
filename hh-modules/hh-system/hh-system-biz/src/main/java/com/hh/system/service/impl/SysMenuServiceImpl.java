@@ -7,7 +7,7 @@ import com.hh.common.constant.Constants;
 import com.hh.common.constant.UserConstants;
 import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import com.hh.system.api.domain.SysMenu;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
@@ -122,7 +122,7 @@ public class SysMenuServiceImpl extends BaseServiceImpl<SysMenuMapper, SysMenu> 
     @Override
     public List<SysMenu> selectMenuTreeByUserId(Long userId) {
         List<SysMenu> menus;
-        if (SecurityUtils.isAdminU(userId)) {
+        if (LoginUtil.isAdminU(userId)) {
             menus = menuMapper.selectMenuTreeAll();
         } else {
             menus = menuMapper.selectMenuTreeByUserId(userId);

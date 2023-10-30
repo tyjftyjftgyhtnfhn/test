@@ -15,7 +15,7 @@ import com.hh.common.utils.ip.IpUtils;
 import com.hh.common.utils.sign.RsaUtils;
 import com.hh.redis.cache.RedisUtil;
 import com.hh.security.enums.UserStatus;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import com.hh.security.web.service.SysPasswordService;
 import com.hh.security.web.service.SysPermissionService;
 import com.hh.security.web.service.TokenService;
@@ -90,7 +90,7 @@ public class SysLoginService {
             recordLoginInfo(loginUser.getUserId());
             loginUser.setTenantId(loginBody.getTenantId());
             StpUtil.login(loginUser.getUserId());
-            SecurityUtils.setLoginUser(loginUser);
+            LoginUtil.set(loginUser);
             // 生成token
             return tokenService.createToken(loginUser);
         } catch (Exception e) {
@@ -102,7 +102,7 @@ public class SysLoginService {
 
     public void logout() {
         try {
-            LoginUser loginUser = SecurityUtils.getLoginUser();
+            LoginUser loginUser = LoginUtil.get();
             if (ObjectUtil.isNotNull(loginUser)) {
                 String userName = loginUser.getUsername();
                 // 记录用户退出日志

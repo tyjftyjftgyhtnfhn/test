@@ -16,7 +16,7 @@ import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.domain.QueryParam;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.mybatis.utils.PageUtils;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import com.hh.system.api.domain.*;
 import com.hh.system.mapper.*;
 import com.hh.system.service.ISysTenantService;
@@ -134,7 +134,7 @@ public class SysTenantServiceImpl extends BaseServiceImpl<SysTenantMapper, SysTe
         user.setTenantId(tenantId);
         user.setUserName(sysTenant.getUsername());
         user.setNickName(sysTenant.getUsername());
-        user.setPassword(SecurityUtils.encryptPassword(sysTenant.getPassword()));
+        user.setPassword(LoginUtil.encryptPassword(sysTenant.getPassword()));
         user.setDeptId(deptId);
         userMapper.insert(user);
         //新增系统用户后，默认当前用户为部门的负责人

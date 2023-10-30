@@ -2,7 +2,7 @@ package com.hh.satoken.service;
 
 import cn.dev33.satoken.stp.StpInterface;
 import com.hh.common.constant.UserConstants;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -22,8 +22,8 @@ public class StpInterfaceImpl implements StpInterface {
      */
     @Override
     public List<String> getPermissionList(Object loginId, String loginType) {
-        if (SecurityUtils.getLoginUser() != null) {
-            return new ArrayList<>(SecurityUtils.getLoginUser().getPermissions());
+        if (LoginUtil.get() != null) {
+            return new ArrayList<>(LoginUtil.get().getPermissions());
         }
         return new ArrayList<>();
 
@@ -34,8 +34,8 @@ public class StpInterfaceImpl implements StpInterface {
      */
     @Override
     public List<String> getRoleList(Object loginId, String loginType) {
-        if (SecurityUtils.getLoginUser() != null) {
-            Set<String> rolePermissions = SecurityUtils.getLoginUser().getRolePermissions();
+        if (LoginUtil.get() != null) {
+            Set<String> rolePermissions = LoginUtil.get().getRolePermissions();
             for (String rolePermission : rolePermissions) {
                 // 管理员有所有权限
                 if (UserConstants.SUPER_ADMIN.equals(rolePermission)) {

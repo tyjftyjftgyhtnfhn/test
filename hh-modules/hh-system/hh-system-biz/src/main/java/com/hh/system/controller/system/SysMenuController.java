@@ -7,7 +7,7 @@ import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.StringUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.utils.LoginUtil;
 import com.hh.system.api.domain.SysMenu;
 import com.hh.system.service.ISysMenuServeice;
 import org.springframework.validation.annotation.Validated;
@@ -33,7 +33,7 @@ public class SysMenuController extends BaseController {
     @SaCheckPermission("system:menu:list")
     @GetMapping("/list")
     public AjaxResult list(SysMenu menu) {
-        Long userId = SecurityUtils.getUserId();
+        Long userId = LoginUtil.getUserId();
         List<SysMenu> menus = menuService.selectMenuList(menu, userId);
         return success(menus);
     }
@@ -52,7 +52,7 @@ public class SysMenuController extends BaseController {
      */
     @GetMapping("/treeselect")
     public AjaxResult treeselect(SysMenu menu) {
-        Long userId = SecurityUtils.getUserId();
+        Long userId = LoginUtil.getUserId();
         List<SysMenu> menus = menuService.selectMenuList(menu, userId);
         return success(menuService.buildMenuTreeSelect(menus));
     }
@@ -62,7 +62,7 @@ public class SysMenuController extends BaseController {
      */
     @GetMapping(value = "/roleMenuTreeselect/{roleId}")
     public AjaxResult roleMenuTreeselect(@PathVariable("roleId") Long roleId) {
-        Long userId = SecurityUtils.getUserId();
+        Long userId = LoginUtil.getUserId();
         List<SysMenu> menus = menuService.selectMenuList(userId);
         AjaxResult ajax = AjaxResult.success();
         ajax.put("checkedKeys", menuService.selectMenuListByRoleId(roleId));
@@ -77,7 +77,7 @@ public class SysMenuController extends BaseController {
      */
     @GetMapping(value = "/tenantPackageMenuTreeselect/{packageId}")
     public AjaxResult tenantPackageMenuTreeselect(@PathVariable("packageId") Long packageId) {
-        Long userId = SecurityUtils.getUserId();
+        Long userId = LoginUtil.getUserId();
         List<SysMenu> menus = menuService.selectMenuList(userId);
         AjaxResult ajax = AjaxResult.success();
         ajax.put("checkedKeys", menuService.selectMenuListByPackageId(packageId));
@@ -97,7 +97,7 @@ public class SysMenuController extends BaseController {
         } else if (UserConstants.YES_FRAME.equals(menu.getIsFrame()) && !StringUtils.ishttp(menu.getPath())) {
             return error("新增菜单'" + menu.getMenuName() + "'失败，地址必须以http(s)://开头");
         }
-        menu.setCreateBy(SecurityUtils.getUsername());
+        menu.setCreateBy(LoginUtil.getUsername());
         return toAjax(menuService.insertMenu(menu));
     }
 
@@ -115,7 +115,7 @@ public class SysMenuController extends BaseController {
         } else if (menu.getMenuId().equals(menu.getParentId())) {
             return error("修改菜单'" + menu.getMenuName() + "'失败，上级菜单不能选择自己");
         }
-        menu.setUpdateBy(SecurityUtils.getUsername());
+        menu.setUpdateBy(LoginUtil.getUsername());
         return toAjax(menuService.updateMenu(menu));
     }
 

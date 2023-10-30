@@ -1,4 +1,4 @@
-package com.hh.security.utils;
+package com.hh.satoken.utils;
 
 import cn.dev33.satoken.secure.BCrypt;
 import cn.dev33.satoken.stp.StpUtil;
@@ -14,25 +14,25 @@ import org.slf4j.LoggerFactory;
  *
  * @author hh
  */
-public class SecurityUtils {
+public class LoginUtil {
 
-    private static final Logger log = LoggerFactory.getLogger(SecurityUtils.class);
+    private static final Logger log = LoggerFactory.getLogger(LoginUtil.class);
 
     public static final String LOGIN_USER = "LOGIN_USER";
 
-    public static void setLoginUser(LoginUser loginUser) {
+    public static void set(LoginUser loginUser) {
         if (StringUtils.isNotNull(loginUser)) {
             StpUtil.getTokenSession().set(LOGIN_USER, loginUser);
         }
     }
-    public static void delLoginUser(LoginUser loginUser) {
+    public static void delete(LoginUser loginUser) {
         StpUtil.getTokenSession().delete(LOGIN_USER);
     }
 
     /**
      * 获取用户
      **/
-    public static LoginUser getLoginUser() {
+    public static LoginUser get() {
         Object object = StpUtil.getTokenSession().get(LOGIN_USER);
         if (StringUtils.isNotNull(object)) {
             return (LoginUser) object;
@@ -45,7 +45,7 @@ public class SecurityUtils {
      **/
     public static Long getUserId() {
         try {
-            return getLoginUser().getUserId();
+            return get().getUserId();
         } catch (Exception e) {
             throw new ServiceException("获取用户ID异常", HttpStatus.UNAUTHORIZED);
         }
@@ -56,7 +56,7 @@ public class SecurityUtils {
      **/
     public static String getTenantId() {
         try {
-            return getLoginUser().getTenantId();
+            return get().getTenantId();
         } catch (Exception e) {
             return null;
         }
@@ -67,7 +67,7 @@ public class SecurityUtils {
      **/
     public static Long getDeptId() {
         try {
-            return getLoginUser().getDeptId();
+            return get().getDeptId();
         } catch (Exception e) {
             throw new ServiceException("获取部门ID异常", HttpStatus.UNAUTHORIZED);
         }
@@ -78,7 +78,7 @@ public class SecurityUtils {
      **/
     public static String getUsernameNe() {
         try {
-            return getLoginUser().getUsername();
+            return get().getUsername();
         } catch (Exception e) {
             return null;
         }
@@ -89,7 +89,7 @@ public class SecurityUtils {
      **/
     public static String getUsername() {
         try {
-            return getLoginUser().getUsername();
+            return get().getUsername();
         } catch (Exception e) {
             throw new ServiceException("获取用户账户异常", HttpStatus.UNAUTHORIZED);
         }
