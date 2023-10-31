@@ -1,6 +1,6 @@
 ## 平台简介
 
-**这是基于ruoyi-vue改造的快速开发平台，对mybatis-plus封装可以参考此项目， 欢迎pr**
+**这是基于ruoyi-vue改造的快速开发平台，对mybatis-plus封装可以参考此项目，多租户+satoken 欢迎pr**
 
 **希望一键三连，你的⭐️ Star ⭐️是我持续开发的动力**
 
