@@ -2,11 +2,15 @@ package com.hh.satoken.helper;
 
 import cn.dev33.satoken.secure.BCrypt;
 import cn.dev33.satoken.stp.StpUtil;
+import cn.hutool.core.util.ObjUtil;
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.exception.ServiceException;
-import com.hh.common.utils.StringUtils;
+import com.hh.system.api.domain.SysDept;
+import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.LoginUser;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -19,7 +23,7 @@ public class LoginHelper {
     public static final String LOGIN_USER = "LOGIN_USER";
 
     public static void set(LoginUser loginUser) {
-        if (StringUtils.isNotNull(loginUser)) {
+        if (ObjUtil.isNotNull(loginUser)) {
             StpUtil.getSession().set(LOGIN_USER, loginUser);
         }
     }
@@ -28,14 +32,47 @@ public class LoginHelper {
     }
 
     /**
-     * 获取用户
+     * 获取用户登录信息
      **/
     public static LoginUser get() {
         Object object = StpUtil.getSession().get(LOGIN_USER);
-        if (StringUtils.isNotNull(object)) {
+        if (ObjUtil.isNotNull(object)) {
             return (LoginUser) object;
         }
         return null;
+    }
+
+    /**
+     * 获取用户
+     **/
+    public static SysUser getUser() {
+        try {
+            return Objects.requireNonNull(get()).getUser();
+        } catch (Exception e) {
+            throw new ServiceException("获取用户ID异常", HttpStatus.UNAUTHORIZED);
+        }
+    }
+
+    /**
+     * 获取用户角色集合
+     **/
+    public static List<SysRole> getRoles() {
+        try {
+            return Objects.requireNonNull(get()).getUser().getRoles();
+        } catch (Exception e) {
+            throw new ServiceException("获取用户ID异常", HttpStatus.UNAUTHORIZED);
+        }
+    }
+
+    /**
+     * 获取用户部门
+     **/
+    public static SysDept getDept() {
+        try {
+            return Objects.requireNonNull(get()).getUser().getDept();
+        } catch (Exception e) {
+            throw new ServiceException("获取用户ID异常", HttpStatus.UNAUTHORIZED);
+        }
     }
 
     /**

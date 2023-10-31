@@ -56,7 +56,7 @@ public class ExecuteController extends BaseController {
     public TableDataInfo<FlowTask> toDoPage(FlowTask flowTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
         Page<FlowTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
-        List<SysRole> roles = LoginHelper.get().getUser().getRoles();
+        List<SysRole> roles = LoginHelper.getRoles();
         List<String> roleKeyList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
         flowTask.setPermissionList(roleKeyList);

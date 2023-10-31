@@ -125,10 +125,11 @@ public class SysLoginService {
     }
 
     private LoginUser loadUserByUsername(String tenantId, String username, String password) {
-        SysUser queryUser = new SysUser();
-        queryUser.setUserName(username);
-        if(TenantHelper.isEnable()) queryUser.setTenantId(tenantId);
-        SysUser user = userService.selectUserBySysUser(queryUser);
+        SysUser user = userService.getOne(new LambdaQueryWrapper<SysUser>()
+                .select(SysUser::getUserName, SysUser::getStatus)
+                .eq(TenantHelper.isEnable(), SysUser::getTenantId, tenantId)
+                .eq(SysUser::getUserName, username));
+
         if (ObjectUtil.isNull(user)) {
             log.info("登录用户：{} 不存在.", username);
             throw new ServiceException(MessageUtils.message("user.not.exists"));
@@ -141,7 +142,11 @@ public class SysLoginService {
         }
 
         passwordService.validate(password, user);
-
+        if (TenantHelper.isEnable()) {
+            user = userService.selectTenantUserByUserName(username, tenantId);
+        } else  {
+            user = userService.selectUserByUserName(username);
+        }
         return createLoginUser(user);
     }
 

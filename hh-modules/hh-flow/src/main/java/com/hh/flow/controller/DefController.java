@@ -7,18 +7,14 @@ import com.hh.common.core.domain.R;
 import com.hh.common.core.page.PageDomain;
 import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
-import com.hh.flow.service.HhDefService;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.warm.flow.core.domain.entity.FlowDefinition;
 import com.warm.flow.core.service.DefService;
-import com.warm.flow.core.service.SkipService;
 import com.warm.mybatis.core.page.Page;
 import org.dom4j.Document;
 import org.dom4j.io.OutputFormat;
 import org.dom4j.io.XMLWriter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -39,16 +35,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/flow/definition")
 public class DefController extends BaseController {
-    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-    @Resource
-    private HhDefService hhDefService;
-
     @Resource
     private DefService defService;
-
-    @Resource
-    private SkipService skipService;
 
     /**
      * 分页查询流程定义列表

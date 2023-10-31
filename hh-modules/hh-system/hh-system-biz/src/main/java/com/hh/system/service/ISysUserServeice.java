@@ -43,7 +43,14 @@ public interface ISysUserServeice extends IBaseService<SysUser> {
      */
     public SysUser selectUserByUserName(String userName);
 
-    public SysUser selectUserBySysUser(SysUser sysUser);
+    /**
+     * 通过用户名查询用户(不走租户插件)
+     *
+     * @param userName 用户名
+     * @param tenantId 租户id
+     * @return 用户对象信息
+     */
+    public SysUser selectTenantUserByUserName(String userName, String tenantId);
 
     /**
      * 通过用户ID查询用户

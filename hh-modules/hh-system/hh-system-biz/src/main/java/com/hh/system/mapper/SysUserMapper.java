@@ -1,5 +1,6 @@
 package com.hh.system.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.hh.mybatis.mapper.BaseMapper;
 import com.hh.system.api.domain.SysUser;
 import org.apache.ibatis.annotations.Param;
@@ -44,7 +45,15 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
      */
     public SysUser selectUserByUserName(String userName);
 
-    public SysUser selectUserBySysUser(SysUser sysUser);
+    /**
+     * 通过用户名查询用户(不走租户插件)
+     *
+     * @param userName 用户名
+     * @param tenantId 租户id
+     * @return 用户对象信息
+     */
+    @InterceptorIgnore(tenantLine = "true")
+    public SysUser selectTenantUserByUserName(@Param("userName") String userName, @Param("tenantId") String tenantId);
 
     /**
      * 通过用户ID查询用户

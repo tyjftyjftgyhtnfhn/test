@@ -16,6 +16,7 @@ import com.hh.system.mapper.*;
 import com.hh.system.service.ISysConfigService;
 import com.hh.system.service.ISysUserServeice;
 import com.hh.tenant.helper.TenantHelper;
+import org.apache.ibatis.annotations.Param;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -105,9 +106,16 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> 
         return userMapper.selectUserByUserName(userName);
     }
 
+    /**
+     * 通过用户名查询用户(不走租户插件)
+     *
+     * @param userName 用户名
+     * @param tenantId 租户id
+     * @return 用户对象信息
+     */
     @Override
-    public SysUser selectUserBySysUser(SysUser sysUser) {
-        return userMapper.selectUserBySysUser(sysUser);
+    public SysUser selectTenantUserByUserName(String userName, String tenantId) {
+        return userMapper.selectTenantUserByUserName(userName, tenantId);
     }
 
     /**
