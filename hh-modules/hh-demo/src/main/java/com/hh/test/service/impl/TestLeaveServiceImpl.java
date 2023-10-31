@@ -12,8 +12,9 @@ import com.hh.mybatis.domain.QueryParam;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
 import com.hh.mybatis.utils.PageUtils;
 import com.hh.satoken.helper.LoginHelper;
-import com.hh.system.api.model.LoginUser;
 import com.hh.system.api.domain.SysRole;
+import com.hh.system.api.model.LoginUser;
+import com.hh.tenant.helper.TenantHelper;
 import com.hh.test.domain.TestLeave;
 import com.hh.test.enums.FlowType;
 import com.hh.test.mapper.TestLeaveMapper;
@@ -91,7 +92,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
         FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
-                .tenantId(LoginHelper.get().getDeptId());
+                .tenantId(TenantHelper.getTenantId());
         FlowInstance instance = insService.start(String.valueOf(id), flowParams);
         testLeave.setId(id);
         testLeave.setInstanceId(instance.getId());

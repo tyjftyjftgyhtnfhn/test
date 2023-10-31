@@ -1,5 +1,6 @@
 package com.hh.system.service;
 
+import com.hh.captcha.config.properties.CaptchaProperties;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
 import com.hh.common.constant.UserConstants;
@@ -28,7 +29,7 @@ public class SysRegisterService {
     private ISysUserServeice userService;
 
     @Resource
-    private ISysConfigService configService;
+    private CaptchaProperties captchaProperties;
 
     /**
      * 注册
@@ -40,7 +41,7 @@ public class SysRegisterService {
         sysUser.setTenantId(registerBody.getTenantId());
 
         // 验证码开关
-        boolean captchaEnabled = configService.selectCaptchaEnabled();
+        boolean captchaEnabled = captchaProperties.getEnable();
         if (captchaEnabled) {
             validateCaptcha(username, registerBody.getCode(), registerBody.getUuid());
         }

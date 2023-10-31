@@ -28,8 +28,9 @@ import com.hh.mybatis.domain.QueryParam;
 import com.hh.common.utils.StringUtils;
 <#if table.flowEnable == 'Y'>
 import com.hh.common.utils.uuid.IdUtils;
-import com.hh.security.utils.SecurityUtils;
+import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.LoginUser;
+import com.hh.tenant.helper.TenantHelper;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import com.warm.flow.core.service.InsService;
@@ -162,11 +163,11 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
 <#else>
     <#if table.flowEnable == 'Y'>
         Long id = IdUtils.snowflakeId();
-        LoginUser user = SecurityUtils.getLoginUser();
+        LoginUser user = LoginHelper.get();
         FlowParams flowParams = FlowParams.build().flowCode("${tableName}")
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
-                .tenantId(SecurityUtils.getLoginUser().getDeptId());
+                .tenantId(TenantHelper.getTenantId());
         FlowInstance instance = insService.start(String.valueOf(id), flowParams);
         ${className}.setId(id);
         ${className}.setInstanceId(instance.getId());
@@ -222,7 +223,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
     @Transactional(rollbackFor = Exception.class)
     public boolean submit(${pkColumn.javaType} ${pkColumn.javaField}) {
         ${ClassName} testLeave = getById(${pkColumn.javaField});
-        LoginUser user = SecurityUtils.getLoginUser();
+        LoginUser user = LoginHelper.get();
         FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
                 .skipType(SkipType.PASS.getKey());
@@ -242,7 +243,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
     @Transactional(rollbackFor = Exception.class)
     public Boolean handle(${ClassName} ${className}, Long taskId, String skipType, String message) {
         // 设置流转参数
-        LoginUser user = SecurityUtils.getLoginUser();
+        LoginUser user = LoginHelper.get();
         FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
                 .skipType(skipType)

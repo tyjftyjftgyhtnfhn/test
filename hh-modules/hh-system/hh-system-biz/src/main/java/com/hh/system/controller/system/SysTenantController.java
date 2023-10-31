@@ -6,6 +6,8 @@ import com.hh.common.constant.TenantConstants;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.R;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.common.validate.AddGroup;
+import com.hh.common.validate.EditGroup;
 import com.hh.excel.poi.utils.ExcelUtil;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
@@ -13,6 +15,7 @@ import com.hh.mybatis.domain.QueryParam;
 import com.hh.system.api.domain.SysTenant;
 import com.hh.system.service.ISysTenantService;
 import com.hh.tenant.helper.TenantHelper;
+import com.hh.web.anaotation.RepeatSubmit;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -71,8 +74,9 @@ public class SysTenantController extends BaseController {
      */
     @SaCheckPermission("system:tenant:add")
     @Log(title = "租户", businessType = BusinessType.INSERT)
+    @RepeatSubmit
     @PostMapping
-    public R<Void> add(@Validated @RequestBody SysTenant sysTenant) {
+    public R<Void> add(@Validated(AddGroup.class) @RequestBody SysTenant sysTenant) {
         if (!tenantService.checkCompanyNameUnique(sysTenant)) {
             return R.fail("新增租户'" + sysTenant.getCompanyName() + "'失败，企业名称已存在");
         }
@@ -84,8 +88,9 @@ public class SysTenantController extends BaseController {
      */
     @SaCheckPermission("system:tenant:edit")
     @Log(title = "租户", businessType = BusinessType.UPDATE)
+    @RepeatSubmit
     @PutMapping
-    public R<Void> edit(@Validated @RequestBody SysTenant sysTenant) {
+    public R<Void> edit(@Validated(EditGroup.class) @RequestBody SysTenant sysTenant) {
         tenantService.checkTenantAllowed(sysTenant.getTenantId());
         if (!tenantService.checkCompanyNameUnique(sysTenant)) {
             return R.fail("修改租户'" + sysTenant.getCompanyName() + "'失败，公司名称已存在");

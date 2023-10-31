@@ -2,6 +2,8 @@ package com.hh.system.service;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.hh.captcha.config.properties.CaptchaProperties;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
 import com.hh.common.constant.TenantConstants;
@@ -61,6 +63,9 @@ public class SysLoginService {
     @Resource
     private ISysTenantService tenantService;
 
+    @Resource
+    private CaptchaProperties captchaProperties;
+
     /**
      * 登录验证
      *
@@ -82,7 +87,7 @@ public class SysLoginService {
         loginPreCheck(loginBody.getUsername(), loginBody.getPassword());
         // 用户验证
         try {
-            LoginUser loginUser = loadUserByUsername(loginBody.getUsername(), loginBody.getPassword());
+            LoginUser loginUser = loadUserByUsername(loginBody.getTenantId(), loginBody.getUsername(), loginBody.getPassword());
 
             AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginBody.getUsername()
                     , Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));
@@ -119,8 +124,10 @@ public class SysLoginService {
         }
     }
 
-    private LoginUser loadUserByUsername(String username, String password) {
-        SysUser user = userService.selectUserByUserName(username);
+    private LoginUser loadUserByUsername(String tenantId, String username, String password) {
+        SysUser user = userService.getOne(new LambdaQueryWrapper<SysUser>()
+                .eq(TenantHelper.isEnable(), SysUser::getTenantId, tenantId)
+                .eq(SysUser::getUserName, username));
         if (ObjectUtil.isNull(user)) {
             log.info("登录用户：{} 不存在.", username);
             throw new ServiceException(MessageUtils.message("user.not.exists"));
@@ -151,7 +158,7 @@ public class SysLoginService {
      * @return 结果
      */
     public void validateCaptcha(String username, String code, String uuid) {
-        boolean captchaEnabled = configService.selectCaptchaEnabled();
+        boolean captchaEnabled = captchaProperties.getEnable();
         if (captchaEnabled) {
             String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + StringUtils.nvl(uuid, "");
             String captcha = RedisUtil.getCacheObject(verifyKey);
@@ -190,12 +197,6 @@ public class SysLoginService {
                 || username.length() > UserConstants.USERNAME_MAX_LENGTH) {
             AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.password.not.match")));
             throw new UserPasswordNotMatchException();
-        }
-        // IP黑名单校验
-        String blackStr = configService.selectConfigByKey("sys.login.blackIPList");
-        if (IpUtils.isMatchedIp(blackStr, IpUtils.getIpAddr())) {
-            AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("login.blocked")));
-            throw new BlackListException();
         }
     }
 

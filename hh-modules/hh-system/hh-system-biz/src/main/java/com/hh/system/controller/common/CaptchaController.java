@@ -2,14 +2,13 @@ package com.hh.system.controller.common;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import com.google.code.kaptcha.Producer;
-import com.hh.common.config.HhConfig;
+import com.hh.captcha.config.properties.CaptchaProperties;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.constant.Constants;
 import com.hh.common.core.domain.AjaxResult;
 import com.hh.common.utils.sign.Base64;
 import com.hh.common.utils.uuid.IdUtils;
 import com.hh.redis.cache.RedisUtil;
-import com.hh.system.service.ISysConfigService;
 import org.springframework.util.FastByteArrayOutputStream;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,7 +34,7 @@ public class CaptchaController {
     private Producer captchaProducerMath;
 
     @Resource
-    private ISysConfigService configService;
+    private CaptchaProperties captchaProperties;
 
     /**
      * 生成验证码
@@ -44,7 +43,7 @@ public class CaptchaController {
     @GetMapping("/captchaImage")
     public AjaxResult getCode(HttpServletResponse response) throws IOException {
         AjaxResult ajax = AjaxResult.success();
-        boolean captchaEnabled = configService.selectCaptchaEnabled();
+        boolean captchaEnabled = captchaProperties.getEnable();
         ajax.put("captchaEnabled", captchaEnabled);
         if (!captchaEnabled) {
             return ajax;
@@ -58,7 +57,7 @@ public class CaptchaController {
         BufferedImage image = null;
 
         // 生成验证码
-        String captchaType = HhConfig.getCaptchaType();
+        String captchaType = captchaProperties.getCaptchaType();
         if ("math".equals(captchaType)) {
             String capText = captchaProducerMath.createText();
             capStr = capText.substring(0, capText.lastIndexOf("@"));

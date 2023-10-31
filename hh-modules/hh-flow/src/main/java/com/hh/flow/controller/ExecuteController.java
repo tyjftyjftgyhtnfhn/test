@@ -1,6 +1,7 @@
 package com.hh.flow.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.hutool.core.util.ObjUtil;
 import cn.hutool.core.util.StrUtil;
 import com.hh.common.constant.HttpStatus;
 import com.hh.common.core.controller.BaseController;
@@ -12,6 +13,7 @@ import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.ISysUserApi;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
+import com.hh.tenant.helper.TenantHelper;
 import com.warm.flow.core.domain.entity.FlowHisTask;
 import com.warm.flow.core.domain.entity.FlowTask;
 import com.warm.flow.core.service.HisTaskService;
@@ -58,12 +60,14 @@ public class ExecuteController extends BaseController {
         List<String> roleKeyList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
         flowTask.setPermissionList(roleKeyList);
-        flowTask.setTenantId(LoginHelper.get().getDeptId());
+        flowTask.setTenantId(TenantHelper.getTenantId());
         page = taskService.toDoPage(flowTask, page);
         page.getList().forEach(instance -> {
             if (StrUtil.isNotBlank(instance.getApprover())) {
                 SysUser sysUser = userService.selectUserById(Long.valueOf(instance.getApprover()));
-                instance.setApprover(sysUser.getNickName());
+                if (ObjUtil.isNotNull(sysUser)) {
+                    instance.setApprover(sysUser.getNickName());
+                }
             }
         });
         TableDataInfo rspData = new TableDataInfo();
@@ -82,12 +86,14 @@ public class ExecuteController extends BaseController {
     public TableDataInfo<FlowHisTask> donePage(FlowHisTask flowHisTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
         Page<FlowHisTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
-        flowHisTask.setTenantId(LoginHelper.get().getDeptId());
+        flowHisTask.setTenantId(TenantHelper.getTenantId());
         page = hisTaskService.donePage(flowHisTask, page);
         page.getList().forEach(hisTask -> {
             if (StrUtil.isNotBlank(hisTask.getApprover())) {
                 SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
-                hisTask.setApprover(sysUser.getNickName());
+                if (ObjUtil.isNotNull(sysUser)) {
+                    hisTask.setApprover(sysUser.getNickName());
+                }
             }
         });
         TableDataInfo rspData = new TableDataInfo();
@@ -109,6 +115,9 @@ public class ExecuteController extends BaseController {
             if (StrUtil.isNotBlank(hisTask.getApprover())) {
                 SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
                 hisTask.setApprover(sysUser.getNickName());
+                if (ObjUtil.isNotNull(sysUser)) {
+                    hisTask.setApprover(sysUser.getNickName());
+                }
             }
         });
         return R.ok(flowHisTasks);

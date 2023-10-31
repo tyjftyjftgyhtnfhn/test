@@ -38,8 +38,8 @@
         </el-row>
         <el-row v-if="!form.id">
           <el-col :span="12">
-            <el-form-item label="用户名" prop="username">
-              <el-input v-model="form.username" placeholder="请输入用户名" maxlength="30" show-word-limit/>
+            <el-form-item label="用户账号" prop="userName">
+              <el-input v-model="form.userName" placeholder="请输入用户账号" maxlength="30" show-word-limit/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -138,6 +138,15 @@ export default {
         ],
         companyName: [
           { required: true, message: "企业名称不能为空", trigger: "blur" }
+        ],
+        packageId: [
+          { required: true, message: "请选择租户套餐", trigger: "blur" }
+        ],
+        userName: [
+          { required: true, message: "用户账号不能为空", trigger: "blur" }
+        ],
+        password: [
+          { required: true, message: "用户密码不能为空", trigger: "blur" }
         ],
       }
     };

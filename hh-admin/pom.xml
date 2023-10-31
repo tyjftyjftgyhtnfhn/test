@@ -64,10 +64,9 @@
         </dependency>
 
         <dependency>
-            <groupId>com.hh</groupId>
-            <artifactId>hh-banner</artifactId>
+            <groupId>com.warm</groupId>
+            <artifactId>hh-demo</artifactId>
         </dependency>
-
     </dependencies>
 
     <profiles>

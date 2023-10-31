@@ -10,7 +10,7 @@ public class CacheConstants {
     /**
      * 全局 redis key (业务无关的key)
      */
-    public static final String GLOBAL_REDIS_KEY = "hh:";
+    public static final String GLOBAL_REDIS_KEY = "global:";
 
 
     /**
@@ -26,12 +26,12 @@ public class CacheConstants {
     /**
      * 参数管理 cache key
      */
-    public static final String SYS_CONFIG_KEY = GLOBAL_REDIS_KEY + "sys_config:";
+    public static final String SYS_CONFIG_KEY = "sys_config:";
 
     /**
      * 字典管理 cache key
      */
-    public static final String SYS_DICT_KEY = GLOBAL_REDIS_KEY + "sys_dict:";
+    public static final String SYS_DICT_KEY = "sys_dict:";
 
     /**
      * 防重提交 redis key

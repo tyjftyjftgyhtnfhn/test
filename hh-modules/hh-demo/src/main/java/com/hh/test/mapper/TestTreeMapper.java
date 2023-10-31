@@ -1,7 +1,7 @@
 package com.hh.test.mapper;
 
-import com.hh.test.domain.TestTree;
 import com.hh.mybatis.mapper.BaseMapper;
+import com.hh.test.domain.TestTree;
 
 /**
  * 测试树Mapper接口

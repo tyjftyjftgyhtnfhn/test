@@ -1,9 +1,9 @@
 package com.hh.test.service;
 
-import com.hh.test.domain.TestCommon;
-import com.hh.mybatis.domain.QueryParam;
 import com.hh.common.core.page.TableDataInfo;
+import com.hh.mybatis.domain.QueryParam;
 import com.hh.mybatis.service.IBaseService;
+import com.hh.test.domain.TestCommon;
 
 import java.util.List;
 

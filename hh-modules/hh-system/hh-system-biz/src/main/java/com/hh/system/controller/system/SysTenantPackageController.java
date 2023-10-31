@@ -12,6 +12,7 @@ import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.domain.QueryParam;
 import com.hh.system.api.domain.SysTenantPackage;
 import com.hh.system.service.ISysTenantPackageService;
+import com.hh.web.anaotation.RepeatSubmit;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -78,6 +79,7 @@ public class SysTenantPackageController extends BaseController {
      */
     @SaCheckPermission("system:tenantPackage:add")
     @Log(title = "租户套餐", businessType = BusinessType.INSERT)
+    @RepeatSubmit
     @PostMapping
     public R<Void> add(@Validated @RequestBody SysTenantPackage sysTenantPackage) {
         return toR(sysTenantPackageService.insert(sysTenantPackage));
@@ -88,6 +90,7 @@ public class SysTenantPackageController extends BaseController {
      */
     @SaCheckPermission("system:tenantPackage:edit")
     @Log(title = "租户套餐", businessType = BusinessType.UPDATE)
+    @RepeatSubmit
     @PutMapping
     public R<Void> edit(@Validated @RequestBody SysTenantPackage sysTenantPackage) {
         return toR(sysTenantPackageService.update(sysTenantPackage));

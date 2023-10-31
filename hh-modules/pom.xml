@@ -21,5 +21,6 @@
         <module>hh-quartz</module>
         <module>hh-system</module>
         <module>hh-flow</module>
+        <module>hh-demo</module>
     </modules>
 </project>

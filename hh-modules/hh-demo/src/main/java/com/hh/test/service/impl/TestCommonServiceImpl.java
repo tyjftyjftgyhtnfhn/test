@@ -4,18 +4,20 @@ import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.hh.common.core.page.TableDataInfo;
+import com.hh.common.utils.StringUtils;
+import com.hh.mybatis.domain.QueryParam;
+import com.hh.mybatis.service.impl.BaseServiceImpl;
+import com.hh.mybatis.utils.PageUtils;
 import com.hh.test.domain.TestCommon;
 import com.hh.test.mapper.TestCommonMapper;
 import com.hh.test.service.ITestCommonService;
-import com.hh.common.core.page.TableDataInfo;
-import com.hh.mybatis.domain.QueryParam;
-import com.hh.common.utils.StringUtils;
-import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.mybatis.utils.PageUtils;
 import org.springframework.stereotype.Component;
-import javax.annotation.Resource;
 
-import java.util.*;
+import javax.annotation.Resource;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * 常规演示Service业务层处理

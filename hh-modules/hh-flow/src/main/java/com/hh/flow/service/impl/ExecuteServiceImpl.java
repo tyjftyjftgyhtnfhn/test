@@ -5,6 +5,7 @@ import com.hh.flow.domain.Flow;
 import com.hh.flow.service.ExecuteService;
 import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.model.LoginUser;
+import com.hh.tenant.helper.TenantHelper;
 import com.warm.flow.core.domain.dto.FlowParams;
 import com.warm.flow.core.domain.entity.FlowInstance;
 import com.warm.flow.core.service.InsService;
@@ -31,7 +32,7 @@ public class ExecuteServiceImpl implements ExecuteService {
         FlowParams flowParams = FlowParams.build().flowCode(tableName)
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
-                .tenantId(LoginHelper.get().getDeptId());
+                .tenantId(TenantHelper.getTenantId());
         FlowInstance instance = insService.start(String.valueOf(id), flowParams);
         flow.setId(id);
         flow.setInstanceId(instance.getId());

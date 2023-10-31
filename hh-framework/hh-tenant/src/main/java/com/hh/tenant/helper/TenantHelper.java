@@ -87,7 +87,7 @@ public class TenantHelper {
             TEMP_DYNAMIC_TENANT.set(tenantId);
             return;
         }
-        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + ":" + LoginHelper.getUserId();
+        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + LoginHelper.getUserId();
         RedisUtil.setCacheObject(cacheKey, tenantId);
         SaHolder.getStorage().set(cacheKey, tenantId);
     }
@@ -119,7 +119,7 @@ public class TenantHelper {
             TEMP_DYNAMIC_TENANT.remove();
             return;
         }
-        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + ":" + LoginHelper.getUserId();
+        String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + LoginHelper.getUserId();
         RedisUtil.deleteObject(cacheKey);
         SaHolder.getStorage().delete(cacheKey);
     }

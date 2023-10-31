@@ -6,11 +6,14 @@ import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hh.common.core.domain.BaseEntity;
+import com.hh.common.validate.AddGroup;
+import com.hh.common.validate.EditGroup;
 import com.hh.excel.poi.annotation.Excel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.util.Date;
 
@@ -29,6 +32,7 @@ public class SysTenant extends BaseEntity
 
     /** id */
     @TableId
+    @NotNull(message = "id不能为空", groups = { EditGroup.class })
     private Long id;
 
     /** 租户编号 */
@@ -36,35 +40,35 @@ public class SysTenant extends BaseEntity
     private String tenantId;
 
     /** 联系人 */
-    @NotBlank(message = "联系人不能为空")
+    @NotBlank(message = "联系人不能为空", groups = { AddGroup.class, EditGroup.class })
     @Excel(name = "联系人")
-    @Size(max = 20, message = "联系人长度不能超过20")
+    @Size(max = 20, message = "联系人长度不能超过20", groups = { AddGroup.class, EditGroup.class })
     private String contactUserName;
 
     /** 联系电话 */
-    @NotBlank(message = "联系电话不能为空")
+    @NotBlank(message = "联系电话不能为空", groups = { AddGroup.class, EditGroup.class })
     @Excel(name = "联系电话")
-    @Size(max = 20, message = "联系电话长度不能超过20")
+    @Size(max = 20, message = "联系电话长度不能超过20", groups = { AddGroup.class, EditGroup.class })
     private String contactPhone;
 
     /** 企业名称 */
-    @NotBlank(message = "企业名称不能为空")
+    @NotBlank(message = "企业名称不能为空", groups = { AddGroup.class, EditGroup.class })
     @Excel(name = "企业名称")
-    @Size(max = 50, message = "企业名称长度不能超过50")
+    @Size(max = 50, message = "企业名称长度不能超过50", groups = { AddGroup.class, EditGroup.class })
     private String companyName;
 
     /**
      * 用户名（创建系统用户）
      */
     @TableField(exist = false)
-    @NotBlank(message = "用户名不能为空")
-    private String username;
+    @NotBlank(message = "用户名不能为空", groups = { AddGroup.class })
+    private String userName;
 
     /**
      * 密码（创建系统用户）
      */
     @TableField(exist = false)
-    @NotBlank(message = "密码不能为空")
+    @NotBlank(message = "密码不能为空", groups = { AddGroup.class })
     private String password;
 
     /** 统一社会信用代码 */
@@ -89,6 +93,7 @@ public class SysTenant extends BaseEntity
 
     /** 租户套餐编号 */
     @Excel(name = "租户套餐编号")
+    @NotNull(message = "租户套餐不能为空", groups = { AddGroup.class })
     private Long packageId;
 
     /** 过期时间 */

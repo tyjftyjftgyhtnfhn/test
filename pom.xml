@@ -347,6 +347,11 @@
                 <version>${hh.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.warm</groupId>
+                <artifactId>hh-demo</artifactId>
+                <version>${hh.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 

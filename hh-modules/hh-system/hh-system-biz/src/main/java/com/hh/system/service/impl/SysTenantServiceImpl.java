@@ -93,7 +93,7 @@ public class SysTenantServiceImpl extends BaseServiceImpl<SysTenantMapper, SysTe
                 .like(StringUtils.isNotBlank(sysTenant.getContactUserName()), SysTenant::getContactUserName, sysTenant.getContactUserName())
                 .like(StringUtils.isNotBlank(sysTenant.getContactPhone()), SysTenant::getContactPhone, sysTenant.getContactPhone())
                 .like(StringUtils.isNotBlank(sysTenant.getCompanyName()), SysTenant::getCompanyName, sysTenant.getCompanyName())
-                .orderByDesc(SysTenant::getCreateTime);
+                .orderByAsc(SysTenant::getCreateTime);
     }
 
     @Override
@@ -129,8 +129,8 @@ public class SysTenantServiceImpl extends BaseServiceImpl<SysTenantMapper, SysTe
         // 创建系统用户
         SysUser user = new SysUser();
         user.setTenantId(tenantId);
-        user.setUserName(sysTenant.getUsername());
-        user.setNickName(sysTenant.getUsername());
+        user.setUserName(sysTenant.getUserName());
+        user.setNickName(sysTenant.getUserName());
         user.setPassword(LoginHelper.encryptPassword(sysTenant.getPassword()));
         user.setDeptId(deptId);
         userMapper.insert(user);

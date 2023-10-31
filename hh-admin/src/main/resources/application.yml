@@ -10,6 +10,9 @@ hh:
   demoEnabled: false
   # 获取ip地址开关
   addressEnabled: false
+
+captcha:
+  enable: true
   # 验证码类型 math 数字计算 char 字符验证
   captchaType: math
 

@@ -1,5 +1,6 @@
 package com.hh.redis.cache;
 
+import cn.hutool.core.util.ObjUtil;
 import com.hh.common.utils.spring.SpringUtils;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -10,6 +11,7 @@ import org.springframework.data.redis.core.ValueOperations;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 
 /**
  * spring redis 工具类
@@ -22,6 +24,16 @@ public class RedisUtil {
 
     private static final RedisTemplate redisTemplate = SpringUtils.getBean("redisTemplate");
 
+    private static Function<String, String> function = null;
+
+    public static void setFunction(Function<String, String> function) {
+        RedisUtil.function = function;
+    }
+
+    public static String getKey(String key) {
+        return ObjUtil.isNull(function)? key: function.apply(key);
+    }
+
     /**
      * 缓存基本的对象，Integer、String、实体类等
      *
@@ -29,7 +41,7 @@ public class RedisUtil {
      * @param value 缓存的值
      */
     public static <T> void setCacheObject(final String key, final T value) {
-        redisTemplate.opsForValue().set(key, value);
+        redisTemplate.opsForValue().set(getKey(key), value);
     }
 
     /**

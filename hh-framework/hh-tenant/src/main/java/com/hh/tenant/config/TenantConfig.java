@@ -1,10 +1,15 @@
 package com.hh.tenant.config;
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.InnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.TenantLineInnerInterceptor;
+import com.hh.common.constant.CacheConstants;
+import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.config.MybatisPlusConfig;
+import com.hh.redis.cache.RedisUtil;
 import com.hh.tenant.handle.HhTenantLineHandler;
+import com.hh.tenant.helper.TenantHelper;
 import com.hh.tenant.properties.TenantProperties;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -37,6 +42,8 @@ public class TenantConfig {
         interceptors.add(tenantLineInnerInterceptor(tenantProperties));
         interceptors.addAll(mybatisPlusInterceptor.getInterceptors());
         mybatisPlusInterceptor.setInterceptors(interceptors);
+        // 多租户情况下，需要重新赋值key
+        RedisUtil.setFunction(this::getKey);
         return true;
     }
 
@@ -47,4 +54,14 @@ public class TenantConfig {
         return new TenantLineInnerInterceptor(new HhTenantLineHandler(tenantProperties));
     }
 
+    public String getKey(String key) {
+        if (!StpUtil.isLogin()) {
+            return key;
+        }
+        if (StringUtils.startsWith(key, CacheConstants.GLOBAL_REDIS_KEY)) {
+            return key;
+        }
+        String tenantId = TenantHelper.getTenantId();
+        return tenantId + ":" + key;
+    }
 }

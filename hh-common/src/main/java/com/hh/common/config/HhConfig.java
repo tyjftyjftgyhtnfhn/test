@@ -94,14 +94,6 @@ public class HhConfig {
         HhConfig.addressEnabled = addressEnabled;
     }
 
-    public static String getCaptchaType() {
-        return captchaType;
-    }
-
-    public void setCaptchaType(String captchaType) {
-        HhConfig.captchaType = captchaType;
-    }
-
     /**
      * 获取导入上传路径
      */
