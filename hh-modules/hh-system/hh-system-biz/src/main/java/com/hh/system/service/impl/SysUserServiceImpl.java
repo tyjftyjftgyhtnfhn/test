@@ -105,6 +105,11 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, SysUser> 
         return userMapper.selectUserByUserName(userName);
     }
 
+    @Override
+    public SysUser selectUserBySysUser(SysUser sysUser) {
+        return userMapper.selectUserBySysUser(sysUser);
+    }
+
     /**
      * 通过用户ID查询用户
      *
