@@ -253,7 +253,7 @@
             </dependency>
 
             <dependency>
-                <groupId>com.warm</groupId>
+                <groupId>com.hh</groupId>
                 <artifactId>hh-satoken</artifactId>
                 <version>${hh.version}</version>
             </dependency>
@@ -283,7 +283,7 @@
             </dependency>
 
             <dependency>
-                <groupId>com.warm</groupId>
+                <groupId>com.hh</groupId>
                 <artifactId>hh-tenant</artifactId>
                 <version>${hh.version}</version>
             </dependency>
@@ -307,7 +307,7 @@
             </dependency>
 
             <dependency>
-                <groupId>com.warm</groupId>
+                <groupId>com.hh</groupId>
                 <artifactId>hh-tenant</artifactId>
                 <version>${hh.version}</version>
             </dependency>
@@ -348,7 +348,7 @@
             </dependency>
 
             <dependency>
-                <groupId>com.warm</groupId>
+                <groupId>com.hh</groupId>
                 <artifactId>hh-demo</artifactId>
                 <version>${hh.version}</version>
             </dependency>

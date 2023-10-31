@@ -9,7 +9,7 @@
         <version>1.0.0</version>
     </parent>
 
-    <groupId>com.warm</groupId>
+    <groupId>com.hh</groupId>
     <artifactId>hh-satoken</artifactId>
 
     <description>

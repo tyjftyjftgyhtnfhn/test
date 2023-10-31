@@ -22,7 +22,7 @@
         </dependency>
 
         <dependency>
-            <groupId>com.warm</groupId>
+            <groupId>com.hh</groupId>
             <artifactId>hh-tenant</artifactId>
         </dependency>
 
