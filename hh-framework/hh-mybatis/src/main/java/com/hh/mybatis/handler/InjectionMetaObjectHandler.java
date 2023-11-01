@@ -27,7 +27,7 @@ public class InjectionMetaObjectHandler implements MetaObjectHandler {
                 BaseEntity entity = (BaseEntity) object.getOriginalObject();
                 Date date = ObjectUtil.isNotNull(entity.getCreateTime())
                         ? entity.getCreateTime() : new Date();
-                entity.setCreateTime(date);
+                entity.setCreateBy(LoginHelper.getUsernameNe());
                 entity.setUpdateTime(date);
             }
         } catch (Exception e) {
