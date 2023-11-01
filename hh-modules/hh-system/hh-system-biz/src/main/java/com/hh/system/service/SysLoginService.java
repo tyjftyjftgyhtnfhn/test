@@ -126,7 +126,6 @@ public class SysLoginService {
 
     private LoginUser loadUserByUsername(String tenantId, String username, String password) {
         SysUser user = userService.getOne(new LambdaQueryWrapper<SysUser>()
-                .select(SysUser::getUserName, SysUser::getStatus)
                 .eq(TenantHelper.isEnable(), SysUser::getTenantId, tenantId)
                 .eq(SysUser::getUserName, username));
 
