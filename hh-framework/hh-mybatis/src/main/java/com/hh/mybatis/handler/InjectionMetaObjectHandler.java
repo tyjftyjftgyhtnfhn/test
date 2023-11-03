@@ -1,6 +1,7 @@
 package com.hh.mybatis.handler;
 
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.http.HttpStatus;
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import com.hh.common.core.domain.BaseEntity;
@@ -25,9 +26,12 @@ public class InjectionMetaObjectHandler implements MetaObjectHandler {
         try {
             if (ObjectUtil.isNotNull(object) && object.getOriginalObject() instanceof BaseEntity) {
                 BaseEntity entity = (BaseEntity) object.getOriginalObject();
-                Date date = ObjectUtil.isNotNull(entity.getCreateTime())
-                        ? entity.getCreateTime() : new Date();
-                entity.setCreateBy(LoginHelper.getUsernameNe());
+                Date date = ObjectUtil.isNotNull(entity.getCreateTime()) ? entity.getCreateTime() : new Date();
+                String username = StrUtil.isNotBlank(entity.getCreateBy())
+                        ? entity.getCreateBy() : LoginHelper.getUsernameNe();
+                entity.setCreateBy(username);
+                entity.setUpdateBy(username);
+                entity.setCreateTime(date);
                 entity.setUpdateTime(date);
             }
         } catch (Exception e) {
