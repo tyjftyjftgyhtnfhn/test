@@ -55,7 +55,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
     @Override
     public TableDataInfo<TestLeave> selectPage(QueryParam queryParam, TestLeave testLeave) {
         LambdaQueryWrapper<TestLeave> qw = buildQuery(testLeave);
-        Page<TestLeave> page = testLeaveMapper.selectPage(QueryParam.getPage(queryParam, qw), qw);
+        Page<TestLeave> page = testLeaveMapper.selectPage(queryParam.getPage(), qw);
         if (CollUtil.isEmpty(page.getRecords())) {
             page.setRecords(Collections.emptyList());
         }

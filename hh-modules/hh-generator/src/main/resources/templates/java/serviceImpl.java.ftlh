@@ -96,7 +96,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
     @Override
     public TableDataInfo<${ClassName}> selectPage(QueryParam queryParam, ${ClassName} ${className}) {
         LambdaQueryWrapper<${ClassName}> qw = buildQuery(${className});
-        Page<${ClassName}> page = ${className}Mapper.selectPage(QueryParam.getPage(queryParam, qw), qw);
+        Page<${ClassName}> page = ${className}Mapper.selectPage(queryParam.getPage(), qw);
         if (CollUtil.isEmpty(page.getRecords())) {
             page.setRecords(Collections.emptyList());
         }

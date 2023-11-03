@@ -42,7 +42,7 @@ public class TestCommonServiceImpl extends BaseServiceImpl<TestCommonMapper, Tes
     @Override
     public TableDataInfo<TestCommon> selectPage(QueryParam queryParam, TestCommon testCommon) {
         LambdaQueryWrapper<TestCommon> qw = buildQuery(testCommon);
-        Page<TestCommon> page = testCommonMapper.selectPage(QueryParam.getPage(queryParam, qw), qw);
+        Page<TestCommon> page = testCommonMapper.selectPage(queryParam.getPage(), qw);
         if (CollUtil.isEmpty(page.getRecords())) {
             page.setRecords(Collections.emptyList());
         }

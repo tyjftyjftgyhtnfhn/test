@@ -49,7 +49,7 @@ public class SysTenantPackageServiceImpl extends BaseServiceImpl<SysTenantPackag
     @Override
     public TableDataInfo<SysTenantPackage> selectPage(QueryParam queryParam, SysTenantPackage sysTenantPackage) {
         LambdaQueryWrapper<SysTenantPackage> qw = buildQuery(sysTenantPackage);
-        Page<SysTenantPackage> page = sysTenantPackageMapper.selectPage(QueryParam.getPage(queryParam, qw), qw);
+        Page<SysTenantPackage> page = sysTenantPackageMapper.selectPage(queryParam.getPage(), qw);;
         if (CollUtil.isEmpty(page.getRecords())) {
             page.setRecords(Collections.emptyList());
         }

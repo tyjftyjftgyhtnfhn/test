@@ -54,7 +54,7 @@ public class TestMaterServiceImpl extends BaseServiceImpl<TestMaterMapper, TestM
     @Override
     public TableDataInfo<TestMater> selectPage(QueryParam queryParam, TestMater testMater) {
         LambdaQueryWrapper<TestMater> qw = buildQuery(testMater);
-        Page<TestMater> page = testMaterMapper.selectPage(QueryParam.getPage(queryParam, qw), qw);
+        Page<TestMater> page = testMaterMapper.selectPage(queryParam.getPage(), qw);
         if (CollUtil.isEmpty(page.getRecords())) {
             page.setRecords(Collections.emptyList());
         }
