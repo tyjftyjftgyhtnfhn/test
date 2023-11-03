@@ -42,7 +42,7 @@ import io.swagger.annotations.ApiOperation;
  * @date ${datetime}
  */
 <#if table.swaggerEnable == 'Y'>
-@Api(value = "${functionName}控制器", tags = {"${functionName}管理"})
+@Api("${functionName}控制器")
 </#if>
 @Validated
 @RestController
