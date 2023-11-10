@@ -240,7 +240,7 @@ export default {
         return syncTenantPackage(row.tenantId, row.packageId);
       }).then(() => {
         this.getList();
-        this.$modal.msgSuccess("删除成功");
+        this.$modal.msgSuccess("同步成功");
       }).catch(() => {
         this.loading = false;
       });

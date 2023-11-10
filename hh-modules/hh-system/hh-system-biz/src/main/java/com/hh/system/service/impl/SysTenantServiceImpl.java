@@ -20,6 +20,7 @@ import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.*;
 import com.hh.system.mapper.*;
 import com.hh.system.service.ISysTenantService;
+import com.hh.tenant.helper.TenantHelper;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -99,84 +100,86 @@ public class SysTenantServiceImpl extends BaseServiceImpl<SysTenantMapper, SysTe
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean insert(SysTenant sysTenant) {
-        // 获取所有租户编号
-        List<String> tenantIds = tenantMapper.selectObjs(
-                new LambdaQueryWrapper<SysTenant>().select(SysTenant::getTenantId), x -> {return Convert.toStr(x);});
-        String tenantId = generateTenantId(tenantIds);
-        sysTenant.setTenantId(tenantId);
-        boolean flag = tenantMapper.insert(sysTenant) > 0;
-        if (!flag) {
-            throw new ServiceException("创建租户失败");
-        }
-        // 根据套餐创建角色
-        Long roleId = createTenantRole(tenantId, sysTenant.getPackageId());
+        TenantHelper.ignore(() -> {
+            // 获取所有租户编号
+            List<String> tenantIds = tenantMapper.selectObjs(
+                    new LambdaQueryWrapper<SysTenant>().select(SysTenant::getTenantId), x -> {return Convert.toStr(x);});
+            String tenantId = generateTenantId(tenantIds);
+            sysTenant.setTenantId(tenantId);
+            boolean flag = tenantMapper.insert(sysTenant) > 0;
+            if (!flag) {
+                throw new ServiceException("创建租户失败");
+            }
+            // 根据套餐创建角色
+            Long roleId = createTenantRole(tenantId, sysTenant.getPackageId());
 
-        // 创建部门: 公司名是部门名称
-        SysDept dept = new SysDept();
-        dept.setTenantId(tenantId);
-        dept.setDeptName(sysTenant.getCompanyName());
-        dept.setParentId(Constants.TOP_PARENT_ID);
-        dept.setAncestors(Constants.TOP_PARENT_ID.toString());
-        deptMapper.insert(dept);
-        Long deptId = dept.getDeptId();
+            // 创建部门: 公司名是部门名称
+            SysDept dept = new SysDept();
+            dept.setTenantId(tenantId);
+            dept.setDeptName(sysTenant.getCompanyName());
+            dept.setParentId(Constants.TOP_PARENT_ID);
+            dept.setAncestors(Constants.TOP_PARENT_ID.toString());
+            deptMapper.insert(dept);
+            Long deptId = dept.getDeptId();
 
-        // 角色和部门关联表
-        SysRoleDept roleDept = new SysRoleDept();
-        roleDept.setRoleId(roleId);
-        roleDept.setDeptId(deptId);
-        roleDeptMapper.insert(roleDept);
+            // 角色和部门关联表
+            SysRoleDept roleDept = new SysRoleDept();
+            roleDept.setRoleId(roleId);
+            roleDept.setDeptId(deptId);
+            roleDeptMapper.insert(roleDept);
 
-        // 创建系统用户
-        SysUser user = new SysUser();
-        user.setTenantId(tenantId);
-        user.setUserName(sysTenant.getUserName());
-        user.setNickName(sysTenant.getUserName());
-        user.setPassword(LoginHelper.encryptPassword(sysTenant.getPassword()));
-        user.setDeptId(deptId);
-        userMapper.insert(user);
-        //新增系统用户后，默认当前用户为部门的负责人
-        SysDept sd = new SysDept();
-        sd.setLeader(user.getUserId());
-        sd.setDeptId(deptId);
-        deptMapper.updateById(sd);
+            // 创建系统用户
+            SysUser user = new SysUser();
+            user.setTenantId(tenantId);
+            user.setUserName(sysTenant.getUserName());
+            user.setNickName(sysTenant.getUserName());
+            user.setPassword(LoginHelper.encryptPassword(sysTenant.getPassword()));
+            user.setDeptId(deptId);
+            userMapper.insert(user);
+            //新增系统用户后，默认当前用户为部门的负责人
+            SysDept sd = new SysDept();
+            sd.setLeader(user.getUserId());
+            sd.setDeptId(deptId);
+            deptMapper.updateById(sd);
 
-        // 用户和角色关联表
-        SysUserRole userRole = new SysUserRole();
-        userRole.setUserId(user.getUserId());
-        userRole.setRoleId(roleId);
-        userRoleMapper.insert(userRole);
+            // 用户和角色关联表
+            SysUserRole userRole = new SysUserRole();
+            userRole.setUserId(user.getUserId());
+            userRole.setRoleId(roleId);
+            userRoleMapper.insert(userRole);
 
-        String defaultTenantId = TenantConstants.DEFAULT_TENANT_ID;
-        List<SysDictType> dictTypeList = dictTypeMapper.selectList(
-                new LambdaQueryWrapper<SysDictType>().eq(SysDictType::getTenantId, defaultTenantId));
-        List<SysDictData> dictDataList = dictDataMapper.selectList(
-                new LambdaQueryWrapper<SysDictData>().eq(SysDictData::getTenantId, defaultTenantId));
-        for (SysDictType dictType : dictTypeList) {
-            dictType.setDictId(null);
-            dictType.setCreateBy(null);
-            dictType.setCreateTime(null);
-            dictType.setUpdateBy(null);
-            dictType.setUpdateTime(null);
-            dictType.setTenantId(tenantId);
-        }
-        for (SysDictData dictData : dictDataList) {
-            dictData.setDictCode(null);
-            dictData.setCreateBy(null);
-            dictData.setCreateTime(null);
-            dictData.setUpdateBy(null);
-            dictData.setUpdateTime(null);
-            dictData.setTenantId(tenantId);
-        }
-        dictTypeMapper.insertBatch(dictTypeList);
-        dictDataMapper.insertBatch(dictDataList);
+            String defaultTenantId = TenantConstants.DEFAULT_TENANT_ID;
+            List<SysDictType> dictTypeList = dictTypeMapper.selectList(
+                    new LambdaQueryWrapper<SysDictType>().eq(SysDictType::getTenantId, defaultTenantId));
+            List<SysDictData> dictDataList = dictDataMapper.selectList(
+                    new LambdaQueryWrapper<SysDictData>().eq(SysDictData::getTenantId, defaultTenantId));
+            for (SysDictType dictType : dictTypeList) {
+                dictType.setDictId(null);
+                dictType.setCreateBy(null);
+                dictType.setCreateTime(null);
+                dictType.setUpdateBy(null);
+                dictType.setUpdateTime(null);
+                dictType.setTenantId(tenantId);
+            }
+            for (SysDictData dictData : dictDataList) {
+                dictData.setDictCode(null);
+                dictData.setCreateBy(null);
+                dictData.setCreateTime(null);
+                dictData.setUpdateBy(null);
+                dictData.setUpdateTime(null);
+                dictData.setTenantId(tenantId);
+            }
+            dictTypeMapper.insertBatch(dictTypeList);
+            dictDataMapper.insertBatch(dictDataList);
 
-        List<SysConfig> sysConfigList = configMapper.selectList(
-                new LambdaQueryWrapper<SysConfig>().eq(SysConfig::getTenantId, defaultTenantId));
-        for (SysConfig config : sysConfigList) {
-            config.setConfigId(null);
-            config.setTenantId(tenantId);
-        }
-        configMapper.insertBatch(sysConfigList);
+            List<SysConfig> sysConfigList = configMapper.selectList(
+                    new LambdaQueryWrapper<SysConfig>().eq(SysConfig::getTenantId, defaultTenantId));
+            for (SysConfig config : sysConfigList) {
+                config.setConfigId(null);
+                config.setTenantId(tenantId);
+            }
+            configMapper.insertBatch(sysConfigList);
+        });
         return true;
     }
 
@@ -254,30 +257,32 @@ public class SysTenantServiceImpl extends BaseServiceImpl<SysTenantMapper, SysTe
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean syncTenantPackage(String tenantId, Long packageId) {
-        SysTenantPackage tenantPackage = tenantPackageMapper.selectById(packageId);
-        List<SysRole> roles = roleMapper.selectList(
-                new LambdaQueryWrapper<SysRole>().eq(SysRole::getTenantId, tenantId));
-        List<Long> roleIds = new ArrayList<>(roles.size() - 1);
-        List<Long> menuIds = StringUtils.splitTo(tenantPackage.getMenuIds(), Convert::toLong);
-        roles.forEach(item -> {
-            if (TenantConstants.TENANT_ADMIN_ROLE_KEY.equals(item.getRoleKey())) {
-                List<SysRoleMenu> roleMenus = new ArrayList<>(menuIds.size());
-                menuIds.forEach(menuId -> {
-                    SysRoleMenu roleMenu = new SysRoleMenu();
-                    roleMenu.setRoleId(item.getRoleId());
-                    roleMenu.setMenuId(menuId);
-                    roleMenus.add(roleMenu);
-                });
-                roleMenuMapper.delete(new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, item.getRoleId()));
-                roleMenuMapper.insertBatch(roleMenus);
-            } else {
-                roleIds.add(item.getRoleId());
+        TenantHelper.ignore(() -> {
+            SysTenantPackage tenantPackage = tenantPackageMapper.selectById(packageId);
+            List<SysRole> roles = roleMapper.selectList(
+                    new LambdaQueryWrapper<SysRole>().eq(SysRole::getTenantId, tenantId));
+            List<Long> roleIds = new ArrayList<>(roles.size() - 1);
+            List<Long> menuIds = StringUtils.splitTo(tenantPackage.getMenuIds(), Convert::toLong);
+            roles.forEach(item -> {
+                if (TenantConstants.TENANT_ADMIN_ROLE_KEY.equals(item.getRoleKey())) {
+                    List<SysRoleMenu> roleMenus = new ArrayList<>(menuIds.size());
+                    menuIds.forEach(menuId -> {
+                        SysRoleMenu roleMenu = new SysRoleMenu();
+                        roleMenu.setRoleId(item.getRoleId());
+                        roleMenu.setMenuId(menuId);
+                        roleMenus.add(roleMenu);
+                    });
+                    roleMenuMapper.delete(new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, item.getRoleId()));
+                    roleMenuMapper.insertBatch(roleMenus);
+                } else {
+                    roleIds.add(item.getRoleId());
+                }
+            });
+            if (!roleIds.isEmpty()) {
+                roleMenuMapper.delete(
+                        new LambdaQueryWrapper<SysRoleMenu>().in(SysRoleMenu::getRoleId, roleIds).notIn(!menuIds.isEmpty(), SysRoleMenu::getMenuId, menuIds));
             }
         });
-        if (!roleIds.isEmpty()) {
-            roleMenuMapper.delete(
-                    new LambdaQueryWrapper<SysRoleMenu>().in(SysRoleMenu::getRoleId, roleIds).notIn(!menuIds.isEmpty(), SysRoleMenu::getMenuId, menuIds));
-        }
         return true;
     }
     /**

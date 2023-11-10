@@ -80,7 +80,7 @@ public class SysTenantController extends BaseController {
         if (!tenantService.checkCompanyNameUnique(sysTenant)) {
             return R.fail("新增租户'" + sysTenant.getCompanyName() + "'失败，企业名称已存在");
         }
-        return toR(TenantHelper.ignore(() -> tenantService.insert(sysTenant)));
+        return toR(tenantService.insert(sysTenant));
     }
 
     /**
@@ -150,7 +150,7 @@ public class SysTenantController extends BaseController {
     @GetMapping("/syncTenantPackage")
     public R<Void> syncTenantPackage(@NotBlank(message = "租户ID不能为空") String tenantId,
                                      @NotNull(message = "套餐ID不能为空") Long packageId) {
-        return toR(TenantHelper.ignore(() -> tenantService.syncTenantPackage(tenantId, packageId)));
+        return toR(tenantService.syncTenantPackage(tenantId, packageId));
     }
 
 }

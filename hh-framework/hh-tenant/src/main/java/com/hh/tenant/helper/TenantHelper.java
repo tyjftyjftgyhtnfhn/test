@@ -12,8 +12,6 @@ import com.hh.satoken.helper.LoginHelper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.core.NamedThreadLocal;
-import org.springframework.web.context.request.RequestContextHolder;
 
 import java.util.function.Supplier;
 
@@ -25,8 +23,6 @@ import java.util.function.Supplier;
 @Slf4j
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class TenantHelper {
-
-    private static final ThreadLocal<String> TEMP_DYNAMIC_TENANT = new NamedThreadLocal<>("dynamic_tenant");
 
     /**
      * 租户功能是否启用
@@ -83,10 +79,6 @@ public class TenantHelper {
      * 如果为非web环境 那么只在当前线程内生效
      */
     public static void setDynamic(String tenantId) {
-        if (RequestContextHolder.getRequestAttributes() == null) {
-            TEMP_DYNAMIC_TENANT.set(tenantId);
-            return;
-        }
         String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + LoginHelper.getUserId();
         RedisUtil.setCacheObject(cacheKey, tenantId);
         SaHolder.getStorage().set(cacheKey, tenantId);
@@ -98,9 +90,6 @@ public class TenantHelper {
      * 如果为非web环境 那么只在当前线程内生效
      */
     public static String getDynamic() {
-        if (RequestContextHolder.getRequestAttributes() == null) {
-            return TEMP_DYNAMIC_TENANT.get();
-        }
         String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + LoginHelper.getUserId();
         String tenantId = (String) SaHolder.getStorage().get(cacheKey);
         if (StringUtils.isNotBlank(tenantId)) {
@@ -115,10 +104,6 @@ public class TenantHelper {
      * 清除动态租户
      */
     public static void clearDynamic() {
-        if (RequestContextHolder.getRequestAttributes() == null) {
-            TEMP_DYNAMIC_TENANT.remove();
-            return;
-        }
         String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + LoginHelper.getUserId();
         RedisUtil.deleteObject(cacheKey);
         SaHolder.getStorage().delete(cacheKey);
