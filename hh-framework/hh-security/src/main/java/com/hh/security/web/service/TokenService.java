@@ -29,6 +29,7 @@ public class TokenService {
         String token = StpUtil.getTokenValue();
         loginUser.setToken(token);
         setUserAgent(loginUser);
+        loginUser.setLoginTime(System.currentTimeMillis());
         LoginHelper.set(loginUser);
         RedisUtil.setCacheObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + token, loginUser);
         return token;
