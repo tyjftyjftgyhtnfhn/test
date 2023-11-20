@@ -1,6 +1,7 @@
 package com.hh.redis.cache;
 
 import cn.hutool.core.util.ObjUtil;
+import com.hh.common.utils.StreamUtils;
 import com.hh.common.utils.spring.SpringUtils;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -53,7 +54,7 @@ public class RedisUtil {
      * @param timeUnit 时间颗粒度
      */
     public static <T> void setCacheObject(final String key, final T value, final Integer timeout, final TimeUnit timeUnit) {
-        redisTemplate.opsForValue().set(key, value, timeout, timeUnit);
+        redisTemplate.opsForValue().set(getKey(key), value, timeout, timeUnit);
     }
 
     /**
@@ -64,7 +65,7 @@ public class RedisUtil {
      * @return true=设置成功；false=设置失败
      */
     public static boolean expire(final String key, final long timeout) {
-        return expire(key, timeout, TimeUnit.SECONDS);
+        return expire(getKey(key), timeout, TimeUnit.SECONDS);
     }
 
     /**
@@ -76,7 +77,7 @@ public class RedisUtil {
      * @return true=设置成功；false=设置失败
      */
     public static boolean expire(final String key, final long timeout, final TimeUnit unit) {
-        return Boolean.TRUE.equals(redisTemplate.expire(key, timeout, unit));
+        return Boolean.TRUE.equals(redisTemplate.expire(getKey(key), timeout, unit));
     }
 
     /**
@@ -86,7 +87,7 @@ public class RedisUtil {
      * @return 有效时间
      */
     public static long getExpire(final String key) {
-        return redisTemplate.getExpire(key);
+        return redisTemplate.getExpire(getKey(key));
     }
 
     /**
@@ -96,7 +97,7 @@ public class RedisUtil {
      * @return true 存在 false不存在
      */
     public static Boolean hasKey(String key) {
-        return redisTemplate.hasKey(key);
+        return redisTemplate.hasKey(getKey(key));
     }
 
     /**
@@ -107,7 +108,7 @@ public class RedisUtil {
      */
     public static <T> T getCacheObject(final String key) {
         ValueOperations<String, T> operation = redisTemplate.opsForValue();
-        return operation.get(key);
+        return operation.get(getKey(key));
     }
 
     /**
@@ -116,7 +117,7 @@ public class RedisUtil {
      * @param key
      */
     public static boolean deleteObject(final String key) {
-        return redisTemplate.delete(key);
+        return redisTemplate.delete(getKey(key));
     }
 
     /**
@@ -126,7 +127,7 @@ public class RedisUtil {
      * @return
      */
     public static boolean deleteObject(final Collection collection) {
-        return redisTemplate.delete(collection) > 0;
+        return redisTemplate.delete(StreamUtils.toList(collection, RedisUtil::getKey)) > 0;
     }
 
     /**
@@ -137,7 +138,7 @@ public class RedisUtil {
      * @return 缓存的对象
      */
     public static <T> long setCacheList(final String key, final List<T> dataList) {
-        Long count = redisTemplate.opsForList().rightPushAll(key, dataList);
+        Long count = redisTemplate.opsForList().rightPushAll(getKey(key), dataList);
         return count == null ? 0 : count;
     }
 
@@ -148,7 +149,7 @@ public class RedisUtil {
      * @return 缓存键值对应的数据
      */
     public static <T> List<T> getCacheList(final String key) {
-        return redisTemplate.opsForList().range(key, 0, -1);
+        return redisTemplate.opsForList().range(getKey(key), 0, -1);
     }
 
     /**
@@ -159,7 +160,7 @@ public class RedisUtil {
      * @return 缓存数据的对象
      */
     public static <T> BoundSetOperations<String, T> setCacheSet(final String key, final Set<T> dataSet) {
-        BoundSetOperations<String, T> setOperation = redisTemplate.boundSetOps(key);
+        BoundSetOperations<String, T> setOperation = redisTemplate.boundSetOps(getKey(key));
         Iterator<T> it = dataSet.iterator();
         while (it.hasNext()) {
             setOperation.add(it.next());
@@ -174,7 +175,7 @@ public class RedisUtil {
      * @return
      */
     public static <T> Set<T> getCacheSet(final String key) {
-        return redisTemplate.opsForSet().members(key);
+        return redisTemplate.opsForSet().members(getKey(key));
     }
 
     /**
@@ -185,7 +186,7 @@ public class RedisUtil {
      */
     public static <T> void setCacheMap(final String key, final Map<String, T> dataMap) {
         if (dataMap != null) {
-            redisTemplate.opsForHash().putAll(key, dataMap);
+            redisTemplate.opsForHash().putAll(getKey(key), dataMap);
         }
     }
 
@@ -196,7 +197,7 @@ public class RedisUtil {
      * @return
      */
     public static <T> Map<String, T> getCacheMap(final String key) {
-        return redisTemplate.opsForHash().entries(key);
+        return redisTemplate.opsForHash().entries(getKey(key));
     }
 
     /**
@@ -207,7 +208,7 @@ public class RedisUtil {
      * @param value 值
      */
     public static <T> void setCacheMapValue(final String key, final String hKey, final T value) {
-        redisTemplate.opsForHash().put(key, hKey, value);
+        redisTemplate.opsForHash().put(getKey(key), getKey(hKey), value);
     }
 
     /**
@@ -219,7 +220,7 @@ public class RedisUtil {
      */
     public static <T> T getCacheMapValue(final String key, final String hKey) {
         HashOperations<String, String, T> opsForHash = redisTemplate.opsForHash();
-        return opsForHash.get(key, hKey);
+        return opsForHash.get(getKey(key), getKey(hKey));
     }
 
     /**
@@ -230,7 +231,7 @@ public class RedisUtil {
      * @return Hash对象集合
      */
     public static <T> List<T> getMultiCacheMapValue(final String key, final Collection<Object> hKeys) {
-        return redisTemplate.opsForHash().multiGet(key, hKeys);
+        return redisTemplate.opsForHash().multiGet(getKey(key), (hKeys));
     }
 
     /**
@@ -241,7 +242,7 @@ public class RedisUtil {
      * @return 是否成功
      */
     public static boolean deleteCacheMapValue(final String key, final String hKey) {
-        return redisTemplate.opsForHash().delete(key, hKey) > 0;
+        return redisTemplate.opsForHash().delete(getKey(key), getKey(hKey)) > 0;
     }
 
     /**
@@ -251,6 +252,6 @@ public class RedisUtil {
      * @return 对象列表
      */
     public static Collection<String> keys(final String pattern) {
-        return redisTemplate.keys(pattern);
+        return redisTemplate.keys(getKey(pattern));
     }
 }

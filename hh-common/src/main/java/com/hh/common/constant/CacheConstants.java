@@ -19,6 +19,11 @@ public class CacheConstants {
     public static final String LOGIN_TOKEN_KEY = GLOBAL_REDIS_KEY + "login_tokens:";
 
     /**
+     * 在线用户 redis key
+     */
+    public static final String ONLINE_TOKEN_KEY = "online_tokens:";
+
+    /**
      * 验证码 redis key
      */
     public static final String CAPTCHA_CODE_KEY = GLOBAL_REDIS_KEY + "captcha_codes:";

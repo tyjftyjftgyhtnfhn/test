@@ -94,7 +94,6 @@ public class SysLoginService {
             recordLoginInfo(loginUser.getUserId());
             loginUser.setTenantId(loginBody.getTenantId());
             StpUtil.login(loginUser.getUserId());
-            LoginHelper.set(loginUser);
             // 生成token
             return tokenService.createToken(loginUser);
         } catch (Exception e) {
@@ -113,6 +112,7 @@ public class SysLoginService {
             }
             if (ObjectUtil.isNotNull(loginUser)) {
                 String userName = loginUser.getUsername();
+                RedisUtil.deleteObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + loginUser.getToken());
                 // 记录用户退出日志
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(userName, Constants.LOGOUT, "退出成功"));
             }

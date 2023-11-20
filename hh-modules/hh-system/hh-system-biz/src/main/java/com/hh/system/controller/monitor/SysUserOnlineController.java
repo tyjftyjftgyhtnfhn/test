@@ -1,6 +1,7 @@
 package com.hh.system.controller.monitor;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.stp.StpUtil;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.core.controller.BaseController;
 import com.hh.common.core.domain.AjaxResult;
@@ -17,7 +18,6 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -35,10 +35,15 @@ public class SysUserOnlineController extends BaseController {
     @SaCheckPermission("monitor:online:list")
     @GetMapping("/list")
     public TableDataInfo list(String ipaddr, String userName) {
-        Collection<String> keys = RedisUtil.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");
-        List<SysUserOnline> userOnlineList = new ArrayList<SysUserOnline>();
+        List<String> keys = StpUtil.searchTokenValue("", 0, -1, false);
+        List<SysUserOnline> userOnlineList = new ArrayList<>();
         for (String key : keys) {
-            LoginUser user = RedisUtil.getCacheObject(key);
+            String token = StringUtils.substringAfterLast(key, ":");
+            // 如果已经过期则跳过
+            if (StpUtil.stpLogic.getTokenActiveTimeoutByToken(token) < -1) {
+                continue;
+            }
+            LoginUser user = RedisUtil.getCacheObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + token);
             if (StringUtils.isNotEmpty(ipaddr) && StringUtils.isNotEmpty(userName)) {
                 userOnlineList.add(userOnlineService.selectOnlineByInfo(ipaddr, userName, user));
             } else if (StringUtils.isNotEmpty(ipaddr)) {
@@ -61,7 +66,8 @@ public class SysUserOnlineController extends BaseController {
     @Log(title = "在线用户", businessType = BusinessType.FORCE)
     @DeleteMapping("/{tokenId}")
     public AjaxResult forceLogout(@PathVariable String tokenId) {
-        RedisUtil.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + tokenId);
+        RedisUtil.deleteObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + tokenId);
+        StpUtil.kickoutByTokenValue(tokenId);
         return success();
     }
 }

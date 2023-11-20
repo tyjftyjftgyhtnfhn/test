@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * 验证码 配置属性
  *
- * @author Lion Li
+ * @author hh
  */
 @Data
 @Configuration
