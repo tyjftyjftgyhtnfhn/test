@@ -70,7 +70,7 @@ https://gitee.com/min290/hh-vue/wikis/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97
 5. 支持代办任务和已办任务，通过权限标识过滤数据  
 6. 支持互斥网关，并行网关（会签、或签）
 7. 可退回任意节点
-
+8. 支持条件表达式
 
 
 更新记录 ：https://gitee.com/warm_4/warm-flow/wikis/Home

@@ -155,12 +155,10 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
 
         // 互斥流程
         if (testLeave.getType() == 1 || testLeave.getType() == 4) {
+            Map<String, String> variable = new HashMap<>();
             // 如果是组长审批节点 需要判断请假时间确定跳转策略
-            if (testLeave.getDay() >= 4) {
-                flowParams.skipCondition("请假天数大于等于4");
-            } else {
-                flowParams.skipCondition("请假天数小于4");
-            }
+            variable.put("flag", String.valueOf(testLeave.getDay()));
+            flowParams.skipCondition(variable);
         }
 
         FlowInstance instance = insService.skip(taskId, flowParams);
