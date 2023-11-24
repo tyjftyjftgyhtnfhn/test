@@ -21,14 +21,14 @@ import java.util.function.Function;
  **/
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 @SuppressWarnings(value = {"unchecked", "rawtypes"})
-public class RedisUtil {
+public class CacheUtil {
 
     private static final RedisTemplate redisTemplate = SpringUtils.getBean("redisTemplate");
 
     private static Function<String, String> function = null;
 
     public static void setFunction(Function<String, String> function) {
-        RedisUtil.function = function;
+        CacheUtil.function = function;
     }
 
     public static String getKey(String key) {
@@ -127,7 +127,7 @@ public class RedisUtil {
      * @return
      */
     public static boolean deleteObject(final Collection collection) {
-        return redisTemplate.delete(StreamUtils.toList(collection, RedisUtil::getKey)) > 0;
+        return redisTemplate.delete(StreamUtils.toList(collection, CacheUtil::getKey)) > 0;
     }
 
     /**

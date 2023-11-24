@@ -10,7 +10,7 @@ import com.hh.common.utils.StringUtils;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
 import com.hh.mybatis.utils.PageUtils;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 import com.hh.system.api.domain.SysUserOnline;
 import com.hh.system.api.model.LoginUser;
 import com.hh.system.service.ISysUserOnlineService;
@@ -43,7 +43,7 @@ public class SysUserOnlineController extends BaseController {
             if (StpUtil.stpLogic.getTokenActiveTimeoutByToken(token) < -1) {
                 continue;
             }
-            LoginUser user = RedisUtil.getCacheObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + token);
+            LoginUser user = CacheUtil.getCacheObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + token);
             if (StringUtils.isNotEmpty(ipaddr) && StringUtils.isNotEmpty(userName)) {
                 userOnlineList.add(userOnlineService.selectOnlineByInfo(ipaddr, userName, user));
             } else if (StringUtils.isNotEmpty(ipaddr)) {
@@ -66,7 +66,7 @@ public class SysUserOnlineController extends BaseController {
     @Log(title = "在线用户", businessType = BusinessType.FORCE)
     @DeleteMapping("/{tokenId}")
     public AjaxResult forceLogout(@PathVariable String tokenId) {
-        RedisUtil.deleteObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + tokenId);
+        CacheUtil.deleteObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + tokenId);
         StpUtil.kickoutByTokenValue(tokenId);
         return success();
     }

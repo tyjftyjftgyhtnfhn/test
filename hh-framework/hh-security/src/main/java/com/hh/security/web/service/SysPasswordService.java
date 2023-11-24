@@ -5,7 +5,7 @@ import com.hh.common.constant.Constants;
 import com.hh.common.exception.user.UserPasswordNotMatchException;
 import com.hh.common.exception.user.UserPasswordRetryLimitExceedException;
 import com.hh.common.utils.MessageUtils;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysUser;
 import com.hh.thread.manager.AsyncManager;
@@ -41,7 +41,7 @@ public class SysPasswordService {
 
     public void validate(String password, SysUser user) {
         String username = user.getUserName();
-        Integer retryCount = RedisUtil.getCacheObject(getCacheKey(username));
+        Integer retryCount = CacheUtil.getCacheObject(getCacheKey(username));
 
         if (retryCount == null) {
             retryCount = 0;
@@ -57,7 +57,7 @@ public class SysPasswordService {
             retryCount = retryCount + 1;
             AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL,
                     MessageUtils.message("user.password.retry.limit.count", retryCount)));
-            RedisUtil.setCacheObject(getCacheKey(username), retryCount, lockTime, TimeUnit.MINUTES);
+            CacheUtil.setCacheObject(getCacheKey(username), retryCount, lockTime, TimeUnit.MINUTES);
             throw new UserPasswordNotMatchException();
         } else {
             clearLoginRecordCache(username);
@@ -68,8 +68,8 @@ public class SysPasswordService {
     }
 
     public void clearLoginRecordCache(String loginName) {
-        if (RedisUtil.hasKey(getCacheKey(loginName))) {
-            RedisUtil.deleteObject(getCacheKey(loginName));
+        if (CacheUtil.hasKey(getCacheKey(loginName))) {
+            CacheUtil.deleteObject(getCacheKey(loginName));
         }
     }
 }

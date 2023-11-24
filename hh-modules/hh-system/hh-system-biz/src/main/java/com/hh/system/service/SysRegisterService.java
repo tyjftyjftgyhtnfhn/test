@@ -8,7 +8,7 @@ import com.hh.common.exception.user.CaptchaException;
 import com.hh.common.exception.user.CaptchaExpireException;
 import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.RegisterBody;
@@ -83,8 +83,8 @@ public class SysRegisterService {
      */
     public void validateCaptcha(String username, String code, String uuid) {
         String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + StringUtils.nvl(uuid, "");
-        String captcha = RedisUtil.getCacheObject(verifyKey);
-        RedisUtil.deleteObject(verifyKey);
+        String captcha = CacheUtil.getCacheObject(verifyKey);
+        CacheUtil.deleteObject(verifyKey);
         if (captcha == null) {
             throw new CaptchaExpireException();
         }

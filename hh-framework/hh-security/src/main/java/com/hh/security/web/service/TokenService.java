@@ -5,7 +5,7 @@ import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.ServletUtils;
 import com.hh.common.utils.ip.AddressUtils;
 import com.hh.common.utils.ip.IpUtils;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.model.LoginUser;
 import eu.bitwalker.useragentutils.UserAgent;
@@ -31,7 +31,7 @@ public class TokenService {
         setUserAgent(loginUser);
         loginUser.setLoginTime(System.currentTimeMillis());
         LoginHelper.set(loginUser);
-        RedisUtil.setCacheObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + token, loginUser);
+        CacheUtil.setCacheObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + token, loginUser);
         return token;
     }
 

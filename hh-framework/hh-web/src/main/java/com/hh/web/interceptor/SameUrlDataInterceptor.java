@@ -4,7 +4,7 @@ import com.alibaba.fastjson2.JSON;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.http.HttpHelper;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 import com.hh.web.anaotation.RepeatSubmit;
 import com.hh.web.filter.RepeatedlyRequestWrapper;
 import org.springframework.beans.factory.annotation.Value;
@@ -57,7 +57,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
         // 唯一标识（指定key + url + 消息头）
         String cacheRepeatKey = CacheConstants.REPEAT_SUBMIT_KEY + url + submitKey;
 
-        Object sessionObj = RedisUtil.getCacheObject(cacheRepeatKey);
+        Object sessionObj = CacheUtil.getCacheObject(cacheRepeatKey);
         if (sessionObj != null) {
             Map<String, Object> sessionMap = (Map<String, Object>) sessionObj;
             if (sessionMap.containsKey(url)) {
@@ -69,7 +69,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
         }
         Map<String, Object> cacheMap = new HashMap<String, Object>();
         cacheMap.put(url, nowDataMap);
-        RedisUtil.setCacheObject(cacheRepeatKey, cacheMap, annotation.interval(), TimeUnit.MILLISECONDS);
+        CacheUtil.setCacheObject(cacheRepeatKey, cacheMap, annotation.interval(), TimeUnit.MILLISECONDS);
         return false;
     }
 

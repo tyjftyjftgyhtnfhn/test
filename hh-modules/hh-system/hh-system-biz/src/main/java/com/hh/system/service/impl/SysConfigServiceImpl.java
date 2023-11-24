@@ -3,6 +3,7 @@ package com.hh.system.service.impl;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.hh.common.constant.CacheConstants;
+import com.hh.common.constant.TenantConstants;
 import com.hh.common.constant.UserConstants;
 import com.hh.common.core.text.Convert;
 import com.hh.common.exception.ServiceException;
@@ -10,7 +11,7 @@ import com.hh.common.utils.StringUtils;
 import com.hh.datasource.annotation.DataSource;
 import com.hh.datasource.enums.DataSourceType;
 import com.hh.mybatis.service.impl.BaseServiceImpl;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 import com.hh.system.api.domain.SysConfig;
 import com.hh.system.mapper.SysConfigMapper;
 import com.hh.system.service.ISysConfigService;
@@ -61,7 +62,7 @@ public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysCo
      */
     @Override
     public String selectConfigByKey(String configKey) {
-        String configValue = Convert.toStr(RedisUtil.getCacheObject(getCacheKey(configKey)));
+        String configValue = Convert.toStr(CacheUtil.getCacheObject(getCacheKey(configKey)));
         if (StringUtils.isNotEmpty(configValue)) {
             return configValue;
         }
@@ -69,7 +70,7 @@ public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysCo
         config.setConfigKey(configKey);
         SysConfig retConfig = configMapper.selectConfig(config);
         if (StringUtils.isNotNull(retConfig)) {
-            RedisUtil.setCacheObject(getCacheKey(configKey), retConfig.getConfigValue());
+            CacheUtil.setCacheObject(getCacheKey(configKey), retConfig.getConfigValue());
             return retConfig.getConfigValue();
         }
         return StringUtils.EMPTY;
@@ -96,7 +97,7 @@ public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysCo
     public int insertConfig(SysConfig config) {
         int row = configMapper.insertConfig(config);
         if (row > 0) {
-            RedisUtil.setCacheObject(getCacheKey(config.getConfigKey()), config.getConfigValue());
+            CacheUtil.setCacheObject(getCacheKey(config.getConfigKey()), config.getConfigValue());
         }
         return row;
     }
@@ -111,12 +112,12 @@ public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysCo
     public int updateConfig(SysConfig config) {
         SysConfig temp = configMapper.selectConfigById(config.getConfigId());
         if (!StringUtils.equals(temp.getConfigKey(), config.getConfigKey())) {
-            RedisUtil.deleteObject(getCacheKey(temp.getConfigKey()));
+            CacheUtil.deleteObject(getCacheKey(temp.getConfigKey()));
         }
 
         int row = configMapper.updateConfig(config);
         if (row > 0) {
-            RedisUtil.setCacheObject(getCacheKey(config.getConfigKey()), config.getConfigValue());
+            CacheUtil.setCacheObject(getCacheKey(config.getConfigKey()), config.getConfigValue());
         }
         return row;
     }
@@ -134,7 +135,7 @@ public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysCo
                 throw new ServiceException(String.format("内置参数【%1$s】不能删除 ", config.getConfigKey()));
             }
             configMapper.deleteConfigById(configId);
-            RedisUtil.deleteObject(getCacheKey(config.getConfigKey()));
+            CacheUtil.deleteObject(getCacheKey(config.getConfigKey()));
         }
     }
 
@@ -145,7 +146,7 @@ public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysCo
     public void loadingConfigCache() {
         List<SysConfig> configsList = configMapper.selectConfigList(new SysConfig());
         for (SysConfig config : configsList) {
-            RedisUtil.setCacheObject(getCacheKey(config.getConfigKey()), config.getConfigValue());
+            CacheUtil.setCacheObject(getCacheKey(config.getConfigKey()), config.getConfigValue());
         }
     }
 
@@ -154,8 +155,8 @@ public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysCo
      */
     @Override
     public void clearConfigCache() {
-        Collection<String> keys = RedisUtil.keys(CacheConstants.SYS_CONFIG_KEY + "*");
-        RedisUtil.deleteObject(keys);
+        Collection<String> keys = CacheUtil.keys(CacheConstants.SYS_CONFIG_KEY + "*");
+        CacheUtil.deleteObject(keys);
     }
 
     /**
@@ -207,5 +208,33 @@ public class SysConfigServiceImpl extends BaseServiceImpl<SysConfigMapper, SysCo
             return false;
         }
         return cn.hutool.core.convert.Convert.toBool(retConfig.getConfigValue());
+    }
+
+    /**
+     * 并且未登录，根据键名查询参数配置信息
+     *
+     * @param configKey 参数key
+     * @return 参数键值
+     */
+    @Override
+    public String selectConfigNoLogin(String tenantId, String configKey) {
+        String newConfigKey = tenantId + ":" + getCacheKey(configKey);
+        // 如果是多租户，接收传递的租户id，否则默认用000000
+        if (!TenantHelper.isEnable()) {
+            newConfigKey = getCacheKey(configKey);
+            tenantId = TenantConstants.DEFAULT_TENANT_ID;
+        }
+        String configValue = CacheUtil.getCacheObject(newConfigKey);
+        if (StringUtils.isNotEmpty(configValue)) {
+            return configValue;
+        }
+        SysConfig retConfig = configMapper.selectOne(new LambdaQueryWrapper<SysConfig>()
+                .eq(SysConfig::getConfigKey, configKey)
+                .eq(SysConfig::getTenantId, tenantId));
+        if (ObjectUtil.isNotNull(retConfig)) {
+            CacheUtil.setCacheObject(newConfigKey, retConfig.getConfigValue());
+            return retConfig.getConfigValue();
+        }
+        return StringUtils.EMPTY;
     }
 }

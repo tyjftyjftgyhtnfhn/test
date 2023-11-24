@@ -88,4 +88,6 @@ public interface ISysConfigService extends IBaseService<SysConfig> {
      * @return true开启，false关闭
      */
     boolean selectRegisterEnabled(String tenantId);
+
+    String selectConfigNoLogin(String tenantId, String configKey);
 }

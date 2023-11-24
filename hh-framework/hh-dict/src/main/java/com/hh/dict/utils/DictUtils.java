@@ -5,7 +5,7 @@ import com.alibaba.fastjson2.JSONArray;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.StringUtils;
 import com.hh.dict.domain.SysDictDataDto;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 
 import java.util.Collection;
 import java.util.List;
@@ -29,7 +29,7 @@ public class DictUtils {
      */
     public static <T> void setDictCache(String key, List<T> dictDatas) {
         List<SysDictDataDto> sysDictDataDtos = BeanUtil.copyToList(dictDatas, SysDictDataDto.class);
-        RedisUtil.setCacheObject(getCacheKey(key), sysDictDataDtos);
+        CacheUtil.setCacheObject(getCacheKey(key), sysDictDataDtos);
     }
 
     /**
@@ -39,7 +39,7 @@ public class DictUtils {
      * @return dictDatas 字典数据列表
      */
     public static <T> List<T> getDictCache(String key, Class<T> tClass) {
-        JSONArray arrayCache = RedisUtil.getCacheObject(getCacheKey(key));
+        JSONArray arrayCache = CacheUtil.getCacheObject(getCacheKey(key));
         if (StringUtils.isNotNull(arrayCache)) {
             List<SysDictDataDto> sysDictDataDtos = arrayCache.toList(SysDictDataDto.class);
             return BeanUtil.copyToList(sysDictDataDtos, tClass);
@@ -139,15 +139,15 @@ public class DictUtils {
      * @param key 字典键
      */
     public static void removeDictCache(String key) {
-        RedisUtil.deleteObject(getCacheKey(key));
+        CacheUtil.deleteObject(getCacheKey(key));
     }
 
     /**
      * 清空字典缓存
      */
     public static void clearDictCache() {
-        Collection<String> keys = RedisUtil.keys(CacheConstants.SYS_DICT_KEY + "*");
-        RedisUtil.deleteObject(keys);
+        Collection<String> keys = CacheUtil.keys(CacheConstants.SYS_DICT_KEY + "*");
+        CacheUtil.deleteObject(keys);
     }
 
     /**

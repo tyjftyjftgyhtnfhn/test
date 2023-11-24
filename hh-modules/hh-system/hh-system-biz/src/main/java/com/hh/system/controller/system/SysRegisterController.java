@@ -1,9 +1,10 @@
 package com.hh.system.controller.system;
 
 import cn.dev33.satoken.annotation.SaIgnore;
-import com.hh.common.core.domain.AjaxResult;
-import com.hh.common.utils.StringUtils;
 import com.hh.common.core.controller.BaseController;
+import com.hh.common.core.domain.AjaxResult;
+import com.hh.common.core.text.Convert;
+import com.hh.common.utils.StringUtils;
 import com.hh.system.api.model.RegisterBody;
 import com.hh.system.service.ISysConfigService;
 import com.hh.system.service.SysRegisterService;
@@ -29,7 +30,7 @@ public class SysRegisterController extends BaseController {
     @SaIgnore
     @PostMapping("/register")
     public AjaxResult register(@RequestBody RegisterBody user) {
-        if (!configService.selectRegisterEnabled(user.getTenantId())) {
+        if (!Convert.toBool(configService.selectConfigNoLogin(user.getTenantId(), "sys.account.registerUser"))) {
             return error("当前系统没有开启注册功能！");
         }
         String msg = registerService.register(user);

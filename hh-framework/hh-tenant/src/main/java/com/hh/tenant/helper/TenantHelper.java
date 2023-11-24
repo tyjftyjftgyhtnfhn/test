@@ -7,7 +7,7 @@ import com.baomidou.mybatisplus.core.plugins.IgnoreStrategy;
 import com.baomidou.mybatisplus.core.plugins.InterceptorIgnoreHelper;
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.StringUtils;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 import com.hh.satoken.helper.LoginHelper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -80,7 +80,7 @@ public class TenantHelper {
      */
     public static void setDynamic(String tenantId) {
         String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + LoginHelper.getUserId();
-        RedisUtil.setCacheObject(cacheKey, tenantId);
+        CacheUtil.setCacheObject(cacheKey, tenantId);
         SaHolder.getStorage().set(cacheKey, tenantId);
     }
 
@@ -95,7 +95,7 @@ public class TenantHelper {
         if (StringUtils.isNotBlank(tenantId)) {
             return tenantId;
         }
-        tenantId = RedisUtil.getCacheObject(cacheKey);
+        tenantId = CacheUtil.getCacheObject(cacheKey);
         SaHolder.getStorage().set(cacheKey, tenantId);
         return tenantId;
     }
@@ -105,7 +105,7 @@ public class TenantHelper {
      */
     public static void clearDynamic() {
         String cacheKey = CacheConstants.DYNAMIC_TENANT_KEY + LoginHelper.getUserId();
-        RedisUtil.deleteObject(cacheKey);
+        CacheUtil.deleteObject(cacheKey);
         SaHolder.getStorage().delete(cacheKey);
     }
 

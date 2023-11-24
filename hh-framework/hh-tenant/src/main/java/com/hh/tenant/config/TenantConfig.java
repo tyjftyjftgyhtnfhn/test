@@ -7,7 +7,7 @@ import com.baomidou.mybatisplus.extension.plugins.inner.TenantLineInnerIntercept
 import com.hh.common.constant.CacheConstants;
 import com.hh.common.utils.StringUtils;
 import com.hh.mybatis.config.MybatisPlusConfig;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 import com.hh.tenant.handle.HhTenantLineHandler;
 import com.hh.tenant.helper.TenantHelper;
 import com.hh.tenant.properties.TenantProperties;
@@ -43,7 +43,7 @@ public class TenantConfig {
         interceptors.addAll(mybatisPlusInterceptor.getInterceptors());
         mybatisPlusInterceptor.setInterceptors(interceptors);
         // 多租户情况下，需要重新赋值key
-        RedisUtil.setFunction(this::getKey);
+        CacheUtil.setFunction(this::getKey);
         return true;
     }
 

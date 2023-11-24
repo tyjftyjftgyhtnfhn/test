@@ -15,7 +15,7 @@ import com.hh.common.utils.MessageUtils;
 import com.hh.common.utils.StringUtils;
 import com.hh.common.utils.ip.IpUtils;
 import com.hh.common.utils.sign.RsaUtils;
-import com.hh.redis.cache.RedisUtil;
+import com.hh.redis.cache.CacheUtil;
 import com.hh.satoken.helper.LoginHelper;
 import com.hh.security.enums.UserStatus;
 import com.hh.security.web.service.SysPasswordService;
@@ -112,7 +112,7 @@ public class SysLoginService {
             }
             if (ObjectUtil.isNotNull(loginUser)) {
                 String userName = loginUser.getUsername();
-                RedisUtil.deleteObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + loginUser.getToken());
+                CacheUtil.deleteObject(CacheConstants.ONLINE_TOKEN_KEY + ":" + loginUser.getToken());
                 // 记录用户退出日志
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(userName, Constants.LOGOUT, "退出成功"));
             }
@@ -166,8 +166,8 @@ public class SysLoginService {
         boolean captchaEnabled = captchaProperties.getEnable();
         if (captchaEnabled) {
             String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + StringUtils.nvl(uuid, "");
-            String captcha = RedisUtil.getCacheObject(verifyKey);
-            RedisUtil.deleteObject(verifyKey);
+            String captcha = CacheUtil.getCacheObject(verifyKey);
+            CacheUtil.deleteObject(verifyKey);
             if (captcha == null) {
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.jcaptcha.expire")));
                 throw new CaptchaExpireException();
