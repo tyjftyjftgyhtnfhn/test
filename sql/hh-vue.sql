@@ -1785,21 +1785,21 @@ CREATE TABLE `test_leave`  (
                                `id` bigint(20) UNSIGNED NOT NULL COMMENT '主键',
                                `tenant_id` varchar(20) NULL DEFAULT '000000' COMMENT '租户编号',
                                `type` tinyint(4) NOT NULL COMMENT '请假类型',
-                               `reason` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '请假原因',
+                               `reason` varchar(500) NOT NULL COMMENT '请假原因',
                                `start_time` datetime NOT NULL COMMENT '开始时间',
                                `end_time` datetime NOT NULL COMMENT '结束时间',
                                `day` tinyint(4) NULL DEFAULT NULL COMMENT '请假天数',
                                `instance_id` bigint(20) NULL DEFAULT NULL COMMENT '流程实例的id',
-                               `node_code` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '节点编码',
-                               `node_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '流程节点名称',
+                               `node_code` varchar(100) NULL DEFAULT NULL COMMENT '节点编码',
+                               `node_name` varchar(100) NULL DEFAULT NULL COMMENT '流程节点名称',
                                `flow_status` tinyint(1) NULL DEFAULT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已驳回 10失效）',
-                               `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+                               `create_by` varchar(64) NULL DEFAULT '' COMMENT '创建者',
                                `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-                               `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+                               `update_by` varchar(64) NULL DEFAULT '' COMMENT '更新者',
                                `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-                               `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+                               `del_flag` char(1) NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
                                PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = 'OA 请假申请表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB COMMENT = 'OA 请假申请表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of test_leave
