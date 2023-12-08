@@ -9,6 +9,8 @@ import com.hh.system.api.domain.SysDept;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.system.api.model.LoginUser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.Objects;
@@ -19,6 +21,8 @@ import java.util.Objects;
  * @author hh
  */
 public class LoginHelper {
+
+    private static final Logger log = LoggerFactory.getLogger(LoginHelper.class);
 
     public static final String LOGIN_USER = "LOGIN_USER";
 
@@ -38,6 +42,21 @@ public class LoginHelper {
         Object object = StpUtil.getSession().get(LOGIN_USER);
         if (ObjUtil.isNotNull(object)) {
             return (LoginUser) object;
+        }
+        return null;
+    }
+
+    /**
+     * 获取用户
+     **/
+    public static LoginUser getN() {
+        try {
+            Object object = StpUtil.getSession().get(LOGIN_USER);
+            if (ObjUtil.isNotNull(object)) {
+                return (LoginUser) object;
+            }
+        } catch (Exception e) {
+            log.warn("获取用户账户异常 => 用户未登录");
         }
         return null;
     }
@@ -115,6 +134,7 @@ public class LoginHelper {
         try {
             return Objects.requireNonNull(get()).getUsername();
         } catch (Exception e) {
+            log.warn("获取用户账户异常 => 用户未登录");
             return null;
         }
     }

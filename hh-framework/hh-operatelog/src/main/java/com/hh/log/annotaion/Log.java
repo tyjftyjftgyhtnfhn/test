@@ -43,4 +43,9 @@ public @interface Log {
      * 排除指定的请求参数
      */
     public String[] excludeParamNames() default {};
+
+    /**
+     * 未登录用户是否可以保存
+     */
+    boolean enableNoLogin() default false;
 }
