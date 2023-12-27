@@ -72,7 +72,7 @@ const DEFINITION_KEYS = ['flowCode', 'flowName', 'version', 'fromCustom', 'fromP
 // 节点属性
 const NODE_ATTR_KEYS = ['nodeType', 'nodeCode', 'nodeName', 'coordinate', 'permissionFlag', "skipAnyNode"]
 // 变迁节点属性
-const SKIP_ATTR_KEYS = ['skipType', 'coordinate', 'skipCondition']
+const SKIP_ATTR_KEYS = ['skipName', 'skipType', 'coordinate', 'skipCondition']
 
 /**
  * 将warm-flow的定义文件转成LogicFlow支持的数据格式
@@ -150,12 +150,11 @@ export const snakerXml2LogicFlowJson = (xml) => {
         edge.type = 'skip'
         edge.sourceNodeId = lfNode.id
         edge.targetNodeId = skipEle.textContent
-        let skipName = skipText(skipEle.getAttribute('skipType'));
         edge.text = {
-          value: skipEle.getAttribute('skipCondition') ? skipEle.getAttribute('skipCondition'): skipName
-
+          value: skipEle.getAttribute('skipName')
         }
         edge.properties.skipCondition = skipEle.getAttribute('skipCondition')
+        edge.properties.skipName = skipEle.getAttribute('skipName')
         edge.properties.skipType = skipEle.getAttribute('skipType')
         const expr = skipEle.getAttribute('expr')
         if (expr) {
@@ -249,6 +248,7 @@ export const logicFlowJsonToFlowXml = (data) => {
       return {
         skipType: edge.properties.skipType,
         skipCondition: edge.properties.skipCondition,
+        skipName: edge.properties.skipName,
         textContent: edge.targetNodeId, // 目地节点id
         coordinate: coordinate,
       }

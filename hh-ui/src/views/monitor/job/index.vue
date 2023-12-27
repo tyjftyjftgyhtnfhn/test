@@ -237,7 +237,7 @@
     </el-dialog>
 
     <el-dialog title="Cron表达式生成器" :visible.sync="openCron" append-to-body destroy-on-close class="scrollbar">
-      <crontab @hide="openCron=false" @fill="crontabFill" :expression="expression"></crontab>
+      <crontab @hide="openCron=false" @fill="crontabFill" :expressionStrategy="expressionStrategy"></crontab>
     </el-dialog>
 
     <!-- 任务日志详细 -->
@@ -323,7 +323,7 @@ export default {
       // 是否显示Cron表达式弹出层
       openCron: false,
       // 传入的表达式
-      expression: "",
+      expressionStrategy: "",
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -444,7 +444,7 @@ export default {
     },
     /** cron表达式按钮操作 */
     handleShowCron() {
-      this.expression = this.form.cronExpression;
+      this.expressionStrategy = this.form.cronExpression;
       this.openCron = true;
     },
     /** 确定后回传值 */

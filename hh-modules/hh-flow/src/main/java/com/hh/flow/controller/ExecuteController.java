@@ -86,6 +86,10 @@ public class ExecuteController extends BaseController {
     public TableDataInfo<FlowHisTask> donePage(FlowHisTask flowHisTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
         Page<FlowHisTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
+        List<SysRole> roles = LoginHelper.getRoles();
+        List<String> roleKeyList = roles.stream().map(role ->
+                "role:" + role.getRoleId().toString()).collect(Collectors.toList());
+        flowHisTask.setPermissionList(roleKeyList);
         flowHisTask.setTenantId(TenantHelper.getTenantId());
         page = hisTaskService.donePage(flowHisTask, page);
         page.getList().forEach(hisTask -> {

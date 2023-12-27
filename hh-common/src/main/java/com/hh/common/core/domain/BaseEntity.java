@@ -1,5 +1,6 @@
 package com.hh.common.core.domain;
 
+import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -59,6 +60,9 @@ public class BaseEntity implements Serializable {
     @TableField(exist = false)
     private Map<String, Object> params;
 
+    @TableField(exist = false)
+    private String paramsStr;
+
     public String getSearchValue() {
         return searchValue;
     }
@@ -108,5 +112,12 @@ public class BaseEntity implements Serializable {
 
     public void setParams(Map<String, Object> params) {
         this.params = params;
+    }
+
+    public void setParamsStr(String paramsStr) {
+        this.paramsStr = paramsStr;
+        if (paramsStr != null && !paramsStr.isEmpty()) {
+            this.params = JSONUtil.parseObj(paramsStr);
+        }
     }
 }

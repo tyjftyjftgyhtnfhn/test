@@ -115,7 +115,7 @@ mybatis-plus:
   # 搜索指定包别名
   typeAliasesPackage: com.hh.**.domain
   # 配置mapper的扫描，找到所有的mapper.xml映射文件
-  mapper-locations: classpath*:mapper/**/*Mapper.xml,classpath*:warm/**/*Mapper.xml
+  mapper-locations: classpath*:mapper/**/*Mapper.xml
   # 启动时是否检查 MyBatis XML 文件的存在，默认不检查
   checkConfigLocation: false
   configuration:

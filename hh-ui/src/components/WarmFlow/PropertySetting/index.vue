@@ -74,10 +74,18 @@ export default {
     node (n) {
       if (n) {
         this.objId = n.id
+        let skipCondition = n.properties.skipCondition
+        let conditionSpl = skipCondition ? skipCondition.split('@@|') : []
+        let conditionSplTwo = conditionSpl && conditionSpl.length > 0 ? conditionSpl[1]: []
         if (n.type === 'skip') {
           this.form = {
+            nodeType: n.type,
             skipType: n.properties.skipType,
-            skipCondition: n.properties.skipCondition,
+            skipName: n.properties.skipName,
+            skipCondition: skipCondition,
+            condition: conditionSplTwo ? conditionSplTwo.split("@@")[0] : '',
+            conditionType: conditionSplTwo ? conditionSplTwo.split("@@")[1] : '',
+            conditionValue: conditionSplTwo ? conditionSplTwo.split("@@")[2] : '',
           }
         } else {
           this.form = {
@@ -105,8 +113,6 @@ export default {
       }
     },
     'form.skipType' (n) {
-      // 监听跳转名称变化并更新
-      this.lf.updateText(this.objId, skipText(n))
       // 监听跳转属性变化并更新
       this.lf.setProperties(this.objId, {
         skipType: n
@@ -115,6 +121,10 @@ export default {
     'form.nodeName' (n) {
       // 监听节点名称变化并更新
       this.lf.updateText(this.objId, n)
+      // 监听节点名称变化并更新
+      this.lf.setProperties(this.objId, {
+        nodeName: n
+      })
     },
     'form.permissionFlag' (n) {
       // 监听节点属性变化并更新
@@ -135,14 +145,18 @@ export default {
       })
     },
     'form.skipCondition' (n) {
-      if (n) {
-        // 监听跳转名称变化并更新
-        this.lf.updateText(this.objId, n)
-        // 监听跳转属性变化并更新
-        this.lf.setProperties(this.objId, {
-          skipCondition: n
-        })
-      }
+      // 监听跳转属性变化并更新
+      this.lf.setProperties(this.objId, {
+        skipCondition: n
+      })
+    },
+    'form.skipName' (n) {
+      // 监听跳转名称变化并更新
+      this.lf.updateText(this.objId, n)
+      // 监听跳转属性变化并更新
+      this.lf.setProperties(this.objId, {
+        skipName: n
+      })
     },
   },
   created() {

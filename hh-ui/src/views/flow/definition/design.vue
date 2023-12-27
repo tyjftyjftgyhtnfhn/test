@@ -227,8 +227,6 @@ export default {
 
       eventCenter.on('edge:add', (args) => {
         this.lf.changeEdgeType(args.data.id, 'skip')
-        // 给表一个默认text文本
-        this.lf.updateText(args.data.id, skipText('PASS'))
         // 修改边类型
         this.lf.setProperties(args.data.id, {
           skipType: 'PASS'
