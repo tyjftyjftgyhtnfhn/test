@@ -202,10 +202,13 @@ export default {
     /** 查询主子演示列表 */
     getList() {
       this.loading = true;
-      this.queryParams.params = {};
+      this.queryParams.paramsStr = "";
       if (null != this.daterangePublishTime && '' != this.daterangePublishTime) {
-        this.queryParams.params["beginPublishTime"] = this.daterangePublishTime[0];
-        this.queryParams.params["endPublishTime"] = this.daterangePublishTime[1];
+        this.queryParams.paramsStr =
+          JSON.stringify({
+            "beginCreateTime": this.daterangeCreateTime[0],
+            "endCreateTime": this.daterangeCreateTime[1]
+          });
       }
       listMater(this.queryParams).then(response => {
         this.materList = response.rows;

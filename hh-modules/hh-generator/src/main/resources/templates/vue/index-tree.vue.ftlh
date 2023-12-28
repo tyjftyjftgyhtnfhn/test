@@ -378,7 +378,7 @@ export default {
       this.loading = true;
 <#list  columns as column>
     <#if column.htmlType == "datetime" && column.queryType == "BETWEEN">
-      this.queryParams.params = {};
+      this.queryParams.paramsStr = "";
         <#break>
     </#if>
 </#list>
@@ -386,8 +386,11 @@ export default {
     <#if column.htmlType == "datetime" && column.queryType == "BETWEEN">
         <#assign  AttrName = column.javaField?substring(0,1)?upperCase + column.javaField?substring(1)>
       if (null != this.daterange${AttrName} && '' != this.daterange${AttrName}) {
-        this.queryParams.params["begin${AttrName}"] = this.daterange${AttrName}[0];
-        this.queryParams.params["end${AttrName}"] = this.daterange${AttrName}[1];
+        this.queryParams.paramsStr =
+            JSON.stringify({
+                "beginCreateTime": this.daterangeCreateTime[0],
+                "endCreateTime": this.daterangeCreateTime[1]
+            });
       }
     </#if>
 </#list>

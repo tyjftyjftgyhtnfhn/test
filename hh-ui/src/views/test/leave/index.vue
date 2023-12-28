@@ -228,10 +228,13 @@ export default {
     /** 查询OA 请假申请列表 */
     getList() {
       this.loading = true;
-      this.queryParams.params = {};
+      this.queryParams.paramsStr = "";
       if (null != this.daterangeCreateTime && '' != this.daterangeCreateTime) {
-        this.queryParams.params["beginCreateTime"] = this.daterangeCreateTime[0];
-        this.queryParams.params["endCreateTime"] = this.daterangeCreateTime[1];
+        this.queryParams.paramsStr =
+          JSON.stringify({
+            "beginCreateTime": this.daterangeCreateTime[0],
+            "endCreateTime": this.daterangeCreateTime[1]
+          });
       }
       listLeave(this.queryParams).then(response => {
         this.leaveList = response.rows;
