@@ -83,9 +83,9 @@ export default {
             skipType: n.properties.skipType,
             skipName: n.properties.skipName,
             skipCondition: skipCondition,
-            condition: conditionSplTwo ? conditionSplTwo.split("@@")[0] : '',
-            conditionType: conditionSplTwo ? conditionSplTwo.split("@@")[1] : '',
-            conditionValue: conditionSplTwo ? conditionSplTwo.split("@@")[2] : '',
+            condition: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[0] : '',
+            conditionType: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[1] : '',
+            conditionValue: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[2] : '',
           }
         } else {
           this.form = {
