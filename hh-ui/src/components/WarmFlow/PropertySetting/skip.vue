@@ -68,10 +68,10 @@ export default {
   watch: {
     form: {
       handler (n) {
-        n.value.skipCondition = "@@" + (n.value.conditionType ? n.value.conditionType : '') + "@@|"
-          + (n.value.condition ? n.value.condition : '') + "@@"
-          + (n.value.conditionType ? n.value.conditionType : '') + "@@"
-          + (n.value.conditionValue ? n.value.conditionValue : '')
+        n.skipCondition = "@@" + (n.conditionType ? n.conditionType : '') + "@@|"
+          + (n.condition ? n.condition : '') + "@@"
+          + (n.conditionType ? n.conditionType : '') + "@@"
+          + (n.conditionValue ? n.conditionValue : '')
         this.$emit('change', n)
       },
       deep: true
