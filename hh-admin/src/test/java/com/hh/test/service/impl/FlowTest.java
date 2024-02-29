@@ -2,7 +2,6 @@ package com.hh.test.service.impl;
 
 
 import com.warm.flow.core.dto.FlowParams;
-import com.warm.flow.core.entity.Definition;
 import com.warm.flow.core.entity.Instance;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.DefService;
@@ -54,7 +53,7 @@ public class FlowTest {
     public void skipFlow() throws Exception {
 //        // 通过当前代办任务流转
 //        insService.skip()
-        
+
          // 通过实例id流转
         Instance instance = insService.skipByInsId(1212438548456804352L, getUser().skipType(SkipType.PASS.getKey())
                 .permissionFlag(Arrays.asList("role:1", "role:2")));
