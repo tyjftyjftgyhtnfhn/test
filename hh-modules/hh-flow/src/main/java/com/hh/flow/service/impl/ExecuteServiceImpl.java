@@ -6,9 +6,10 @@ import com.hh.flow.service.ExecuteService;
 import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.model.LoginUser;
 import com.hh.tenant.helper.TenantHelper;
-import com.warm.flow.core.domain.dto.FlowParams;
-import com.warm.flow.core.domain.entity.FlowInstance;
+import com.warm.flow.core.dto.FlowParams;
+import com.warm.flow.core.entity.Instance;
 import com.warm.flow.core.service.InsService;
+import com.warm.flow.orm.entity.FlowInstance;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -33,7 +34,7 @@ public class ExecuteServiceImpl implements ExecuteService {
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
                 .tenantId(TenantHelper.getTenantId());
-        FlowInstance instance = insService.start(String.valueOf(id), flowParams);
+        Instance instance = insService.start(String.valueOf(id), flowParams);
         flow.setId(id);
         flow.setInstanceId(instance.getId());
         flow.setNodeCode(instance.getNodeCode());

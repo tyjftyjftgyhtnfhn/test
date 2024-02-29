@@ -14,11 +14,13 @@ import com.hh.system.api.ISysUserApi;
 import com.hh.system.api.domain.SysRole;
 import com.hh.system.api.domain.SysUser;
 import com.hh.tenant.helper.TenantHelper;
-import com.warm.flow.core.domain.entity.FlowHisTask;
-import com.warm.flow.core.domain.entity.FlowTask;
+import com.warm.flow.core.entity.HisTask;
+import com.warm.flow.core.entity.Task;
 import com.warm.flow.core.service.HisTaskService;
 import com.warm.flow.core.service.TaskService;
-import com.warm.mybatis.core.page.Page;
+import com.warm.flow.orm.entity.FlowHisTask;
+import com.warm.flow.orm.entity.FlowTask;
+import com.warm.tools.utils.page.Page;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -53,9 +55,9 @@ public class ExecuteController extends BaseController {
      */
     @SaCheckPermission("flow:execute:toDoPage")
     @GetMapping("/toDoPage")
-    public TableDataInfo<FlowTask> toDoPage(FlowTask flowTask) {
+    public TableDataInfo<Task> toDoPage(FlowTask flowTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
-        Page<FlowTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
+        Page<Task> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
         List<SysRole> roles = LoginHelper.getRoles();
         List<String> roleKeyList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
@@ -83,9 +85,9 @@ public class ExecuteController extends BaseController {
      */
     @SaCheckPermission("flow:execute:donePage")
     @GetMapping("/donePage")
-    public TableDataInfo<FlowHisTask> donePage(FlowHisTask flowHisTask) {
+    public TableDataInfo<HisTask> donePage(FlowHisTask flowHisTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
-        Page<FlowHisTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
+        Page<HisTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
         List<SysRole> roles = LoginHelper.getRoles();
         List<String> roleKeyList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
@@ -113,8 +115,8 @@ public class ExecuteController extends BaseController {
      */
     @SaCheckPermission("flow:execute:doneList")
     @GetMapping("/doneList/{instanceId}")
-    public R<List<FlowHisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
-        List<FlowHisTask> flowHisTasks = hisTaskService.getByInsIds(instanceId);
+    public R<List<HisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
+        List<HisTask> flowHisTasks = hisTaskService.getByInsIds(instanceId);
         flowHisTasks.forEach(hisTask -> {
             if (StrUtil.isNotBlank(hisTask.getApprover())) {
                 SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));

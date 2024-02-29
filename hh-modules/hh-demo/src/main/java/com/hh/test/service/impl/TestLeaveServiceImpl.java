@@ -19,8 +19,8 @@ import com.hh.test.domain.TestLeave;
 import com.hh.test.enums.FlowType;
 import com.hh.test.mapper.TestLeaveMapper;
 import com.hh.test.service.ITestLeaveService;
-import com.warm.flow.core.domain.dto.FlowParams;
-import com.warm.flow.core.domain.entity.FlowInstance;
+import com.warm.flow.core.dto.FlowParams;
+import com.warm.flow.core.entity.Instance;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
 import org.springframework.stereotype.Component;
@@ -93,7 +93,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
                 .tenantId(TenantHelper.getTenantId());
-        FlowInstance instance = insService.start(String.valueOf(id), flowParams);
+        Instance instance = insService.start(String.valueOf(id), flowParams);
         testLeave.setId(id);
         testLeave.setInstanceId(instance.getId());
         testLeave.setNodeCode(instance.getNodeCode());
@@ -131,7 +131,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
             flowParams.permissionFlag(roleList);
         }
-        FlowInstance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
+        Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setFlowStatus(instance.getFlowStatus());
@@ -161,7 +161,7 @@ public class TestLeaveServiceImpl extends BaseServiceImpl<TestLeaveMapper, TestL
             flowParams.skipCondition(variable);
         }
 
-        FlowInstance instance = insService.skip(taskId, flowParams);
+        Instance instance = insService.skip(taskId, flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setFlowStatus(instance.getFlowStatus());

@@ -9,9 +9,10 @@ import com.hh.common.core.page.TableDataInfo;
 import com.hh.common.core.page.TableSupport;
 import com.hh.log.annotaion.Log;
 import com.hh.log.enums.BusinessType;
-import com.warm.flow.core.domain.entity.FlowDefinition;
+import com.warm.flow.core.entity.Definition;
 import com.warm.flow.core.service.DefService;
-import com.warm.mybatis.core.page.Page;
+import com.warm.flow.orm.entity.FlowDefinition;
+import com.warm.tools.utils.page.Page;
 import org.dom4j.Document;
 import org.dom4j.io.OutputFormat;
 import org.dom4j.io.XMLWriter;
@@ -45,7 +46,7 @@ public class DefController extends BaseController {
     public TableDataInfo<FlowDefinition> list(FlowDefinition flowDefinition) {
         // flow组件自带分页功能
         PageDomain pageDomain = TableSupport.buildPageRequest();
-        Page<FlowDefinition> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
+        Page<Definition> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
         page = defService.orderByCreateTime().desc().page(flowDefinition, page);
         TableDataInfo rspData = new TableDataInfo();
         rspData.setCode(HttpStatus.SUCCESS);
@@ -61,7 +62,7 @@ public class DefController extends BaseController {
      */
     @SaCheckPermission("flow:definition:query")
     @GetMapping(value = "/{id}")
-    public R<FlowDefinition> getInfo(@PathVariable("id") Long id) {
+    public R<Definition> getInfo(@PathVariable("id") Long id) {
         return R.ok(defService.getById(id));
     }
 

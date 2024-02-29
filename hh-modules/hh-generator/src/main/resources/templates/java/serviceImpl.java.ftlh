@@ -31,8 +31,8 @@ import com.hh.common.utils.uuid.IdUtils;
 import com.hh.satoken.helper.LoginHelper;
 import com.hh.system.api.LoginUser;
 import com.hh.tenant.helper.TenantHelper;
-import com.warm.flow.core.domain.dto.FlowParams;
-import com.warm.flow.core.domain.entity.FlowInstance;
+import com.warm.flow.core.dto.FlowParams;
+import com.warm.flow.core.entity.Instance;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.enums.SkipType;
 import java.util.stream.Collectors;
@@ -168,7 +168,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
                 .tenantId(TenantHelper.getTenantId());
-        FlowInstance instance = insService.start(String.valueOf(id), flowParams);
+        Instance instance = insService.start(String.valueOf(id), flowParams);
         ${className}.setId(id);
         ${className}.setInstanceId(instance.getId());
         ${className}.setNodeCode(instance.getNodeCode());
@@ -232,7 +232,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
             flowParams.permissionFlag(roleList);
         }
-        FlowInstance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
+        Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
         ${className}.setNodeCode(instance.getNodeCode());
         ${className}.setNodeName(instance.getNodeName());
         ${className}.setFlowStatus(instance.getFlowStatus());
@@ -254,7 +254,7 @@ public class ${ClassName}ServiceImpl extends BaseServiceImpl<${ClassName}Mapper,
             flowParams.permissionFlag(roleList);
         }
 
-        FlowInstance instance = insService.skip(taskId, flowParams);
+        Instance instance = insService.skip(taskId, flowParams);
         ${className}.setNodeCode(instance.getNodeCode());
         ${className}.setNodeName(instance.getNodeName());
         ${className}.setFlowStatus(instance.getFlowStatus());
