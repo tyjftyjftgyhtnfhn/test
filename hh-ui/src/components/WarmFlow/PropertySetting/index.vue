@@ -151,12 +151,15 @@ export default {
       })
     },
     'form.skipName' (n) {
-      // 监听跳转名称变化并更新
-      this.lf.updateText(this.objId, n)
-      // 监听跳转属性变化并更新
-      this.lf.setProperties(this.objId, {
-        skipName: n
-      })
+      if (['skip'].includes(this.node.type)) {
+        debugger
+        // 监听跳转名称变化并更新
+        this.lf.updateText(this.objId, n)
+        // 监听跳转属性变化并更新
+        this.lf.setProperties(this.objId, {
+          skipName: n
+        })
+      }
     },
   },
   created() {
