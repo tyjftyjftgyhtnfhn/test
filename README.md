@@ -33,7 +33,7 @@ https://gitee.com/min290/warm-vue3.git
 
 
 
-**联系方式：微信：warm-houhou（微信更及时），qq群：778470567**
+**联系方式：qq群：778470567 微信：warm-houhou**
 
 
 
