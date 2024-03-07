@@ -22,6 +22,8 @@
 10. 兼容java8和java17,理论11也可以
 11. 支持不同orm框架和数据库扩展
 
+>   **联系方式：qq群：778470567， 微信：warm-houhou**
+>   **工作流地址**：https://gitee.com/warm_4/warm-flow.git
 
 ### 演示地址
 
