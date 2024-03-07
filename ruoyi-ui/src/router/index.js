@@ -161,6 +161,34 @@ export const dynamicRoutes = [
         meta: { title: '修改生成配置', activeMenu: '/tool/gen' }
       }
     ]
+  },
+  {
+    path: '/flow/flow-design',
+    component: Layout,
+    hidden: true,
+    permissions: ['flow:definition:design'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/flow/definition/design'),
+        name: 'Design',
+        meta: { title: '流程设计', activeMenu: '/flow/definition' }
+      }
+    ]
+  },
+  {
+    path: '/done/doneList',
+    component: Layout,
+    hidden: true,
+    permissions: ['flow:execute:doneList'],
+    children: [
+      {
+        path: 'index/:instanceId(\\d+)',
+        component: () => import('@/views/flow/task/done/doneList'),
+        name: 'DoneList',
+        meta: { title: '流程历史记录', activeMenu: '/flow/task/done' }
+      }
+    ]
   }
 ]
 

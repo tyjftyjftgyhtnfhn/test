@@ -29,6 +29,7 @@
         <poi.version>4.1.2</poi.version>
         <velocity.version>2.3</velocity.version>
         <jwt.version>0.9.1</jwt.version>
+        <warm-flow>1.0.4</warm-flow>
     </properties>
 
     <!-- 依赖声明 -->
@@ -162,6 +163,13 @@
                 <version>${ruoyi.version}</version>
             </dependency>
 
+            <!-- 工作流-->
+            <dependency>
+                <groupId>com.ruoyi</groupId>
+                <artifactId>ruoyi-flow</artifactId>
+                <version>${ruoyi.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -172,6 +180,7 @@
         <module>ruoyi-quartz</module>
         <module>ruoyi-generator</module>
         <module>ruoyi-common</module>
+        <module>ruoyi-flow</module>
     </modules>
     <packaging>pom</packaging>
 
