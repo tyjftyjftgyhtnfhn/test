@@ -4,6 +4,32 @@
 
 **希望一键三连，你的⭐️ Star ⭐️是我持续开发的动力**
 
+
+一、 **如需ruoyi的升级版** ，集成mybatis-plus,多租户，satoken。已作为自己公司开发脚手架，请切分支hh-vue
+
+> [hh-vue](https://gitee.com/min290/hh-vue/tree/hh-vue/)
+
+
+二、 **基于ruoyi-vue原版完整集成mybatis-flex** ，做到最小改动，会同步更新ruoyi，可放心食用
+
+    **代码生成已经提供flex版本** ，需要导入test.sql
+
+> [springboot集成方式](https://gitee.com/min290/RuoYi-Vue.git)
+>
+> [spring集成方式](https://gitee.com/min290/RuoYi-Vue/tree/ruoyi-spring-flex/)
+
+
+
+三、 **重磅推出solon版本（去spring版本）** ，也已经集成mybatis-flex/mybatis-plus
+参照ruoyi改造，jdk17+satoken+redisx/redisson+mybaits-flex+hutool+jackson+mapstruct+poi
+
+> [warm](https://gitee.com/min290/warm)
+
+**四、vue3版本已经上线**
+
+https://gitee.com/min290/warm-vue3.git
+
+
 ## 工作流
 
 ### warm-flow
