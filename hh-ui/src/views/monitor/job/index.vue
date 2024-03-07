@@ -323,7 +323,7 @@ export default {
       // 是否显示Cron表达式弹出层
       openCron: false,
       // 传入的表达式
-      expressionStrategy: "",
+      expression: "",
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -444,7 +444,7 @@ export default {
     },
     /** cron表达式按钮操作 */
     handleShowCron() {
-      this.expressionStrategy = this.form.cronExpression;
+      this.expression = this.form.cronExpression;
       this.openCron = true;
     },
     /** 确定后回传值 */
