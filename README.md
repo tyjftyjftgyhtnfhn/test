@@ -5,6 +5,7 @@
 **希望一键三连，你的⭐️ Star ⭐️是我持续开发的动力**
 
 
+## 个人项目
 一、 **如需ruoyi的升级版** ，集成mybatis-plus,多租户，satoken。已作为自己公司开发脚手架，请切分支hh-vue
 
 > [hh-vue](https://gitee.com/min290/hh-vue/tree/hh-vue/)
