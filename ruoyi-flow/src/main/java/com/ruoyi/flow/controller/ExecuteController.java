@@ -11,12 +11,20 @@ import com.ruoyi.common.core.page.TableSupport;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.service.ISysUserService;
+import com.warm.flow.core.FlowFactory;
+import com.warm.flow.core.constant.FlowCons;
 import com.warm.flow.core.entity.HisTask;
+import com.warm.flow.core.entity.Instance;
+import com.warm.flow.core.entity.Node;
 import com.warm.flow.core.entity.Task;
+import com.warm.flow.core.enums.NodeType;
 import com.warm.flow.core.service.HisTaskService;
+import com.warm.flow.core.service.InsService;
+import com.warm.flow.core.service.NodeService;
 import com.warm.flow.core.service.TaskService;
 import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
+import com.warm.tools.utils.StreamUtils;
 import com.warm.tools.utils.page.Page;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -47,6 +55,12 @@ public class ExecuteController extends BaseController {
 
     @Resource
     private TaskService taskService;
+
+    @Resource
+    private NodeService nodeService;
+
+    @Resource
+    private InsService insService;
 
     /**
      * 分页待办任务列表
@@ -85,7 +99,8 @@ public class ExecuteController extends BaseController {
     public TableDataInfo donePage(FlowHisTask flowHisTask) {
         PageDomain pageDomain = TableSupport.buildPageRequest();
         Page<HisTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
-        List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();        List<String> roleKeyList = roles.stream().map(role ->
+        List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
+        List<String> roleKeyList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
         flowHisTask.setPermissionList(roleKeyList);
         page = hisTaskService.donePage(flowHisTask, page);
@@ -124,4 +139,20 @@ public class ExecuteController extends BaseController {
         return R.ok(flowHisTasks);
     }
 
+    /**
+     * 查询跳转任意节点列表
+     */
+    @PreAuthorize("@ss.hasPermi('flow:execute:doneList')")
+    @GetMapping("/anyNodeList/{instanceId}/{nodeCode}")
+    public R<List<Node>> anyNodeList(@PathVariable("instanceId") Long instanceId
+            , @PathVariable("nodeCode") String nodeCode) {
+        Instance instance = insService.getById(instanceId);
+        Node node = nodeService.getOne(FlowFactory.newNode().setDefinitionId(instance.getDefinitionId()).setNodeCode(nodeCode));
+        if (FlowCons.SKIP_ANY_N.equals(node.getSkipAnyNode())) {
+            return R.ok();
+        }
+        List<Node> nodeList = nodeService.list(FlowFactory.newNode().setDefinitionId(instance.getDefinitionId()));
+        nodeList = StreamUtils.filter(nodeList, n -> NodeType.isBetween(n.getNodeType()) && !nodeCode.equals(n.getNodeCode()));
+        return R.ok(nodeList);
+    }
 }

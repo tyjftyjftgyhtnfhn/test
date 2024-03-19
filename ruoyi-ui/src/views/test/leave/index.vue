@@ -156,6 +156,7 @@
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.nodeCode === '2'"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['system:leave:remove']"
@@ -181,7 +182,7 @@
               v-for="dict in dict.type.leave_type"
               :key="dict.value"
               :label="dict.label"
-              :value="parseInt(dict.value)"
+              :value="dict.value"
             ></el-option>
           </el-select>
         </el-form-item>

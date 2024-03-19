@@ -72,10 +72,21 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     {
         FlowType testLeaveSerial = getFlowType(testLeave);
         Long id = IdUtils.nextId();
+        testLeave.setId(id.toString());
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
                 .createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName());
+        // 流程变量
+        Map<String, Object> variable = new HashMap<>();
+        variable.put("testLeave", testLeave);
+        flowParams.variable(variable);
+
+        // 任务变量
+        Map<String, Object> variableTask = new HashMap<>();
+        variableTask.put("startFlow", true);
+        flowParams.variableTask(variableTask);
+
         Instance instance = insService.start(String.valueOf(id), flowParams);
         testLeave.setId(id.toString());
         testLeave.setInstanceId(instance.getId());
@@ -141,6 +152,17 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
             flowParams.permissionFlag(roleList);
         }
+
+        // 流程变量
+        Map<String, Object> variable = new HashMap<>();
+        variable.put("testLeave", testLeave);
+        flowParams.variable(variable);
+
+        // 任务变量
+        Map<String, Object> variableTask = new HashMap<>();
+        variableTask.put("startFlow", false);
+        flowParams.variableTask(variableTask);
+
         Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
@@ -151,12 +173,13 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public int handle(TestLeave testLeave, Long taskId, String skipType, String message) {
+    public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
                 .nickName(user.getUser().getNickName())
                 .skipType(skipType)
+                .nodeCode(nodeCode)
                 .message(message);
         List<SysRole> roles = user.getUser().getRoles();
         if (Objects.nonNull(roles)) {
@@ -164,12 +187,22 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             flowParams.permissionFlag(roleList);
         }
 
+        // 流程变量
+        Map<String, Object> variable = new HashMap<>();
+        variable.put("testLeave", testLeave);
+        flowParams.variable(variable);
+
+        // 任务变量
+        Map<String, Object> variableTask = new HashMap<>();
+        variableTask.put("startFlow", false);
+        flowParams.variableTask(variableTask);
+
         // 互斥流程
         if (testLeave.getType() == 1 || testLeave.getType() == 4) {
-            Map<String, String> variable = new HashMap<>();
+            Map<String, String> skipCondition = new HashMap<>();
             // 如果是组长审批节点 需要判断请假时间确定跳转策略
-            variable.put("flag", String.valueOf(testLeave.getDay()));
-            flowParams.skipCondition(variable);
+            skipCondition.put("flag", String.valueOf(testLeave.getDay()));
+            flowParams.skipCondition(skipCondition);
         }
 
         Instance instance = insService.skip(taskId, flowParams);

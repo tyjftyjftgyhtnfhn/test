@@ -31,11 +31,25 @@
         </el-form-item>
       </slot>
       <slot name="form-item-task-skipAnyNode" :model="form" field="skipAnyNode">
-        <el-form-item label="是否可以退回任意节点">
+        <el-form-item label="是否可以跳转任意节点">
           <el-radio-group v-model="form.skipAnyNode">
             <el-radio label="N" >否</el-radio>
             <el-radio label="Y">是</el-radio>
           </el-radio-group>
+        </el-form-item>
+      </slot>
+      <slot name="form-item-task-listenerType" :model="form" field="listenerType">
+        <el-form-item label="监听器类型">
+          <el-select v-model="form.listenerType" multiple>
+            <el-option label="任务开始" value="start"></el-option>
+            <el-option label="在任务被分配给用户或组时触发" value="assignment"></el-option>
+            <el-option label="任务完成" value="finish"></el-option>
+          </el-select>
+        </el-form-item>
+      </slot>
+      <slot name="form-item-task-listenerPath" :model="form" field="listenerPath">
+        <el-form-item label="监听器路径">
+          <el-input v-model="form.listenerPath"></el-input>
         </el-form-item>
       </slot>
     </el-form>
@@ -80,6 +94,9 @@ export default {
   created() {
     if (this.form.permissionFlag) {
       this.form.permissionFlag = this.form.permissionFlag.split(",")
+    }
+    if (this.form.listenerType) {
+      this.form.listenerType = this.form.listenerType.split(",")
     }
     this.getPermissionFlag();
   },

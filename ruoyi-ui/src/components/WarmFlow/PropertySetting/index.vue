@@ -144,6 +144,18 @@ export default {
         skipAnyNode: n
       })
     },
+    'form.listenerType' (n) {
+      // 监听监听器类型变化并更新
+      this.lf.setProperties(this.objId, {
+        listenerType: n.join(",")
+      })
+    },
+    'form.listenerPath' (n) {
+      // 监听监听器路径变化并更新
+      this.lf.setProperties(this.objId, {
+        listenerPath: n
+      })
+    },
     'form.skipCondition' (n) {
       // 监听跳转属性变化并更新
       this.lf.setProperties(this.objId, {

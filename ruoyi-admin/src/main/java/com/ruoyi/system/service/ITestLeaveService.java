@@ -74,7 +74,8 @@ public interface ITestLeaveService
      * @param taskId
      * @param skipType
      * @param message
+     * @param nodeCode
      * @return
      */
-    int handle(TestLeave testLeave, Long taskId, String skipType, String message);
+    int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode);
 }

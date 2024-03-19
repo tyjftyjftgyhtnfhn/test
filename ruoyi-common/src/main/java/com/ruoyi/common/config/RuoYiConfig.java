@@ -24,6 +24,12 @@ public class RuoYiConfig
     /** 上传路径 */
     private static String profile;
 
+    /**
+     * 实例演示开关
+     */
+    private boolean demoEnabled;
+
+
     /** 获取地址开关 */
     private static boolean addressEnabled;
 
@@ -78,6 +84,14 @@ public class RuoYiConfig
     public void setAddressEnabled(boolean addressEnabled)
     {
         RuoYiConfig.addressEnabled = addressEnabled;
+    }
+
+    public boolean isDemoEnabled() {
+        return demoEnabled;
+    }
+
+    public void setDemoEnabled(boolean demoEnabled) {
+        this.demoEnabled = demoEnabled;
     }
 
     public static String getCaptchaType() {

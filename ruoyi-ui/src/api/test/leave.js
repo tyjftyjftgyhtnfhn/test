@@ -52,9 +52,9 @@ export function submit(id) {
 }
 
 // 办理OA 请假申请
-export function handle(data, taskId, skipType, message) {
+export function handle(data, taskId, skipType, message, nodeCode) {
   return request({
-    url: '/system/leave/handle?taskId=' + taskId + '&skipType=' + skipType + '&message=' + message,
+    url: '/system/leave/handle?taskId=' + taskId + '&skipType=' + skipType + '&message=' + message + '&nodeCode=' + nodeCode,
     data: data,
     method: 'post'
   })

@@ -9,7 +9,7 @@
                   v-for="dict in dict.type.leave_type"
                   :key="dict.value"
                   :label="dict.label"
-                  :value="parseInt(dict.value)"
+                  :value="dict.value"
                 ></el-option>
               </el-select>
             </el-form-item>
@@ -37,6 +37,16 @@
             <el-form-item label="请假天数" prop="day">
               <el-input v-model="form.day" placeholder="请输入请假天数" />
             </el-form-item>
+            <el-form-item label="跳转节点" prop="showAnyNode" v-if="showAnyNode">
+              <el-select v-model="nodeCode" placeholder="请选择跳转节点">
+                <el-option
+                  v-for="dict in anyNode"
+                  :key="dict.nodeCode"
+                  :label="dict.nodeName"
+                  :value="dict.nodeCode"
+                ></el-option>
+              </el-select>
+            </el-form-item>
         <el-divider></el-divider>
         <el-form-item label="审批意见" prop="message">
             <el-input v-model="form.message" type="textarea" placeholder="请输入审批意见"
@@ -53,6 +63,7 @@
 
 <script>
 import { getLeave, handle } from "@/api/test/leave";
+import {anyNodeList} from "@/api/flow/execute";
 
 export default {
   name: "Approve",
@@ -84,6 +95,12 @@ export default {
       open: false,
       // 表单参数
       form: {},
+      // 是否显示弹出层
+      showAnyNode: false,
+      // 是否显示弹出层
+      anyNode: [],
+      // 指定跳转节点
+      nodeCode: "",
       // 表单校验
       rules: {
         type: [
@@ -111,6 +128,12 @@ export default {
               this.$modal.alertWarning("代办任务不存在");
           }
           this.form = response.data;
+          anyNodeList(this.form.instanceId, this.form.nodeCode).then(response => {
+            if (response.code === 200 && response.data !== null && response.data !== undefined) {
+              this.showAnyNode = true;
+              this.anyNode = response.data;
+            }
+          });
       });
       this.title = "办理"
       this.open = true
@@ -147,7 +170,7 @@ export default {
     handleBtn(skipType) {
         this.$refs["form"].validate(valid => {
             if (valid) {
-                handle(this.form, this.taskId, skipType, this.form.message).then(response => {
+                handle(this.form, this.taskId, skipType, this.form.message, this.nodeCode).then(response => {
                     this.$modal.msgSuccess("办理成功");
                     this.open = false;
                     this.$emit('refresh');

@@ -120,7 +120,7 @@ public class TestLeaveController extends BaseController
     @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
     @Log(title = "流程实例", businessType = BusinessType.OTHER)
     @PostMapping("/handle")
-    public AjaxResult handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message) {
-        return toAjax(testLeaveService.handle(testLeave, taskId, skipType, message));
+    public AjaxResult handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
+        return toAjax(testLeaveService.handle(testLeave, taskId, skipType, message, nodeCode));
     }
 }
