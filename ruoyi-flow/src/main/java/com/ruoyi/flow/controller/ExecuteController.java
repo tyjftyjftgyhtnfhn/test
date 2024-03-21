@@ -152,7 +152,8 @@ public class ExecuteController extends BaseController {
             return R.ok();
         }
         List<Node> nodeList = nodeService.list(FlowFactory.newNode().setDefinitionId(instance.getDefinitionId()));
-        nodeList = StreamUtils.filter(nodeList, n -> NodeType.isBetween(n.getNodeType()) && !nodeCode.equals(n.getNodeCode()));
+        nodeList = StreamUtils.filter(nodeList, n -> (NodeType.isBetween(n.getNodeType())
+                || NodeType.isEnd(n.getNodeType()))&& !nodeCode.equals(n.getNodeCode()));
         return R.ok(nodeList);
     }
 }
