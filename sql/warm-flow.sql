@@ -1,26 +1,6 @@
-/*
- Navicat Premium Data Transfer
-
- Source Server         : 本人mysql
- Source Server Type    : MySQL
- Source Server Version : 80200 (8.2.0)
- Source Host           : localhost:3306
- Source Schema         : ry-vue
-
- Target Server Type    : MySQL
- Target Server Version : 80200 (8.2.0)
- File Encoding         : 65001
-
- Date: 22/03/2024 09:18:36
-*/
-
-SET NAMES utf8mb4;
-SET FOREIGN_KEY_CHECKS = 0;
-
 -- ----------------------------
 -- Table structure for flow_definition
 -- ----------------------------
-DROP TABLE IF EXISTS `flow_definition`;
 CREATE TABLE `flow_definition` (
                                    `id` bigint unsigned NOT NULL COMMENT '主键id',
                                    `flow_code` varchar(40)  NOT NULL COMMENT '流程编码',
@@ -38,18 +18,16 @@ CREATE TABLE `flow_definition` (
 -- ----------------------------
 -- Records of flow_definition
 -- ----------------------------
-BEGIN;
 INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780992, 'leaveFlow-serial1', '串行-简单', '1.0', 1, 'N', 'test/leave/approve', '2023-10-19 14:49:02', '2024-03-18 17:19:07');
 INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780993, 'leaveFlow-serial2', '串行-通过互斥', '1.0', 1, 'N', 'test/leave/approve', '2023-10-19 14:49:02', '2024-03-18 13:53:14');
 INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780994, 'leaveFlow-parallel1', '并行-汇聚', '1.0', 1, 'N', 'test/leave/approve', '2023-10-19 14:49:02', '2024-03-18 10:33:51');
 INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780995, 'leaveFlow-parallel2', '并行-分开', '1.0', 1, 'N', 'test/leave/approve', '2023-10-19 14:49:02', '2024-03-18 10:33:52');
 INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164867267142488064, 'leaveFlow-serial3', '串行-驳回互斥', '1.0', 1, 'N', 'test/leave/approve', '2023-10-20 10:06:39', '2024-03-18 11:47:27');
-COMMIT;
+
 
 -- ----------------------------
 -- Table structure for flow_his_task
 -- ----------------------------
-DROP TABLE IF EXISTS `flow_his_task`;
 CREATE TABLE `flow_his_task` (
                                  `id` bigint unsigned NOT NULL COMMENT '主键id',
                                  `definition_id` bigint NOT NULL COMMENT '对应flow_definition表的id',
@@ -73,7 +51,7 @@ CREATE TABLE `flow_his_task` (
 -- ----------------------------
 -- Records of flow_his_task
 -- ----------------------------
-BEGIN;
+
 INSERT INTO `flow_his_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `target_node_code`, `target_node_name`, `approver`, `permission_flag`, `flow_status`, `gateway_node`, `message`, `create_time`, `update_time`) VALUES (1220409808247721984, 1164575944237780992, 1220409808209973248, NULL, '2', '待提交', 1, '3', '组长审批', '1', 'role:1,role:2', 2, NULL, NULL, '2024-03-21 16:32:55', '2024-03-21 16:32:55');
 INSERT INTO `flow_his_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `target_node_code`, `target_node_name`, `approver`, `permission_flag`, `flow_status`, `gateway_node`, `message`, `create_time`, `update_time`) VALUES (1220409819282935808, 1164575944237780992, 1220409808209973248, NULL, '3', '组长审批', 1, '4', '部门经理审批', '1', 'role:1,role:3', 2, NULL, '1', '2024-03-21 16:34:39', '2024-03-21 16:34:39');
 INSERT INTO `flow_his_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `target_node_code`, `target_node_name`, `approver`, `permission_flag`, `flow_status`, `gateway_node`, `message`, `create_time`, `update_time`) VALUES (1220409856230559745, 1164575944237780993, 1220409856230559744, NULL, '2', '待提交', 1, '3', '组长审批', '1', 'role:1,role:3', 2, NULL, NULL, '2024-03-21 16:33:06', '2024-03-21 16:33:06');
@@ -84,12 +62,11 @@ INSERT INTO `flow_his_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, 
 INSERT INTO `flow_his_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `target_node_code`, `target_node_name`, `approver`, `permission_flag`, `flow_status`, `gateway_node`, `message`, `create_time`, `update_time`) VALUES (1220409952586305536, 1164575944237780995, 1220409942981349376, NULL, '3', '小组长审批', 1, '5,7', '大组长审批,董事长审批', '1', 'role:1,role:3', 2, NULL, 'undefined', '2024-03-21 16:34:04', '2024-03-21 16:34:04');
 INSERT INTO `flow_his_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `target_node_code`, `target_node_name`, `approver`, `permission_flag`, `flow_status`, `gateway_node`, `message`, `create_time`, `update_time`) VALUES (1220409986782466048, 1164867267142488064, 1220409986778271744, NULL, '2', '中间节点1', 1, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点2', '1', 'role:1', 2, NULL, NULL, '2024-03-21 16:33:37', '2024-03-21 16:33:37');
 INSERT INTO `flow_his_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `target_node_code`, `target_node_name`, `approver`, `permission_flag`, `flow_status`, `gateway_node`, `message`, `create_time`, `update_time`) VALUES (1220409996760715264, 1164867267142488064, 1220409986778271744, NULL, '0fbb9fbe-e4bd-4280-94f4-a8f939b760e2', '中间节点2', 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点3', '1', 'role:1', 2, NULL, 'undefined', '2024-03-21 16:33:51', '2024-03-21 16:33:51');
-COMMIT;
+
 
 -- ----------------------------
 -- Table structure for flow_instance
 -- ----------------------------
-DROP TABLE IF EXISTS `flow_instance`;
 CREATE TABLE `flow_instance` (
                                  `id` bigint NOT NULL COMMENT '主键id',
                                  `definition_id` bigint NOT NULL COMMENT '对应flow_definition表的id',
@@ -110,18 +87,16 @@ CREATE TABLE `flow_instance` (
 -- ----------------------------
 -- Records of flow_instance
 -- ----------------------------
-BEGIN;
+
 INSERT INTO `flow_instance` (`id`, `definition_id`, `business_id`, `tenant_id`, `node_type`, `node_code`, `node_name`, `variable`, `flow_status`, `create_by`, `create_time`, `update_time`, `ext`) VALUES (1220409808209973248, 1164575944237780992, '1220409808033812480', NULL, 1, '4', '部门经理审批', '{\"@type\":\"java.util.HashMap\",\"testLeave\":{\"@type\":\"com.ruoyi.system.domain.TestLeave\",\"id\":\"1220409808033812480\",\"type\":0,\"reason\":\"1\",\"startTime\":1710950400000,\"endTime\":1710950400000,\"day\":1,\"instanceId\":1220409808209973248,\"nodeCode\":\"3\",\"nodeName\":\"\\u7EC4\\u957F\\u5BA1\\u6279\",\"flowStatus\":1,\"delFlag\":\"0\",\"createBy\":\"\",\"createTime\":1711009972000,\"updateBy\":\"\",\"updateTime\":1711009975000}}', 1, '1', '2024-03-21 16:32:52', '2024-03-21 16:34:39', NULL);
 INSERT INTO `flow_instance` (`id`, `definition_id`, `business_id`, `tenant_id`, `node_type`, `node_code`, `node_name`, `variable`, `flow_status`, `create_by`, `create_time`, `update_time`, `ext`) VALUES (1220409856230559744, 1164575944237780993, '1220409856108924928', NULL, 1, '7', '董事长审批', '{\"@type\":\"java.util.HashMap\",\"testLeave\":{\"@type\":\"com.ruoyi.system.domain.TestLeave\",\"id\":\"1220409856108924928\",\"type\":1,\"reason\":\"1\",\"startTime\":1710950400000,\"endTime\":1710950400000,\"day\":5,\"instanceId\":1220409856230559744,\"nodeCode\":\"3\",\"nodeName\":\"\\u7EC4\\u957F\\u5BA1\\u6279\",\"flowStatus\":1,\"delFlag\":\"0\",\"createBy\":\"\",\"createTime\":1711009984000,\"updateBy\":\"\",\"updateTime\":1711009986000}}', 1, '1', '2024-03-21 16:33:04', '2024-03-21 16:34:29', NULL);
 INSERT INTO `flow_instance` (`id`, `definition_id`, `business_id`, `tenant_id`, `node_type`, `node_code`, `node_name`, `variable`, `flow_status`, `create_by`, `create_time`, `update_time`, `ext`) VALUES (1220409902707642368, 1164575944237780994, '1220409902627950592', NULL, 1, '7', 'hr审批', '{\"@type\":\"java.util.HashMap\",\"testLeave\":{\"@type\":\"com.ruoyi.system.domain.TestLeave\",\"id\":\"1220409902627950592\",\"type\":2,\"reason\":\"1\",\"startTime\":1710950400000,\"endTime\":1710950400000,\"day\":3,\"instanceId\":1220409902707642368,\"nodeCode\":\"3\",\"nodeName\":\"\\u5C0F\\u7EC4\\u957F\\u5BA1\\u6279\",\"flowStatus\":1,\"delFlag\":\"0\",\"createBy\":\"\",\"createTime\":1711009995000,\"updateBy\":\"\",\"updateTime\":1711009997000}}', 1, '1', '2024-03-21 16:33:15', '2024-03-21 16:34:14', NULL);
 INSERT INTO `flow_instance` (`id`, `definition_id`, `business_id`, `tenant_id`, `node_type`, `node_code`, `node_name`, `variable`, `flow_status`, `create_by`, `create_time`, `update_time`, `ext`) VALUES (1220409942981349376, 1164575944237780995, '1220409942905851904', NULL, 1, '7', '董事长审批', '{\"@type\":\"java.util.HashMap\",\"testLeave\":{\"@type\":\"com.ruoyi.system.domain.TestLeave\",\"id\":\"1220409942905851904\",\"type\":3,\"reason\":\"1\",\"startTime\":1710950400000,\"endTime\":1710950400000,\"day\":1,\"instanceId\":1220409942981349376,\"nodeCode\":\"3\",\"nodeName\":\"\\u5C0F\\u7EC4\\u957F\\u5BA1\\u6279\",\"flowStatus\":1,\"delFlag\":\"0\",\"createBy\":\"\",\"createTime\":1711010005000,\"updateBy\":\"\",\"updateTime\":1711010007000}}', 1, '1', '2024-03-21 16:33:25', '2024-03-21 16:34:04', NULL);
 INSERT INTO `flow_instance` (`id`, `definition_id`, `business_id`, `tenant_id`, `node_type`, `node_code`, `node_name`, `variable`, `flow_status`, `create_by`, `create_time`, `update_time`, `ext`) VALUES (1220409986778271744, 1164867267142488064, '1220409986694385664', NULL, 1, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点3', '{\"@type\":\"java.util.HashMap\",\"testLeave\":{\"@type\":\"com.ruoyi.system.domain.TestLeave\",\"id\":\"1220409986694385664\",\"type\":4,\"reason\":\"1\",\"startTime\":1710950400000,\"endTime\":1710950400000,\"day\":1,\"instanceId\":1220409986778271744,\"nodeCode\":\"0fbb9fbe-e4bd-4280-94f4-a8f939b760e2\",\"nodeName\":\"\\u4E2D\\u95F4\\u8282\\u70B92\",\"flowStatus\":1,\"delFlag\":\"0\",\"createBy\":\"\",\"createTime\":1711010015000,\"updateBy\":\"\",\"updateTime\":1711010017000}}', 1, '1', '2024-03-21 16:33:35', '2024-03-21 16:33:51', NULL);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for flow_node
 -- ----------------------------
-DROP TABLE IF EXISTS `flow_node`;
 CREATE TABLE `flow_node` (
                              `id` bigint unsigned NOT NULL COMMENT '主键id',
                              `node_type` tinyint(1) NOT NULL COMMENT '节点类型（0开始节点 1中间节点 2结束结点 3互斥网关 4并行网关）',
@@ -143,7 +118,6 @@ CREATE TABLE `flow_node` (
 -- ----------------------------
 -- Records of flow_node
 -- ----------------------------
-BEGIN;
 INSERT INTO `flow_node` (`id`, `node_type`, `definition_id`, `node_code`, `node_name`, `permission_flag`, `coordinate`, `skip_any_node`, `listener_type`, `listener_path`, `version`, `create_time`, `update_time`) VALUES (1189391860049776641, 0, 1164575944237780994, '1', '开始', NULL, '140,180|140,180', 'N', 'start,assignment,finish', 'com.ruoyi.system.Listener.StartListener,323,com.ruoyi.system.Listener.FinishListener', '1.0', '2023-12-27 02:18:37', '2023-12-27 02:18:37');
 INSERT INTO `flow_node` (`id`, `node_type`, `definition_id`, `node_code`, `node_name`, `permission_flag`, `coordinate`, `skip_any_node`, `listener_type`, `listener_path`, `version`, `create_time`, `update_time`) VALUES (1189391860049776643, 1, 1164575944237780994, '2', '待提交', 'role:1,role:3', '280,180|280,180', 'N', 'start,assignment,finish', 'com.ruoyi.system.Listener.StartListener,323,com.ruoyi.system.Listener.FinishListener', '1.0', '2023-12-27 02:18:37', '2023-12-27 02:18:37');
 INSERT INTO `flow_node` (`id`, `node_type`, `definition_id`, `node_code`, `node_name`, `permission_flag`, `coordinate`, `skip_any_node`, `listener_type`, `listener_path`, `version`, `create_time`, `update_time`) VALUES (1189391860049776645, 1, 1164575944237780994, '3', '小组长审批', 'role:1,role:3', '480,180|480,180', 'N', 'start,assignment,finish', 'com.ruoyi.system.Listener.StartListener,323,com.ruoyi.system.Listener.FinishListener', '1.0', '2023-12-27 02:18:37', '2023-12-27 02:18:37');
@@ -183,12 +157,10 @@ INSERT INTO `flow_node` (`id`, `node_type`, `definition_id`, `node_code`, `node_
 INSERT INTO `flow_node` (`id`, `node_type`, `definition_id`, `node_code`, `node_name`, `permission_flag`, `coordinate`, `skip_any_node`, `listener_type`, `listener_path`, `version`, `create_time`, `update_time`) VALUES (1219334272574427143, 1, 1164575944237780992, '4', '部门经理审批', 'role:1,role:3', '700,280|700,280', 'N', 'start,assignment,finish', 'com.ruoyi.system.Listener.StartListener,323,com.ruoyi.system.Listener.FinishListener', '1.0', '2024-03-18 17:19:05', '2024-03-18 17:19:05');
 INSERT INTO `flow_node` (`id`, `node_type`, `definition_id`, `node_code`, `node_name`, `permission_flag`, `coordinate`, `skip_any_node`, `listener_type`, `listener_path`, `version`, `create_time`, `update_time`) VALUES (1219334272574427146, 1, 1164575944237780992, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 'hr审批', 'role:1,role:3', '920,280|920,280', 'Y', 'start,assignment,finish', 'com.ruoyi.system.Listener.StartListener,323,com.ruoyi.system.Listener.FinishListener', '1.0', '2024-03-18 17:19:05', '2024-03-18 17:19:05');
 INSERT INTO `flow_node` (`id`, `node_type`, `definition_id`, `node_code`, `node_name`, `permission_flag`, `coordinate`, `skip_any_node`, `listener_type`, `listener_path`, `version`, `create_time`, `update_time`) VALUES (1219334272574427148, 2, 1164575944237780992, 'fa0fe17b-66d2-458d-b420-fec5cb14f73d', '结束', NULL, '1120,280|1120,280', 'N', 'start,assignment,finish', 'com.ruoyi.system.Listener.StartListener,323,com.ruoyi.system.Listener.FinishListener', '1.0', '2024-03-18 17:19:05', '2024-03-18 17:19:05');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for flow_skip
 -- ----------------------------
-DROP TABLE IF EXISTS `flow_skip`;
 CREATE TABLE `flow_skip` (
                              `id` bigint unsigned NOT NULL COMMENT '主键id',
                              `definition_id` bigint NOT NULL COMMENT '流程定义id',
@@ -252,12 +224,10 @@ INSERT INTO `flow_skip` (`id`, `definition_id`, `node_id`, `now_node_code`, `now
 INSERT INTO `flow_skip` (`id`, `definition_id`, `node_id`, `now_node_code`, `now_node_type`, `next_node_code`, `next_node_type`, `skip_name`, `skip_type`, `skip_condition`, `coordinate`, `create_time`, `update_time`) VALUES (1219334272574427144, 1164575944237780992, 1219334272574427143, '4', 1, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 1, NULL, 'PASS', NULL, '750,280;870,280', '2024-03-18 17:19:05', '2024-03-18 17:19:05');
 INSERT INTO `flow_skip` (`id`, `definition_id`, `node_id`, `now_node_code`, `now_node_type`, `next_node_code`, `next_node_type`, `skip_name`, `skip_type`, `skip_condition`, `coordinate`, `create_time`, `update_time`) VALUES (1219334272574427145, 1164575944237780992, 1219334272574427143, '4', 1, '2', 1, NULL, 'REJECT', NULL, '700,240;700,210;280,210;280,240', '2024-03-18 17:19:05', '2024-03-18 17:19:05');
 INSERT INTO `flow_skip` (`id`, `definition_id`, `node_id`, `now_node_code`, `now_node_type`, `next_node_code`, `next_node_type`, `skip_name`, `skip_type`, `skip_condition`, `coordinate`, `create_time`, `update_time`) VALUES (1219334272574427147, 1164575944237780992, 1219334272574427146, '9edc9b26-cab4-4fd4-9a30-c89f11626911', 1, 'fa0fe17b-66d2-458d-b420-fec5cb14f73d', 2, NULL, 'PASS', NULL, '970,280;1100,280', '2024-03-18 17:19:05', '2024-03-18 17:19:05');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for flow_task
 -- ----------------------------
-DROP TABLE IF EXISTS `flow_task`;
 CREATE TABLE `flow_task` (
                              `id` bigint NOT NULL COMMENT '主键id',
                              `definition_id` bigint NOT NULL COMMENT '对应flow_definition表的id',
@@ -280,7 +250,6 @@ CREATE TABLE `flow_task` (
 -- ----------------------------
 -- Records of flow_task
 -- ----------------------------
-BEGIN;
 INSERT INTO `flow_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `permission_flag`, `flow_status`, `approver`, `assignee`, `gateway_node`, `variable`, `create_time`, `update_time`) VALUES (1220410055220924416, 1164867267142488064, 1220409986778271744, NULL, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点3', 1, 'role:1', 1, '1', NULL, NULL, '{\"@type\":\"java.util.HashMap\",\"startFlow\":false}', '2024-03-21 16:33:51', '2024-03-21 16:33:51');
 INSERT INTO `flow_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `permission_flag`, `flow_status`, `approver`, `assignee`, `gateway_node`, `variable`, `create_time`, `update_time`) VALUES (1220410106521456640, 1164575944237780995, 1220409942981349376, NULL, '5', '大组长审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '{\"@type\":\"java.util.HashMap\",\"startFlow\":false}', '2024-03-21 16:34:04', '2024-03-21 16:34:04');
 INSERT INTO `flow_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `permission_flag`, `flow_status`, `approver`, `assignee`, `gateway_node`, `variable`, `create_time`, `update_time`) VALUES (1220410106525650944, 1164575944237780995, 1220409942981349376, NULL, '7', '董事长审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '{\"@type\":\"java.util.HashMap\",\"startFlow\":false}', '2024-03-21 16:34:04', '2024-03-21 16:34:04');
@@ -288,12 +257,11 @@ INSERT INTO `flow_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `nod
 INSERT INTO `flow_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `permission_flag`, `flow_status`, `approver`, `assignee`, `gateway_node`, `variable`, `create_time`, `update_time`) VALUES (1220410148699377665, 1164575944237780994, 1220409902707642368, NULL, '7', 'hr审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '{\"@type\":\"java.util.HashMap\",\"startFlow\":false}', '2024-03-21 16:34:14', '2024-03-21 16:34:14');
 INSERT INTO `flow_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `permission_flag`, `flow_status`, `approver`, `assignee`, `gateway_node`, `variable`, `create_time`, `update_time`) VALUES (1220410214067605504, 1164575944237780993, 1220409856230559744, NULL, '7', '董事长审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '{\"@type\":\"java.util.HashMap\",\"startFlow\":false}', '2024-03-21 16:34:29', '2024-03-21 16:34:29');
 INSERT INTO `flow_task` (`id`, `definition_id`, `instance_id`, `tenant_id`, `node_code`, `node_name`, `node_type`, `permission_flag`, `flow_status`, `approver`, `assignee`, `gateway_node`, `variable`, `create_time`, `update_time`) VALUES (1220410255452803072, 1164575944237780992, 1220409808209973248, NULL, '4', '部门经理审批', 1, 'role:1,role:3', 1, '1', NULL, NULL, '{\"@type\":\"java.util.HashMap\",\"startFlow\":false}', '2024-03-21 16:34:39', '2024-03-21 16:34:39');
-COMMIT;
+
 
 -- ----------------------------
 -- Table structure for test_leave
 -- ----------------------------
-DROP TABLE IF EXISTS `test_leave`;
 CREATE TABLE `test_leave` (
                               `id` bigint unsigned NOT NULL COMMENT '主键',
                               `type` tinyint NOT NULL COMMENT '请假类型',
@@ -316,12 +284,57 @@ CREATE TABLE `test_leave` (
 -- ----------------------------
 -- Records of test_leave
 -- ----------------------------
-BEGIN;
+
 INSERT INTO `test_leave` (`id`, `type`, `reason`, `start_time`, `end_time`, `day`, `instance_id`, `node_code`, `node_name`, `flow_status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (1220409808033812480, 0, '1', '2024-03-21 00:00:00', '2024-03-21 00:00:00', 1, 1220409808209973248, '4', '部门经理审批', 1, '', '2024-03-21 16:32:52', '', '2024-03-21 16:32:55', '0');
 INSERT INTO `test_leave` (`id`, `type`, `reason`, `start_time`, `end_time`, `day`, `instance_id`, `node_code`, `node_name`, `flow_status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (1220409856108924928, 1, '1', '2024-03-21 00:00:00', '2024-03-21 00:00:00', 5, 1220409856230559744, '7', '董事长审批', 1, '', '2024-03-21 16:33:04', '', '2024-03-21 16:33:06', '0');
 INSERT INTO `test_leave` (`id`, `type`, `reason`, `start_time`, `end_time`, `day`, `instance_id`, `node_code`, `node_name`, `flow_status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (1220409902627950592, 2, '1', '2024-03-21 00:00:00', '2024-03-21 00:00:00', 3, 1220409902707642368, '7', 'hr审批', 1, '', '2024-03-21 16:33:15', '', '2024-03-21 16:33:17', '0');
 INSERT INTO `test_leave` (`id`, `type`, `reason`, `start_time`, `end_time`, `day`, `instance_id`, `node_code`, `node_name`, `flow_status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (1220409942905851904, 3, '1', '2024-03-21 00:00:00', '2024-03-21 00:00:00', 1, 1220409942981349376, '7', '董事长审批', 1, '', '2024-03-21 16:33:25', '', '2024-03-21 16:33:27', '0');
 INSERT INTO `test_leave` (`id`, `type`, `reason`, `start_time`, `end_time`, `day`, `instance_id`, `node_code`, `node_name`, `flow_status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (1220409986694385664, 4, '1', '2024-03-21 00:00:00', '2024-03-21 00:00:00', 1, 1220409986778271744, '80e10f4c-452c-4a79-b608-84e75831a437', '中间节点3', 1, '', '2024-03-21 16:33:35', '', '2024-03-21 16:33:37', '0');
-COMMIT;
 
-SET FOREIGN_KEY_CHECKS = 1;
+
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1061, '测试菜单', 0, 60, 'test', NULL, NULL, 1, 0, 'M', '0', '0', '', 'example', 'admin', '2023-03-17 18:15:12', 'admin', '2023-10-26 17:21:45', '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1092, 'OA 请假申请', 1061, 1, 'leave', 'test/leave/index', NULL, 1, 0, 'C', '0', '0', 'test:leave:list', '#', 'admin', '2023-04-02 18:14:21', '', NULL, 'OA 请假申请菜单');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1094, 'OA 请假申请新增', 1092, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:leave:add', '#', 'admin', '2023-04-02 18:14:21', '', NULL, '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1095, 'OA 请假申请详情', 1092, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:leave:detail', '#', 'admin', '2023-04-02 18:14:21', '', NULL, '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1096, 'OA 请假申请修改', 1092, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:leave:edit', '#', 'admin', '2023-04-02 18:14:21', '', NULL, '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1097, 'OA 请假申请删除', 1092, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:leave:remove', '#', 'admin', '2023-04-02 18:14:21', '', NULL, '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1098, 'OA 请假申请导出', 1092, 6, '#', '', NULL, 1, 0, 'F', '0', '0', 'test:leave:export', '#', 'admin', '2023-04-02 18:14:21', '', NULL, '');
+
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1106, '流程管理', 0, 50, 'flow', NULL, NULL, 1, 0, 'M', '0', '0', '', 'cascader', 'admin', '2023-04-11 11:02:28', 'admin', '2023-10-26 17:21:32', '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1107, '流程定义', 1106, 1, 'definition', 'flow/definition/index', NULL, 1, 0, 'C', '0', '0', 'flow:definition:list', 'online', 'admin', '2023-04-11 13:06:38', 'admin', '2023-04-13 13:00:05', '流程定义菜单');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1109, '流程定义新增', 1107, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'flow:definition:add', '#', 'admin', '2023-04-11 13:06:38', '', NULL, '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1111, '流程定义修改', 1107, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'flow:definition:edit', '#', 'admin', '2023-04-11 13:06:38', '', NULL, '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1112, '流程定义删除', 1107, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'flow:definition:remove', '#', 'admin', '2023-04-11 13:06:38', '', NULL, '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1124, '导入流程定义', 1107, 11, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:definition:importDefinition', '#', 'admin', '2023-06-04 23:52:33', '', NULL, '');
+
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1118, '待办任务', 1106, 2, 'todo', 'flow/task/todo/index', NULL, 1, 0, 'C', '0', '0', 'flow:execute:toDoPage', 'guide', 'admin', '2023-04-17 17:21:21', 'admin', '2023-06-11 00:33:39', '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1122, '已办任务', 1106, 3, '1', 'flow/task/done/index', NULL, 1, 0, 'C', '0', '0', 'flow:execute:donePage', 'druid', 'admin', '2023-05-06 13:01:37', 'admin', '2023-06-02 08:59:50', '');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1123, '已办任务历史记录', 1122, 1, '', NULL, NULL, 1, 0, 'F', '0', '0', 'flow:execute:doneList', '#', 'admin', '2023-06-02 13:12:11', '', NULL, '');
+
+INSERT INTO `sys_dict_type` (`dict_id`, `dict_name`, `dict_type`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (101, '节点类型', 'node_type', '0', 'admin', '2024-03-18 15:08:19', '', NULL, '节点类型');
+INSERT INTO `sys_dict_type` (`dict_id`, `dict_name`, `dict_type`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (100, '是否发布', 'is_publish', '0', 'admin', '2024-03-18 15:07:04', 'admin', '2024-03-18 15:07:11', '是否发布');
+INSERT INTO `sys_dict_type` (`dict_id`, `dict_name`, `dict_type`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (15, '流程状态', 'flow_status', '0', 'admin', '2023-05-07 00:47:03', 'admin', '2023-10-27 16:50:23', '流程状态');
+INSERT INTO `sys_dict_type` (`dict_id`, `dict_name`, `dict_type`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (11, '请假类型', 'leave_type', '0', 'admin', '2023-04-01 23:32:00', 'admin', '2023-04-11 11:07:24', '请假类型列表');
+
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (103, 0, '开始节点', '0', 'node_type', '0', 'default', 'N', '0', 'admin', '2024-03-18 15:08:43', '', NULL, '开始节点');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (104, 1, '中间节点', '1', 'node_type', '1', 'default', 'N', '0', 'admin', '2024-03-18 15:08:51', '', NULL, '中间节点');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (105, 2, '结束节点', '2', 'node_type', '2', 'default', 'N', '0', 'admin', '2024-03-18 15:09:04', '', NULL, '结束节点');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (106, 3, '互斥网关', '3', 'node_type', '3', 'default', 'N', '0', 'admin', '2024-03-18 15:09:12', '', NULL, '互斥网关');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (107, 4, '并行网关', '4', 'node_type', '4', 'default', 'N', '0', 'admin', '2024-03-18 15:09:24', '', NULL, '并行网关');
+
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (41, 0, '待提交', '0', 'flow_status', NULL, 'info', 'N', '0', 'admin', '2023-05-07 00:48:15', 'admin', '2023-05-07 00:50:24', '待提交');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (42, 1, '审批中', '1', 'flow_status', NULL, 'primary', 'N', '0', 'admin', '2023-05-07 00:49:27', 'admin', '2023-05-07 00:50:33', '审批中');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (43, 8, '已完成', '8', 'flow_status', NULL, 'success', 'N', '0', 'admin', '2023-05-07 00:49:59', 'admin', '2023-09-04 00:28:38', '已完成');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (44, 9, '驳回', '9', 'flow_status', NULL, 'warning', 'N', '0', 'admin', '2023-05-07 00:50:56', '', NULL, '驳回');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (45, 2, '审批通过', '2', 'flow_status', NULL, 'primary', 'N', '0', 'admin', '2023-09-04 00:29:04', 'admin', '2023-09-18 14:53:17', '审批通过');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (50, 10, '失效', '10', 'flow_status', NULL, 'info', 'N', '0', 'admin', '2023-09-20 11:24:32', 'admin', '2023-09-20 11:25:51', '失效');
+
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (30, 0, '串行-简单', '0', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:32:40', 'admin', '2023-10-20 10:04:55', NULL);
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (31, 1, '串行-通过互斥', '1', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:33:14', 'admin', '2023-10-20 10:04:59', NULL);
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (46, 2, '并行-汇聚', '2', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 00:17:44', 'admin', '2023-10-20 10:05:03', NULL);
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (49, 3, '并行-分开', '3', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 15:34:39', 'admin', '2023-10-20 10:05:07', NULL);
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (51, 4, '串行-驳回互斥', '4', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-10-20 10:11:57', 'admin', '2024-03-18 15:14:58', '串行-驳回互斥');
+
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (100, 0, '未发布', '0', 'is_publish', '0', 'default', 'N', '0', 'admin', '2024-03-18 15:07:27', '', NULL, '未发布');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (101, 1, '已发布', '1', 'is_publish', '1', 'default', 'N', '0', 'admin', '2024-03-18 15:07:37', '', NULL, '已发布');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (102, 9, '已失效', '9', 'is_publish', '9', 'default', 'N', '0', 'admin', '2024-03-18 15:07:48', '', NULL, '已失效');

@@ -140,6 +140,16 @@ public class ExecuteController extends BaseController {
     }
 
     /**
+     * 根据节点code查询代表任务
+     * @param nodeCode
+     * @return
+     */
+    @GetMapping("/flowTaskById/{nodeCode}/{instanceId}")
+    public R<Task> flowTaskById(@PathVariable("nodeCode") String nodeCode, @PathVariable("instanceId") Long instanceId) {
+        return R.ok(taskService.getOne(new FlowTask().setNodeCode(nodeCode).setInstanceId(instanceId)));
+    }
+
+    /**
      * 查询跳转任意节点列表
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:doneList')")
