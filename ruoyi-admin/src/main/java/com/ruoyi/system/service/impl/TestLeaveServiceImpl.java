@@ -82,11 +82,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         flowParams.variable(variable);
 
-        // 任务变量
-        Map<String, Object> variableTask = new HashMap<>();
-        variableTask.put("startFlow", true);
-        flowParams.variableTask(variableTask);
-
         Instance instance = insService.start(String.valueOf(id), flowParams);
         testLeave.setId(id.toString());
         testLeave.setInstanceId(instance.getId());
@@ -158,11 +153,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         flowParams.variable(variable);
 
-        // 任务变量
-        Map<String, Object> variableTask = new HashMap<>();
-        variableTask.put("startFlow", false);
-        flowParams.variableTask(variableTask);
-
         Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
@@ -191,11 +181,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
         flowParams.variable(variable);
-
-        // 任务变量
-        Map<String, Object> variableTask = new HashMap<>();
-        variableTask.put("startFlow", false);
-        flowParams.variableTask(variableTask);
 
         // 互斥流程
         if (testLeave.getType() == 1 || testLeave.getType() == 4) {

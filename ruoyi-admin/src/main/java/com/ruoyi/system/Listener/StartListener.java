@@ -26,9 +26,7 @@ public class StartListener implements Listener {
         log.info("开始监听器;{}", variable);
         Instance instance = variable.getInstance();
         Map<String, Object> variableMap = variable.getVariable();
-        Map<String, Object> variableTaskMap = variable.getVariableTask();
         TestLeave testLeave = (TestLeave) variableMap.get("testLeave");
-        boolean startFlow = (Boolean) variableTaskMap.get("startFlow");
         /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中更新了，这里就不用更新了*/
 //        if (startFlow) {
 //            testLeave.setInstanceId(instance.getId());

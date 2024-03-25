@@ -18,11 +18,11 @@ CREATE TABLE `flow_definition` (
 -- ----------------------------
 -- Records of flow_definition
 -- ----------------------------
-INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780992, 'leaveFlow-serial1', '串行-简单', '1.0', 1, 'N', 'test/leave/approve', '2023-10-19 14:49:02', '2024-03-18 17:19:07');
-INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780993, 'leaveFlow-serial2', '串行-通过互斥', '1.0', 1, 'N', 'test/leave/approve', '2023-10-19 14:49:02', '2024-03-18 13:53:14');
-INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780994, 'leaveFlow-parallel1', '并行-汇聚', '1.0', 1, 'N', 'test/leave/approve', '2023-10-19 14:49:02', '2024-03-18 10:33:51');
-INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780995, 'leaveFlow-parallel2', '并行-分开', '1.0', 1, 'N', 'test/leave/approve', '2023-10-19 14:49:02', '2024-03-18 10:33:52');
-INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164867267142488064, 'leaveFlow-serial3', '串行-驳回互斥', '1.0', 1, 'N', 'test/leave/approve', '2023-10-20 10:06:39', '2024-03-18 11:47:27');
+INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780992, 'leaveFlow-serial1', '串行-简单', '1.0', 1, 'N', 'system/leave/approve', '2023-10-19 14:49:02', '2024-03-18 17:19:07');
+INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780993, 'leaveFlow-serial2', '串行-通过互斥', '1.0', 1, 'N', 'system/leave/approve', '2023-10-19 14:49:02', '2024-03-18 13:53:14');
+INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780994, 'leaveFlow-parallel1', '并行-汇聚', '1.0', 1, 'N', 'system/leave/approve', '2023-10-19 14:49:02', '2024-03-18 10:33:51');
+INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164575944237780995, 'leaveFlow-parallel2', '并行-分开', '1.0', 1, 'N', 'system/leave/approve', '2023-10-19 14:49:02', '2024-03-18 10:33:52');
+INSERT INTO `flow_definition` (`id`, `flow_code`, `flow_name`, `version`, `is_publish`, `from_custom`, `from_path`, `create_time`, `update_time`) VALUES (1164867267142488064, 'leaveFlow-serial3', '串行-驳回互斥', '1.0', 1, 'N', 'system/leave/approve', '2023-10-20 10:06:39', '2024-03-18 11:47:27');
 
 
 -- ----------------------------

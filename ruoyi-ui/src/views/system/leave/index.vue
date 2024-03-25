@@ -221,7 +221,7 @@
 </template>
 
 <script>
-import { listLeave, getLeave, delLeave, addLeave, updateLeave, submit } from "@/api/test/leave";
+import { listLeave, getLeave, delLeave, addLeave, updateLeave, submit } from "@/api/system/leave";
 import {flowImage} from "@/api/flow/definition";
 
 export default {
