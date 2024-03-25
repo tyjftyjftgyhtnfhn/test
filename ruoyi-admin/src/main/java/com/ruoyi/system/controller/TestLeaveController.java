@@ -107,7 +107,7 @@ public class TestLeaveController extends BaseController
     /**
      * 提交审批
      */
-    @PreAuthorize("@ss.hasPermi('test:leave:submit')")
+    @PreAuthorize("@ss.hasPermi('system:leave:submit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
     @GetMapping(value = "/submit/{id}")
     public AjaxResult submit(@PathVariable("id") String id) {
@@ -117,7 +117,7 @@ public class TestLeaveController extends BaseController
     /**
      * 办理
      */
-    @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
+    @PreAuthorize("@ss.hasPermi('system:execute:handle')")
     @Log(title = "流程实例", businessType = BusinessType.OTHER)
     @PostMapping("/handle")
     public AjaxResult handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
