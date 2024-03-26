@@ -2,7 +2,7 @@
 
 **这是基于ruoyi-vue集成自研工作流Warm-Flow, 后续会调整代码生成，可以生成工作流业务代码**
 
-**希望一键三连，你的⭐️ Star ⭐️是我持续开发的动力**
+**希望一键三连[warm-flow](https://gitee.com/warm_4/warm-flow.git)，你的⭐️ Star ⭐️是我持续开发的动力**
 
 
 ## 个人项目
