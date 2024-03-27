@@ -73,7 +73,7 @@ public class DefController extends BaseController {
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @PostMapping
     @Transactional(rollbackFor = Exception.class)
-    public R add(@RequestBody FlowDefinition flowDefinition) {
+    public R<Boolean> add(@RequestBody FlowDefinition flowDefinition) {
         return R.ok(defService.checkAndSave(flowDefinition));
     }
 
@@ -84,7 +84,7 @@ public class DefController extends BaseController {
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @GetMapping("/publish/{id}")
     @Transactional(rollbackFor = Exception.class)
-    public R publish(@PathVariable("id") Long id) {
+    public R<Boolean> publish(@PathVariable("id") Long id) {
         return R.ok(defService.publish(id));
     }
 
@@ -107,7 +107,7 @@ public class DefController extends BaseController {
     @Log(title = "流程定义", businessType = BusinessType.UPDATE)
     @PutMapping
     @Transactional(rollbackFor = Exception.class)
-    public R edit(@RequestBody FlowDefinition flowDefinition) {
+    public R<Boolean> edit(@RequestBody FlowDefinition flowDefinition) {
         return R.ok(defService.updateById(flowDefinition));
     }
 
@@ -118,7 +118,7 @@ public class DefController extends BaseController {
     @Log(title = "流程定义", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
     @Transactional(rollbackFor = Exception.class)
-    public R remove(@PathVariable List<Long> ids) {
+    public R<Boolean> remove(@PathVariable List<Long> ids) {
         return R.ok(defService.removeDef(ids));
     }
 
@@ -129,6 +129,17 @@ public class DefController extends BaseController {
     public R<Void> saveXml(@RequestBody FlowDefinition def) throws Exception {
         defService.saveXml(def);
         return R.ok();
+    }
+
+    /**
+     * 复制流程定义
+     */
+    @PreAuthorize("@ss.hasPermi('flow:definition:publish')")
+    @Log(title = "流程定义", businessType = BusinessType.INSERT)
+    @GetMapping("/copyDef/{id}")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> copyDef(@PathVariable("id") Long id) {
+        return R.ok(defService.copyDef(id));
     }
 
     @Log(title = "流程定义", businessType = BusinessType.IMPORT)

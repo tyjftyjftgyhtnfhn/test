@@ -186,8 +186,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         if (testLeave.getType() == 1 || testLeave.getType() == 4) {
             Map<String, String> skipCondition = new HashMap<>();
             // 如果是组长审批节点 需要判断请假时间确定跳转策略
-            skipCondition.put("flag", String.valueOf(testLeave.getDay()));
-            flowParams.skipCondition(skipCondition);
+            variable.put("flag", String.valueOf(testLeave.getDay()));
         }
 
         Instance instance = insService.skip(taskId, flowParams);

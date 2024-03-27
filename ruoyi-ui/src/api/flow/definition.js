@@ -84,6 +84,14 @@ export function unPublish(id) {
   })
 }
 
+// 复制流程定义
+export function copyDef(id) {
+  return request({
+    url: '/flow/definition/copyDef/' + id,
+    method: 'get'
+  })
+}
+
 // 查看流程图
 export function flowImage(instanceId) {
   return request({

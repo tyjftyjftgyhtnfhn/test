@@ -102,6 +102,12 @@
           <el-button
             size="mini"
             type="text"
+            @click="handleCopyDef(scope.row.id)"
+            v-hasPermi="['flow:definition:upPublish']"
+          >复制流程</el-button>
+          <el-button
+            size="mini"
+            type="text"
             v-if="scope.row.isPublish === 0"
             @click="handleUpdate(scope.row.id)"
             v-hasPermi="['flow:definition:edit']"
@@ -161,7 +167,7 @@
 </template>
 
 <script>
-import { listDefinition, delDefinition, publish, unPublish, exportDefinition } from '@/api/flow/definition'
+import {listDefinition, delDefinition, publish, unPublish, exportDefinition, copyDef} from '@/api/flow/definition'
 import Dialog from "@/views/flow/definition/dialog";
 import { getToken } from '@/utils/auth'
 
@@ -293,6 +299,16 @@ export default {
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
+      }).catch(() => {});
+    },
+
+    /** 发布按钮操作 */
+    handleCopyDef(id) {
+      this.$modal.confirm('是否确认复制流程定义编号为"' + id + '"的数据项？').then(function() {
+        return copyDef(id);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("复制成功");
       }).catch(() => {});
     },
 
