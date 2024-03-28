@@ -302,7 +302,7 @@ export default {
       }).catch(() => {});
     },
 
-    /** 发布按钮操作 */
+    /** 复制流程按钮操作 */
     handleCopyDef(id) {
       this.$modal.confirm('是否确认复制流程定义编号为"' + id + '"的数据项？').then(function() {
         return copyDef(id);
