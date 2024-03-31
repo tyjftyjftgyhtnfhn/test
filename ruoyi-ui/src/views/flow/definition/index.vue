@@ -47,7 +47,7 @@
           icon="el-icon-plus"
           size="mini"
           @click="handleImport"
-          v-hasPermi="['flow:definition:importDefinition']"
+          v-hasPermi="['flow:definition:import']"
         >导入流程定义</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
@@ -83,7 +83,7 @@
             size="mini"
             type="text"
             @click="handleDesign(scope.row.id, scope.row.isPublish)"
-            v-hasPermi="['flow:definition:queryDesign']"
+            v-hasPermi="['flow:definition:query']"
           >流程设计</el-button>
           <el-button
             size="mini"
@@ -116,7 +116,7 @@
             size="mini"
             type="text"
             @click="handleExport(scope.row)"
-            v-hasPermi="['flow:definition:exportDefinition']"
+            v-hasPermi="['flow:definition:export']"
           >导出流程</el-button>
           <el-button
             size="mini"

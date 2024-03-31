@@ -146,7 +146,7 @@
             type="text"
             v-if="scope.row.nodeCode === '2'"
             @click="handleSubmit(scope.row.id)"
-            v-hasPermi="['test:leave:submit']"
+            v-hasPermi="['system:leave:submit']"
           >提交审批</el-button>
           <el-button
             size="mini"
