@@ -79,8 +79,6 @@ export default {
   data () {
     return {
       form: this.value,
-      attrKey: '',
-      field: this.value.field || {},
       groupOptions: [],
     }
   },

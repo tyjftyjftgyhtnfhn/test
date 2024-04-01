@@ -34,7 +34,6 @@ export default {
   data () {
     return {
       form: this.value,
-      field: this.value.field || {},
     }
   },
   watch: {
