@@ -145,9 +145,16 @@ export default {
       })
     },
     'form.listenerType' (n) {
+      // 确保 n 是一个数组
+      if (!Array.isArray(n)) {
+        n = [n]; // 将 n 转换为数组
+      }
+
+      // 将数组元素连接为字符串
+      let listenerTypeStr = n.join(",");
       // 监听监听器类型变化并更新
       this.lf.setProperties(this.objId, {
-        listenerType: n.join(",")
+        listenerType: listenerTypeStr
       })
     },
     'form.listenerPath' (n) {
