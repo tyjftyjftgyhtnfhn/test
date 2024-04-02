@@ -128,15 +128,9 @@ export default {
     },
     'form.permissionFlag' (n) {
       // 监听节点属性变化并更新
-      if (n instanceof  Array) {
         this.lf.setProperties(this.objId, {
-          permissionFlag: n.join()
+          permissionFlag: Array.isArray(n) ? n.join(',') : n
         })
-      } else {
-        this.lf.setProperties(this.objId, {
-          permissionFlag: n
-        })
-      }
     },
     'form.skipAnyNode' (n) {
       // 监听跳转属性变化并更新
@@ -145,16 +139,9 @@ export default {
       })
     },
     'form.listenerType' (n) {
-      // 确保 n 是一个数组
-      if (!Array.isArray(n)) {
-        n = [n]; // 将 n 转换为数组
-      }
-
-      // 将数组元素连接为字符串
-      let listenerTypeStr = n.join(",");
       // 监听监听器类型变化并更新
       this.lf.setProperties(this.objId, {
-        listenerType: listenerTypeStr
+        listenerType: Array.isArray(n) ? n.join(',') : n
       })
     },
     'form.listenerPath' (n) {
