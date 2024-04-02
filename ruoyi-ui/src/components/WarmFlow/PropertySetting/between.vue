@@ -49,7 +49,7 @@
         </el-form-item>
       </slot>
       <slot name="form-item-task-listenerPath" :model="form" field="listenerPath">
-        <el-form-item label="监听器路径">
+        <el-form-item label="监听器路径" description="输入监听器的路径，以@@分隔,顺序与监听器类型一致">
           <el-input v-model="form.listenerPath"></el-input>
         </el-form-item>
       </slot>
