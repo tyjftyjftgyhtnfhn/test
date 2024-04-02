@@ -24,7 +24,6 @@ import Serial from './serial.vue'
 import Parallel from './parallel.vue'
 import End from './end.vue'
 import Skip from './skip.vue'
-import {skipText} from "@/components/WarmFlow/js/tool";
 
 export default {
   components: {
@@ -142,7 +141,7 @@ export default {
       // 监听监听器类型变化并更新
       this.lf.setProperties(this.objId, {
         listenerType: Array.isArray(n) ? n.join(',') : n
-      })
+      });
     },
     'form.listenerPath' (n) {
       // 监听监听器路径变化并更新
