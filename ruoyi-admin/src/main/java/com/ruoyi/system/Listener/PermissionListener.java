@@ -20,7 +20,7 @@ public class PermissionListener implements Listener {
 
     @Override
     public void notify(ListenerVariable variable) {
-        log.info("权限监听器开始;{}", variable);
+        log.info("权限监听器开始");
         Instance instance = variable.getInstance();
         List<NodePermission> nodePermissionList = new ArrayList<>();
         // 动态传入组件权限标识

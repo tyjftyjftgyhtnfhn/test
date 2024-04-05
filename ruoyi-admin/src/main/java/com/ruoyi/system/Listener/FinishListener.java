@@ -23,7 +23,7 @@ public class FinishListener implements Listener {
 
     @Override
     public void notify(ListenerVariable variable) {
-        log.info("完成监听器:{}", variable);
+        log.info("完成监听器");
         Instance instance = variable.getInstance();
         Map<String, Object> testLeaveMap = variable.getVariable();
         TestLeave testLeave = (TestLeave) testLeaveMap.get("testLeave");

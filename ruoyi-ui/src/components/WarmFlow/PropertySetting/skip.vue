@@ -41,7 +41,7 @@ import {listUser} from "@/api/system/user";
 import {listDept} from "@/api/system/dept";
 
 export default {
-  name: "Between",
+  name: "Skip",
   props: {
     value: {
       type: Object,

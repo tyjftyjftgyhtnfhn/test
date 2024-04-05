@@ -23,7 +23,7 @@ public class StartListener implements Listener {
 
     @Override
     public void notify(ListenerVariable variable) {
-        log.info("开始监听器;{}", variable);
+        log.info("开始监听器");
         Instance instance = variable.getInstance();
         Map<String, Object> variableMap = variable.getVariable();
         TestLeave testLeave = (TestLeave) variableMap.get("testLeave");
