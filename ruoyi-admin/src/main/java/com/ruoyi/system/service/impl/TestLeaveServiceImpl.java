@@ -184,7 +184,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
         // 互斥流程
         if (testLeave.getType() == 1 || testLeave.getType() == 4) {
-            Map<String, String> skipCondition = new HashMap<>();
             // 如果是组长审批节点 需要判断请假时间确定跳转策略
             variable.put("flag", String.valueOf(testLeave.getDay()));
         }
