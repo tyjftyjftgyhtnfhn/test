@@ -2,7 +2,11 @@
 
 **这是基于ruoyi-vue集成自研工作流Warm-Flow, 后续会调整代码生成，可以生成工作流业务代码**
 
-**希望一键三连[warm-flow](https://gitee.com/warm_4/warm-flow.git)，你的⭐️ Star ⭐️是我持续开发的动力**
+
+>  **希望一键三连此项目和工作流项目，你的⭐️ Star ⭐️是我持续开发的动力，项目也活的更长**  
+>   **工作流组件可二开、商用，但请注明出处，保留代码注释中的作者名，[但是使用前请先登记](https://gitee.com/warm_4/warm-flow/issues/I7Y57D)**  
+>
+>   **[gitee地址](https://gitee.com/warm_4/warm-flow.git  )** |**[github地址](https://github.com/minliuhua/warm-flow.git)**
 
 
 ## 个人项目
