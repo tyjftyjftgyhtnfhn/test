@@ -42,6 +42,7 @@ public class DefController extends BaseController {
     /**
      * 分页查询流程定义列表
      */
+    @PreAuthorize("@ss.hasPermi('flow:definition:list')")
     @GetMapping("/list")
     public TableDataInfo list(FlowDefinition flowDefinition) {
         // flow组件自带分页功能
@@ -123,7 +124,7 @@ public class DefController extends BaseController {
     }
 
     @Log(title = "流程定义", businessType = BusinessType.IMPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
+    @PreAuthorize("@ss.hasPermi('flow:definition:design')")
     @PostMapping("/saveXml")
     @Transactional(rollbackFor = Exception.class)
     public R<Void> saveXml(@RequestBody FlowDefinition def) throws Exception {
@@ -134,8 +135,8 @@ public class DefController extends BaseController {
     /**
      * 复制流程定义
      */
-    @PreAuthorize("@ss.hasPermi('flow:definition:publish')")
-    @Log(title = "流程定义", businessType = BusinessType.INSERT)
+    @PreAuthorize("@ss.hasPermi('flow:definition:design')")
+    @Log(title = "流程定义", businessType = BusinessType.IMPORT)
     @GetMapping("/copyDef/{id}")
     @Transactional(rollbackFor = Exception.class)
     public R<Boolean> copyDef(@PathVariable("id") Long id) {
@@ -143,17 +144,17 @@ public class DefController extends BaseController {
     }
 
     @Log(title = "流程定义", businessType = BusinessType.IMPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
-    @PostMapping("/importDefinition")
-    public R<Void> importDefinition(MultipartFile file) throws Exception {
+    @PreAuthorize("@ss.hasPermi('flow:definition:import')")
+    @PostMapping("/import")
+    public R<Void> importData(MultipartFile file) throws Exception {
         defService.importXml(file.getInputStream());
         return R.ok();
     }
 
     @Log(title = "流程定义", businessType = BusinessType.EXPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
-    @PostMapping("/exportDefinition/{id}")
-    public void exportDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
+    @PreAuthorize("@ss.hasPermi('flow:definition:export')")
+    @PostMapping("/export/{id}")
+    public void exportData(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
         Document document = defService.exportXml(id);
         // 设置生成xml的格式
         OutputFormat of = OutputFormat.createPrettyPrint();
@@ -174,8 +175,7 @@ public class DefController extends BaseController {
         writer.close();
     }
 
-    @Log(title = "获取流程定义xml字符串", businessType = BusinessType.EXPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
+    @PreAuthorize("@ss.hasPermi('flow:definition:query')")
     @GetMapping("/xmlString/{id}")
     public R<String> xmlString(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
         return R.ok(defService.xmlString(id));
@@ -188,6 +188,7 @@ public class DefController extends BaseController {
      * @return
      * @throws IOException
      */
+    @PreAuthorize("@ss.hasPermi('flow:definition:query')")
     @GetMapping("/flowChart/{instanceId}")
     public R<String> flowChart(@PathVariable("instanceId") Long instanceId) throws IOException {
         return R.ok(defService.flowChart(instanceId));
