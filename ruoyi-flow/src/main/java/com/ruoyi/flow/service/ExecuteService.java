@@ -1,6 +1,9 @@
 package com.ruoyi.flow.service;
 
-import com.ruoyi.flow.domain.Flow;
+import com.warm.flow.core.entity.HisTask;
+import com.warm.flow.core.entity.Task;
+
+import java.util.List;
 
 /**
  * @author minliuhua
@@ -9,11 +12,19 @@ import com.ruoyi.flow.domain.Flow;
  */
 public interface ExecuteService {
 
+    /**
+     * 分页查询待办任务
+     *
+     * @param task 条件实体
+     * @return
+     */
+    List<Task> toDoPage(Task task);
 
     /**
-     * 提交审批
-     * @param flow
-     * @param tableName
+     * 获取已办任务
+     *
+     * @param hisTask
+     * @return
      */
-    void startFlow(Flow flow, String tableName);
+    List<HisTask> donePage(HisTask hisTask);
 }

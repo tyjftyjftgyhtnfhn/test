@@ -1,15 +1,13 @@
 package com.ruoyi.flow.controller;
 
-import com.ruoyi.common.constant.HttpStatus;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
-import com.ruoyi.common.core.page.PageDomain;
 import com.ruoyi.common.core.page.TableDataInfo;
-import com.ruoyi.common.core.page.TableSupport;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.system.service.ISysUserService;
 import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.FlowCons;
@@ -25,7 +23,6 @@ import com.warm.flow.core.service.TaskService;
 import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
 import com.warm.tools.utils.StreamUtils;
-import com.warm.tools.utils.page.Page;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -62,20 +59,22 @@ public class ExecuteController extends BaseController {
     @Resource
     private InsService insService;
 
+    @Resource
+    private ExecuteService executeService;
+
     /**
      * 分页待办任务列表
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:toDoPage')")
     @GetMapping("/toDoPage")
     public TableDataInfo toDoPage(FlowTask flowTask) {
-        PageDomain pageDomain = TableSupport.buildPageRequest();
-        Page<Task> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
+        startPage();
         List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
         List<String> roleKeyList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
         flowTask.setPermissionList(roleKeyList);
-        page = taskService.toDoPage(flowTask, page);
-        page.getList().forEach(instance -> {
+        List<Task> list = executeService.toDoPage(flowTask);
+        list.forEach(instance -> {
             if (StringUtils.isNotBlank(instance.getApprover())) {
                 SysUser sysUser = userService.selectUserById(Long.valueOf(instance.getApprover()));
                 if (StringUtils.isNotNull(sysUser)) {
@@ -83,12 +82,7 @@ public class ExecuteController extends BaseController {
                 }
             }
         });
-        TableDataInfo rspData = new TableDataInfo();
-        rspData.setCode(HttpStatus.SUCCESS);
-        rspData.setMsg("查询成功");
-        rspData.setRows(page.getList());
-        rspData.setTotal(page.getTotal());
-        return rspData;
+        return getDataTable(list);
     }
 
     /**
@@ -97,14 +91,13 @@ public class ExecuteController extends BaseController {
     @PreAuthorize("@ss.hasPermi('flow:execute:donePage')")
     @GetMapping("/donePage")
     public TableDataInfo donePage(FlowHisTask flowHisTask) {
-        PageDomain pageDomain = TableSupport.buildPageRequest();
-        Page<HisTask> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
+        startPage();
         List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
         List<String> roleKeyList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
         flowHisTask.setPermissionList(roleKeyList);
-        page = hisTaskService.donePage(flowHisTask, page);
-        page.getList().forEach(hisTask -> {
+        List<HisTask> list = executeService.donePage(flowHisTask);
+        list.forEach(hisTask -> {
             if (StringUtils.isNotBlank(hisTask.getApprover())) {
                 SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
                 if (StringUtils.isNotNull(sysUser)) {
@@ -112,12 +105,7 @@ public class ExecuteController extends BaseController {
                 }
             }
         });
-        TableDataInfo rspData = new TableDataInfo();
-        rspData.setCode(HttpStatus.SUCCESS);
-        rspData.setMsg("查询成功");
-        rspData.setRows(page.getList());
-        rspData.setTotal(page.getTotal());
-        return rspData;
+        return getDataTable(list);
     }
 
     /**
@@ -126,7 +114,7 @@ public class ExecuteController extends BaseController {
     @PreAuthorize("@ss.hasPermi('flow:execute:doneList')")
     @GetMapping("/doneList/{instanceId}")
     public R<List<HisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
-        List<HisTask> flowHisTasks = hisTaskService.getByInsIds(instanceId);
+        List<HisTask> flowHisTasks = hisTaskService.orderById().desc().list(new FlowHisTask().setInstanceId(instanceId));
         flowHisTasks.forEach(hisTask -> {
             if (StringUtils.isNotBlank(hisTask.getApprover())) {
                 SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
@@ -141,6 +129,7 @@ public class ExecuteController extends BaseController {
 
     /**
      * 根据节点code查询代表任务
+     *
      * @param nodeCode
      * @return
      */
@@ -163,7 +152,7 @@ public class ExecuteController extends BaseController {
         }
         List<Node> nodeList = nodeService.list(FlowFactory.newNode().setDefinitionId(instance.getDefinitionId()));
         nodeList = StreamUtils.filter(nodeList, n -> (NodeType.isBetween(n.getNodeType())
-                || NodeType.isEnd(n.getNodeType()))&& !nodeCode.equals(n.getNodeCode()));
+                || NodeType.isEnd(n.getNodeType())) && !nodeCode.equals(n.getNodeCode()));
         return R.ok(nodeList);
     }
 }

@@ -1,16 +1,13 @@
 package com.ruoyi.flow.service.impl;
 
-import com.ruoyi.common.core.domain.model.LoginUser;
-import com.ruoyi.common.utils.SecurityUtils;
-import com.ruoyi.flow.domain.Flow;
+import com.ruoyi.flow.mapper.WarmFlowMapper;
 import com.ruoyi.flow.service.ExecuteService;
-import com.warm.flow.core.dto.FlowParams;
-import com.warm.flow.core.entity.Instance;
-import com.warm.flow.core.service.InsService;
-import com.warm.tools.utils.IdUtils;
+import com.warm.flow.core.entity.HisTask;
+import com.warm.flow.core.entity.Task;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @author minliuhua
@@ -21,21 +18,15 @@ import javax.annotation.Resource;
 public class ExecuteServiceImpl implements ExecuteService {
 
     @Resource
-    private InsService insService;
-
+    private WarmFlowMapper flowMapper;
 
     @Override
-    public void startFlow(Flow flow, String tableName) {
-        Long id = IdUtils.nextId();
-        LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().flowCode(tableName)
-                .createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName());
-        Instance instance = insService.start(String.valueOf(id), flowParams);
-        flow.setId(id);
-        flow.setInstanceId(instance.getId());
-        flow.setNodeCode(instance.getNodeCode());
-        flow.setNodeName(instance.getNodeName());
-        flow.setFlowStatus(instance.getFlowStatus());
+    public List<Task> toDoPage(Task task) {
+        return flowMapper.toDoPage(task);
+    }
+
+    @Override
+    public List<HisTask> donePage(HisTask hisTask) {
+        return flowMapper.donePage(hisTask);
     }
 }
