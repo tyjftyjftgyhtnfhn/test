@@ -128,3 +128,9 @@ xss:
   excludes: /system/notice
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
+
+warm-flow:
+  # 流程配置
+  flow:
+    # 流程配置文件路径
+    config-path: flow/flow.json
