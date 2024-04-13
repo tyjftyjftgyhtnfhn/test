@@ -129,8 +129,7 @@ xss:
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
 
+# warm-flow工作流配置
 warm-flow:
-  # 流程配置
-  flow:
-    # 流程配置文件路径
-    config-path: flow/flow.json
+  # 是否显示banner图，默认是
+  banner: true
