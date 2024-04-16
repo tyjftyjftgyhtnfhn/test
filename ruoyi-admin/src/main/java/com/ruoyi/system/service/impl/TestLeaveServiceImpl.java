@@ -12,7 +12,9 @@ import com.warm.flow.core.dto.FlowParams;
 import com.warm.flow.core.entity.Instance;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
+import com.warm.flow.core.service.TaskService;
 import com.warm.tools.utils.IdUtils;
+import org.apache.poi.ss.formula.functions.T;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.system.mapper.TestLeaveMapper;
@@ -36,6 +38,9 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Resource
     private InsService insService;
+
+    @Resource
+    private TaskService taskService;
 
     /**
      * 查询OA 请假申请
@@ -188,7 +193,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             variable.put("flag", String.valueOf(testLeave.getDay()));
         }
 
-        Instance instance = insService.skip(taskId, flowParams);
+        Instance instance = taskService.skip(taskId, flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setFlowStatus(instance.getFlowStatus());
