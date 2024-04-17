@@ -12,7 +12,9 @@ import com.warm.flow.core.dto.FlowParams;
 import com.warm.flow.core.entity.Instance;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
+import com.warm.flow.core.service.TaskService;
 import com.warm.tools.utils.IdUtils;
+import org.apache.poi.ss.formula.functions.T;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.system.mapper.TestLeaveMapper;
@@ -36,6 +38,9 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Resource
     private InsService insService;
+
+    @Resource
+    private TaskService taskService;
 
     /**
      * 查询OA 请假申请
@@ -71,8 +76,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int insertTestLeave(TestLeave testLeave)
     {
         FlowType testLeaveSerial = getFlowType(testLeave);
-        Long id = IdUtils.nextId();
-        testLeave.setId(id.toString());
+        String id = IdUtils.nextIdStr();
+        testLeave.setId(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
                 .createBy(user.getUser().getUserId().toString())
@@ -82,8 +87,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         flowParams.variable(variable);
 
-        Instance instance = insService.start(String.valueOf(id), flowParams);
-        testLeave.setId(id.toString());
+        Instance instance = insService.start(id, flowParams);
         testLeave.setInstanceId(instance.getId());
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
@@ -188,7 +192,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             variable.put("flag", String.valueOf(testLeave.getDay()));
         }
 
-        Instance instance = insService.skip(taskId, flowParams);
+        Instance instance = taskService.skip(taskId, flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setFlowStatus(instance.getFlowStatus());

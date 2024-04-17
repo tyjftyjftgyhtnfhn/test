@@ -36,6 +36,7 @@ logging:
   level:
     com.ruoyi: debug
     org.springframework: warn
+    com.warm: debug
 
 # 用户配置
 user:
@@ -127,3 +128,10 @@ xss:
   excludes: /system/notice
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
+
+## warm-flow工作流配置
+#warm-flow:
+#  # 是否显示banner图，默认是
+#  banner: true
+  # 填充器
+#  data-fill-handler-path: com.ruoyi.system.handle.CustomDataFillHandler
