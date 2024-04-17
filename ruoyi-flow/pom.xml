@@ -25,7 +25,6 @@
         <dependency>
             <groupId>io.github.minliuhua</groupId>
             <artifactId>warm-flow-mybatis-sb-starter</artifactId>
-            <version>${warm-flow}</version>
         </dependency>
         <dependency>
             <groupId>com.ruoyi</groupId>
