@@ -129,9 +129,9 @@ xss:
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
 
-# warm-flow工作流配置
-warm-flow:
-  # 是否显示banner图，默认是
-  banner: true
+## warm-flow工作流配置
+#warm-flow:
+#  # 是否显示banner图，默认是
+#  banner: true
   # 填充器
 #  data-fill-handler-path: com.ruoyi.system.handle.CustomDataFillHandler
