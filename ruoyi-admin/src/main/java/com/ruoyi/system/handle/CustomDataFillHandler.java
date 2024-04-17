@@ -7,6 +7,7 @@ import com.warm.tools.utils.IdUtils;
 import com.warm.tools.utils.ObjectUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
 import java.util.Date;
 import java.util.Objects;
@@ -18,12 +19,8 @@ import java.util.Objects;
  */
 public class CustomDataFillHandler implements DataFillHandler {
 
-    private static final Logger log = LoggerFactory.getLogger(StartListener.class);
-
-
     @Override
     public void idFill(Object object) {
-        log.info("id填充");
         RootEntity entity = (RootEntity) object;
         if (ObjectUtil.isNotNull(entity)) {
             if (Objects.isNull(entity.getId())) {
@@ -34,7 +31,6 @@ public class CustomDataFillHandler implements DataFillHandler {
 
     @Override
     public void insertFill(Object object) {
-        log.info("新增填充");
         RootEntity entity = (RootEntity) object;
         if (ObjectUtil.isNotNull(entity)) {
             Date date = ObjectUtil.isNotNull(entity.getCreateTime())
@@ -46,7 +42,6 @@ public class CustomDataFillHandler implements DataFillHandler {
 
     @Override
     public void updateFill(Object object) {
-        log.info("更新填充");
         RootEntity entity = (RootEntity) object;
         if (ObjectUtil.isNotNull(entity)) {
             entity.setUpdateTime(new Date());

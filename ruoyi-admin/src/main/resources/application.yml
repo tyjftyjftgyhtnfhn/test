@@ -134,4 +134,4 @@ warm-flow:
   # 是否显示banner图，默认是
   banner: true
   # 填充器
-  data-fill-handler-path: com.ruoyi.system.handle.CustomDataFillHandler
+#  data-fill-handler-path: com.ruoyi.system.handle.CustomDataFillHandler

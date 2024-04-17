@@ -76,8 +76,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int insertTestLeave(TestLeave testLeave)
     {
         FlowType testLeaveSerial = getFlowType(testLeave);
-        Long id = IdUtils.nextId();
-        testLeave.setId(id.toString());
+        String id = IdUtils.nextIdStr();
+        testLeave.setId(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
                 .createBy(user.getUser().getUserId().toString())
@@ -87,8 +87,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         flowParams.variable(variable);
 
-        Instance instance = insService.start(String.valueOf(id), flowParams);
-        testLeave.setId(id.toString());
+        Instance instance = insService.start(id, flowParams);
         testLeave.setInstanceId(instance.getId());
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
