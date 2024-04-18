@@ -52,9 +52,25 @@
             <el-input v-model="form.message" type="textarea" placeholder="请输入审批意见"
                       :autosize="{minRows: 4, maxRows: 4}"/>
         </el-form-item>
+        <el-form-item label="权限标识" prop="permissionFlag">
+          <el-select v-model="form.permissionFlag" multiple collapse-tags filterable>
+            <el-option-group
+              v-for="groupOption in groupOptions"
+              :key="groupOption.label"
+              :label="groupOption.label">
+              <el-option
+                v-for="item in groupOption.options"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value">
+              </el-option>
+            </el-option-group>
+          </el-select>
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="handleBtn('PASS')">审批通过</el-button>
+        <el-button @click="transfer">转办</el-button>
         <el-button @click="handleBtn('REJECT')">驳回</el-button>
       </div>
     </el-dialog>
@@ -63,7 +79,10 @@
 
 <script>
 import { getLeave, handle } from "@/api/system/leave";
-import {anyNodeList} from "@/api/flow/execute";
+import {anyNodeList, getTaskById, transfer} from "@/api/flow/execute";
+import {listRole} from "@/api/system/role";
+import {listUser} from "@/api/system/user";
+import {listDept} from "@/api/system/dept";
 
 export default {
   name: "Approve",
@@ -101,6 +120,7 @@ export default {
       anyNode: [],
       // 指定跳转节点
       nodeCode: "",
+      groupOptions: [],
       // 表单校验
       rules: {
         type: [
@@ -135,6 +155,10 @@ export default {
             }
           });
       });
+      getTaskById(this.taskId).then(res => {
+        this.form.permissionFlag = res.data.permissionFlag.split(",")
+      });
+      this.getPermissionFlag();
       this.title = "办理"
       this.open = true
   },
@@ -162,7 +186,8 @@ export default {
         createTime: null,
         updateBy: null,
         updateTime: null,
-        delFlag: null
+        delFlag: null,
+        permissionFlag: null
       };
       this.resetForm("form");
     },
@@ -177,6 +202,61 @@ export default {
                 });
             }
         });
+    },
+    /** 转办按钮操作 */
+    transfer() {
+      if (this.form.permissionFlag === undefined || this.form.permissionFlag === null || this.form.permissionFlag === "") {
+        this.$modal.alertWarning("请选择权限标识");
+      } else {
+        transfer(this.taskId, Array.isArray(this.form.permissionFlag)
+          ? this.form.permissionFlag.join(',') : this.form.permissionFlag).then(() => {
+          this.$modal.msgSuccess("转办成功");
+          this.open = false;
+        })
+      }
+    },
+
+    /** 选择角色权限范围触发 */
+    getPermissionFlag() {
+      listRole().then(response => {
+        let groupOption = {
+          label: '角色',
+          options: response.rows.map(item =>{
+              return {
+                value: 'role:' + item.roleId,
+                label: item.roleName
+              }
+            }
+          )
+        }
+        this.groupOptions.push(groupOption);
+        listUser().then(response => {
+          let groupOption = {
+            label: '用户',
+            options: response.rows.map(item =>{
+                return {
+                  value: 'user:'+ item.userId,
+                  label: item.nickName
+                }
+              }
+            )
+          }
+          this.groupOptions.push(groupOption);
+          listDept().then(response => {
+            let groupOption = {
+              label: '部门',
+              options: response.data.map(item =>{
+                  return {
+                    value: 'dept:' + item.deptId,
+                    label: item.deptName
+                  }
+                }
+              )
+            }
+            this.groupOptions.push(groupOption);
+          });
+        });
+      });
     },
   }
 };

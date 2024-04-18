@@ -128,14 +128,14 @@ public class ExecuteController extends BaseController {
     }
 
     /**
-     * 根据节点code查询代表任务
+     * 根据taskId查询代表任务
      *
-     * @param nodeCode
+     * @param taskId
      * @return
      */
-    @GetMapping("/flowTaskById/{nodeCode}/{instanceId}")
-    public R<Task> flowTaskById(@PathVariable("nodeCode") String nodeCode, @PathVariable("instanceId") Long instanceId) {
-        return R.ok(taskService.getOne(new FlowTask().setNodeCode(nodeCode).setInstanceId(instanceId)));
+    @GetMapping("/getTaskById/{taskId}")
+    public R<Task> getTaskById(@PathVariable("taskId") Long taskId) {
+        return R.ok(taskService.getById(taskId));
     }
 
     /**
@@ -154,5 +154,17 @@ public class ExecuteController extends BaseController {
         nodeList = StreamUtils.filter(nodeList, n -> (NodeType.isBetween(n.getNodeType())
                 || NodeType.isEnd(n.getNodeType())) && !nodeCode.equals(n.getNodeCode()));
         return R.ok(nodeList);
+    }
+
+    /**
+     * 转办
+     *
+     * @param taskId
+     * @param permissionFlag
+     * @return
+     */
+    @GetMapping("/transfer/{taskId}/{permissionFlag}")
+    public R<Boolean> transfer(@PathVariable("taskId") Long taskId, @PathVariable("permissionFlag") String permissionFlag) {
+        return R.ok(taskService.transfer(taskId, permissionFlag));
     }
 }

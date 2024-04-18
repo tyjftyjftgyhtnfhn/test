@@ -33,3 +33,19 @@ export function anyNodeList(instanceId, nodeCode) {
     method: 'get'
   })
 }
+
+// 查询跳转任意节点列表
+export function transfer(taskId, permissionFlag) {
+  return request({
+    url: '/flow/execute/transfer/' + taskId + '/' + permissionFlag,
+    method: 'get'
+  })
+}
+
+// 查询跳转任意节点列表
+export function getTaskById(taskId) {
+  return request({
+    url: '/flow/execute/getTaskById/' + taskId,
+    method: 'get'
+  })
+}

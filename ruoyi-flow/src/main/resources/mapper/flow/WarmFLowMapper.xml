@@ -71,7 +71,7 @@
             <if test="task.permissionList != null and task.permissionList.size > 0">
                 AND (t.permission_flag is null OR
                 <foreach item="permission" collection="task.permissionList" open="(" separator="or" close=")">
-                    t.permission_flag like concat ('%', #{permission}, '%')
+                    FIND_IN_SET(#{permission}, t.permission_flag)
                 </foreach>)
             </if>
         </where>
@@ -110,7 +110,7 @@
             <if test="hisTask.permissionList != null and hisTask.permissionList.size > 0">
                 AND (t.permission_flag is null OR
                 <foreach item="permission" collection="hisTask.permissionList" open="(" separator="or" close=")">
-                    t.permission_flag like concat ('%', #{permission}, '%')
+                    FIND_IN_SET(#{permission}, t.permission_flag)
                 </foreach>)
             </if>
         </where>
