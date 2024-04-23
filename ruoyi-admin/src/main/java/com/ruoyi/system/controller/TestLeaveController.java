@@ -1,9 +1,10 @@
 package com.ruoyi.system.controller;
 
 import java.util.List;
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 
-import com.ruoyi.common.core.domain.R;
+import com.warm.flow.core.service.TaskService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,6 +36,9 @@ public class TestLeaveController extends BaseController
 {
     @Autowired
     private ITestLeaveService testLeaveService;
+
+    @Resource
+    private TaskService taskService;
 
     /**
      * 查询OA 请假申请列表
@@ -123,4 +127,16 @@ public class TestLeaveController extends BaseController
     public AjaxResult handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
         return toAjax(testLeaveService.handle(testLeave, taskId, skipType, message, nodeCode));
     }
+
+    /**
+     * 终止流程，提前结束
+     *
+     * @param taskId
+     * @return
+     */
+    @GetMapping("/termination/{taskId}")
+    public AjaxResult termination(@PathVariable("taskId") Long taskId) {
+        return toAjax(testLeaveService.termination(taskId));
+    }
+
 }

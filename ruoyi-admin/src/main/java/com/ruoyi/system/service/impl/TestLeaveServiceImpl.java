@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.model.LoginUser;
+import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.system.enums.FlowType;
@@ -14,7 +15,6 @@ import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.service.TaskService;
 import com.warm.tools.utils.IdUtils;
-import org.apache.poi.ss.formula.functions.T;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.system.mapper.TestLeaveMapper;
@@ -147,11 +147,13 @@ public class TestLeaveServiceImpl implements ITestLeaveService
                 .nickName(user.getUser().getNickName())
                 .skipType(SkipType.PASS.getKey());
         List<SysRole> roles = user.getUser().getRoles();
+        List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
-            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-            flowParams.permissionFlag(roleList);
-        }
+            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
 
+        }
+        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        flowParams.permissionFlag(permissionList);
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
@@ -176,10 +178,13 @@ public class TestLeaveServiceImpl implements ITestLeaveService
                 .nodeCode(nodeCode)
                 .message(message);
         List<SysRole> roles = user.getUser().getRoles();
+        List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
-            List<String> roleList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-            flowParams.permissionFlag(roleList);
+            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+
         }
+        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        flowParams.permissionFlag(permissionList);
 
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
@@ -196,6 +201,22 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setFlowStatus(instance.getFlowStatus());
+        return testLeaveMapper.updateTestLeave(testLeave);
+    }
+
+    @Override
+    public int termination(Long taskId) {
+        FlowParams flowParams = new FlowParams();
+        flowParams.message("终止流程").createBy(SecurityUtils.getLoginUser().getUserId().toString());
+        Instance instance = taskService.termination(taskId, flowParams);
+        if (instance == null) {
+            throw new ServiceException("流程实例不存在");
+        }
+        TestLeave testLeave = testLeaveMapper.selectTestLeaveById(instance.getBusinessId());
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+
         return testLeaveMapper.updateTestLeave(testLeave);
     }
 

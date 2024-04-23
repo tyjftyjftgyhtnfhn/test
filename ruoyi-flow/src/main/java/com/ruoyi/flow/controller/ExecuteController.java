@@ -70,9 +70,10 @@ public class ExecuteController extends BaseController {
     public TableDataInfo toDoPage(FlowTask flowTask) {
         startPage();
         List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
-        List<String> roleKeyList = roles.stream().map(role ->
+        List<String> permissionList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
-        flowTask.setPermissionList(roleKeyList);
+        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        flowTask.setPermissionList(permissionList);
         List<Task> list = executeService.toDoPage(flowTask);
         list.forEach(instance -> {
             if (StringUtils.isNotBlank(instance.getApprover())) {
@@ -93,9 +94,11 @@ public class ExecuteController extends BaseController {
     public TableDataInfo donePage(FlowHisTask flowHisTask) {
         startPage();
         List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
-        List<String> roleKeyList = roles.stream().map(role ->
+        List<String> permissionList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
-        flowHisTask.setPermissionList(roleKeyList);
+        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        flowHisTask.setPermissionList(permissionList);
         List<HisTask> list = executeService.donePage(flowHisTask);
         list.forEach(hisTask -> {
             if (StringUtils.isNotBlank(hisTask.getApprover())) {
