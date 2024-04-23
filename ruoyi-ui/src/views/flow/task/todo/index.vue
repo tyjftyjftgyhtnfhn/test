@@ -61,7 +61,7 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="150" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -69,6 +69,12 @@
             @click="handle(scope.row)"
             v-hasPermi="['flow:execute:handle']"
           >办理</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="transferShow(scope.row)"
+            v-hasPermi="['flow:execute:handle']"
+          >转办</el-button>
           <el-button
             size="mini"
             type="text"
@@ -85,8 +91,33 @@
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
-    <component v-bind:is="approve" v-model="businessId" :taskId="taskId"
-               :disabled="false" @refresh="getList"></component>
+
+    <!-- 添加或修改OA 请假申请对话框 -->
+    <el-dialog title="转办" :visible.sync="open" width="500px" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+        <el-form-item label="权限标识" prop="permissionFlag">
+          <el-select v-model="form.permissionFlag" multiple collapse-tags filterable>
+            <el-option-group
+              v-for="groupOption in groupOptions"
+              :key="groupOption.label"
+              :label="groupOption.label">
+              <el-option
+                v-for="item in groupOption.options"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value">
+              </el-option>
+            </el-option-group>
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="transfer">确 定</el-button>
+        <el-button @click="cancel">取 消</el-button>
+      </div>
+    </el-dialog>
+
+    <component v-bind:is="approve" v-model="businessId" :taskId="taskId" @refresh="getList"></component>
     <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
       <img :src="imgUrl" width="100%" style="margin:0 auto"/>
     </el-dialog>
@@ -94,9 +125,11 @@
 </template>
 
 <script>
-import { toDoPage } from "@/api/flow/execute";
+import {getTaskById, toDoPage, transfer} from "@/api/flow/execute";
 import { flowImage } from "@/api/flow/definition";
-
+import {listRole} from "@/api/system/role";
+import {listUser} from "@/api/system/user";
+import {listDept} from "@/api/system/dept";
 
 export default {
   name: "Todo",
@@ -131,6 +164,17 @@ export default {
         flowStatus: null,
         approver: null,
         createTime: null,
+      },
+      // 是否显示弹出层
+      open: false,
+      groupOptions: [],
+      // 表单参数
+      form: {},
+      // 表单校验
+      rules: {
+        permissionFlag: [
+          { required: true, message: "请选择权限标识", trigger: "change" }
+        ],
       }
     };
   },
@@ -176,6 +220,84 @@ export default {
       flowImage(instanceId).then(response => {
         this.flowChart = true
         this.imgUrl = "data:image/gif;base64," + response.data;
+      });
+    },
+    // 取消按钮
+    cancel() {
+      this.open = false;
+      this.reset();
+    },
+    // 表单重置
+    reset() {
+      this.form = {
+        permissionFlag: null,
+      };
+      this.resetForm("form");
+    },
+    /** 转办弹框显示按钮操作 */
+    transferShow(row) {
+      this.reset();
+      this.taskId =row.id
+      getTaskById(this.taskId).then(res => {
+        this.form.permissionFlag = res.data.permissionFlag.split(",")
+      });
+      this.getPermissionFlag();
+      this.open = true;
+    },
+
+    /** 转办按钮操作 */
+    transfer() {
+      this.$refs["form"].validate(valid => {
+        if (valid) {
+          transfer(this.taskId, Array.isArray(this.form.permissionFlag)
+            ? this.form.permissionFlag.join(',') : this.form.permissionFlag).then(() => {
+            this.$modal.msgSuccess("转办成功");
+            this.open = false;
+          })
+        }
+      });
+    },
+
+    /** 选择角色权限范围触发 */
+    getPermissionFlag() {
+      listRole().then(response => {
+        let groupOption = {
+          label: '角色',
+          options: response.rows.map(item =>{
+              return {
+                value: 'role:' + item.roleId,
+                label: item.roleName
+              }
+            }
+          )
+        }
+        this.groupOptions.push(groupOption);
+        listUser().then(response => {
+          let groupOption = {
+            label: '用户',
+            options: response.rows.map(item =>{
+                return {
+                  value: 'user:'+ item.userId,
+                  label: item.nickName
+                }
+              }
+            )
+          }
+          this.groupOptions.push(groupOption);
+          listDept().then(response => {
+            let groupOption = {
+              label: '部门',
+              options: response.data.map(item =>{
+                  return {
+                    value: 'dept:' + item.deptId,
+                    label: item.deptName
+                  }
+                }
+              )
+            }
+            this.groupOptions.push(groupOption);
+          });
+        });
       });
     },
   }
