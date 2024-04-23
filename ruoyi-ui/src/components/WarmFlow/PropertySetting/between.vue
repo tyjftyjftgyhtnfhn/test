@@ -105,44 +105,52 @@ export default {
   methods: {
     /** 选择角色权限范围触发 */
     getPermissionFlag() {
+      let groupOptionCreateBy = {
+        label: '创建人',
+        options: [{
+          value: 'user:warmFlowInitiator',
+          label: '流程发起人'
+        }]
+      }
+      this.groupOptions.push(groupOptionCreateBy);
       listRole().then(response => {
+      let groupOption = {
+        label: '角色',
+        options: response.rows.map(item =>{
+            return {
+              value: 'role:' + item.roleId,
+              label: item.roleName
+            }
+          }
+        )
+      }
+      this.groupOptions.push(groupOption);
+      listUser().then(response => {
         let groupOption = {
-          label: '角色',
+          label: '用户',
           options: response.rows.map(item =>{
               return {
-                value: 'role:' + item.roleId,
-                label: item.roleName
+                value: 'user:'+ item.userId,
+                label: item.nickName
               }
             }
           )
         }
         this.groupOptions.push(groupOption);
-        listUser().then(response => {
+        listDept().then(response => {
           let groupOption = {
-            label: '用户',
-            options: response.rows.map(item =>{
+            label: '部门',
+            options: response.data.map(item =>{
                 return {
-                  value: 'user:'+ item.userId,
-                  label: item.nickName
+                  value: 'dept:' + item.deptId,
+                  label: item.deptName
                 }
               }
             )
           }
           this.groupOptions.push(groupOption);
-          listDept().then(response => {
-            let groupOption = {
-              label: '部门',
-              options: response.data.map(item =>{
-                  return {
-                    value: 'dept:' + item.deptId,
-                    label: item.deptName
-                  }
-                }
-              )
-            }
-            this.groupOptions.push(groupOption);
-          });
         });
+      });
       });
     },
   }

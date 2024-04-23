@@ -78,4 +78,11 @@ public interface ITestLeaveService
      * @return
      */
     int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode);
+
+    /**
+     * 终止流程，提前结束
+     * @param taskId
+     * @return
+     */
+    int termination(Long taskId);
 }

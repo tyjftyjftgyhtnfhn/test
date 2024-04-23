@@ -151,6 +151,13 @@
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.flowStatus !== '8'"
+            @click="termination(scope.row.id)"
+            v-hasPermi="['system:leave:submit']"
+          >终止</el-button>
+          <el-button
+            size="mini"
+            type="text"
             @click="toFlowImage(scope.row.instanceId)"
           >流程图</el-button>
           <el-button
@@ -221,7 +228,7 @@
 </template>
 
 <script>
-import { listLeave, getLeave, delLeave, addLeave, updateLeave, submit } from "@/api/system/leave";
+import {listLeave, getLeave, delLeave, addLeave, updateLeave, submit, termination} from "@/api/system/leave";
 import {flowImage} from "@/api/flow/definition";
 
 export default {
@@ -357,6 +364,15 @@ export default {
         this.title = "修改OA 请假申请";
       });
     },
+
+    /** 终止按钮操作 */
+    termination(taskId) {
+      termination(taskId).then(() => {
+        this.$modal.msgSuccess("终止成功");
+        this.getList();
+      })
+    },
+
     /** 提交按钮 */
     submitForm() {
       this.$refs["form"].validate(valid => {
