@@ -201,10 +201,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     }
 
     @Override
-    public int termination(Long taskId) {
+    public int termination(Long instanceId) {
         FlowParams flowParams = new FlowParams();
         flowParams.message("终止流程").createBy(SecurityUtils.getLoginUser().getUserId().toString());
-        Instance instance = taskService.termination(taskId, flowParams);
+        Instance instance = insService.termination(instanceId, flowParams);
         if (instance == null) {
             throw new ServiceException("流程实例不存在");
         }

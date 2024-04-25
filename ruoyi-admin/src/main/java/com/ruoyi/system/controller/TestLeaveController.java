@@ -131,12 +131,12 @@ public class TestLeaveController extends BaseController
     /**
      * 终止流程，提前结束
      *
-     * @param taskId
+     * @param instanceId
      * @return
      */
-    @GetMapping("/termination/{taskId}")
-    public AjaxResult termination(@PathVariable("taskId") Long taskId) {
-        return toAjax(testLeaveService.termination(taskId));
+    @GetMapping("/termination/{instanceId}")
+    public AjaxResult termination(@PathVariable("instanceId") Long instanceId) {
+        return toAjax(testLeaveService.termination(instanceId));
     }
 
 }
