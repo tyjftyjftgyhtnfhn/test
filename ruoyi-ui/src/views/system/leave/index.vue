@@ -152,7 +152,7 @@
             size="mini"
             type="text"
             v-if="scope.row.flowStatus !== '8'"
-            @click="termination(scope.row.id)"
+            @click="termination(scope.row.instanceId)"
             v-hasPermi="['system:leave:submit']"
           >终止</el-button>
           <el-button
@@ -366,8 +366,8 @@ export default {
     },
 
     /** 终止按钮操作 */
-    termination(taskId) {
-      termination(taskId).then(() => {
+    termination(instanceId) {
+      termination(instanceId).then(() => {
         this.$modal.msgSuccess("终止成功");
         this.getList();
       })
