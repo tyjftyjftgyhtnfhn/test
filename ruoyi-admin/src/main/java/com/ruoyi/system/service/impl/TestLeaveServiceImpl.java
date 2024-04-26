@@ -85,6 +85,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
+        variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
 
         Instance instance = insService.start(id, flowParams);
@@ -189,13 +190,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
+        variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
-
-        // 互斥流程
-        if (testLeave.getType() == 1 || testLeave.getType() == 4) {
-            // 如果是组长审批节点 需要判断请假时间确定跳转策略
-            variable.put("flag", String.valueOf(testLeave.getDay()));
-        }
 
         Instance instance = taskService.skip(taskId, flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
@@ -205,10 +201,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     }
 
     @Override
-    public int termination(Long taskId) {
+    public int termination(Long instanceId) {
         FlowParams flowParams = new FlowParams();
         flowParams.message("终止流程").createBy(SecurityUtils.getLoginUser().getUserId().toString());
-        Instance instance = taskService.termination(taskId, flowParams);
+        Instance instance = insService.termination(instanceId, flowParams);
         if (instance == null) {
             throw new ServiceException("流程实例不存在");
         }

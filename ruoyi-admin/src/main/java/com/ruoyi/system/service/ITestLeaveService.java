@@ -81,8 +81,8 @@ public interface ITestLeaveService
 
     /**
      * 终止流程，提前结束
-     * @param taskId
+     * @param instanceId
      * @return
      */
-    int termination(Long taskId);
+    int termination(Long instanceId);
 }
