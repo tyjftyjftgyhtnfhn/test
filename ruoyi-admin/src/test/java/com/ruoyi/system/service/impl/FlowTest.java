@@ -82,19 +82,4 @@
 //        System.out.println("流转后流程实例：" + instance.toString());
 //    }
 //
-//    @Test
-//    public void termination() {
-//        // 终止流程实例
-//        FlowParams flowParams = new FlowParams();
-//        flowParams.message("终止流程").createBy("1");
-//        taskService.termination(1232001396254052352L, flowParams);
-//    }
-//
-//    @Test
-//    public void skipAnyNode() {
-//        // 跳转到指定节点
-//        Instance instance = taskService.skip(1219286332145274880L, getUser().skipType(SkipType.PASS.getKey())
-//                .permissionFlag(Arrays.asList("role:1", "role:2")).nodeCode("4"));
-//        System.out.println("流转后流程实例：" + instance.toString());
-//    }
 //}
