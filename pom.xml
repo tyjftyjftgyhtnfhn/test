@@ -172,7 +172,7 @@
 
             <dependency>
                 <groupId>io.github.minliuhua</groupId>
-                <artifactId>warm-flow-mybatis-plus-sb-starter</artifactId>
+                <artifactId>warm-flow-mybatis-sb-starter</artifactId>
                 <version>${warm-flow}</version>
             </dependency>
         </dependencies>
