@@ -15,3 +15,14 @@ ALTER TABLE `test_leave`
 
 update sys_dict_data set dict_label='退回' where dict_code=44;
 update sys_dict_data set dict_label='串行-退回互斥' where dict_code=51;
+
+ALTER TABLE `flow_definition` ADD COLUMN `del_flag` char(1)  DEFAULT NULL COMMENT '删除标志' AFTER `update_time`;
+ALTER TABLE `flow_his_task` ADD COLUMN `del_flag` char(1)  DEFAULT NULL COMMENT '删除标志' AFTER `update_time`;
+ALTER TABLE `flow_instance` ADD COLUMN `del_flag` char(1)  DEFAULT NULL COMMENT '删除标志' AFTER `update_time`;
+ALTER TABLE `flow_node` ADD COLUMN `del_flag` char(1)  DEFAULT NULL COMMENT '删除标志' AFTER `update_time`;
+ALTER TABLE `flow_skip` ADD COLUMN `del_flag` char(1)  DEFAULT NULL COMMENT '删除标志' AFTER `update_time`;
+ALTER TABLE `flow_task` ADD COLUMN `del_flag` char(1)  DEFAULT NULL COMMENT '删除标志' AFTER `update_time`;
+
+ALTER TABLE `flow_definition` ADD COLUMN `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id' AFTER `del_flag`;
+ALTER TABLE `flow_node` ADD COLUMN `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id' AFTER `del_flag`;
+ALTER TABLE `flow_skip` ADD COLUMN `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id' AFTER `del_flag`;
