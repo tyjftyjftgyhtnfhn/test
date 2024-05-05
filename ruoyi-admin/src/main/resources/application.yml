@@ -99,8 +99,8 @@ token:
   expireTime: 30
 
 # MyBatis配置
-#mybatis-plus:
-mybatis:
+mybatis-plus:
+#mybatis:
   # 搜索指定包别名
   typeAliasesPackage: com.ruoyi.**.domain
   # 配置mapper的扫描，找到所有的mapper.xml映射文件
@@ -134,9 +134,9 @@ xss:
 warm-flow:
   # 是否显示banner图，默认是
   banner: true
-  # 填充器 （可配置文件，也可用@Bean/@Component方式）
+  # 填充器 （可配置文件注入，也可用@Bean/@Component方式）
   data-fill-handler-path: com.ruoyi.system.handle.CustomDataFillHandler
-  # 全局租户处理器（可配置文件，也可用@Bean/@Component方式）
+  # 全局租户处理器（可配置文件注入，也可用@Bean/@Component方式）
   tenant_handler_path: com.ruoyi.system.handle.CustomTenantHandler
   # 是否开启逻辑删除
   logic_delete: true

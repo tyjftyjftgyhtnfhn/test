@@ -14,7 +14,7 @@ import org.springframework.context.annotation.Configuration;
 public class WarmFlowConfig {
 
     /**
-     * 自定义填充 （可配置文件，也可用@Bean/@Component方式）
+     * 自定义填充 （可配置文件注入，也可用@Bean/@Component方式）
      */
     @Bean
     public DataFillHandler dataFillHandler() {
@@ -22,7 +22,7 @@ public class WarmFlowConfig {
     }
 
 //    /**
-//     * 全家租户处理器（可配置文件，也可用@Bean/@Component方式）
+//     * 全家租户处理器（可配置文件注入，也可用@Bean/@Component方式）
 //     */
 //    @Bean
 //    public TenantHandler tenantHandler() {
