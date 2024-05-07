@@ -55,7 +55,7 @@
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="handleBtn('PASS')">审批通过</el-button>
-        <el-button @click="handleBtn('REJECT')">驳回</el-button>
+        <el-button @click="handleBtn('REJECT')">退回</el-button>
       </div>
     </el-dialog>
   </div>
