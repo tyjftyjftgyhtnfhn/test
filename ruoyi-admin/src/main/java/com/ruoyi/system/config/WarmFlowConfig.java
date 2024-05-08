@@ -14,10 +14,18 @@ import org.springframework.context.annotation.Configuration;
 public class WarmFlowConfig {
 
     /**
-     * 自定义填充
+     * 自定义填充 （可配置文件注入，也可用@Bean/@Component方式）
      */
     @Bean
     public DataFillHandler dataFillHandler() {
         return new CustomDataFillHandler();
     }
+
+//    /**
+//     * 全家租户处理器（可配置文件注入，也可用@Bean/@Component方式）
+//     */
+//    @Bean
+//    public TenantHandler tenantHandler() {
+//        return new CustomTenantHandler();
+//    }
 }

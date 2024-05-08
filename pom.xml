@@ -29,7 +29,7 @@
         <poi.version>4.1.2</poi.version>
         <velocity.version>2.3</velocity.version>
         <jwt.version>0.9.1</jwt.version>
-        <warm-flow>1.1.7</warm-flow>
+        <warm-flow>1.1.80</warm-flow>
     </properties>
 
     <!-- 依赖声明 -->
@@ -172,7 +172,7 @@
 
             <dependency>
                 <groupId>io.github.minliuhua</groupId>
-                <artifactId>warm-flow-mybatis-sb-starter</artifactId>
+                <artifactId>warm-flow-mybatis-plus-sb-starter</artifactId>
                 <version>${warm-flow}</version>
             </dependency>
         </dependencies>

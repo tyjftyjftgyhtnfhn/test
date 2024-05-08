@@ -40,7 +40,7 @@ export const skipText = (skipType) => {
   if (skipType && skipType === 'PASS') {
     text = '审批通过'
   } else if (skipType && skipType === 'REJECT') {
-    text = '驳回'
+    text = '退回'
   }
   return text
 }

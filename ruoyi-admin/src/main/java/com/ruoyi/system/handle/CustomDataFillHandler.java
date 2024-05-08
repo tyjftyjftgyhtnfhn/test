@@ -13,7 +13,7 @@ import java.util.Date;
 import java.util.Objects;
 
 /**
- * custom
+ * 填充器 （可配置文件注入，也可用@Bean/@Component方式）
  *
  * @author warm
  */

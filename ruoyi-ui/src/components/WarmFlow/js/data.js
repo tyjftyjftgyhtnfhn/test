@@ -122,7 +122,7 @@ const graphData = {
       type: "skip",
       sourceNodeId: "node_id_4",
       targetNodeId: "node_id_2",
-      text: { x: 600, y: 100, value: "驳回" },
+      text: { x: 600, y: 100, value: "退回" },
       startPoint: { x: 800, y: 160 },
       endPoint: { x: 400, y: 160 },
       pointsList: [

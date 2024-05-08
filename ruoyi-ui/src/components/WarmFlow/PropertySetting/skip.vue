@@ -10,7 +10,7 @@
         <el-form-item label="跳转类型">
           <el-select v-model="form.skipType">
             <el-option sel label="审批通过" value="PASS"/>
-            <el-option label="驳回" value="REJECT"/>
+            <el-option label="退回" value="REJECT"/>
           </el-select>
         </el-form-item>
       </slot>
