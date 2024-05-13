@@ -12,6 +12,7 @@ CREATE TABLE `flow_definition` (
                                    `create_time` datetime DEFAULT NULL COMMENT '创建时间',
                                    `update_time` datetime DEFAULT NULL COMMENT '更新时间',
                                    `del_flag`    char(1)  DEFAULT NULL COMMENT '删除标志',
+                                   `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id',
                                    PRIMARY KEY (`id`) USING BTREE,
                                    UNIQUE KEY `flow_code_version` (`flow_code`,`version`) USING BTREE
 ) ENGINE=InnoDB COMMENT='流程定义表';
@@ -78,7 +79,7 @@ CREATE TABLE `flow_node` (
                              `create_time` datetime DEFAULT NULL COMMENT '创建时间',
                              `update_time` datetime DEFAULT NULL COMMENT '更新时间',
                              `del_flag`    char(1)  DEFAULT NULL COMMENT '删除标志',
-
+                             `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id',
                              PRIMARY KEY (`id`) USING BTREE,
                              UNIQUE KEY `info_id_code` (`definition_id`,`node_code`) USING BTREE COMMENT '保证一个流程中node_code是唯一的'
 ) ENGINE=InnoDB COMMENT='流程结点表';
@@ -100,6 +101,7 @@ CREATE TABLE `flow_skip` (
                              `create_time` datetime DEFAULT NULL COMMENT '创建时间',
                              `update_time` datetime DEFAULT NULL COMMENT '更新时间',
                              `del_flag`    char(1)  DEFAULT NULL COMMENT '删除标志',
+                             `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id',
                              PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB COMMENT='结点跳转关联表';
 
