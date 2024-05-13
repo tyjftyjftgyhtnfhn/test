@@ -145,6 +145,7 @@ public class DefController extends BaseController {
     @Log(title = "流程定义", businessType = BusinessType.IMPORT)
     @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
     @PostMapping("/importDefinition")
+    @Transactional(rollbackFor = Exception.class)
     public R<Void> importDefinition(MultipartFile file) throws Exception {
         defService.importXml(file.getInputStream());
         return R.ok();

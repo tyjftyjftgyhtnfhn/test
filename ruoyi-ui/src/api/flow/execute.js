@@ -35,9 +35,9 @@ export function anyNodeList(instanceId, nodeCode) {
 }
 
 // 查询跳转任意节点列表
-export function transfer(taskId, permissionFlag) {
+export function transfer(taskId, assigneePermission) {
   return request({
-    url: '/flow/execute/transfer/' + taskId + '/' + permissionFlag,
+    url: '/flow/execute/transfer/' + taskId + '/' + assigneePermission,
     method: 'get'
   })
 }
