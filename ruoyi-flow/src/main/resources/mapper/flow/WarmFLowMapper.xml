@@ -71,19 +71,29 @@
             d.from_path,
             uu.type,
             uu.processed_by
-        FROM flow_task t
-        LEFT JOIN flow_user uu ON t.id = uu.associated
-        LEFT JOIN flow_definition d on t.definition_id = d.id
-        LEFT JOIN flow_instance i on t.instance_id = i.id
-        <where>
-            t.node_type = 1
-            uu.type IN ( '1', '2' )
+        FROM
+        (
+            SELECT
+                associated,
+                type,
+                processed_by
+            FROM
+                flow_user
+            WHERE type IN ( '1', '2' )
             <if test="task.permissionList != null and task.permissionList.size > 0">
-                AND uu.processed_by in
+                AND processed_by in
                 <foreach item="permission" collection="task.permissionList" open="(" separator="," close=")">
                     #{permission}
                 </foreach>
             </if>
+            GROUP BY associated, type, processed_by
+        ) AS fu
+        LEFT JOIN flow_user uu ON fu.associated = uu.associated and uu.type IN ( '1', '2' )
+        LEFT JOIN flow_task AS t ON fu.associated = t.id
+        LEFT JOIN flow_definition d on t.definition_id = d.id
+        LEFT JOIN flow_instance i on t.instance_id = i.id
+        <where>
+            t.node_type = 1
             <if test="task.nodeCode != null and task.nodeCode != ''">and t.node_code = #{task.nodeCode}</if>
             <if test="task.nodeName != null and task.nodeName != ''">and t.node_name like concat('%',
                 #{task.nodeName}, '%')
