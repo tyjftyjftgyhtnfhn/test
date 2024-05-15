@@ -80,8 +80,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setId(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
-                .createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName());
+                .createBy("user:" + user.getUser().getUserId().toString());
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
@@ -144,8 +143,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int submit(String id) {
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName())
+        FlowParams flowParams = FlowParams.build().createBy("user:" + user.getUser().getUserId().toString())
                 .skipType(SkipType.PASS.getKey());
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
@@ -173,8 +171,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName())
+        FlowParams flowParams = FlowParams.build().createBy("user:" + user.getUser().getUserId().toString())
                 .skipType(skipType)
                 .nodeCode(nodeCode)
                 .message(message);

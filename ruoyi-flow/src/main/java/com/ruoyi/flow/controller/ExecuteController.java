@@ -3,28 +3,25 @@ package com.ruoyi.flow.controller;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.domain.entity.SysRole;
-import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.SecurityUtils;
-import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.flow.service.ExecuteService;
+import com.ruoyi.flow.vo.FlowHisTaskVo;
+import com.ruoyi.flow.vo.FlowTaskVo;
 import com.ruoyi.system.service.ISysUserService;
 import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.FlowCons;
 import com.warm.flow.core.dto.FlowParams;
-import com.warm.flow.core.entity.HisTask;
-import com.warm.flow.core.entity.Instance;
-import com.warm.flow.core.entity.Node;
-import com.warm.flow.core.entity.Task;
+import com.warm.flow.core.entity.*;
 import com.warm.flow.core.enums.NodeType;
-import com.warm.flow.core.enums.SkipType;
-import com.warm.flow.core.service.HisTaskService;
-import com.warm.flow.core.service.InsService;
-import com.warm.flow.core.service.NodeService;
-import com.warm.flow.core.service.TaskService;
+import com.warm.flow.core.enums.UserType;
+import com.warm.flow.core.service.*;
 import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
+import com.warm.tools.utils.CollUtil;
+import com.warm.tools.utils.ObjectUtil;
 import com.warm.tools.utils.StreamUtils;
+import com.warm.tools.utils.StringUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -64,6 +61,9 @@ public class ExecuteController extends BaseController {
     private InsService insService;
 
     @Resource
+    private UserService flowUserService;
+
+    @Resource
     private ExecuteService executeService;
 
     /**
@@ -78,15 +78,25 @@ public class ExecuteController extends BaseController {
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
         permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
         flowTask.setPermissionList(permissionList);
-        List<Task> list = executeService.toDoPage(flowTask);
-//        list.forEach(task -> {
-//            if (StringUtils.isNotBlank(task.getApprover())) {
-//                SysUser sysUser = userService.selectUserById(Long.valueOf(task.getApprover()));
-//                if (StringUtils.isNotNull(sysUser)) {
-//                    task.setApprover(sysUser.getNickName());
-//                }
-//            }
-//        });
+        List<FlowTaskVo> list = executeService.toDoPage(flowTask);
+        for (FlowTaskVo taskVo : list) {
+            if (ObjectUtil.isNotNull(taskVo) && CollUtil.isNotEmpty(taskVo.getUserList())) {
+                for (User user : taskVo.getUserList()) {
+                    if (UserType.APPROVAL.getKey().equals(user.getType())) {
+                        if (StringUtils.isEmpty(taskVo.getApprover())) {
+                            taskVo.setApprover("");
+                        }
+                        taskVo.setApprover(taskVo.getApprover().concat(user.getProcessedBy()).concat(";"));
+                    } else if (UserType.ASSIGNEE.getKey().equals(user.getType())) {
+                        if (StringUtils.isEmpty(taskVo.getTransferredBy())) {
+                            taskVo.setTransferredBy("");
+                        }
+                        taskVo.setTransferredBy(taskVo.getTransferredBy().concat(user.getProcessedBy()).concat(";"));
+                    }
+                    // 委派人
+                }
+            }
+        }
         return getDataTable(list);
     }
 
@@ -103,15 +113,21 @@ public class ExecuteController extends BaseController {
         permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
         permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
         flowHisTask.setPermissionList(permissionList);
-        List<HisTask> list = executeService.donePage(flowHisTask);
-//        list.forEach(hisTask -> {
-//            if (StringUtils.isNotBlank(hisTask.getApprover())) {
-//                SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
-//                if (StringUtils.isNotNull(sysUser)) {
-//                    hisTask.setApprover(sysUser.getNickName());
-//                }
-//            }
-//        });
+        List<FlowHisTaskVo> list = executeService.donePage(flowHisTask);
+        for (FlowHisTaskVo hisTaskVo : list) {
+            if (ObjectUtil.isNotNull(hisTaskVo) && CollUtil.isNotEmpty(hisTaskVo.getUserList())) {
+                for (User user : hisTaskVo.getUserList()) {
+                    if (StringUtils.isEmpty(hisTaskVo.getApprover())) {
+                        hisTaskVo.setApprover("");
+                    }
+                    hisTaskVo.setApprover(hisTaskVo.getApprover().concat(user.getProcessedBy()).concat(";"));
+                    if (UserType.ASSIGNEE.getKey().equals(user.getType())) {
+                        hisTaskVo.setTypeName("转办");
+                    }
+                    // 委派
+                }
+            }
+        }
         return getDataTable(list);
     }
 
@@ -122,15 +138,6 @@ public class ExecuteController extends BaseController {
     @GetMapping("/doneList/{instanceId}")
     public R<List<HisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
         List<HisTask> flowHisTasks = hisTaskService.orderById().desc().list(new FlowHisTask().setInstanceId(instanceId));
-//        flowHisTasks.forEach(hisTask -> {
-//            if (StringUtils.isNotBlank(hisTask.getApprover())) {
-//                SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
-//                if (StringUtils.isNotNull(sysUser)) {
-//                    hisTask.setApprover(sysUser.getNickName());
-//                }
-//                hisTask.setApprover(sysUser.getNickName());
-//            }
-//        });
         return R.ok(flowHisTasks);
     }
 

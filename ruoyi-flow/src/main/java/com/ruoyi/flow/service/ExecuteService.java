@@ -1,5 +1,7 @@
 package com.ruoyi.flow.service;
 
+import com.ruoyi.flow.vo.FlowHisTaskVo;
+import com.ruoyi.flow.vo.FlowTaskVo;
 import com.warm.flow.core.entity.HisTask;
 import com.warm.flow.core.entity.Task;
 
@@ -18,7 +20,7 @@ public interface ExecuteService {
      * @param task 条件实体
      * @return
      */
-    List<Task> toDoPage(Task task);
+    List<FlowTaskVo> toDoPage(Task task);
 
     /**
      * 获取已办任务
@@ -26,5 +28,5 @@ public interface ExecuteService {
      * @param hisTask
      * @return
      */
-    List<HisTask> donePage(HisTask hisTask);
+    List<FlowHisTaskVo> donePage(HisTask hisTask);
 }
