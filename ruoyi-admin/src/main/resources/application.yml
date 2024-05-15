@@ -145,9 +145,6 @@ warm-flow:
   banner: true
   # 填充器 （可配置文件注入，也可用@Bean/@Component方式）
   data-fill-handler-path: com.ruoyi.system.handle.CustomDataFillHandler
-  # 当使用JPA时指定JpaPersistenceProvider
-#  jpa_persistence_provider: org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider
-
 #  # 全局租户处理器（可配置文件注入，也可用@Bean/@Component方式）
 #  tenant_handler_path: com.ruoyi.system.handle.CustomTenantHandler
 #  # 是否开启逻辑删除
@@ -156,3 +153,5 @@ warm-flow:
 #  logic_delete_value: 2
 #  # 逻辑未删除字段（开启后默认为0）
 #  logic_not_delete_value: 0
+#  # 当使用JPA时指定JpaPersistenceProvider
+#  jpa_persistence_provider: org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider

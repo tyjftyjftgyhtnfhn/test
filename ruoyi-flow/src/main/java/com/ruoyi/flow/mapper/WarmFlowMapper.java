@@ -1,5 +1,7 @@
 package com.ruoyi.flow.mapper;
 
+import com.ruoyi.flow.vo.FlowHisTaskVo;
+import com.ruoyi.flow.vo.FlowTaskVo;
 import com.warm.flow.core.entity.HisTask;
 import com.warm.flow.core.entity.Task;
 import org.apache.ibatis.annotations.Param;
@@ -18,7 +20,7 @@ public interface WarmFlowMapper {
      *
      * @param task 条件实体
      */
-    List<Task> toDoPage(@Param("task") Task task);
+    List<FlowTaskVo> toDoPage(@Param("task") Task task);
 
     /**
      * 获取最新的已办任务
@@ -26,5 +28,5 @@ public interface WarmFlowMapper {
      * @param hisTask
      * @return
      */
-    List<HisTask> donePage(@Param("hisTask") HisTask hisTask);
+    List<FlowHisTaskVo> donePage(@Param("hisTask") HisTask hisTask);
 }
