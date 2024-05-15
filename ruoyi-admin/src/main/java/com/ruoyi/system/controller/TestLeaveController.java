@@ -106,6 +106,7 @@ public class TestLeaveController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:leave:remove')")
     @Log(title = "OA 请假申请", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
+    @Transactional(rollbackFor = Exception.class)
     public AjaxResult remove(@PathVariable String[] ids)
     {
         return toAjax(testLeaveService.deleteTestLeaveByIds(ids));
@@ -117,6 +118,7 @@ public class TestLeaveController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:leave:submit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
     @GetMapping(value = "/submit/{id}")
+    @Transactional(rollbackFor = Exception.class)
     public AjaxResult submit(@PathVariable("id") String id) {
         return toAjax(testLeaveService.submit(id));
     }
@@ -127,6 +129,7 @@ public class TestLeaveController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:execute:handle')")
     @Log(title = "流程实例", businessType = BusinessType.OTHER)
     @PostMapping("/handle")
+    @Transactional(rollbackFor = Exception.class)
     public AjaxResult handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
         return toAjax(testLeaveService.handle(testLeave, taskId, skipType, message, nodeCode));
     }
@@ -138,6 +141,7 @@ public class TestLeaveController extends BaseController
      * @return
      */
     @GetMapping("/termination/{instanceId}")
+    @Transactional(rollbackFor = Exception.class)
     public AjaxResult termination(@PathVariable("instanceId") Long instanceId) {
         return toAjax(testLeaveService.termination(instanceId));
     }
