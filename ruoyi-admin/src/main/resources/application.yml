@@ -88,6 +88,15 @@ spring:
         max-active: 8
         # #连接池最大阻塞等待时间（使用负值表示没有限制）
         max-wait: -1ms
+    # JPA 日志显示开关 hibernate eclipselink
+#  jpa:
+#    open-in-view: false
+#    properties:
+#      hibernate.show_sql: true
+#      hibernate.format_sql: false
+#      eclipselink.weaving: false
+#      eclipselink.logging.level.sql: FINE
+#      eclipselink.logging.parameters: true
 
 # token配置
 token:
@@ -136,6 +145,9 @@ warm-flow:
   banner: true
   # 填充器 （可配置文件注入，也可用@Bean/@Component方式）
   data-fill-handler-path: com.ruoyi.system.handle.CustomDataFillHandler
+  # 当使用JPA时指定JpaPersistenceProvider
+#  jpa_persistence_provider: org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider
+
 #  # 全局租户处理器（可配置文件注入，也可用@Bean/@Component方式）
 #  tenant_handler_path: com.ruoyi.system.handle.CustomTenantHandler
 #  # 是否开启逻辑删除
