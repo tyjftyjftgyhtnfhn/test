@@ -7,6 +7,7 @@ import javax.servlet.http.HttpServletResponse;
 import com.warm.flow.core.service.TaskService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -81,6 +82,7 @@ public class TestLeaveController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:leave:add')")
     @Log(title = "OA 请假申请", businessType = BusinessType.INSERT)
     @PostMapping
+    @Transactional(rollbackFor = Exception.class)
     public AjaxResult add(@RequestBody TestLeave testLeave)
     {
         return toAjax(testLeaveService.insertTestLeave(testLeave));
@@ -92,6 +94,7 @@ public class TestLeaveController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:leave:edit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.UPDATE)
     @PutMapping
+    @Transactional(rollbackFor = Exception.class)
     public AjaxResult edit(@RequestBody TestLeave testLeave)
     {
         return toAjax(testLeaveService.updateTestLeave(testLeave));
