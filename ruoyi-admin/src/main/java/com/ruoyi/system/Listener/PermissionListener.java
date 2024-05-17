@@ -1,17 +1,14 @@
 package com.ruoyi.system.Listener;
 
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.domain.TestLeave;
 import com.warm.flow.core.entity.Instance;
 import com.warm.flow.core.listener.Listener;
 import com.warm.flow.core.listener.ListenerVariable;
-import com.warm.flow.core.listener.NodePermission;
-import com.warm.tools.utils.ObjectUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 @Component
@@ -40,7 +37,7 @@ public class PermissionListener implements Listener {
 //        nodePermissionList.add(nodePermission3);
 //        variable.setNodePermissionList(nodePermissionList);
         Map<String, Object> variableMap = variable.getVariable();
-        if (ObjectUtil.isNotNull(variableMap)) {
+        if (StringUtils.isNotNull(variableMap)) {
             TestLeave testLeave = (TestLeave) variableMap.get("testLeave");
         }
         log.info("权限监听器结束");
