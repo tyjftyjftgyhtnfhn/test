@@ -5,6 +5,7 @@ import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.SecurityUtils;
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.vo.FlowHisTaskVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
@@ -18,10 +19,8 @@ import com.warm.flow.core.enums.UserType;
 import com.warm.flow.core.service.*;
 import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
-import com.warm.tools.utils.CollUtil;
-import com.warm.tools.utils.ObjectUtil;
-import com.warm.tools.utils.StreamUtils;
-import com.warm.tools.utils.StringUtils;
+import com.warm.flow.core.utils.StreamUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -80,7 +79,7 @@ public class ExecuteController extends BaseController {
         flowTask.setPermissionList(permissionList);
         List<FlowTaskVo> list = executeService.toDoPage(flowTask);
         for (FlowTaskVo taskVo : list) {
-            if (ObjectUtil.isNotNull(taskVo) && CollUtil.isNotEmpty(taskVo.getUserList())) {
+            if (StringUtils.isNotNull(taskVo) && CollectionUtils.isNotEmpty(taskVo.getUserList())) {
                 for (User user : taskVo.getUserList()) {
                     if (UserType.APPROVAL.getKey().equals(user.getType())) {
                         if (StringUtils.isEmpty(taskVo.getApprover())) {
@@ -115,7 +114,7 @@ public class ExecuteController extends BaseController {
         flowHisTask.setPermissionList(permissionList);
         List<FlowHisTaskVo> list = executeService.donePage(flowHisTask);
         for (FlowHisTaskVo hisTaskVo : list) {
-            if (ObjectUtil.isNotNull(hisTaskVo) && CollUtil.isNotEmpty(hisTaskVo.getUserList())) {
+            if (StringUtils.isNotNull(hisTaskVo) && CollectionUtils.isNotEmpty(hisTaskVo.getUserList())) {
                 for (User user : hisTaskVo.getUserList()) {
                     if (StringUtils.isEmpty(hisTaskVo.getApprover())) {
                         hisTaskVo.setApprover("");
