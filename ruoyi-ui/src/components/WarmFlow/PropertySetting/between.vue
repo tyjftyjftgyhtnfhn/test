@@ -108,7 +108,7 @@ export default {
       let groupOptionCreateBy = {
         label: '创建人',
         options: [{
-          value: 'user:warmFlowInitiator',
+          value: 'warmFlowInitiator',
           label: '流程发起人'
         }]
       }
