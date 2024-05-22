@@ -17,9 +17,9 @@ import com.warm.flow.core.entity.*;
 import com.warm.flow.core.enums.NodeType;
 import com.warm.flow.core.enums.UserType;
 import com.warm.flow.core.service.*;
+import com.warm.flow.core.utils.StreamUtils;
 import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
-import com.warm.flow.core.utils.StreamUtils;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,7 +30,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -184,7 +184,7 @@ public class ExecuteController extends BaseController {
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
         permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
         permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        FlowParams flowParams = FlowParams.build().permissionFlag(permissionList).assigneePermission(Arrays.asList(assigneePermission));
+        FlowParams flowParams = FlowParams.build().permissionFlag(permissionList).additionalHandler(Collections.singletonList(assigneePermission));
         return R.ok(taskService.transfer(taskId, flowParams));
     }
 }
