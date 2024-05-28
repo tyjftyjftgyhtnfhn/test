@@ -133,7 +133,7 @@
         LEFT JOIN flow_instance i on t.instance_id = i.id
         and t.flow_status <![CDATA[<> '10']]>
         <where>
-            uu.type in ('2', '4')
+            uu.type in ('1', '2', '3')
             <if test="hisTask.permissionList != null and hisTask.permissionList.size > 0">
                 AND uu.processed_by in
                 <foreach item="permission" collection="hisTask.permissionList" open="(" separator="," close=")">
