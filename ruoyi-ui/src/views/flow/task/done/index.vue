@@ -45,6 +45,7 @@
       <el-table-column label="任务名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
       <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
       <el-table-column label="协作方式" align="center" prop="typeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="协作人" align="center" prop="collaborator" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>

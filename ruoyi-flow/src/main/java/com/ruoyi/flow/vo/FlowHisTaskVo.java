@@ -1,9 +1,6 @@
 package com.ruoyi.flow.vo;
 
-import com.warm.flow.core.entity.User;
 import com.warm.flow.orm.entity.FlowHisTask;
-
-import java.util.List;
 
 /**
  * 历史任务记录vo
@@ -20,17 +17,12 @@ public class FlowHisTaskVo extends FlowHisTask {
     /**
      * 被转办人/被委托人
      */
-    private String operator;
+    private String collaborator;
 
     /**
-     * 协作类型
+     * 协作人(只有转办、会签、票签、委派)
      */
     private String typeName;
-
-    /**
-     * 流程权限人
-     */
-    private List<User> userList;
 
 
     public String getApprover() {
@@ -42,12 +34,12 @@ public class FlowHisTaskVo extends FlowHisTask {
         return this;
     }
 
-    public String getOperator() {
-        return operator;
+    public String getCollaborator() {
+        return collaborator;
     }
 
-    public FlowHisTaskVo setOperator(String operator) {
-        this.operator = operator;
+    public FlowHisTaskVo setCollaborator(String collaborator) {
+        this.collaborator = collaborator;
         return this;
     }
 
@@ -57,15 +49,6 @@ public class FlowHisTaskVo extends FlowHisTask {
 
     public FlowHisTaskVo setTypeName(String typeName) {
         this.typeName = typeName;
-        return this;
-    }
-
-    public List<User> getUserList() {
-        return userList;
-    }
-
-    public FlowHisTaskVo setUserList(List<User> userList) {
-        this.userList = userList;
         return this;
     }
 }
