@@ -150,15 +150,15 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int submit(String id) {
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().createBy("user:" + user.getUser().getUserId().toString())
+        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
                 .skipType(SkipType.PASS.getKey());
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
             permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-
         }
-        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
@@ -178,7 +178,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().createBy("user:" + user.getUser().getUserId().toString())
+        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
                 .skipType(skipType)
                 .nodeCode(nodeCode)
                 .message(message);
@@ -188,7 +188,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
 
         }
-        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
 
         // 流程变量

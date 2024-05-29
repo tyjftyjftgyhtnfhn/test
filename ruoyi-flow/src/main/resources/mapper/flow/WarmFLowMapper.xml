@@ -23,7 +23,7 @@
     </resultMap>
 
     <resultMap type="com.warm.flow.orm.entity.FlowUser" id="FlowUserResult">
-        <result property="id" column="id"/>
+        <result property="id" column="user_id"/>
         <result property="type" column="type"/>
         <result property="processedBy" column="processed_by"/>
         <result property="associated" column="associated"/>
@@ -34,7 +34,7 @@
     </resultMap>
 
     <resultMap type="com.ruoyi.flow.vo.FlowHisTaskVo" id="FlowHisTaskResult">
-        <result property="id" column="id"/>
+        <result property="id" column="iidd"/>
         <result property="nodeCode" column="node_code"/>
         <result property="nodeName" column="node_name"/>
         <result property="nodeType" column="node_type"/>
@@ -50,7 +50,6 @@
         <result property="tenantId" column="tenant_id"/>
         <result property="flowName" column="flow_name"/>
         <result property="tenantId" column="tenant_id"/>
-        <collection  property="userList"   javaType="java.util.List"  resultMap="FlowUserResult" />
     </resultMap>
 
     <select id="toDoPage" resultMap="FlowTaskResult">
@@ -69,31 +68,21 @@
             d.flow_name,
             d.from_custom,
             d.from_path,
+            uu.id user_id,
             uu.type,
             uu.processed_by
-        FROM
-        (
-            SELECT
-                associated,
-                type,
-                processed_by
-            FROM
-                flow_user
-            WHERE type IN ( '1', '2' )
-            <if test="task.permissionList != null and task.permissionList.size > 0">
-                AND processed_by in
-                <foreach item="permission" collection="task.permissionList" open="(" separator="," close=")">
-                    #{permission}
-                </foreach>
-            </if>
-            GROUP BY associated, type, processed_by
-        ) AS fu
-        LEFT JOIN flow_user uu ON fu.associated = uu.associated and uu.type IN ( '1', '2' )
-        LEFT JOIN flow_task AS t ON fu.associated = t.id
+        FROM flow_task AS t
+        LEFT JOIN flow_user uu ON uu.associated = t.id
         LEFT JOIN flow_definition d on t.definition_id = d.id
         LEFT JOIN flow_instance i on t.instance_id = i.id
         <where>
             t.node_type = 1
+<!--            <if test="task.permissionList != null and task.permissionList.size > 0">-->
+<!--                AND  uu.processed_by in-->
+<!--                <foreach item="permission" collection="task.permissionList" open="(" separator="," close=")">-->
+<!--                    #{permission}-->
+<!--                </foreach>-->
+<!--            </if>-->
             <if test="task.nodeCode != null and task.nodeCode != ''">and t.node_code = #{task.nodeCode}</if>
             <if test="task.nodeName != null and task.nodeName != ''">and t.node_name like concat('%',
                 #{task.nodeName}, '%')
@@ -123,32 +112,30 @@
             t.update_time,
             t.tenant_id,
             i.business_id,
-            d.flow_name,
-            uu.type,
-            uu.processed_by
-        from ( SELECT MAX(id) as id FROM flow_his_task GROUP BY instance_id ) tmp
+            d.flow_name
+        from ( SELECT MAX(id) as id
+               FROM flow_his_task
+               <where>
+                   flow_status <![CDATA[<> '10']]>
+                   <if test="hisTask.permissionList != null and hisTask.permissionList.size > 0">
+                       AND approver in
+                       <foreach item="permission" collection="hisTask.permissionList" open="(" separator="," close=")">
+                           #{permission}
+                       </foreach>
+                   </if>
+                   <if test="hisTask.nodeCode != null  and hisTask.nodeCode != ''">and t.node_code =
+                       #{hisTask.nodeCode}
+                   </if>
+                   <if test="hisTask.nodeName != null  and hisTask.nodeName != ''">and t.node_name like concat('%',
+                       #{hisTask.nodeName}, '%')
+                   </if>
+                   <if test="hisTask.instanceId != null ">and t.instance_id = #{hisTask.instanceId}</if>
+                   <if test="hisTask.tenantId != null  and hisTask.tenantId != ''">and t.tenant_id = #{hisTask.tenantId}</if>
+               </where>
+              GROUP BY instance_id ) tmp
         LEFT JOIN flow_his_task t ON t.id = tmp.id
-        LEFT JOIN flow_user uu ON t.id = uu.associated
         LEFT JOIN flow_definition d on t.definition_id = d.id
         LEFT JOIN flow_instance i on t.instance_id = i.id
-        and t.flow_status <![CDATA[<> '10']]>
-        <where>
-            uu.type in ('1', '2', '3')
-            <if test="hisTask.permissionList != null and hisTask.permissionList.size > 0">
-                AND uu.processed_by in
-                <foreach item="permission" collection="hisTask.permissionList" open="(" separator="," close=")">
-                    #{permission}
-                </foreach>
-            </if>
-            <if test="hisTask.nodeCode != null  and hisTask.nodeCode != ''">and t.node_code =
-                #{hisTask.nodeCode}
-            </if>
-            <if test="hisTask.nodeName != null  and hisTask.nodeName != ''">and t.node_name like concat('%',
-                #{hisTask.nodeName}, '%')
-            </if>
-            <if test="hisTask.instanceId != null ">and t.instance_id = #{hisTask.instanceId}</if>
-            <if test="hisTask.tenantId != null  and hisTask.tenantId != ''">and t.tenant_id = #{hisTask.tenantId}</if>
-        </where>
         order by t.create_time desc
     </select>
 
