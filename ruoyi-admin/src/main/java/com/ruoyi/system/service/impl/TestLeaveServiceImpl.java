@@ -1,28 +1,27 @@
 package com.ruoyi.system.service.impl;
 
-import java.util.*;
-import java.util.stream.Collectors;
-
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.model.LoginUser;
 import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.SecurityUtils;
+import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.enums.FlowType;
+import com.ruoyi.system.mapper.TestLeaveMapper;
+import com.ruoyi.system.service.ITestLeaveService;
 import com.warm.flow.core.dto.FlowParams;
 import com.warm.flow.core.entity.Instance;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.service.TaskService;
-import com.warm.tools.utils.IdUtils;
+import com.warm.flow.core.utils.IdUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.ruoyi.system.mapper.TestLeaveMapper;
-import com.ruoyi.system.domain.TestLeave;
-import com.ruoyi.system.service.ITestLeaveService;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * OA 请假申请Service业务层处理
@@ -80,8 +79,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setId(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
-                .createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName());
+                .createBy("user:" + user.getUser().getUserId().toString());
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
@@ -94,6 +92,14 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setFlowStatus(instance.getFlowStatus());
         testLeave.setCreateTime(DateUtils.getNowDate());
+        // 新增抄送人
+//        if (StringUtils.isNotNull(flowParams.getAdditionalHandler())) {
+//            List<User> users = FlowFactory.userService().structureUser(instance.getId()
+//                    , flowParams.getAdditionalHandler(), "4");
+//            FlowFactory.userService().saveBatch(users);
+//        }
+
+
         return testLeaveMapper.insertTestLeave(testLeave);
     }
 
@@ -145,15 +151,14 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName())
                 .skipType(SkipType.PASS.getKey());
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
             permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-
         }
-        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
@@ -174,7 +179,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
-                .nickName(user.getUser().getNickName())
                 .skipType(skipType)
                 .nodeCode(nodeCode)
                 .message(message);
@@ -184,7 +188,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
 
         }
-        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
 
         // 流程变量

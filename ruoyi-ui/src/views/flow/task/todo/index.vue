@@ -19,14 +19,6 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="审批人" prop="approver">
-        <el-input
-          v-model="queryParams.approver"
-          placeholder="请输入审批人"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           clearable size="small"
@@ -48,9 +40,12 @@
           {{ scope.$index + 1 }}
         </template>
       </el-table-column>
+      <el-table-column label="id" width="100" align="center" prop="id" :show-overflow-tooltip="true"/>
       <el-table-column label="流程名称" align="center" prop="flowName" :show-overflow-tooltip="true"/>
       <el-table-column label="任务名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
       <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
+      <el-table-column label="转办人" align="center" prop="transferredBy" :show-overflow-tooltip="true"/>
+      <el-table-column label="委派人" align="center" prop="delegate" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
