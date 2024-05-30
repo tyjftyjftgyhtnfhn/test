@@ -127,12 +127,6 @@ export default {
         nodeName: n
       })
     },
-    'form.collaborativeWay' (n) {
-      // 监听节点属性变化并更新
-      this.lf.setProperties(this.objId, {
-        nodeRatio: n === "1" ? "0" : n === "3" ? "100" : this.form.nodeRatio
-      })
-    },
     'form.nodeRatio' (n) {
       this.lf.setProperties(this.objId, {
         nodeRatio: n
@@ -205,7 +199,6 @@ export default {
     },
     handleClose () {
       if (this.node?.type === "between") {
-        console.log(this.$refs.between)
         this.$refs.between.$refs.form.validate(valid => {
           if (valid) {
             this.drawer = false;

@@ -15,8 +15,8 @@
         <el-form-item label="协作方式">
           <el-radio-group v-model="form.collaborativeWay" @change="collaborativeWayChange">
             <el-radio label="1">或签</el-radio>
-            <el-radio label="2">会签</el-radio>
-            <el-radio label="3">票签</el-radio>
+            <el-radio label="2">票签</el-radio>
+            <el-radio label="3">会签</el-radio>
           </el-radio-group>
         </el-form-item>
       </slot>
@@ -201,9 +201,9 @@ export default {
       });
       });
     },
-    collaborativeWayChange() {
+    collaborativeWayChange(val) {
       this.form.permissionFlag = [];
-      this.form.nodeRatio = "";
+      this.form.nodeRatio = val === "1" ? "0" : val === "3" ? "100" : "";
     },
     // 打开用户选择弹窗
     initUser() {
