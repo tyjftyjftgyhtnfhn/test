@@ -2,28 +2,35 @@ package com.ruoyi.flow.controller;
 
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.R;
+import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.flow.service.ExecuteService;
+import com.ruoyi.flow.vo.FlowHisTaskVo;
+import com.ruoyi.flow.vo.FlowTaskVo;
+import com.ruoyi.system.service.ISysDeptService;
+import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
 import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.FlowCons;
-import com.warm.flow.core.entity.HisTask;
-import com.warm.flow.core.entity.Instance;
-import com.warm.flow.core.entity.Node;
-import com.warm.flow.core.entity.Task;
+import com.warm.flow.core.dto.FlowParams;
+import com.warm.flow.core.entity.*;
+import com.warm.flow.core.enums.ActionType;
 import com.warm.flow.core.enums.NodeType;
+import com.warm.flow.core.enums.UserType;
 import com.warm.flow.core.service.HisTaskService;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.service.NodeService;
 import com.warm.flow.core.service.TaskService;
+import com.warm.flow.core.utils.StreamUtils;
 import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
-import com.warm.tools.utils.StreamUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,7 +38,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -46,6 +55,12 @@ import java.util.stream.Collectors;
 public class ExecuteController extends BaseController {
     @Resource
     private ISysUserService userService;
+
+    @Resource
+    private ISysDeptService deptService;
+
+    @Resource
+    private ISysRoleService roleService;
 
     @Resource
     private HisTaskService hisTaskService;
@@ -68,21 +83,39 @@ public class ExecuteController extends BaseController {
     @PreAuthorize("@ss.hasPermi('flow:execute:toDoPage')")
     @GetMapping("/toDoPage")
     public TableDataInfo toDoPage(FlowTask flowTask) {
-        startPage();
         List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
         List<String> permissionList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
-        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(SecurityUtils.getLoginUser().getUser().getUserId().toString());
         flowTask.setPermissionList(permissionList);
-        List<Task> list = executeService.toDoPage(flowTask);
-        list.forEach(instance -> {
-            if (StringUtils.isNotBlank(instance.getApprover())) {
-                SysUser sysUser = userService.selectUserById(Long.valueOf(instance.getApprover()));
-                if (StringUtils.isNotNull(sysUser)) {
-                    instance.setApprover(sysUser.getNickName());
+        startPage();
+        List<FlowTaskVo> list = executeService.toDoPage(flowTask);
+        for (FlowTaskVo taskVo : list) {
+            if (StringUtils.isNotNull(taskVo) && CollectionUtils.isNotEmpty(taskVo.getUserList())) {
+                for (User user : taskVo.getUserList()) {
+                    if (UserType.APPROVAL.getKey().equals(user.getType())) {
+                        if (StringUtils.isEmpty(taskVo.getApprover())) {
+                            taskVo.setApprover("");
+                        }
+                        String name = getName(user.getProcessedBy());
+                        if (StringUtils.isNotEmpty(name)) taskVo.setApprover(taskVo.getApprover().concat(name).concat(";"));
+                    } else if (UserType.ASSIGNEE.getKey().equals(user.getType())) {
+                        if (StringUtils.isEmpty(taskVo.getTransferredBy())) {
+                            taskVo.setTransferredBy("");
+                        }
+                        String name = getName(user.getProcessedBy());
+                        if (StringUtils.isNotEmpty(name)) taskVo.setTransferredBy(taskVo.getTransferredBy().concat(name).concat(";"));
+                    } else if (UserType.DEPUTE.getKey().equals(user.getType())) {
+                        if (StringUtils.isEmpty(taskVo.getTransferredBy())) {
+                            taskVo.setTransferredBy("");
+                        }
+                        String name = getName(user.getProcessedBy());
+                        if (StringUtils.isNotEmpty(name)) taskVo.setTransferredBy(taskVo.getTransferredBy().concat(name).concat(";"));
+                    }
                 }
             }
-        });
+        }
         return getDataTable(list);
     }
 
@@ -96,20 +129,72 @@ public class ExecuteController extends BaseController {
         List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
         List<String> permissionList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
-        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
         permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(SecurityUtils.getLoginUser().getUser().getUserId().toString());
         flowHisTask.setPermissionList(permissionList);
-        List<HisTask> list = executeService.donePage(flowHisTask);
-        list.forEach(hisTask -> {
-            if (StringUtils.isNotBlank(hisTask.getApprover())) {
-                SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
-                if (StringUtils.isNotNull(sysUser)) {
-                    hisTask.setApprover(sysUser.getNickName());
+        List<FlowHisTaskVo> list = executeService.donePage(flowHisTask);
+        Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
+                , SysUser::getUserId, SysUser::getNickName);
+        if (CollectionUtils.isNotEmpty(list)) {
+            for (FlowHisTaskVo hisTaskVo : list) {
+                hisTaskVo.setApprover(userMap.get(Long.valueOf(hisTaskVo.getApprover())));
+                if (ActionType.APPROVAL.getKey().equals(hisTaskVo.getActionType())) {
+                    hisTaskVo.setTypeName("审批");
+                } else if (ActionType.TRANSFER.getKey().equals(hisTaskVo.getActionType())) {
+                    hisTaskVo.setTypeName("转办");
+                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
+                } else if (ActionType.DEPUTE.getKey().equals(hisTaskVo.getActionType())) {
+                    hisTaskVo.setTypeName("委派");
+                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
+                } else if (ActionType.SIGNATURE.getKey().equals(hisTaskVo.getActionType())) {
+                    hisTaskVo.setTypeName("加减签");
+                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
+                } else if (ActionType.COUNTERSIGN.getKey().equals(hisTaskVo.getActionType())) {
+                    hisTaskVo.setTypeName("会签");
+                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
+                } else if (ActionType.VOTE.getKey().equals(hisTaskVo.getActionType())) {
+                    hisTaskVo.setTypeName("票签");
+                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
                 }
+
             }
-        });
+        }
         return getDataTable(list);
     }
+
+    private String getName(String id) {
+        Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
+                , SysUser::getUserId, SysUser::getNickName);
+        Map<Long, String> deptMap = StreamUtils.toMap(deptService.selectDeptList(new SysDept())
+                , SysDept::getDeptId, SysDept::getDeptName);
+        Map<Long, String> roleMap = StreamUtils.toMap(roleService.selectRoleAll()
+                , SysRole::getRoleId, SysRole::getRoleName);
+        if (StringUtils.isNotNull(id)) {
+            if (id.contains("user:")) {
+                String name = userMap.get(Long.valueOf(id.replace("user:", "")));
+                if (StringUtils.isNotEmpty(name)) {
+                    return "用户:" + name;
+                }
+            } else if (id.contains("dept:")) {
+                String name = deptMap.get(Long.valueOf(id.replace("dept:", "")));
+                if (StringUtils.isNotEmpty(name)) {
+                    return "部门:" + name;
+                }
+            } else if (id.contains("role")) {
+                String name = roleMap.get(Long.valueOf(id.replace("role:", "")));
+                if (StringUtils.isNotEmpty(name)) {
+                    return "角色:" + name;
+                }
+            } else {
+                String name = userMap.get(Long.valueOf(id));
+                if (StringUtils.isNotEmpty(name)) {
+                    return "用户:" + name;
+                }
+            }
+        }
+        return "";
+    }
+
 
     /**
      * 查询已办任务历史记录
@@ -118,15 +203,6 @@ public class ExecuteController extends BaseController {
     @GetMapping("/doneList/{instanceId}")
     public R<List<HisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
         List<HisTask> flowHisTasks = hisTaskService.orderById().desc().list(new FlowHisTask().setInstanceId(instanceId));
-        flowHisTasks.forEach(hisTask -> {
-            if (StringUtils.isNotBlank(hisTask.getApprover())) {
-                SysUser sysUser = userService.selectUserById(Long.valueOf(hisTask.getApprover()));
-                if (StringUtils.isNotNull(sysUser)) {
-                    hisTask.setApprover(sysUser.getNickName());
-                }
-                hisTask.setApprover(sysUser.getNickName());
-            }
-        });
         return R.ok(flowHisTasks);
     }
 
@@ -163,11 +239,18 @@ public class ExecuteController extends BaseController {
      * 转办
      *
      * @param taskId
-     * @param permissionFlag
+     * @param assigneePermission
      * @return
      */
     @GetMapping("/transfer/{taskId}/{permissionFlag}")
-    public R<Boolean> transfer(@PathVariable("taskId") Long taskId, @PathVariable("permissionFlag") String permissionFlag) {
-        return R.ok(taskService.transfer(taskId, permissionFlag));
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> transfer(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
+        List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
+        List<String> permissionList = roles.stream().map(role ->
+                "role:" + role.getRoleId().toString()).collect(Collectors.toList());
+        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        FlowParams flowParams = FlowParams.build().permissionFlag(permissionList).additionalHandler(Collections.singletonList(assigneePermission));
+        return R.ok(taskService.transfer(taskId, flowParams));
     }
 }

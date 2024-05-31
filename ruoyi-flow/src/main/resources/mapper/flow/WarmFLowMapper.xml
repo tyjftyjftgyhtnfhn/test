@@ -4,16 +4,14 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ruoyi.flow.mapper.WarmFlowMapper">
 
-    <resultMap type="com.warm.flow.orm.entity.FlowTask" id="FlowTaskResult">
+    <resultMap type="com.ruoyi.flow.vo.FlowTaskVo" id="FlowTaskResult">
         <result property="id" column="id"/>
         <result property="nodeCode" column="node_code"/>
         <result property="nodeName" column="node_name"/>
         <result property="nodeType" column="node_type"/>
-        <result property="approver" column="approver"/>
         <result property="definitionId" column="definition_id"/>
         <result property="instanceId" column="instance_id"/>
         <result property="flowStatus" column="flow_status"/>
-        <result property="permissionFlag" column="permission_flag"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
         <result property="tenantId" column="tenant_id"/>
@@ -21,20 +19,30 @@
         <result property="flowName" column="flow_name"/>
         <result property="fromCustom" column="from_custom"/>
         <result property="fromPath" column="from_path"/>
+        <collection  property="userList"   javaType="java.util.List"  resultMap="FlowUserResult" />
     </resultMap>
 
-    <resultMap type="com.warm.flow.orm.entity.FlowHisTask" id="FlowHisTaskResult">
-        <result property="id" column="id"/>
+    <resultMap type="com.warm.flow.orm.entity.FlowUser" id="FlowUserResult">
+        <result property="id" column="user_id"/>
+        <result property="type" column="type"/>
+        <result property="processedBy" column="processed_by"/>
+        <result property="associated" column="associated"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="tenantId" column="tenant_id"/>
+        <result property="delFlag" column="del_flag"/>
+    </resultMap>
+
+    <resultMap type="com.ruoyi.flow.vo.FlowHisTaskVo" id="FlowHisTaskResult">
+        <result property="id" column="iidd"/>
         <result property="nodeCode" column="node_code"/>
         <result property="nodeName" column="node_name"/>
         <result property="nodeType" column="node_type"/>
         <result property="targetNodeCode" column="target_node_code"/>
         <result property="targetNodeName" column="target_node_name"/>
-        <result property="approver" column="approver"/>
         <result property="definitionId" column="definition_id"/>
         <result property="instanceId" column="instance_id"/>
         <result property="flowStatus" column="flow_status"/>
-        <result property="permissionFlag" column="permission_flag"/>
         <result property="message" column="message"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
@@ -45,75 +53,90 @@
     </resultMap>
 
     <select id="toDoPage" resultMap="FlowTaskResult">
-        select t.id, t.node_code, t.node_name, t.node_type, t.approver, t.definition_id, t.instance_id, t.flow_status
-        ,t.permission_flag, t.create_time, t.update_time,t.tenant_id,
-        i.business_id, d.flow_name, d.from_custom, d.from_path from flow_task t
-        <include refid="donePageQuery"/>
-        order by t.create_time desc
-    </select>
-
-    <sql id="donePageQuery">
+        SELECT
+            t.id,
+            t.node_code,
+            t.node_name,
+            t.node_type,
+            t.definition_id,
+            t.instance_id,
+            t.flow_status,
+            t.create_time,
+            t.update_time,
+            t.tenant_id,
+            i.business_id,
+            d.flow_name,
+            d.from_custom,
+            d.from_path,
+            uu.id user_id,
+            uu.type,
+            uu.processed_by
+        FROM flow_task AS t
+        LEFT JOIN flow_user uu ON uu.associated = t.id
         LEFT JOIN flow_definition d on t.definition_id = d.id
         LEFT JOIN flow_instance i on t.instance_id = i.id
-        <include refid="select_toDo_parameter"/>
-    </sql>
-
-    <sql id="select_toDo_parameter">
         <where>
             t.node_type = 1
+<!--            <if test="task.permissionList != null and task.permissionList.size > 0">-->
+<!--                AND  uu.processed_by in-->
+<!--                <foreach item="permission" collection="task.permissionList" open="(" separator="," close=")">-->
+<!--                    #{permission}-->
+<!--                </foreach>-->
+<!--            </if>-->
             <if test="task.nodeCode != null and task.nodeCode != ''">and t.node_code = #{task.nodeCode}</if>
             <if test="task.nodeName != null and task.nodeName != ''">and t.node_name like concat('%',
                 #{task.nodeName}, '%')
             </if>
-            <if test="task.approver != null and task.approver != ''">and t.approver = #{task.approver}</if>
             <if test="task.instanceId != null ">and t.instance_id = #{task.instanceId}</if>
             <if test="task.tenantId != null and task.tenantId != ''">and t.tenant_id = #{task.tenantId}</if>
-            <if test="task.permissionList != null and task.permissionList.size > 0">
-                AND (t.permission_flag is null OR
-                <foreach item="permission" collection="task.permissionList" open="(" separator="or" close=")">
-                    FIND_IN_SET(#{permission}, t.permission_flag)
-                </foreach>)
-            </if>
         </where>
-    </sql>
-
-
-    <select id="donePage" resultMap="FlowHisTaskResult">
-        select t.id, t.node_code, t.node_name, t.node_type, t.target_node_code, t.target_node_name, t.approver
-        , t.definition_id, t.instance_id, i.flow_status, t.message, t.create_time, t.update_time
-        ,t.permission_flag, t.tenant_id, i.business_id, d.flow_name from flow_his_task t
-        <include refid="donePageQueryH"/>
         order by t.create_time desc
     </select>
 
-    <sql id="donePageQueryH">
+    <select id="donePage" resultMap="FlowHisTaskResult">
+        select
+            t.id,
+            t.node_code,
+            t.node_name,
+            t.action_type,
+            t.approver,
+            t.collaborator,
+            t.node_type,
+            t.target_node_code,
+            t.target_node_name,
+            t.definition_id,
+            t.instance_id,
+            i.flow_status,
+            t.message,
+            t.create_time,
+            t.update_time,
+            t.tenant_id,
+            i.business_id,
+            d.flow_name
+        from ( SELECT MAX(id) as id
+               FROM flow_his_task
+               <where>
+                   flow_status <![CDATA[<> '10']]>
+                   <if test="hisTask.permissionList != null and hisTask.permissionList.size > 0">
+                       AND approver in
+                       <foreach item="permission" collection="hisTask.permissionList" open="(" separator="," close=")">
+                           #{permission}
+                       </foreach>
+                   </if>
+                   <if test="hisTask.nodeCode != null  and hisTask.nodeCode != ''">and t.node_code =
+                       #{hisTask.nodeCode}
+                   </if>
+                   <if test="hisTask.nodeName != null  and hisTask.nodeName != ''">and t.node_name like concat('%',
+                       #{hisTask.nodeName}, '%')
+                   </if>
+                   <if test="hisTask.instanceId != null ">and t.instance_id = #{hisTask.instanceId}</if>
+                   <if test="hisTask.tenantId != null  and hisTask.tenantId != ''">and t.tenant_id = #{hisTask.tenantId}</if>
+               </where>
+              GROUP BY instance_id ) tmp
+        LEFT JOIN flow_his_task t ON t.id = tmp.id
         LEFT JOIN flow_definition d on t.definition_id = d.id
         LEFT JOIN flow_instance i on t.instance_id = i.id
-        RIGHT JOIN ( SELECT MAX(id) as id FROM flow_his_task GROUP BY instance_id ) tmp ON t.id = tmp.id
-        and t.flow_status <![CDATA[<> '10']]>
-        <include refid="select_done_parameter"/>
-    </sql>
-
-    <sql id="select_done_parameter">
-        <where>
-            <if test="hisTask.nodeCode != null  and hisTask.nodeCode != ''">and t.node_code =
-                #{hisTask.nodeCode}
-            </if>
-            <if test="hisTask.nodeName != null  and hisTask.nodeName != ''">and t.node_name like concat('%',
-                #{hisTask.nodeName}, '%')
-            </if>
-            <if test="hisTask.approver != null  and hisTask.approver != ''">and t.approver =
-                #{hisTask.approver}
-            </if>
-            <if test="hisTask.instanceId != null ">and t.instance_id = #{hisTask.instanceId}</if>
-            <if test="hisTask.tenantId != null  and hisTask.tenantId != ''">and t.tenant_id = #{hisTask.tenantId}</if>
-            <if test="hisTask.permissionList != null and hisTask.permissionList.size > 0">
-                AND (t.permission_flag is null OR
-                <foreach item="permission" collection="hisTask.permissionList" open="(" separator="or" close=")">
-                    FIND_IN_SET(#{permission}, t.permission_flag)
-                </foreach>)
-            </if>
-        </where>
-    </sql>
+        order by t.create_time desc
+    </select>
 
 </mapper>
