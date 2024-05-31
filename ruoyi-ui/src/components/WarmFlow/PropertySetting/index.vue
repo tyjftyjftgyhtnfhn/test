@@ -127,6 +127,11 @@ export default {
         nodeName: n
       })
     },
+    'form.collaborativeWay' (n) {
+      this.lf.setProperties(this.objId, {
+        nodeRatio: n === "1" ? "0" : n === "3" ? "100" : ""
+      })
+    },
     'form.nodeRatio' (n) {
       this.lf.setProperties(this.objId, {
         nodeRatio: n
