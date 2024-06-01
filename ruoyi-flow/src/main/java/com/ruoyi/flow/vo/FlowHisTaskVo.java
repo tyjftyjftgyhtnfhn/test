@@ -24,6 +24,11 @@ public class FlowHisTaskVo extends FlowHisTask {
      */
     private String typeName;
 
+    /**
+     * 该历史任务，对应当然任务名称
+     */
+    private String insNodeName;
+
 
     public String getApprover() {
         return approver;
@@ -49,6 +54,15 @@ public class FlowHisTaskVo extends FlowHisTask {
 
     public FlowHisTaskVo setTypeName(String typeName) {
         this.typeName = typeName;
+        return this;
+    }
+
+    public String getInsNodeName() {
+        return insNodeName;
+    }
+
+    public FlowHisTaskVo setInsNodeName(String insNodeName) {
+        this.insNodeName = insNodeName;
         return this;
     }
 }
