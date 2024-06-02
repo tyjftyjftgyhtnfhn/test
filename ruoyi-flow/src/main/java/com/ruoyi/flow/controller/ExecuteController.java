@@ -16,7 +16,6 @@ import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
 import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.FlowCons;
-import com.warm.flow.core.dto.FlowParams;
 import com.warm.flow.core.entity.*;
 import com.warm.flow.core.enums.ActionType;
 import com.warm.flow.core.enums.NodeType;
@@ -146,7 +145,7 @@ public class ExecuteController extends BaseController {
                 } else if (ActionType.DEPUTE.getKey().equals(hisTaskVo.getActionType())) {
                     hisTaskVo.setTypeName("委派");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (ActionType.SIGNATURE.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (ActionType.ADD_SIGNATURE.getKey().equals(hisTaskVo.getActionType())) {
                     hisTaskVo.setTypeName("加减签");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
                 } else if (ActionType.COUNTERSIGN.getKey().equals(hisTaskVo.getActionType())) {
@@ -242,15 +241,19 @@ public class ExecuteController extends BaseController {
      * @param assigneePermission
      * @return
      */
-    @GetMapping("/transfer/{taskId}/{permissionFlag}")
+    @GetMapping("/transfer/{taskId}/{assigneePermission}")
     @Transactional(rollbackFor = Exception.class)
     public R<Boolean> transfer(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
         List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
         List<String> permissionList = roles.stream().map(role ->
                 "role:" + role.getRoleId().toString()).collect(Collectors.toList());
-        permissionList.add("user:" + SecurityUtils.getLoginUser().getUser().getUserId());
+        permissionList.add(SecurityUtils.getLoginUser().getUser().getUserId().toString());
         permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        FlowParams flowParams = FlowParams.build().permissionFlag(permissionList).additionalHandler(Collections.singletonList(assigneePermission));
-        return R.ok(taskService.transfer(taskId, flowParams));
+
+        return R.ok(taskService.transfer(taskId
+                , SecurityUtils.getLoginUser().getUserId().toString()
+                , permissionList
+                , Collections.singletonList(assigneePermission)
+                ,"转办"));
     }
 }

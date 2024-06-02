@@ -90,8 +90,8 @@
     <!-- 添加或修改OA 请假申请对话框 -->
     <el-dialog title="转办" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="权限标识" prop="permissionFlag">
-          <el-select v-model="form.permissionFlag" multiple collapse-tags filterable>
+        <el-form-item label="权限标识" prop="assigneePermission">
+          <el-select v-model="form.assigneePermission" multiple collapse-tags filterable>
             <el-option-group
               v-for="groupOption in groupOptions"
               :key="groupOption.label"
@@ -167,8 +167,8 @@ export default {
       form: {},
       // 表单校验
       rules: {
-        permissionFlag: [
-          { required: true, message: "请选择权限标识", trigger: "change" }
+        assigneePermission: [
+          { required: true, message: "请选择", trigger: "change" }
         ],
       }
     };
@@ -225,7 +225,7 @@ export default {
     // 表单重置
     reset() {
       this.form = {
-        permissionFlag: null,
+        assigneePermission: null,
       };
       this.resetForm("form");
     },
@@ -234,7 +234,7 @@ export default {
       this.reset();
       this.taskId =row.id
       getTaskById(this.taskId).then(res => {
-        this.form.permissionFlag = res.data.permissionFlag.split(",")
+        this.form.assigneePermission = res.data.assigneePermission.split(",")
       });
       this.getPermissionFlag();
       this.open = true;
@@ -244,8 +244,8 @@ export default {
     transfer() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          transfer(this.taskId, Array.isArray(this.form.permissionFlag)
-            ? this.form.permissionFlag.join(',') : this.form.permissionFlag).then(() => {
+          transfer(this.taskId, Array.isArray(this.form.assigneePermission)
+            ? this.form.assigneePermission.join(',') : this.form.assigneePermission).then(() => {
             this.$modal.msgSuccess("转办成功");
             this.open = false;
           })
@@ -255,44 +255,18 @@ export default {
 
     /** 选择角色权限范围触发 */
     getPermissionFlag() {
-      listRole().then(response => {
+      listUser().then(response => {
         let groupOption = {
-          label: '角色',
+          label: '用户',
           options: response.rows.map(item =>{
               return {
-                value: 'role:' + item.roleId,
-                label: item.roleName
+                value: 'user:'+ item.userId,
+                label: item.nickName
               }
             }
           )
         }
         this.groupOptions.push(groupOption);
-        listUser().then(response => {
-          let groupOption = {
-            label: '用户',
-            options: response.rows.map(item =>{
-                return {
-                  value: 'user:'+ item.userId,
-                  label: item.nickName
-                }
-              }
-            )
-          }
-          this.groupOptions.push(groupOption);
-          listDept().then(response => {
-            let groupOption = {
-              label: '部门',
-              options: response.data.map(item =>{
-                  return {
-                    value: 'dept:' + item.deptId,
-                    label: item.deptName
-                  }
-                }
-              )
-            }
-            this.groupOptions.push(groupOption);
-          });
-        });
       });
     },
   }
