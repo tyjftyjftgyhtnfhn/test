@@ -21,8 +21,9 @@
         </el-form-item>
       </slot>
       <slot name="form-item-task-nodeRatio" :model="form" field="nodeRatio" v-if="form.collaborativeWay === '2'">
-        <el-form-item label="会签占比" prop="nodeRatio">
+        <el-form-item label="票签占比" prop="nodeRatio">
           <el-input v-model="form.nodeRatio" type="number" placeholder="请输入"></el-input>
+          <div class="placeholder">票签比例范围：(0-100)的值</div>
         </el-form-item>
       </slot>
       <slot name="form-item-task-permissionFlag" :model="form" field="permissionFlag">
@@ -126,8 +127,8 @@ export default {
       groupOptions: [],
       rules: {
         nodeRatio: [
-          { required: true, message: "请输入", trigger: "change" },
-          { pattern: /^(?:[1-9]\d?|0\.\d{1,2}|[1-9]\d?\.\d{1,2})$/, message: "请输入(0, 100)的值", trigger: "change" }
+          { required: false, message: "请输入", trigger: "change" },
+          { pattern: /^(?:[1-9]\d?|0\.\d{1,3}|[1-9]\d?\.\d{1,3})$/, message: "请输入(0, 100)的值，最多保留三位小数", trigger: ["change", "blur"] }
         ]
       },
       userVisible: false
@@ -178,7 +179,7 @@ export default {
           label: '用户',
           options: response.rows.map(item =>{
               return {
-                value: 'user:'+ item.userId,
+                value: item.userId,
                 label: item.nickName
               }
             }
@@ -203,7 +204,7 @@ export default {
     },
     collaborativeWayChange(val) {
       this.form.permissionFlag = [];
-      this.form.nodeRatio = val === "1" ? "0" : val === "3" ? "100" : "";
+      this.$set(this.form, "nodeRatio", val === "1" ? "0.000" : val === "3" ? "100.000" : "");
     },
     // 打开用户选择弹窗
     initUser() {
@@ -212,7 +213,7 @@ export default {
     // 获取选中用户数据
     handleUserSelect(checkedItemList) {
       this.form.permissionFlag = checkedItemList.map(e => {
-        return `user:${e.userId}`;
+        return e.userId;
       });
     }
   }
@@ -222,5 +223,9 @@ export default {
 <style scoped>
 .dialogSelect {
   display: none;
+}
+.placeholder {
+  color: #828f9e;
+  font-size: 12px;
 }
 </style>
