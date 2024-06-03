@@ -17,7 +17,6 @@ import com.ruoyi.system.service.ISysUserService;
 import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.FlowCons;
 import com.warm.flow.core.entity.*;
-import com.warm.flow.core.enums.CooperateType;
 import com.warm.flow.core.enums.NodeType;
 import com.warm.flow.core.enums.UserType;
 import com.warm.flow.core.service.HisTaskService;
@@ -136,26 +135,12 @@ public class ExecuteController extends BaseController {
                 , SysUser::getUserId, SysUser::getNickName);
         if (CollectionUtils.isNotEmpty(list)) {
             for (FlowHisTaskVo hisTaskVo : list) {
-                hisTaskVo.setApprover(userMap.get(Long.valueOf(hisTaskVo.getApprover())));
-                if (CooperateType.APPROVAL.getKey().equals(hisTaskVo.getActionType())) {
-                    hisTaskVo.setTypeName("审批");
-                } else if (CooperateType.TRANSFER.getKey().equals(hisTaskVo.getActionType())) {
-                    hisTaskVo.setTypeName("转办");
-                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (CooperateType.DEPUTE.getKey().equals(hisTaskVo.getActionType())) {
-                    hisTaskVo.setTypeName("委派");
-                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (CooperateType.ADD_SIGNATURE.getKey().equals(hisTaskVo.getActionType())) {
-                    hisTaskVo.setTypeName("加减签");
-                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (CooperateType.COUNTERSIGN.getKey().equals(hisTaskVo.getActionType())) {
-                    hisTaskVo.setTypeName("会签");
-                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (CooperateType.VOTE.getKey().equals(hisTaskVo.getActionType())) {
-                    hisTaskVo.setTypeName("票签");
+                if (StringUtils.isNotEmpty(hisTaskVo.getApprover())) {
+                    hisTaskVo.setApprover(userMap.get(Long.valueOf(hisTaskVo.getApprover())));
+                }
+                if (StringUtils.isNotEmpty(hisTaskVo.getCollaborator())) {
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
                 }
-
             }
         }
         return getDataTable(list);
@@ -202,6 +187,18 @@ public class ExecuteController extends BaseController {
     @GetMapping("/doneList/{instanceId}")
     public R<List<HisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
         List<HisTask> flowHisTasks = hisTaskService.orderById().desc().list(new FlowHisTask().setInstanceId(instanceId));
+        Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
+                , SysUser::getUserId, SysUser::getNickName);
+        if (CollectionUtils.isNotEmpty(flowHisTasks)) {
+            for (HisTask hisTask : flowHisTasks) {
+                if (StringUtils.isNotEmpty(hisTask.getApprover())) {
+                    hisTask.setApprover(userMap.get(Long.valueOf(hisTask.getApprover())));
+                }
+                if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
+                    hisTask.setCollaborator(userMap.get(Long.valueOf(hisTask.getCollaborator())));
+                }
+            }
+        }
         return R.ok(flowHisTasks);
     }
 

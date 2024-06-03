@@ -19,6 +19,7 @@
         <result property="flowName" column="flow_name"/>
         <result property="fromCustom" column="from_custom"/>
         <result property="fromPath" column="from_path"/>
+        <result property="delFlag" column="del_flag"/>
         <collection  property="userList"   javaType="java.util.List"  resultMap="FlowUserResult" />
     </resultMap>
 
@@ -34,23 +35,26 @@
     </resultMap>
 
     <resultMap type="com.ruoyi.flow.vo.FlowHisTaskVo" id="FlowHisTaskResult">
-        <result property="id" column="iidd"/>
+        <result property="id" column="id"/>
         <result property="nodeCode" column="node_code"/>
         <result property="nodeName" column="node_name"/>
         <result property="nodeType" column="node_type"/>
         <result property="targetNodeCode" column="target_node_code"/>
         <result property="targetNodeName" column="target_node_name"/>
+        <result property="approver" column="approver"/>
+        <result property="collaborator" column="collaborator"/>
         <result property="definitionId" column="definition_id"/>
         <result property="instanceId" column="instance_id"/>
+        <result property="taskId" column="task_id"/>
+        <result property="cooperateType" column="cooperate_type"/>
         <result property="flowStatus" column="flow_status"/>
         <result property="message" column="message"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
         <result property="businessId" column="business_id"/>
-        <result property="insNodeName" column="ins_node_name"/>
         <result property="tenantId" column="tenant_id"/>
         <result property="flowName" column="flow_name"/>
-        <result property="tenantId" column="tenant_id"/>
+        <result property="delFlag" column="del_flag"/>
     </resultMap>
 
     <select id="toDoPage" resultMap="FlowTaskResult">
@@ -99,7 +103,7 @@
             t.id,
             t.node_code,
             t.node_name,
-            t.action_type,
+            t.cooperate_type,
             t.approver,
             t.collaborator,
             t.node_type,
