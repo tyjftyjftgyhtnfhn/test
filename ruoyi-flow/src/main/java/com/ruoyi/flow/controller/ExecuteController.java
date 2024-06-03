@@ -137,21 +137,21 @@ public class ExecuteController extends BaseController {
         if (CollectionUtils.isNotEmpty(list)) {
             for (FlowHisTaskVo hisTaskVo : list) {
                 hisTaskVo.setApprover(userMap.get(Long.valueOf(hisTaskVo.getApprover())));
-                if (CooperateType.APPROVAL.getKey().equals(hisTaskVo.getActionType())) {
+                if (CooperateType.OR_SIGN.getKey().equals(hisTaskVo.getCooperateType())) {
                     hisTaskVo.setTypeName("审批");
-                } else if (CooperateType.TRANSFER.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.TRANSFER.getKey().equals(hisTaskVo.getCooperateType())) {
                     hisTaskVo.setTypeName("转办");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (CooperateType.DEPUTE.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.DEPUTE.getKey().equals(hisTaskVo.getCooperateType())) {
                     hisTaskVo.setTypeName("委派");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (CooperateType.ADD_SIGNATURE.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.ADD_SIGNATURE.getKey().equals(hisTaskVo.getCooperateType())) {
                     hisTaskVo.setTypeName("加减签");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (CooperateType.COUNTERSIGN.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.COUNTERSIGN.getKey().equals(hisTaskVo.getCooperateType())) {
                     hisTaskVo.setTypeName("会签");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (CooperateType.VOTE.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.VOTE.getKey().equals(hisTaskVo.getCooperateType())) {
                     hisTaskVo.setTypeName("票签");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
                 }
