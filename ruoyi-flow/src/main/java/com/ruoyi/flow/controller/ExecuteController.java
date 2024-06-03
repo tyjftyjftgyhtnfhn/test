@@ -17,7 +17,7 @@ import com.ruoyi.system.service.ISysUserService;
 import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.FlowCons;
 import com.warm.flow.core.entity.*;
-import com.warm.flow.core.enums.ActionType;
+import com.warm.flow.core.enums.CooperateType;
 import com.warm.flow.core.enums.NodeType;
 import com.warm.flow.core.enums.UserType;
 import com.warm.flow.core.service.HisTaskService;
@@ -137,21 +137,21 @@ public class ExecuteController extends BaseController {
         if (CollectionUtils.isNotEmpty(list)) {
             for (FlowHisTaskVo hisTaskVo : list) {
                 hisTaskVo.setApprover(userMap.get(Long.valueOf(hisTaskVo.getApprover())));
-                if (ActionType.APPROVAL.getKey().equals(hisTaskVo.getActionType())) {
+                if (CooperateType.APPROVAL.getKey().equals(hisTaskVo.getActionType())) {
                     hisTaskVo.setTypeName("审批");
-                } else if (ActionType.TRANSFER.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.TRANSFER.getKey().equals(hisTaskVo.getActionType())) {
                     hisTaskVo.setTypeName("转办");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (ActionType.DEPUTE.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.DEPUTE.getKey().equals(hisTaskVo.getActionType())) {
                     hisTaskVo.setTypeName("委派");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (ActionType.ADD_SIGNATURE.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.ADD_SIGNATURE.getKey().equals(hisTaskVo.getActionType())) {
                     hisTaskVo.setTypeName("加减签");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (ActionType.COUNTERSIGN.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.COUNTERSIGN.getKey().equals(hisTaskVo.getActionType())) {
                     hisTaskVo.setTypeName("会签");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
-                } else if (ActionType.VOTE.getKey().equals(hisTaskVo.getActionType())) {
+                } else if (CooperateType.VOTE.getKey().equals(hisTaskVo.getActionType())) {
                     hisTaskVo.setTypeName("票签");
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
                 }
