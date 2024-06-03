@@ -87,8 +87,8 @@ export default {
             conditionValue: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[2] : ''
           }
         } else {
-          let nodeRatio = n.properties.nodeRatio;
-          n.properties.collaborativeWay = nodeRatio === "0" ? "1" : nodeRatio === "100" ? "3" : "2";
+          let nodeRatio = n.properties.nodeRatio || "";
+          n.properties.collaborativeWay = nodeRatio === "0.000" ? "1" : nodeRatio === "100.000" ? "3" : nodeRatio ? "2" : "1";
           this.form = {
             nodeType: n.type,
             nodeCode: n.id,
@@ -129,7 +129,7 @@ export default {
     },
     'form.collaborativeWay' (n) {
       this.lf.setProperties(this.objId, {
-        nodeRatio: n === "1" ? "0" : n === "3" ? "100" : ""
+        nodeRatio: n === "1" ? "0.000" : n === "3" ? "100.000" : ""
       })
     },
     'form.nodeRatio' (n) {
