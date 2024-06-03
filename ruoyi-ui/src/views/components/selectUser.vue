@@ -193,9 +193,6 @@ export default {
     selectUser: {
       handler(val, oldVal) {
         if (oldVal) {
-          val = val.map(e => {
-            return e.split(":")[1];
-          });
           this.$nextTick(() => {
             this.checkedItemList = this.checkedItemList.filter(e => {
               let index = val.findIndex(v => v === e.userId);
