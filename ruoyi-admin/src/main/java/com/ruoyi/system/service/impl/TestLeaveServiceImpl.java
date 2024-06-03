@@ -79,7 +79,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setId(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
-                .createBy("user:" + user.getUser().getUserId().toString());
+                .handler(user.getUser().getUserId().toString());
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
@@ -150,7 +150,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int submit(String id) {
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
+        FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
                 .skipType(SkipType.PASS.getKey());
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
@@ -178,7 +178,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
+        FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
                 .skipType(skipType)
                 .nodeCode(nodeCode)
                 .message(message);
@@ -208,7 +208,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     @Override
     public int termination(Long instanceId) {
         FlowParams flowParams = new FlowParams();
-        flowParams.message("终止流程").createBy(SecurityUtils.getLoginUser().getUserId().toString());
+        flowParams.message("终止流程").handler(SecurityUtils.getLoginUser().getUserId().toString());
         Instance instance = insService.termination(instanceId, flowParams);
         if (instance == null) {
             throw new ServiceException("流程实例不存在");
