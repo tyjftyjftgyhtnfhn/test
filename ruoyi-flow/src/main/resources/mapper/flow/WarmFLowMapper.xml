@@ -52,6 +52,7 @@
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
         <result property="businessId" column="business_id"/>
+        <result property="insNodeName" column="ins_node_name"/>
         <result property="tenantId" column="tenant_id"/>
         <result property="flowName" column="flow_name"/>
         <result property="delFlag" column="del_flag"/>
@@ -65,11 +66,11 @@
             t.node_type,
             t.definition_id,
             t.instance_id,
-            t.flow_status,
             t.create_time,
             t.update_time,
             t.tenant_id,
             i.business_id,
+            i.flow_status,
             d.flow_name,
             d.from_custom,
             d.from_path,
