@@ -28,6 +28,11 @@ public class FlowTaskVo extends FlowTask {
     private String delegate;
 
     /**
+     * 委派人
+     */
+    private String flowStatus;
+
+    /**
      * 流程权限人
      */
     private List<User> userList;
@@ -65,6 +70,15 @@ public class FlowTaskVo extends FlowTask {
 
     public FlowTaskVo setUserList(List<User> userList) {
         this.userList = userList;
+        return this;
+    }
+
+    public String getFlowStatus() {
+        return flowStatus;
+    }
+
+    public FlowTaskVo setFlowStatus(String flowStatus) {
+        this.flowStatus = flowStatus;
         return this;
     }
 }
