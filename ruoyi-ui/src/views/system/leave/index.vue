@@ -269,7 +269,13 @@ export default {
         createTime: null,
       },
       // 表单参数
-      form: {},
+      form: {
+        type: null,
+        reason: null,
+        startTime: null,
+        endTime: null,
+        day: null,
+      },
       // 表单校验
       rules: {
         type: [
@@ -279,11 +285,17 @@ export default {
           { required: true, message: "请假原因不能为空", trigger: "blur" }
         ],
         startTime: [
-          { required: true, message: "开始时间不能为空", trigger: "blur" }
+          { required: true, message: "开始时间不能为空", trigger: "blur" },
+          { validator: this.validateDateRange, trigger: 'change' }
         ],
         endTime: [
-          { required: true, message: "结束时间不能为空", trigger: "blur" }
+          { required: true, message: "结束时间不能为空", trigger: "blur" },
+          { validator: this.validateDateRange, trigger: 'change' }
         ],
+        day: [
+          { required: true, message: "请假天数不能为空", trigger: "blur" },
+          { validator: this.validateDay, trigger: 'blur' }
+        ]
       }
     };
   },
@@ -372,7 +384,32 @@ export default {
         this.getList();
       })
     },
-
+    validateDateRange(rule, value, callback) {
+      const { startTime, endTime } = this.form;
+      if (startTime && endTime) {
+        if (new Date(startTime) > new Date(endTime)) {
+          callback(new Error('开始时间不能晚于结束时间'));
+        } else {
+          callback();
+        }
+      } else {
+        callback();
+      }
+    },
+    validateDay(rule, value, callback) {
+      const { startTime, endTime, day } = this.form;
+      if (startTime && endTime) {
+        const timeDiff = new Date(endTime) - new Date(startTime);
+        const calculatedDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        if (day != calculatedDays) {
+          callback(new Error('请假天数应等于结束时间和开始时间之间的天数差'));
+        } else {
+          callback();
+        }
+      } else {
+        callback();
+      }
+    },
     /** 提交按钮 */
     submitForm() {
       this.$refs["form"].validate(valid => {
