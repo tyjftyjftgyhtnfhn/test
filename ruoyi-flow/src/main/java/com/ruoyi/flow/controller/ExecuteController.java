@@ -98,7 +98,7 @@ public class ExecuteController extends BaseController {
                         }
                         String name = getName(user.getProcessedBy());
                         if (StringUtils.isNotEmpty(name)) taskVo.setApprover(taskVo.getApprover().concat(name).concat(";"));
-                    } else if (UserType.ASSIGNEE.getKey().equals(user.getType())) {
+                    } else if (UserType.TRANSFER.getKey().equals(user.getType())) {
                         if (StringUtils.isEmpty(taskVo.getTransferredBy())) {
                             taskVo.setTransferredBy("");
                         }
