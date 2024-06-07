@@ -195,7 +195,7 @@ export default {
         if (oldVal) {
           this.$nextTick(() => {
             this.checkedItemList = this.checkedItemList.filter(e => {
-              let index = val.findIndex(v => v === e.userId);
+              let index = val ? val.findIndex(v => v === e.userId) : -1;
               this.userList.forEach(u => {
                 if (u.userId === e.userId) u.isChecked = index !== -1;
               });
