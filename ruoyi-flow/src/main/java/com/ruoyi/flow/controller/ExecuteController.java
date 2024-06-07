@@ -39,7 +39,6 @@ import javax.annotation.Resource;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * 流程实例Controller
@@ -81,11 +80,8 @@ public class ExecuteController extends BaseController {
     @PreAuthorize("@ss.hasPermi('flow:execute:toDoPage')")
     @GetMapping("/toDoPage")
     public TableDataInfo toDoPage(FlowTask flowTask) {
-        List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
-        List<String> permissionList = roles.stream().map(role ->
-                "role:" + role.getRoleId().toString()).collect(Collectors.toList());
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(SecurityUtils.getLoginUser().getUser().getUserId().toString());
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), "dept:" + sysUser.getDeptId(), sysUser);
         flowTask.setPermissionList(permissionList);
         startPage();
         List<FlowTaskVo> list = executeService.toDoPage(flowTask);
@@ -124,11 +120,8 @@ public class ExecuteController extends BaseController {
     @GetMapping("/donePage")
     public TableDataInfo donePage(FlowHisTask flowHisTask) {
         startPage();
-        List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
-        List<String> permissionList = roles.stream().map(role ->
-                "role:" + role.getRoleId().toString()).collect(Collectors.toList());
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(SecurityUtils.getLoginUser().getUser().getUserId().toString());
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), "dept:" + sysUser.getDeptId(), sysUser);
         flowHisTask.setPermissionList(permissionList);
         List<FlowHisTaskVo> list = executeService.donePage(flowHisTask);
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
@@ -234,23 +227,101 @@ public class ExecuteController extends BaseController {
     /**
      * 转办
      *
-     * @param taskId
-     * @param assigneePermission
-     * @return
+     * @param taskId             任务id
+     * @param assigneePermission 要转办用户
+     * @return 是否成功
      */
     @GetMapping("/transfer/{taskId}/{assigneePermission}")
     @Transactional(rollbackFor = Exception.class)
     public R<Boolean> transfer(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
-        List<SysRole> roles = SecurityUtils.getLoginUser().getUser().getRoles();
-        List<String> permissionList = roles.stream().map(role ->
-                "role:" + role.getRoleId().toString()).collect(Collectors.toList());
-        permissionList.add(SecurityUtils.getLoginUser().getUser().getUserId().toString());
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        String userId = String.valueOf(sysUser.getUserId());
+        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
 
         return R.ok(taskService.transfer(taskId
-                , SecurityUtils.getLoginUser().getUserId().toString()
+                , userId
                 , permissionList
                 , Collections.singletonList(assigneePermission)
-                ,"转办"));
+                , "转办"));
+    }
+
+    /**
+     * 加签
+     *
+     * @param taskId             任务id
+     * @param assigneePermission 要加签用户
+     * @return 是否成功
+     */
+    @GetMapping("/addSignature/{taskId}/{assigneePermission}")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> addSignature(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        String userId = String.valueOf(sysUser.getUserId());
+        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
+
+        return R.ok(taskService.addSignature(taskId
+                , userId
+                , permissionList
+                , Collections.singletonList(assigneePermission)
+                , "加签"));
+    }
+
+    /**
+     * 委派
+     *
+     * @param taskId             任务id
+     * @param assigneePermission 要委派用户
+     * @return 是否成功
+     */
+    @GetMapping("/depute/{taskId}/{assigneePermission}")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> depute(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        String userId = String.valueOf(sysUser.getUserId());
+        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
+
+        return R.ok(taskService.depute(taskId
+                , userId
+                , permissionList
+                , Collections.singletonList(assigneePermission)
+                , "委派"));
+    }
+
+    /**
+     * 获取权限
+     *
+     * @param userId  用户编号
+     * @param deptId  部门编号
+     * @param sysUser 登陆用户
+     * @return 权限列表
+     */
+    private List<String> permissionList(String userId, String deptId, SysUser sysUser) {
+        List<SysRole> roles = sysUser.getRoles();
+        List<String> permissionList = StreamUtils.toList(roles, role -> "role:" + role.getRoleId());
+        permissionList.add(userId);
+        permissionList.add(deptId);
+        logger.info("当前用户所有权限[{}]", permissionList);
+        return permissionList;
+    }
+
+    /**
+     * 减签
+     *
+     * @param taskId             任务id
+     * @param assigneePermission 要减签用户
+     * @return 是否成功
+     */
+    @GetMapping("/reductionSignature/{taskId}/{assigneePermission}")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> reductionSignature(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        String userId = String.valueOf(sysUser.getUserId());
+        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
+
+        return R.ok(taskService.reductionSignature(taskId
+                , userId
+                , permissionList
+                , Collections.singletonList(assigneePermission)
+                , "减签"));
     }
 }
