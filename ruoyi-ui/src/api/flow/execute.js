@@ -34,10 +34,34 @@ export function anyNodeList(instanceId, nodeCode) {
   })
 }
 
-// 查询跳转任意节点列表
+// 转办
 export function transfer(taskId, assigneePermission) {
   return request({
     url: '/flow/execute/transfer/' + taskId + '/' + assigneePermission,
+    method: 'get'
+  })
+}
+
+// 加签
+export function addSignature(taskId, assigneePermission) {
+  return request({
+    url: '/flow/execute/addSignature/' + taskId + '/' + assigneePermission,
+    method: 'get'
+  })
+}
+
+// 委派
+export function depute(taskId, assigneePermission) {
+  return request({
+    url: '/flow/execute/depute/' + taskId + '/' + assigneePermission,
+    method: 'get'
+  })
+}
+
+// 减签
+export function reductionSignature(taskId, assigneePermission) {
+  return request({
+    url: '/flow/execute/reductionSignature/' + taskId + '/' + assigneePermission,
     method: 'get'
   })
 }
