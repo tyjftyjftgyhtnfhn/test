@@ -108,9 +108,9 @@
     <!-- 添加或修改OA 请假申请对话框 -->
     <el-dialog :title="dialogTitle" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="权限标识" prop="permissionFlag">
+        <el-form-item label="权限标识" prop="assigneePermission">
           <el-select
-            v-model="form.permissionFlag"
+            v-model="form.assigneePermission"
             multiple
             collapse-tags
             clearable
@@ -119,7 +119,7 @@
             :popper-append-to-body="false"
           >
             <el-option
-              v-for="item in form.permissionFlag"
+              v-for="item in form.assigneePermission"
               :key="item"
               :label="item"
               :value="item">
@@ -140,7 +140,7 @@
 
     <!-- 权限标识：选择用户 -->
     <el-dialog title="用户选择" :visible.sync="userVisible" width="80%" append-to-body>
-      <selectUser :selectUser.sync="form.permissionFlag" :userVisible.sync="userVisible" @handleUserSelect="handleUserSelect"></selectUser>
+      <selectUser :selectUser.sync="form.assigneePermission" :userVisible.sync="userVisible" @handleUserSelect="handleUserSelect"></selectUser>
     </el-dialog>
   </div>
 </template>
@@ -196,8 +196,8 @@ export default {
       form: {},
       // 表单校验
       rules: {
-        permissionFlag: [
-          { required: true, message: "请选择权限标识", trigger: "change" }
+        assigneePermission: [
+          { required: true, message: "请选择", trigger: "change" }
         ],
       },
       dialogTitle: "",
@@ -256,7 +256,7 @@ export default {
     // 表单重置
     reset() {
       this.form = {
-        permissionFlag: null,
+        assigneePermission: null,
       };
       this.resetForm("form");
     },
@@ -265,9 +265,9 @@ export default {
       this.reset();
       this.taskId = row.id;
       this.dialogTitle = title;
-      // api.getTaskById(this.taskId).then(res => {
-      //   this.form.permissionFlag = res.data.permissionFlag ? res.data.permissionFlag.split(",") : [];
-      // });
+      api.getTaskById(this.taskId).then(res => {
+        this.form.assigneePermission = res.data.assigneePermission ? res.data.assigneePermission.split(",") : [];
+      });
       this.open = true;
     },
     // 打开用户选择弹窗
@@ -276,7 +276,7 @@ export default {
     },
     // 获取选中用户数据
     handleUserSelect(checkedItemList) {
-      this.form.permissionFlag = checkedItemList.map(e => {
+      this.form.assigneePermission = checkedItemList.map(e => {
         return e.userId;
       });
     },
@@ -284,14 +284,14 @@ export default {
     transfer() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          let permissionFlag = JSON.parse(JSON.stringify(this.form.permissionFlag));
+          let assigneePermission = JSON.parse(JSON.stringify(this.form.assigneePermission));
           let urlObj = {
             "转办": "transfer",
             "加签": "addSignature",
             "委派": "depute",
             "减签": "reductionSignature"
           };
-          api[urlObj[this.dialogTitle]](this.taskId, Array.isArray(permissionFlag) ? permissionFlag.join(',') : permissionFlag)
+          api[urlObj[this.dialogTitle]](this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission)
           .then(() => {
             this.$modal.msgSuccess(`${this.dialogTitle}成功`);
             this.open = false;

@@ -9,6 +9,12 @@
       <el-table-column label="开始节点名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
       <el-table-column label="结束节点名称" align="center" prop="targetNodeName" :show-overflow-tooltip="true"/>
       <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
+      <el-table-column label="协作类型" align="center" prop="cooperateType" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <dict-tag :options="dict.type.cooperate_type" :value="scope.row.cooperateType"/>
+        </template>
+      </el-table-column>
+      <el-table-column label="协作人" align="center" prop="collaborator" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
@@ -30,7 +36,7 @@ import { doneList } from '@/api/flow/execute'
 
 export default {
   name: "DoneList",
-  dicts: ['flow_status'],
+  dicts: ['flow_status', 'cooperate_type'],
   data() {
     return {
       instanceId: "",

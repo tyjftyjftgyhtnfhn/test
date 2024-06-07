@@ -19,6 +19,7 @@
         <result property="flowName" column="flow_name"/>
         <result property="fromCustom" column="from_custom"/>
         <result property="fromPath" column="from_path"/>
+        <result property="delFlag" column="del_flag"/>
         <collection  property="userList"   javaType="java.util.List"  resultMap="FlowUserResult" />
     </resultMap>
 
@@ -34,22 +35,27 @@
     </resultMap>
 
     <resultMap type="com.ruoyi.flow.vo.FlowHisTaskVo" id="FlowHisTaskResult">
-        <result property="id" column="iidd"/>
+        <result property="id" column="id"/>
         <result property="nodeCode" column="node_code"/>
         <result property="nodeName" column="node_name"/>
         <result property="nodeType" column="node_type"/>
         <result property="targetNodeCode" column="target_node_code"/>
         <result property="targetNodeName" column="target_node_name"/>
+        <result property="approver" column="approver"/>
+        <result property="collaborator" column="collaborator"/>
         <result property="definitionId" column="definition_id"/>
         <result property="instanceId" column="instance_id"/>
+        <result property="taskId" column="task_id"/>
+        <result property="cooperateType" column="cooperate_type"/>
         <result property="flowStatus" column="flow_status"/>
         <result property="message" column="message"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
         <result property="businessId" column="business_id"/>
+        <result property="insNodeName" column="ins_node_name"/>
         <result property="tenantId" column="tenant_id"/>
         <result property="flowName" column="flow_name"/>
-        <result property="tenantId" column="tenant_id"/>
+        <result property="delFlag" column="del_flag"/>
     </resultMap>
 
     <select id="toDoPage" resultMap="FlowTaskResult">
@@ -60,11 +66,11 @@
             t.node_type,
             t.definition_id,
             t.instance_id,
-            t.flow_status,
             t.create_time,
             t.update_time,
             t.tenant_id,
             i.business_id,
+            i.flow_status,
             d.flow_name,
             d.from_custom,
             d.from_path,
@@ -77,12 +83,12 @@
         LEFT JOIN flow_instance i on t.instance_id = i.id
         <where>
             t.node_type = 1
-<!--            <if test="task.permissionList != null and task.permissionList.size > 0">-->
-<!--                AND  uu.processed_by in-->
-<!--                <foreach item="permission" collection="task.permissionList" open="(" separator="," close=")">-->
-<!--                    #{permission}-->
-<!--                </foreach>-->
-<!--            </if>-->
+            <if test="task.permissionList != null and task.permissionList.size > 0">
+                AND  uu.processed_by in
+                <foreach item="permission" collection="task.permissionList" open="(" separator="," close=")">
+                    #{permission}
+                </foreach>
+            </if>
             <if test="task.nodeCode != null and task.nodeCode != ''">and t.node_code = #{task.nodeCode}</if>
             <if test="task.nodeName != null and task.nodeName != ''">and t.node_name like concat('%',
                 #{task.nodeName}, '%')
@@ -98,7 +104,7 @@
             t.id,
             t.node_code,
             t.node_name,
-            t.action_type,
+            t.cooperate_type,
             t.approver,
             t.collaborator,
             t.node_type,
@@ -112,6 +118,7 @@
             t.update_time,
             t.tenant_id,
             i.business_id,
+            i.node_name ins_node_name,
             d.flow_name
         from ( SELECT MAX(id) as id
                FROM flow_his_task

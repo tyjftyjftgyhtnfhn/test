@@ -10,45 +10,16 @@ import com.warm.flow.orm.entity.FlowHisTask;
 public class FlowHisTaskVo extends FlowHisTask {
 
     /**
-     * 已审批人/转办人/委托人
+     * 该历史任务，对应当然任务名称
      */
-    private String approver;
+    private String insNodeName;
 
-    /**
-     * 被转办人/被委托人
-     */
-    private String collaborator;
-
-    /**
-     * 协作人(只有转办、会签、票签、委派)
-     */
-    private String typeName;
-
-
-    public String getApprover() {
-        return approver;
+    public String getInsNodeName() {
+        return insNodeName;
     }
 
-    public FlowHisTaskVo setApprover(String approver) {
-        this.approver = approver;
-        return this;
-    }
-
-    public String getCollaborator() {
-        return collaborator;
-    }
-
-    public FlowHisTaskVo setCollaborator(String collaborator) {
-        this.collaborator = collaborator;
-        return this;
-    }
-
-    public String getTypeName() {
-        return typeName;
-    }
-
-    public FlowHisTaskVo setTypeName(String typeName) {
-        this.typeName = typeName;
+    public FlowHisTaskVo setInsNodeName(String insNodeName) {
+        this.insNodeName = insNodeName;
         return this;
     }
 }

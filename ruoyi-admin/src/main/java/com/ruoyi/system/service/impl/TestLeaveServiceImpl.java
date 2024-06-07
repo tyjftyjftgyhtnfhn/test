@@ -1,5 +1,6 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.domain.entity.SysDictData;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.model.LoginUser;
 import com.ruoyi.common.exception.ServiceException;
@@ -8,6 +9,8 @@ import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.enums.FlowType;
 import com.ruoyi.system.mapper.TestLeaveMapper;
+import com.ruoyi.system.service.ISysDictDataService;
+import com.ruoyi.system.service.ISysDictTypeService;
 import com.ruoyi.system.service.ITestLeaveService;
 import com.warm.flow.core.dto.FlowParams;
 import com.warm.flow.core.entity.Instance;
@@ -15,6 +18,7 @@ import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.service.TaskService;
 import com.warm.flow.core.utils.IdUtils;
+import com.warm.flow.core.utils.StreamUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,6 +44,9 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Resource
     private TaskService taskService;
+
+    @Resource
+    private ISysDictTypeService sysDictTypeService;
 
     /**
      * 查询OA 请假申请
@@ -74,12 +81,11 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     @Override
     public int insertTestLeave(TestLeave testLeave)
     {
-        FlowType testLeaveSerial = getFlowType(testLeave);
         String id = IdUtils.nextIdStr();
         testLeave.setId(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().flowCode(testLeaveSerial.getKey())
-                .createBy("user:" + user.getUser().getUserId().toString());
+        FlowParams flowParams = FlowParams.build().flowCode(getFlowType(testLeave))
+                .handler(user.getUser().getUserId().toString());
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
@@ -150,7 +156,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int submit(String id) {
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
+        FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
                 .skipType(SkipType.PASS.getKey());
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
@@ -178,7 +184,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().createBy(user.getUser().getUserId().toString())
+        FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
                 .skipType(skipType)
                 .nodeCode(nodeCode)
                 .message(message);
@@ -208,7 +214,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     @Override
     public int termination(Long instanceId) {
         FlowParams flowParams = new FlowParams();
-        flowParams.message("终止流程").createBy(SecurityUtils.getLoginUser().getUserId().toString());
+        flowParams.message("终止流程").handler(SecurityUtils.getLoginUser().getUserId().toString());
         Instance instance = insService.termination(instanceId, flowParams);
         if (instance == null) {
             throw new ServiceException("流程实例不存在");
@@ -221,17 +227,9 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         return testLeaveMapper.updateTestLeave(testLeave);
     }
 
-    private static FlowType getFlowType(TestLeave testLeave) {
-        FlowType testLeaveSerial = FlowType.TEST_LEAVE_SERIAL1;
-        if (testLeave.getType() == 1) {
-            testLeaveSerial = FlowType.TEST_LEAVE_SERIAL2;
-        } else if (testLeave.getType() == 2) {
-            testLeaveSerial = FlowType.TEST_LEAVE_PARALLEL1;
-        } else if (testLeave.getType() == 3) {
-            testLeaveSerial = FlowType.TEST_LEAVE_PARALLEL2;
-        } else if (testLeave.getType() == 4) {
-            testLeaveSerial = FlowType.TEST_LEAVE_SERIAL3;
-        }
-        return testLeaveSerial;
+    private String  getFlowType(TestLeave testLeave) {
+        List<SysDictData> leaveType = sysDictTypeService.selectDictDataByType("leave_type");
+        Map<String, String> map = StreamUtils.toMap(leaveType, SysDictData::getDictValue, SysDictData::getRemark);
+        return map.get(testLeave.getType().toString());
     }
 }

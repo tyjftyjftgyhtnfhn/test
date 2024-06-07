@@ -13,7 +13,9 @@ public enum FlowType {
     TEST_LEAVE_SERIAL2("leaveFlow-serial2", "串行-通过互斥"),
     TEST_LEAVE_SERIAL3("leaveFlow-serial3", "串行-退回互斥"),
     TEST_LEAVE_PARALLEL1("leaveFlow-parallel1", "并行-汇聚"),
-    TEST_LEAVE_PARALLEL2("leaveFlow-parallel2", "串行-退回互斥");
+    TEST_LEAVE_PARALLEL2("leaveFlow-parallel2", "并行-分开"),
+    leaveFlow_meet_sign("leaveFlow-meet-sign", "会签"),
+    leaveFlow_vote_sign("leaveFlow-vote-sign", "票签");
 
     private String key;
     private String value;
