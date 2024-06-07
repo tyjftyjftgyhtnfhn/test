@@ -56,7 +56,7 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="150" fixed="right" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="240" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -67,13 +67,31 @@
           <el-button
             size="mini"
             type="text"
-            @click="transferShow(scope.row)"
+            @click="transferShow(scope.row, '转办')"
             v-hasPermi="['flow:execute:handle']"
           >转办</el-button>
           <el-button
             size="mini"
             type="text"
-            @click="toFlowImage(scope.row.instanceId)"
+            @click="transferShow(scope.row, '加签')"
+            v-hasPermi="['flow:execute:handle']"
+          >加签</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="transferShow(scope.row, '委派')"
+            v-hasPermi="['flow:execute:handle']"
+          >委派</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="transferShow(scope.row, '减签')"
+            v-hasPermi="['flow:execute:handle']"
+          >减签</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="transferShow(scope.row.instanceId)"
           >流程图</el-button>
         </template>
       </el-table-column>
@@ -88,21 +106,24 @@
     />
 
     <!-- 添加或修改OA 请假申请对话框 -->
-    <el-dialog title="转办" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="dialogTitle" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="权限标识" prop="assigneePermission">
-          <el-select v-model="form.assigneePermission" multiple collapse-tags filterable>
-            <el-option-group
-              v-for="groupOption in groupOptions"
-              :key="groupOption.label"
-              :label="groupOption.label">
-              <el-option
-                v-for="item in groupOption.options"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value">
-              </el-option>
-            </el-option-group>
+          <el-select
+            v-model="form.assigneePermission"
+            multiple
+            collapse-tags
+            clearable
+            @focus="initUser"
+            popper-class="dialogSelect"
+            :popper-append-to-body="false"
+          >
+            <el-option
+              v-for="item in form.assigneePermission"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
           </el-select>
         </el-form-item>
       </el-form>
@@ -116,19 +137,28 @@
     <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
       <img :src="imgUrl" width="100%" style="margin:0 auto"/>
     </el-dialog>
+
+    <!-- 权限标识：选择用户 -->
+    <el-dialog title="用户选择" :visible.sync="userVisible" width="80%" append-to-body>
+      <selectUser :selectUser.sync="form.assigneePermission" :userVisible.sync="userVisible" @handleUserSelect="handleUserSelect"></selectUser>
+    </el-dialog>
   </div>
 </template>
 
 <script>
-import {getTaskById, toDoPage, transfer} from "@/api/flow/execute";
+import * as api from "@/api/flow/execute";
 import { flowImage } from "@/api/flow/definition";
 import {listRole} from "@/api/system/role";
 import {listUser} from "@/api/system/user";
 import {listDept} from "@/api/system/dept";
+import selectUser from "@/views/components/selectUser";
 
 export default {
   name: "Todo",
   dicts: ['flow_status'],
+  components: {
+    selectUser
+  },
   data() {
     return {
       // 遮罩层
@@ -162,7 +192,6 @@ export default {
       },
       // 是否显示弹出层
       open: false,
-      groupOptions: [],
       // 表单参数
       form: {},
       // 表单校验
@@ -170,7 +199,9 @@ export default {
         assigneePermission: [
           { required: true, message: "请选择", trigger: "change" }
         ],
-      }
+      },
+      dialogTitle: "",
+      userVisible: false
     };
   },
   created() {
@@ -180,7 +211,7 @@ export default {
     /** 查询流程实例列表 */
     getList() {
       this.loading = true;
-      toDoPage(this.queryParams).then(response => {
+      api.toDoPage(this.queryParams).then(response => {
         this.instanceList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -229,46 +260,46 @@ export default {
       };
       this.resetForm("form");
     },
-    /** 转办弹框显示按钮操作 */
-    transferShow(row) {
+    /** 转办|加签|委派|减签弹框显示按钮操作 */
+    transferShow(row, title) {
       this.reset();
-      this.taskId =row.id
-      getTaskById(this.taskId).then(res => {
-        this.form.assigneePermission = res.data.assigneePermission.split(",")
+      this.taskId = row.id;
+      this.dialogTitle = title;
+      api.getTaskById(this.taskId).then(res => {
+        this.form.assigneePermission = res.data.assigneePermission ? res.data.assigneePermission.split(",") : [];
       });
-      this.getPermissionFlag();
       this.open = true;
     },
-
+    // 打开用户选择弹窗
+    initUser() {
+      this.userVisible = true;
+    },
+    // 获取选中用户数据
+    handleUserSelect(checkedItemList) {
+      this.form.assigneePermission = checkedItemList.map(e => {
+        return e.userId;
+      });
+    },
     /** 转办按钮操作 */
     transfer() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          transfer(this.taskId, Array.isArray(this.form.assigneePermission)
-            ? this.form.assigneePermission.join(',') : this.form.assigneePermission).then(() => {
-            this.$modal.msgSuccess("转办成功");
+          let assigneePermission = JSON.parse(JSON.stringify(this.form.assigneePermission));
+          let urlObj = {
+            "转办": "transfer",
+            "加签": "addSignature",
+            "委派": "depute",
+            "减签": "reductionSignature"
+          };
+          api[urlObj[this.dialogTitle]](this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission)
+          .then(() => {
+            this.$modal.msgSuccess(`${this.dialogTitle}成功`);
             this.open = false;
+            this.getList();
           })
         }
       });
-    },
-
-    /** 选择角色权限范围触发 */
-    getPermissionFlag() {
-      listUser().then(response => {
-        let groupOption = {
-          label: '用户',
-          options: response.rows.map(item =>{
-              return {
-                value: 'user:'+ item.userId,
-                label: item.nickName
-              }
-            }
-          )
-        }
-        this.groupOptions.push(groupOption);
-      });
-    },
+    }
   }
 };
 </script>
