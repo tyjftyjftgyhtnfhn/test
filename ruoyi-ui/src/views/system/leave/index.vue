@@ -198,31 +198,30 @@
         </el-form-item>
         <el-form-item label="开始时间" prop="startTime">
           <el-date-picker clearable
-            v-model="form.startTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择开始时间">
-          </el-date-picker>
+                          v-model="form.startTime"
+                          type="date"
+                          value-format="yyyy-MM-dd"
+                          placeholder="请选择开始时间"
+                          @change="calculateLeaveDays"
+          ></el-date-picker>
         </el-form-item>
         <el-form-item label="结束时间" prop="endTime">
           <el-date-picker clearable
-            v-model="form.endTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择结束时间">
-          </el-date-picker>
+                          v-model="form.endTime"
+                          type="date"
+                          value-format="yyyy-MM-dd"
+                          placeholder="请选择结束时间"
+                          @change="calculateLeaveDays"
+          ></el-date-picker>
         </el-form-item>
         <el-form-item label="请假天数" prop="day">
           <el-input v-model="form.day" placeholder="请输入请假天数" />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button @click="open = false">取消</el-button>
+        <el-button type="primary" @click="submitForm">确定</el-button>
       </div>
-    </el-dialog>
-    <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
-      <img :src="imgUrl" width="100%" style="margin:0 auto"/>
     </el-dialog>
   </div>
 </template>
@@ -408,6 +407,17 @@ export default {
         }
       } else {
         callback();
+      }
+    },
+    calculateLeaveDays() {
+      if (this.form.startTime && this.form.endTime) {
+        const start = new Date(this.form.startTime);
+        const end = new Date(this.form.endTime);
+        const diffTime = Math.abs(end - start);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // 包含开始和结束的当天
+        this.form.day = diffDays;
+      } else {
+        this.form.day = '';
       }
     },
     /** 提交按钮 */
