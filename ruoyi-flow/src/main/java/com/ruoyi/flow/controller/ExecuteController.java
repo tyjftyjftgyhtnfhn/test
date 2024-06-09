@@ -19,10 +19,7 @@ import com.warm.flow.core.constant.FlowCons;
 import com.warm.flow.core.entity.*;
 import com.warm.flow.core.enums.NodeType;
 import com.warm.flow.core.enums.UserType;
-import com.warm.flow.core.service.HisTaskService;
-import com.warm.flow.core.service.InsService;
-import com.warm.flow.core.service.NodeService;
-import com.warm.flow.core.service.TaskService;
+import com.warm.flow.core.service.*;
 import com.warm.flow.core.utils.StreamUtils;
 import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
@@ -72,6 +69,9 @@ public class ExecuteController extends BaseController {
     private InsService insService;
 
     @Resource
+    private UserService flowUserservice;
+
+    @Resource
     private ExecuteService executeService;
 
     /**
@@ -85,27 +85,33 @@ public class ExecuteController extends BaseController {
         flowTask.setPermissionList(permissionList);
         startPage();
         List<FlowTaskVo> list = executeService.toDoPage(flowTask);
+        List<Long> taskIds = StreamUtils.toList(list, FlowTaskVo::getId);
+        List<User> userList = flowUserservice.getByAssociateds(taskIds);
+        Map<Long, List<User>> map = StreamUtils.groupByKey(userList, User::getAssociated);
         for (FlowTaskVo taskVo : list) {
-            if (StringUtils.isNotNull(taskVo) && CollectionUtils.isNotEmpty(taskVo.getUserList())) {
-                for (User user : taskVo.getUserList()) {
-                    if (UserType.APPROVAL.getKey().equals(user.getType())) {
-                        if (StringUtils.isEmpty(taskVo.getApprover())) {
-                            taskVo.setApprover("");
+            if (StringUtils.isNotNull(taskVo)) {
+                List<User> users = map.get(taskVo.getId());
+                if (CollectionUtils.isNotEmpty(users)) {
+                    for (User user : users) {
+                        if (UserType.APPROVAL.getKey().equals(user.getType())) {
+                            if (StringUtils.isEmpty(taskVo.getApprover())) {
+                                taskVo.setApprover("");
+                            }
+                            String name = getName(user.getProcessedBy());
+                            if (StringUtils.isNotEmpty(name)) taskVo.setApprover(taskVo.getApprover().concat(name).concat(";"));
+                        } else if (UserType.TRANSFER.getKey().equals(user.getType())) {
+                            if (StringUtils.isEmpty(taskVo.getTransferredBy())) {
+                                taskVo.setTransferredBy("");
+                            }
+                            String name = getName(user.getProcessedBy());
+                            if (StringUtils.isNotEmpty(name)) taskVo.setTransferredBy(taskVo.getTransferredBy().concat(name).concat(";"));
+                        } else if (UserType.DEPUTE.getKey().equals(user.getType())) {
+                            if (StringUtils.isEmpty(taskVo.getDelegate())) {
+                                taskVo.setDelegate("");
+                            }
+                            String name = getName(user.getProcessedBy());
+                            if (StringUtils.isNotEmpty(name)) taskVo.setDelegate(taskVo.getDelegate().concat(name).concat(";"));
                         }
-                        String name = getName(user.getProcessedBy());
-                        if (StringUtils.isNotEmpty(name)) taskVo.setApprover(taskVo.getApprover().concat(name).concat(";"));
-                    } else if (UserType.TRANSFER.getKey().equals(user.getType())) {
-                        if (StringUtils.isEmpty(taskVo.getTransferredBy())) {
-                            taskVo.setTransferredBy("");
-                        }
-                        String name = getName(user.getProcessedBy());
-                        if (StringUtils.isNotEmpty(name)) taskVo.setTransferredBy(taskVo.getTransferredBy().concat(name).concat(";"));
-                    } else if (UserType.DEPUTE.getKey().equals(user.getType())) {
-                        if (StringUtils.isEmpty(taskVo.getTransferredBy())) {
-                            taskVo.setTransferredBy("");
-                        }
-                        String name = getName(user.getProcessedBy());
-                        if (StringUtils.isNotEmpty(name)) taskVo.setTransferredBy(taskVo.getTransferredBy().concat(name).concat(";"));
                     }
                 }
             }

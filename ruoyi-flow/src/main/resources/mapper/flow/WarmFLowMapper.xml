@@ -20,7 +20,6 @@
         <result property="fromCustom" column="from_custom"/>
         <result property="fromPath" column="from_path"/>
         <result property="delFlag" column="del_flag"/>
-        <collection  property="userList"   javaType="java.util.List"  resultMap="FlowUserResult" />
     </resultMap>
 
     <resultMap type="com.warm.flow.orm.entity.FlowUser" id="FlowUserResult">
@@ -73,10 +72,7 @@
             i.flow_status,
             d.flow_name,
             d.from_custom,
-            d.from_path,
-            uu.id user_id,
-            uu.type,
-            uu.processed_by
+            d.from_path
         FROM flow_task AS t
         LEFT JOIN flow_user uu ON uu.associated = t.id
         LEFT JOIN flow_definition d on t.definition_id = d.id
