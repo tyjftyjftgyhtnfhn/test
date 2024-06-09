@@ -1,5 +1,6 @@
 package com.ruoyi.system.service.impl;
 
+import com.alibaba.fastjson2.JSON;
 import com.ruoyi.common.core.domain.entity.SysDictData;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.model.LoginUser;
@@ -203,8 +204,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
-
+        // 请假信息存入flowParams
+        flowParams.taskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
+        // 更新请假表
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setFlowStatus(instance.getFlowStatus());
