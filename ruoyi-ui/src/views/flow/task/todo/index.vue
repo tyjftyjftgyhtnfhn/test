@@ -91,7 +91,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="transferShow(scope.row.instanceId)"
+            @click="toFlowImage(scope.row.instanceId)"
           >流程图</el-button>
         </template>
       </el-table-column>

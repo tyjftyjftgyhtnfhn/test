@@ -22,13 +22,13 @@
             </el-radio>
             <el-radio label="2">
               票签
-              <el-tooltip class="item" effect="dark" content="所有办理都需要审批，只支持选择用户">
+              <el-tooltip class="item" effect="dark" content="部分办理人审批，只支持选择用户">
                 <i class="el-icon-question" style="color: #000"></i>
               </el-tooltip>
             </el-radio>
             <el-radio label="3">
               会签
-              <el-tooltip class="item" effect="dark" content="部分办理人审批，只支持选择用户">
+              <el-tooltip class="item" effect="dark" content="所有办理都需要审批，只支持选择用户">
                 <i class="el-icon-question" style="color: #000"></i>
               </el-tooltip>
             </el-radio>
