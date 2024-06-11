@@ -59,7 +59,7 @@
 
     <select id="toDoPage" resultMap="FlowTaskResult">
         SELECT
-            t.id,
+        distinct t.id,
             t.node_code,
             t.node_name,
             t.node_type,
