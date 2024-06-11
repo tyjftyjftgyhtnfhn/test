@@ -148,9 +148,6 @@
 <script>
 import * as api from "@/api/flow/execute";
 import { flowImage } from "@/api/flow/definition";
-import {listRole} from "@/api/system/role";
-import {listUser} from "@/api/system/user";
-import {listDept} from "@/api/system/dept";
 import selectUser from "@/views/components/selectUser";
 
 export default {
@@ -284,6 +281,7 @@ export default {
     transfer() {
       this.$refs["form"].validate(valid => {
         if (valid) {
+          debugger
           let assigneePermission = JSON.parse(JSON.stringify(this.form.assigneePermission));
           let urlObj = {
             "转办": "transfer",
@@ -291,6 +289,7 @@ export default {
             "委派": "depute",
             "减签": "reductionSignature"
           };
+          debugger
           api[urlObj[this.dialogTitle]](this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission)
           .then(() => {
             this.$modal.msgSuccess(`${this.dialogTitle}成功`);
