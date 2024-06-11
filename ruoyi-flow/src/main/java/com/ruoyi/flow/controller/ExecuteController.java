@@ -239,7 +239,7 @@ public class ExecuteController extends BaseController {
      */
     @GetMapping("/transfer/{taskId}/{assigneePermission}")
     @Transactional(rollbackFor = Exception.class)
-    public R<Boolean> transfer(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
+    public R<Boolean> transfer(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") List<String> assigneePermission) {
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
         String userId = String.valueOf(sysUser.getUserId());
         List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
@@ -247,7 +247,7 @@ public class ExecuteController extends BaseController {
         return R.ok(taskService.transfer(taskId
                 , userId
                 , permissionList
-                , Collections.singletonList(assigneePermission)
+                , assigneePermission
                 , "转办"));
     }
 
@@ -260,7 +260,7 @@ public class ExecuteController extends BaseController {
      */
     @GetMapping("/addSignature/{taskId}/{assigneePermission}")
     @Transactional(rollbackFor = Exception.class)
-    public R<Boolean> addSignature(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
+    public R<Boolean> addSignature(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") List<String> assigneePermission) {
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
         String userId = String.valueOf(sysUser.getUserId());
         List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
@@ -268,7 +268,7 @@ public class ExecuteController extends BaseController {
         return R.ok(taskService.addSignature(taskId
                 , userId
                 , permissionList
-                , Collections.singletonList(assigneePermission)
+                , assigneePermission
                 , "加签"));
     }
 
@@ -281,7 +281,7 @@ public class ExecuteController extends BaseController {
      */
     @GetMapping("/depute/{taskId}/{assigneePermission}")
     @Transactional(rollbackFor = Exception.class)
-    public R<Boolean> depute(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
+    public R<Boolean> depute(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") List<String> assigneePermission) {
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
         String userId = String.valueOf(sysUser.getUserId());
         List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
@@ -289,8 +289,29 @@ public class ExecuteController extends BaseController {
         return R.ok(taskService.depute(taskId
                 , userId
                 , permissionList
-                , Collections.singletonList(assigneePermission)
+                , assigneePermission
                 , "委派"));
+    }
+
+    /**
+     * 减签
+     *
+     * @param taskId             任务id
+     * @param assigneePermission 要减签用户
+     * @return 是否成功
+     */
+    @GetMapping("/reductionSignature/{taskId}/{assigneePermission}")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> reductionSignature(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") List<String> assigneePermission) {
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        String userId = String.valueOf(sysUser.getUserId());
+        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
+
+        return R.ok(taskService.reductionSignature(taskId
+                , userId
+                , permissionList
+                , assigneePermission
+                , "减签"));
     }
 
     /**
@@ -308,26 +329,5 @@ public class ExecuteController extends BaseController {
         permissionList.add(deptId);
         logger.info("当前用户所有权限[{}]", permissionList);
         return permissionList;
-    }
-
-    /**
-     * 减签
-     *
-     * @param taskId             任务id
-     * @param assigneePermission 要减签用户
-     * @return 是否成功
-     */
-    @GetMapping("/reductionSignature/{taskId}/{assigneePermission}")
-    @Transactional(rollbackFor = Exception.class)
-    public R<Boolean> reductionSignature(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        String userId = String.valueOf(sysUser.getUserId());
-        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
-
-        return R.ok(taskService.reductionSignature(taskId
-                , userId
-                , permissionList
-                , Collections.singletonList(assigneePermission)
-                , "减签"));
     }
 }
