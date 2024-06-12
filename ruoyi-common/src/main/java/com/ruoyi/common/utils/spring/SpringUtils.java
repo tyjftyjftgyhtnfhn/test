@@ -10,6 +10,8 @@ import org.springframework.context.ApplicationContextAware;
 import org.springframework.stereotype.Component;
 import com.ruoyi.common.utils.StringUtils;
 
+import java.util.Map;
+
 /**
  * spring工具类 方便在非spring管理环境中获取bean
  * 
@@ -154,5 +156,16 @@ public final class SpringUtils implements BeanFactoryPostProcessor, ApplicationC
     public static String getRequiredProperty(String key)
     {
         return applicationContext.getEnvironment().getRequiredProperty(key);
+    }
+
+    /**
+     * 获取clazz类型所有的实现类，key为类名
+     *
+     * @param clazz 类类型
+     * @param <T>   T
+     * @return 所有实现类
+     */
+    public static <T> Map<String, T> getBeanNamesForType(Class<T> clazz) {
+        return beanFactory.getBeansOfType(clazz);
     }
 }
