@@ -244,7 +244,7 @@ export default {
       });
       let assigneePermission = JSON.parse(JSON.stringify(this.form.assigneePermission));
       let operatorTypeObj = {
-        "转办": "1",
+        "转办": "2",
         "加签": "6",
         "委派": "3",
         "减签": "7"
