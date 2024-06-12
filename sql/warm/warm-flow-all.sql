@@ -1,133 +1,4 @@
 -- ----------------------------
--- Table structure for flow_definition
--- ----------------------------
-CREATE TABLE `flow_definition` (
-                                   `id` bigint unsigned NOT NULL COMMENT '主键id',
-                                   `flow_code` varchar(40)  NOT NULL COMMENT '流程编码',
-                                   `flow_name` varchar(100)  NOT NULL COMMENT '流程名称',
-                                   `version` varchar(20)  NOT NULL COMMENT '流程版本',
-                                   `is_publish` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否发布（0未发布 1已发布 9失效）',
-                                   `from_custom` char(1)  DEFAULT 'N' COMMENT '审批表单是否自定义（Y是 N否）',
-                                   `from_path` varchar(100)  DEFAULT NULL COMMENT '审批表单路径',
-                                   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
-                                   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
-                                   `del_flag`    char(1)  DEFAULT NULL COMMENT '删除标志',
-                                   `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id',
-                                   PRIMARY KEY (`id`) USING BTREE,
-                                   UNIQUE KEY `flow_code_version` (`flow_code`,`version`) USING BTREE
-) ENGINE=InnoDB COMMENT='流程定义表';
-
--- ----------------------------
--- Table structure for flow_his_task
--- ----------------------------
-CREATE TABLE `flow_his_task` (
-                                 `id` bigint unsigned NOT NULL COMMENT '主键id',
-                                 `definition_id` bigint NOT NULL COMMENT '对应flow_definition表的id',
-                                 `instance_id` bigint NOT NULL COMMENT '对应flow_instance表的id',
-                                 `node_code` varchar(100)  DEFAULT NULL COMMENT '开始节点编码',
-                                 `node_name` varchar(100)  DEFAULT NULL COMMENT '开始节点名称',
-                                 `node_type` tinyint(1) DEFAULT NULL COMMENT '开始节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
-                                 `target_node_code` varchar(100)  DEFAULT NULL COMMENT '目标节点编码',
-                                 `target_node_name` varchar(100)  DEFAULT NULL COMMENT '结束节点名称',
-                                 `approver` varchar(40)  DEFAULT NULL COMMENT '审批者',
-                                 `permission_flag` varchar(200)  DEFAULT NULL COMMENT '权限标识（权限类型:权限标识，可以多个，如role:1,role:2)',
-                                 `flow_status` tinyint(1) NOT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已退回 10失效）',
-                                 `message` varchar(500)  DEFAULT NULL COMMENT '审批意见',
-                                 `create_time` datetime DEFAULT NULL COMMENT '创建时间',
-                                 `update_time` datetime DEFAULT NULL COMMENT '更新时间',
-                                 `del_flag`    char(1)  DEFAULT NULL COMMENT '删除标志',
-                                 `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id',
-                                 PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB COMMENT='历史任务记录表';
-
--- ----------------------------
--- Table structure for flow_instance
--- ----------------------------
-CREATE TABLE `flow_instance` (
-                                 `id` bigint NOT NULL COMMENT '主键id',
-                                 `definition_id` bigint NOT NULL COMMENT '对应flow_definition表的id',
-                                 `business_id` varchar(40)  NOT NULL COMMENT '业务id',
-                                 `node_type` tinyint(1) NOT NULL COMMENT '结点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
-                                 `node_code` varchar(40)  NOT NULL COMMENT '流程节点编码',
-                                 `node_name` varchar(100)  DEFAULT NULL COMMENT '流程节点名称',
-                                 `variable` text  COMMENT '任务变量',
-                                 `flow_status` tinyint(1) NOT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已退回 10失效）',
-                                 `create_by` varchar(64)  DEFAULT '' COMMENT '创建者',
-                                 `create_time` datetime DEFAULT NULL COMMENT '创建时间',
-                                 `update_time` datetime DEFAULT NULL COMMENT '更新时间',
-                                 `ext` varchar(500)  DEFAULT NULL COMMENT '扩展字段',
-                                 `del_flag`    char(1)  DEFAULT NULL COMMENT '删除标志',
-                                 `tenant_id` varchar(40)   DEFAULT NULL COMMENT '租户id',
-                                 PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB COMMENT='流程实例表';
-
--- ----------------------------
--- Table structure for flow_node
--- ----------------------------
-CREATE TABLE `flow_node` (
-                             `id` bigint unsigned NOT NULL COMMENT '主键id',
-                             `node_type` tinyint(1) NOT NULL COMMENT '节点类型（0开始节点 1中间节点 2结束结点 3互斥网关 4并行网关）',
-                             `definition_id` bigint NOT NULL COMMENT '流程定义id',
-                             `node_code` varchar(100)  NOT NULL COMMENT '流程节点编码',
-                             `node_name` varchar(100)  DEFAULT NULL COMMENT '流程节点名称',
-                             `permission_flag` varchar(200)  DEFAULT NULL COMMENT '权限标识（权限类型:权限标识，可以多个，如role:1,role:2)',
-                             `coordinate` varchar(100)  DEFAULT NULL COMMENT '坐标',
-                             `skip_any_node` varchar(100)  DEFAULT 'N' COMMENT '是否可以退回任意节点（Y是 N否）',
-                             `listener_type` varchar(100)   DEFAULT NULL COMMENT '监听器类型',
-                             `listener_path` varchar(400)   DEFAULT NULL COMMENT '监听器路径',
-                             `version` varchar(20)  NOT NULL COMMENT '版本',
-                             `create_time` datetime DEFAULT NULL COMMENT '创建时间',
-                             `update_time` datetime DEFAULT NULL COMMENT '更新时间',
-                             `del_flag`    char(1)  DEFAULT NULL COMMENT '删除标志',
-                             `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id',
-                             PRIMARY KEY (`id`) USING BTREE,
-                             UNIQUE KEY `info_id_code` (`definition_id`,`node_code`) USING BTREE COMMENT '保证一个流程中node_code是唯一的'
-) ENGINE=InnoDB COMMENT='流程结点表';
-
--- ----------------------------
--- Table structure for flow_skip
--- ----------------------------
-CREATE TABLE `flow_skip` (
-                             `id` bigint unsigned NOT NULL COMMENT '主键id',
-                             `definition_id` bigint NOT NULL COMMENT '流程定义id',
-                             `now_node_code` varchar(100)  NOT NULL COMMENT '当前流程节点的编码',
-                             `now_node_type` tinyint(1) DEFAULT NULL COMMENT '当前节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
-                             `next_node_code` varchar(100)  NOT NULL COMMENT '下一个流程节点的编码',
-                             `next_node_type` tinyint(1) DEFAULT NULL COMMENT '下一个节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
-                             `skip_name` varchar(100)  DEFAULT NULL COMMENT '跳转名称',
-                             `skip_type` varchar(40)  DEFAULT NULL COMMENT '跳转类型（PASS审批通过 REJECT退回）',
-                             `skip_condition` varchar(200)  DEFAULT NULL COMMENT '跳转条件',
-                             `coordinate` varchar(100)  DEFAULT NULL COMMENT '坐标',
-                             `create_time` datetime DEFAULT NULL COMMENT '创建时间',
-                             `update_time` datetime DEFAULT NULL COMMENT '更新时间',
-                             `del_flag`    char(1)  DEFAULT NULL COMMENT '删除标志',
-                             `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id',
-                             PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB COMMENT='结点跳转关联表';
-
--- ----------------------------
--- Table structure for flow_task
--- ----------------------------
-CREATE TABLE `flow_task` (
-                             `id` bigint NOT NULL COMMENT '主键id',
-                             `definition_id` bigint NOT NULL COMMENT '对应flow_definition表的id',
-                             `instance_id` bigint NOT NULL COMMENT '对应flow_instance表的id',
-                             `node_code` varchar(100)  NOT NULL COMMENT '节点编码',
-                             `node_name` varchar(100)  DEFAULT NULL COMMENT '节点名称',
-                             `node_type` tinyint(1) NOT NULL COMMENT '节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
-                             `permission_flag` varchar(200)  DEFAULT NULL COMMENT '权限标识（权限类型:权限标识，可以多个，如role:1,role:2)',
-                             `flow_status` tinyint(1) NOT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已退回 10失效）',
-                             `approver` varchar(40)  DEFAULT NULL COMMENT '审批者',
-                             `assignee` varchar(40)  DEFAULT NULL COMMENT '转办人',
-                             `create_time` datetime DEFAULT NULL COMMENT '创建时间',
-                             `update_time` datetime DEFAULT NULL COMMENT '更新时间',
-                             `del_flag`    char(1)  DEFAULT NULL COMMENT '删除标志',
-                             `tenant_id` varchar(40)  DEFAULT NULL COMMENT '租户id',
-                             PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB COMMENT='待办任务表';
-
-
--- ----------------------------
 -- Table structure for test_leave
 -- ----------------------------
 CREATE TABLE `test_leave` (
@@ -140,7 +11,7 @@ CREATE TABLE `test_leave` (
                               `instance_id` bigint DEFAULT NULL COMMENT '流程实例的id',
                               `node_code` varchar(100)  DEFAULT NULL COMMENT '节点编码',
                               `node_name` varchar(100)  DEFAULT NULL COMMENT '流程节点名称',
-                              `flow_status` tinyint(1) DEFAULT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已退回 10失效）',
+                              `flow_status` tinyint(1) DEFAULT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 3自动通过 8已完成 9已退回 10失效）',
                               `create_by` varchar(64)  DEFAULT '' COMMENT '创建者',
                               `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
                               `update_by` varchar(64)  DEFAULT '' COMMENT '更新者',
@@ -148,7 +19,6 @@ CREATE TABLE `test_leave` (
                               `del_flag` char(1)  DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
                               PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='OA 请假申请表';
-
 
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1061, '测试菜单', 0, 60, 'test', NULL, NULL, 1, 0, 'M', '0', '0', '', 'example', 'admin', '2023-03-17 18:15:12', 'admin', '2023-10-26 17:21:45', '');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1092, 'OA 请假申请', 1061, 1, 'leave', 'system/leave/index', NULL, 1, 0, 'C', '0', '0', 'system:leave:list', '#', 'admin', '2023-04-02 18:14:21', 'admin', '2024-03-25 09:30:57', 'OA 请假申请菜单');
@@ -182,6 +52,7 @@ INSERT INTO `sys_dict_type` (`dict_id`, `dict_name`, `dict_type`, `status`, `cre
 INSERT INTO `sys_dict_type` (`dict_id`, `dict_name`, `dict_type`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (100, '是否发布', 'is_publish', '0', 'admin', '2024-03-18 15:07:04', 'admin', '2024-03-18 15:07:11', '是否发布');
 INSERT INTO `sys_dict_type` (`dict_id`, `dict_name`, `dict_type`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (15, '流程状态', 'flow_status', '0', 'admin', '2023-05-07 00:47:03', 'admin', '2023-10-27 16:50:23', '流程状态');
 INSERT INTO `sys_dict_type` (`dict_id`, `dict_name`, `dict_type`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (11, '请假类型', 'leave_type', '0', 'admin', '2023-04-01 23:32:00', 'admin', '2023-04-11 11:07:24', '请假类型列表');
+INSERT INTO `sys_dict_type` (`dict_id`, `dict_name`, `dict_type`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (102, '协作类型', 'cooperate_type', '0', 'admin', '2024-06-03 22:38:27', '', NULL, '协作类型');
 
 INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (103, 0, '开始节点', '0', 'node_type', '0', 'default', 'N', '0', 'admin', '2024-03-18 15:08:43', '', NULL, '开始节点');
 INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (104, 1, '中间节点', '1', 'node_type', '1', 'default', 'N', '0', 'admin', '2024-03-18 15:08:51', '', NULL, '中间节点');
@@ -195,16 +66,28 @@ INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value
 INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (44, 9, '退回', '9', 'flow_status', NULL, 'warning', 'N', '0', 'admin', '2023-05-07 00:50:56', '', NULL, '退回');
 INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (45, 2, '审批通过', '2', 'flow_status', NULL, 'primary', 'N', '0', 'admin', '2023-09-04 00:29:04', 'admin', '2023-09-18 14:53:17', '审批通过');
 INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (50, 10, '失效', '10', 'flow_status', NULL, 'info', 'N', '0', 'admin', '2023-09-20 11:24:32', 'admin', '2023-09-20 11:25:51', '失效');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (108, 3, '自动完成', '3', 'flow_status', NULL, 'primary', 'N', '0', 'admin', '2023-09-04 00:29:04', 'admin', '2023-09-18 14:53:17', '自动完成');
 
-INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (30, 0, '串行-简单', '0', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:32:40', 'admin', '2023-10-20 10:04:55', NULL);
-INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (31, 1, '串行-通过互斥', '1', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:33:14', 'admin', '2023-10-20 10:04:59', NULL);
-INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (46, 2, '并行-汇聚', '2', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 00:17:44', 'admin', '2023-10-20 10:05:03', NULL);
-INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (49, 3, '并行-分开', '3', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 15:34:39', 'admin', '2023-10-20 10:05:07', NULL);
-INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (51, 4, '串行-退回互斥', '4', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-10-20 10:11:57', 'admin', '2024-03-18 15:14:58', '串行-退回互斥');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (30, 0, '串行-简单', '0', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:32:40', 'admin', '2024-06-06 16:31:11', 'leaveFlow-serial1');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (31, 1, '串行-通过互斥', '1', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-04-01 23:33:14', 'admin', '2024-06-06 16:31:20', 'leaveFlow-serial2');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (46, 2, '并行-汇聚', '2', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 00:17:44', 'admin', '2024-06-06 16:31:51', 'leaveFlow-parallel1');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (49, 3, '并行-分开', '3', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-09-13 15:34:39', 'admin', '2024-06-06 16:32:43', 'leaveFlow-parallel2');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (51, 4, '串行-退回互斥', '4', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2023-10-20 10:11:57', 'admin', '2024-06-06 16:31:43', 'leaveFlow-serial3');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (109, 5, '会签', '5', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2024-06-06 16:22:21', 'admin', '2024-06-06 16:32:09', 'leaveFlow-meet-sign');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (110, 6, '票签', '6', 'leave_type', NULL, 'default', 'N', '0', 'admin', '2024-06-06 16:22:31', 'admin', '2024-06-06 16:32:15', 'leaveFlow-vote-sign');
 
 INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (100, 0, '未发布', '0', 'is_publish', '0', 'default', 'N', '0', 'admin', '2024-03-18 15:07:27', '', NULL, '未发布');
 INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (101, 1, '已发布', '1', 'is_publish', '1', 'default', 'N', '0', 'admin', '2024-03-18 15:07:37', '', NULL, '已发布');
 INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (102, 9, '已失效', '9', 'is_publish', '9', 'default', 'N', '0', 'admin', '2024-03-18 15:07:48', '', NULL, '已失效');
+
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (111, 1, '审批', '1', 'cooperate_type', NULL, 'primary', 'N', '0', 'admin', '2024-06-03 22:39:09', '', NULL, '审批');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (112, 2, '转办', '2', 'cooperate_type', NULL, 'primary', 'N', '0', 'admin', '2024-06-03 22:39:17', '', NULL, '转办');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (113, 3, '委派', '3', 'cooperate_type', NULL, 'primary', 'N', '0', 'admin', '2024-06-03 22:39:29', '', NULL, '委派');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (114, 4, '会签', '4', 'cooperate_type', NULL, 'primary', 'N', '0', 'admin', '2024-06-03 22:39:41', '', NULL, '会签');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (115, 5, '票签', '5', 'cooperate_type', NULL, 'primary', 'N', '0', 'admin', '2024-06-03 22:39:52', '', NULL, '票签');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (116, 6, '加签', '6', 'cooperate_type', NULL, 'primary', 'N', '0', 'admin', '2024-06-03 22:40:12', '', NULL, '加签');
+INSERT INTO `sys_dict_data` (`dict_code`, `dict_sort`, `dict_label`, `dict_value`, `dict_type`, `css_class`, `list_class`, `is_default`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (117, 7, '减签', '7', 'cooperate_type', NULL, 'primary', 'N', '0', 'admin', '2024-06-03 22:40:24', '', NULL, '减签');
+
 
 INSERT INTO `sys_role` (`role_id`, `role_name`, `role_key`, `role_sort`, `data_scope`, `menu_check_strictly`, `dept_check_strictly`, `status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (100, '领导', 'leader', 3, '1', 1, 1, '0', '0', 'admin', '2024-04-01 10:51:30', '', NULL, NULL);
 INSERT INTO `sys_role` (`role_id`, `role_name`, `role_key`, `role_sort`, `data_scope`, `menu_check_strictly`, `dept_check_strictly`, `status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (101, '员工', 'yuangong', 4, '1', 1, 1, '0', '0', 'admin', '2024-04-01 10:52:06', '', NULL, NULL);

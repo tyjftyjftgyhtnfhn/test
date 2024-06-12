@@ -8,7 +8,7 @@
       direction="rtl"
       :append-to-body="true"
       :before-close="handleClose">
-      <component :is="node?node.type:''" v-model="form" :disabled="disabled" :skipConditionShow="skipConditionShow">
+      <component :is="node?node.type:''" :ref="node?node.type:''" v-model="form" :disabled="disabled" :skipConditionShow="skipConditionShow">
         <template v-slot:[key]="data" v-for="(item, key) in $scopedSlots">
           <slot :name="key" v-bind="data || {}"></slot>
         </template>
@@ -84,14 +84,16 @@ export default {
             skipCondition: skipCondition,
             condition: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[0] : '',
             conditionType: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[1] : '',
-            conditionValue: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[2] : '',
+            conditionValue: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[2] : ''
           }
         } else {
+          let nodeRatio = n.properties.nodeRatio || "";
+          n.properties.collaborativeWay = nodeRatio === "0.000" ? "1" : nodeRatio === "100.000" ? "3" : nodeRatio ? "2" : "1";
           this.form = {
             nodeType: n.type,
             nodeCode: n.id,
             nodeName: n.text instanceof Object ? n.text.value : n.text,
-            ...n.properties,
+            ...n.properties
           }
         }
       }
@@ -123,6 +125,16 @@ export default {
       // 监听节点名称变化并更新
       this.lf.setProperties(this.objId, {
         nodeName: n
+      })
+    },
+    'form.collaborativeWay' (n) {
+      this.lf.setProperties(this.objId, {
+        nodeRatio: n === "1" ? "0.000" : n === "3" ? "100.000" : ""
+      })
+    },
+    'form.nodeRatio' (n) {
+      this.lf.setProperties(this.objId, {
+        nodeRatio: n
       })
     },
     'form.permissionFlag' (n) {
@@ -191,7 +203,13 @@ export default {
       this.drawer = true
     },
     handleClose () {
-      this.drawer = false
+      if (this.node?.type === "between") {
+        this.$refs.between.$refs.form.validate(valid => {
+          if (valid) {
+            this.drawer = false;
+          }
+        });
+      } else this.drawer = false;
     }
   }
 }

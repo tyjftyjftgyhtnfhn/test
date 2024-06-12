@@ -19,14 +19,6 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="审批人" prop="approver">
-        <el-input
-          v-model="queryParams.approver"
-          placeholder="请输入审批人"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           clearable size="small"
@@ -48,9 +40,12 @@
           {{ scope.$index + 1 }}
         </template>
       </el-table-column>
+      <el-table-column label="id" width="100" align="center" prop="id" :show-overflow-tooltip="true"/>
       <el-table-column label="流程名称" align="center" prop="flowName" :show-overflow-tooltip="true"/>
       <el-table-column label="任务名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
       <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
+      <el-table-column label="转办人" align="center" prop="transferredBy" :show-overflow-tooltip="true"/>
+      <el-table-column label="委派人" align="center" prop="delegate" :show-overflow-tooltip="true"/>
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
@@ -61,7 +56,7 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="150" fixed="right" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="240" fixed="right" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -72,9 +67,27 @@
           <el-button
             size="mini"
             type="text"
-            @click="transferShow(scope.row)"
+            @click="transferShow(scope.row, '转办')"
             v-hasPermi="['flow:execute:handle']"
           >转办</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="transferShow(scope.row, '加签')"
+            v-hasPermi="['flow:execute:handle']"
+          >加签</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="transferShow(scope.row, '委派')"
+            v-hasPermi="['flow:execute:handle']"
+          >委派</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="transferShow(scope.row, '减签')"
+            v-hasPermi="['flow:execute:handle']"
+          >减签</el-button>
           <el-button
             size="mini"
             type="text"
@@ -92,48 +105,29 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改OA 请假申请对话框 -->
-    <el-dialog title="转办" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="权限标识" prop="permissionFlag">
-          <el-select v-model="form.permissionFlag" multiple collapse-tags filterable>
-            <el-option-group
-              v-for="groupOption in groupOptions"
-              :key="groupOption.label"
-              :label="groupOption.label">
-              <el-option
-                v-for="item in groupOption.options"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value">
-              </el-option>
-            </el-option-group>
-          </el-select>
-        </el-form-item>
-      </el-form>
-      <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="transfer">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
-      </div>
-    </el-dialog>
-
     <component v-bind:is="approve" v-model="businessId" :taskId="taskId" @refresh="getList"></component>
     <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
       <img :src="imgUrl" width="100%" style="margin:0 auto"/>
+    </el-dialog>
+
+    <!-- 权限标识：选择用户 -->
+    <el-dialog :title="`${dialogTitle}用户选择`" v-if="userVisible" :visible.sync="userVisible" width="80%" append-to-body>
+      <selectUser :postParams="postParams" :type="dialogTitle" :selectUser.sync="form.assigneePermission" :userVisible.sync="userVisible" @handleUserSelect="handleUserSelect"></selectUser>
     </el-dialog>
   </div>
 </template>
 
 <script>
-import {getTaskById, toDoPage, transfer} from "@/api/flow/execute";
+import * as api from "@/api/flow/execute";
 import { flowImage } from "@/api/flow/definition";
-import {listRole} from "@/api/system/role";
-import {listUser} from "@/api/system/user";
-import {listDept} from "@/api/system/dept";
+import selectUser from "@/views/components/selectUser";
 
 export default {
   name: "Todo",
   dicts: ['flow_status'],
+  components: {
+    selectUser
+  },
   data() {
     return {
       // 遮罩层
@@ -165,17 +159,17 @@ export default {
         approver: null,
         createTime: null,
       },
-      // 是否显示弹出层
-      open: false,
-      groupOptions: [],
       // 表单参数
       form: {},
       // 表单校验
       rules: {
-        permissionFlag: [
-          { required: true, message: "请选择权限标识", trigger: "change" }
+        assigneePermission: [
+          { required: true, message: "请选择", trigger: "change" }
         ],
-      }
+      },
+      dialogTitle: "",
+      postParams: {},
+      userVisible: false
     };
   },
   created() {
@@ -185,7 +179,7 @@ export default {
     /** 查询流程实例列表 */
     getList() {
       this.loading = true;
-      toDoPage(this.queryParams).then(response => {
+      api.toDoPage(this.queryParams).then(response => {
         this.instanceList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -222,84 +216,45 @@ export default {
         this.imgUrl = "data:image/gif;base64," + response.data;
       });
     },
-    // 取消按钮
-    cancel() {
-      this.open = false;
-      this.reset();
-    },
-    // 表单重置
-    reset() {
-      this.form = {
-        permissionFlag: null,
+    /** 转办|加签|委派|减签弹框显示按钮操作 */
+    transferShow(row, title) {
+      this.form.assigneePermission = null;
+      this.taskId = row.id;
+      this.dialogTitle = title;
+      api.getTaskById(this.taskId).then(res => {
+        this.form.assigneePermission = res.data.assigneePermission ? res.data.assigneePermission.split(",") : [];
+      });
+      this.userVisible = true;
+      let operatorTypeObj = {
+        "转办": "1",
+        "加签": "6",
+        "委派": "3",
+        "减签": "7"
       };
-      this.resetForm("form");
+      this.postParams = {
+        url: "interactiveTypeSysUser",
+        taskId: row.id,
+        operatorType: operatorTypeObj[title]
+      };
     },
-    /** 转办弹框显示按钮操作 */
-    transferShow(row) {
-      this.reset();
-      this.taskId =row.id
-      getTaskById(this.taskId).then(res => {
-        this.form.permissionFlag = res.data.permissionFlag.split(",")
+    // 获取选中用户数据
+    handleUserSelect(checkedItemList) {
+      this.form.assigneePermission = checkedItemList.map(e => {
+        return e.userId;
       });
-      this.getPermissionFlag();
-      this.open = true;
-    },
-
-    /** 转办按钮操作 */
-    transfer() {
-      this.$refs["form"].validate(valid => {
-        if (valid) {
-          transfer(this.taskId, Array.isArray(this.form.permissionFlag)
-            ? this.form.permissionFlag.join(',') : this.form.permissionFlag).then(() => {
-            this.$modal.msgSuccess("转办成功");
-            this.open = false;
-          })
-        }
+      let assigneePermission = JSON.parse(JSON.stringify(this.form.assigneePermission));
+      let operatorTypeObj = {
+        "转办": "2",
+        "加签": "6",
+        "委派": "3",
+        "减签": "7"
+      };
+      api.interactiveType(this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission,  operatorTypeObj[this.dialogTitle])
+      .then(() => {
+        this.$modal.msgSuccess(`${this.dialogTitle}成功`);
+        this.getList();
       });
-    },
-
-    /** 选择角色权限范围触发 */
-    getPermissionFlag() {
-      listRole().then(response => {
-        let groupOption = {
-          label: '角色',
-          options: response.rows.map(item =>{
-              return {
-                value: 'role:' + item.roleId,
-                label: item.roleName
-              }
-            }
-          )
-        }
-        this.groupOptions.push(groupOption);
-        listUser().then(response => {
-          let groupOption = {
-            label: '用户',
-            options: response.rows.map(item =>{
-                return {
-                  value: 'user:'+ item.userId,
-                  label: item.nickName
-                }
-              }
-            )
-          }
-          this.groupOptions.push(groupOption);
-          listDept().then(response => {
-            let groupOption = {
-              label: '部门',
-              options: response.data.map(item =>{
-                  return {
-                    value: 'dept:' + item.deptId,
-                    label: item.deptName
-                  }
-                }
-              )
-            }
-            this.groupOptions.push(groupOption);
-          });
-        });
-      });
-    },
+    }
   }
 };
 </script>

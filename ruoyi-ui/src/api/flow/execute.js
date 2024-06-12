@@ -34,11 +34,16 @@ export function anyNodeList(instanceId, nodeCode) {
   })
 }
 
-// 查询跳转任意节点列表
-export function transfer(taskId, permissionFlag) {
+// 转办|加签|委派|减签
+export function interactiveType(taskId, assigneePermission, operatorType) {
   return request({
-    url: '/flow/execute/transfer/' + taskId + '/' + permissionFlag,
-    method: 'get'
+    url: '/flow/execute/interactiveType',
+    method: 'post',
+    params: {
+              taskId: taskId,
+              addHandlers: assigneePermission,
+              operatorType: operatorType
+            }
   })
 }
 

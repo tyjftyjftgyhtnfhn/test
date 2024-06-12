@@ -10,6 +10,15 @@ export function listUser(query) {
   })
 }
 
+// 查询用户列表-转办|加签|委派|减签
+export function interactiveTypeSysUser(query) {
+  return request({
+    url: '/flow/execute/interactiveTypeSysUser',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询用户详细
 export function getUser(userId) {
   return request({
