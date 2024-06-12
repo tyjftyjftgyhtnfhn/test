@@ -105,42 +105,14 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改OA 请假申请对话框 -->
-    <el-dialog :title="dialogTitle" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="权限标识" prop="assigneePermission">
-          <el-select
-            v-model="form.assigneePermission"
-            multiple
-            collapse-tags
-            clearable
-            @focus="initUser"
-            popper-class="dialogSelect"
-            :popper-append-to-body="false"
-          >
-            <el-option
-              v-for="item in form.assigneePermission"
-              :key="item"
-              :label="item"
-              :value="item">
-            </el-option>
-          </el-select>
-        </el-form-item>
-      </el-form>
-      <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="transfer">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
-      </div>
-    </el-dialog>
-
     <component v-bind:is="approve" v-model="businessId" :taskId="taskId" @refresh="getList"></component>
     <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
       <img :src="imgUrl" width="100%" style="margin:0 auto"/>
     </el-dialog>
 
     <!-- 权限标识：选择用户 -->
-    <el-dialog title="用户选择" :visible.sync="userVisible" width="80%" append-to-body>
-      <selectUser :selectUser.sync="form.assigneePermission" :userVisible.sync="userVisible" @handleUserSelect="handleUserSelect"></selectUser>
+    <el-dialog :title="`${dialogTitle}用户选择`" v-if="userVisible" :visible.sync="userVisible" width="80%" append-to-body>
+      <selectUser :postParams="postParams" :type="dialogTitle" :selectUser.sync="form.assigneePermission" :userVisible.sync="userVisible" @handleUserSelect="handleUserSelect"></selectUser>
     </el-dialog>
   </div>
 </template>
@@ -187,8 +159,6 @@ export default {
         approver: null,
         createTime: null,
       },
-      // 是否显示弹出层
-      open: false,
       // 表单参数
       form: {},
       // 表单校验
@@ -198,6 +168,7 @@ export default {
         ],
       },
       dialogTitle: "",
+      postParams: {},
       userVisible: false
     };
   },
@@ -245,58 +216,43 @@ export default {
         this.imgUrl = "data:image/gif;base64," + response.data;
       });
     },
-    // 取消按钮
-    cancel() {
-      this.open = false;
-      this.reset();
-    },
-    // 表单重置
-    reset() {
-      this.form = {
-        assigneePermission: null,
-      };
-      this.resetForm("form");
-    },
     /** 转办|加签|委派|减签弹框显示按钮操作 */
     transferShow(row, title) {
-      this.reset();
+      this.form.assigneePermission = null;
       this.taskId = row.id;
       this.dialogTitle = title;
       api.getTaskById(this.taskId).then(res => {
         this.form.assigneePermission = res.data.assigneePermission ? res.data.assigneePermission.split(",") : [];
       });
-      this.open = true;
-    },
-    // 打开用户选择弹窗
-    initUser() {
       this.userVisible = true;
+      let operatorTypeObj = {
+        "转办": "1",
+        "加签": "6",
+        "委派": "3",
+        "减签": "7"
+      };
+      this.postParams = {
+        url: "interactiveTypeSysUser",
+        taskId: row.id,
+        operatorType: operatorTypeObj[title]
+      };
     },
     // 获取选中用户数据
     handleUserSelect(checkedItemList) {
       this.form.assigneePermission = checkedItemList.map(e => {
         return e.userId;
       });
-    },
-    /** 转办按钮操作 */
-    transfer() {
-      this.$refs["form"].validate(valid => {
-        if (valid) {
-          debugger
-          let assigneePermission = JSON.parse(JSON.stringify(this.form.assigneePermission));
-          let urlObj = {
-            "转办": "transfer",
-            "加签": "addSignature",
-            "委派": "depute",
-            "减签": "reductionSignature"
-          };
-          debugger
-          api[urlObj[this.dialogTitle]](this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission)
-          .then(() => {
-            this.$modal.msgSuccess(`${this.dialogTitle}成功`);
-            this.open = false;
-            this.getList();
-          })
-        }
+      let assigneePermission = JSON.parse(JSON.stringify(this.form.assigneePermission));
+      let operatorTypeObj = {
+        "转办": "1",
+        "加签": "6",
+        "委派": "3",
+        "减签": "7"
+      };
+      api.interactiveType(this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission,  operatorTypeObj[title])
+      .then(() => {
+        this.$modal.msgSuccess(`${this.dialogTitle}成功`);
+        this.getList();
       });
     }
   }
