@@ -28,12 +28,10 @@ import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -241,7 +239,7 @@ public class ExecuteController extends BaseController {
      * @return 是否成功
      */
     @PostMapping("/interactiveType")
-    public R<Boolean> interactiveType(@RequestBody WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo) {
+    public R<Boolean> interactiveType(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo) {
         return R.ok(hhDefService.interactiveType(warmFlowInteractiveTypeVo));
     }
 
