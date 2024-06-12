@@ -1,5 +1,7 @@
 package com.ruoyi.flow.service;
 
+import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
+
 /**
  * @author warm
  * @description: 流程定义service
@@ -7,4 +9,5 @@ package com.ruoyi.flow.service;
  */
 public interface HhDefService {
 
+    Boolean interactiveType(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
 }
