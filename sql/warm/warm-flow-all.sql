@@ -11,7 +11,7 @@ CREATE TABLE `test_leave` (
                               `instance_id` bigint DEFAULT NULL COMMENT '流程实例的id',
                               `node_code` varchar(100)  DEFAULT NULL COMMENT '节点编码',
                               `node_name` varchar(100)  DEFAULT NULL COMMENT '流程节点名称',
-                              `flow_status` tinyint(1) DEFAULT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 8已完成 9已退回 10失效）',
+                              `flow_status` tinyint(1) DEFAULT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 3自动通过 8已完成 9已退回 10失效）',
                               `create_by` varchar(64)  DEFAULT '' COMMENT '创建者',
                               `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
                               `update_by` varchar(64)  DEFAULT '' COMMENT '更新者',
