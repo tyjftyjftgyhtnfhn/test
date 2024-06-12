@@ -63,6 +63,8 @@
           <div style="text-align: right">
             <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+            <el-button type="primary" :disabled="checkedItemList.length === 0" @click="submitForm">确 定</el-button>
+            </template>
           </div>
         </el-form>
 
@@ -110,10 +112,6 @@
         />
       </el-col>
     </el-row>
-    <div style="text-align: right;">
-      <el-button type="primary" :disabled="checkedItemList.length === 0" @click="submitForm">确 定</el-button>
-      <el-button @click="cancel">取 消</el-button>
-    </div>
   </div>
 </template>
 
@@ -331,10 +329,6 @@ export default {
       if (index !== -1) checkedItemList.splice(index, 1);
       this.checkedItemList = checkedItemList;
       this.isCheckedAll();
-    },
-    // 取消按钮
-    cancel() {
-      this.$emit("update:userVisible", false);
     },
     // 提交按钮
     submitForm() {

@@ -249,7 +249,7 @@ export default {
         "委派": "3",
         "减签": "7"
       };
-      api.interactiveType(this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission,  operatorTypeObj[title])
+      api.interactiveType(this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission,  operatorTypeObj[this.dialogTitle])
       .then(() => {
         this.$modal.msgSuccess(`${this.dialogTitle}成功`);
         this.getList();
