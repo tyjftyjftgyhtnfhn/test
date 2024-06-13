@@ -37,8 +37,13 @@ export function anyNodeList(instanceId, nodeCode) {
 // 转办|加签|委派|减签
 export function interactiveType(taskId, assigneePermission, operatorType) {
   return request({
-    url: '/flow/execute/transfer/' + taskId + '/' + assigneePermission + '/' + operatorType,
-    method: 'get'
+    url: '/flow/execute/interactiveType',
+    method: 'post',
+    params: {
+              taskId: taskId,
+              addHandlers: assigneePermission,
+              operatorType: operatorType
+            }
   })
 }
 
