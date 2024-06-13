@@ -137,7 +137,8 @@ public class ExecuteController extends BaseController {
         if (CollectionUtils.isNotEmpty(list)) {
             for (FlowHisTaskVo hisTaskVo : list) {
                 if (StringUtils.isNotEmpty(hisTaskVo.getApprover())) {
-                    hisTaskVo.setApprover(userMap.get(Long.valueOf(hisTaskVo.getApprover())));
+                    String name = getName(hisTaskVo.getApprover());
+                    hisTaskVo.setApprover(name);
                 }
                 if (StringUtils.isNotEmpty(hisTaskVo.getCollaborator())) {
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
@@ -193,7 +194,8 @@ public class ExecuteController extends BaseController {
         if (CollectionUtils.isNotEmpty(flowHisTasks)) {
             for (HisTask hisTask : flowHisTasks) {
                 if (StringUtils.isNotEmpty(hisTask.getApprover())) {
-                    hisTask.setApprover(userMap.get(Long.valueOf(hisTask.getApprover())));
+                    String name = getName(hisTask.getApprover());
+                    hisTask.setApprover(name);
                 }
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
                     hisTask.setCollaborator(userMap.get(Long.valueOf(hisTask.getCollaborator())));
