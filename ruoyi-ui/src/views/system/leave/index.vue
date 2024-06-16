@@ -399,7 +399,7 @@ export default {
       const { startTime, endTime, day } = this.form;
       if (startTime && endTime) {
         const timeDiff = new Date(endTime) - new Date(startTime);
-        const calculatedDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        const calculatedDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24))+1;
         if (day != calculatedDays) {
           callback(new Error('请假天数应等于结束时间和开始时间之间的天数差'));
         } else {
