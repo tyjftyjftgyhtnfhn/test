@@ -26,13 +26,18 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
+      <el-table-column label="业务详情" align="center" width="100">
+        <template slot-scope="scope">
+          <el-button size="mini" v-if="scope.row.testLeaveVo" @click="handle(scope.row)">查看</el-button>
+        </template>
+      </el-table-column>
     </el-table>
+    <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :testLeaveVo="testLeaveVo" @refresh="fetchTaskList"></component>
   </div>
 </template>
 
 <script>
-
-import { doneList } from '@/api/flow/execute'
+import { doneList } from '@/api/flow/execute';
 
 export default {
   name: "DoneList",
@@ -40,15 +45,46 @@ export default {
   data() {
     return {
       instanceId: "",
+      fromPath: "",
       // 历史任务记录表格数据
       taskList: [],
+      taskId: "",
+      businessId: "",
+      approve: null,
+      testLeaveVo: null
     };
   },
   created() {
-    this.instanceId = this.$route.params && this.$route.params.instanceId;
-    doneList(this.instanceId).then(response => {
-      this.taskList = response.data;
-    });
+    this.instanceId = this.$route.params.instanceId;
+    this.fromPath = this.$route.query.fromPath;
+    this.testLeaveVo = this.$route.query.testLeaveVo; // 接收传递过来的testLeaveVo
+    this.fetchTaskList();
   },
+  methods: {
+    fetchTaskList() {
+      doneList(this.instanceId).then(response => {
+        this.taskList = response.data;
+      });
+    },
+    handle(row) {
+      // 设置任务ID和业务ID
+      this.taskId = row.id;
+      this.businessId = row.businessId;
+
+      // 获取或设置testLeaveVo数据
+      this.testLeaveVo = row.testLeaveVo || this.testLeaveVo;
+
+      // 获取或设置fromPath路径
+      const fromPath = row.fromPath || this.fromPath;
+
+      // 如果存在fromPath，则动态加载组件
+      if (fromPath) {
+        // 通过require动态加载组件
+        this.approve = (resolve) => require([`@/views/${fromPath}`], resolve);
+      } else {
+        this.approve = null;
+      }
+    }
+  }
 };
 </script>

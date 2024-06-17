@@ -2,58 +2,52 @@
   <div class="app-container">
     <!-- 添加或修改OA 请假申请对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="110px"  :disabled="disabled">
-            <el-form-item label="请假类型" prop="type">
-              <el-select v-model="form.type" placeholder="请选择请假类型">
-                <el-option
-                  v-for="dict in dict.type.leave_type"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="请假原因" prop="reason">
-              <el-input v-model="form.reason" type="textarea" placeholder="请输入内容" maxlength="200" show-word-limit/>
-            </el-form-item>
-            <el-form-item label="开始时间" prop="startTime">
-              <el-date-picker
-                 clearable size="small"
-                 v-model="form.startTime"
-                 type="datetime"
-                 value-format="yyyy-MM-dd HH:mm:ss"
-                 placeholder="选择开始时间">
-              </el-date-picker>
-            </el-form-item>
-            <el-form-item label="结束时间" prop="endTime">
-              <el-date-picker
-                 clearable size="small"
-                 v-model="form.endTime"
-                 type="datetime"
-                 value-format="yyyy-MM-dd HH:mm:ss"
-                 placeholder="选择结束时间">
-              </el-date-picker>
-            </el-form-item>
-            <el-form-item label="请假天数" prop="day">
-              <el-input v-model="form.day" placeholder="请输入请假天数" />
-            </el-form-item>
-            <el-form-item label="跳转节点" prop="showAnyNode" v-if="showAnyNode">
-              <el-select v-model="nodeCode" placeholder="请选择跳转节点">
-                <el-option
-                  v-for="dict in anyNode"
-                  :key="dict.nodeCode"
-                  :label="dict.nodeName"
-                  :value="dict.nodeCode"
-                ></el-option>
-              </el-select>
-            </el-form-item>
+      <el-form ref="form" :model="form" :rules="rules" label-width="110px" :disabled="disabled">
+        <el-form-item label="请假类型" prop="type">
+          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ getLeaveTypeLabel(form.type) }}</div>
+          <el-select v-else v-model="form.type" placeholder="请选择请假类型">
+            <el-option
+              v-for="dict in dict.type.leave_type"
+              :key="dict.value"
+              :label="dict.label"
+              :value="dict.value"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="请假原因" prop="reason">
+          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ form.reason }}</div>
+          <el-input v-else v-model="form.reason" type="textarea" placeholder="请输入内容" maxlength="200" show-word-limit />
+        </el-form-item>
+        <el-form-item label="开始时间" prop="startTime">
+          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ form.startTime }}</div>
+          <el-date-picker v-else clearable size="small" v-model="form.startTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择开始时间">
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item label="结束时间" prop="endTime">
+          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ form.endTime }}</div>
+          <el-date-picker v-else clearable size="small" v-model="form.endTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择结束时间">
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item label="请假天数" prop="day">
+          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ form.day }}</div>
+          <el-input v-else v-model="form.day" placeholder="请输入请假天数" />
+        </el-form-item>
+        <el-form-item label="跳转节点" prop="showAnyNode" v-if="showAnyNode">
+          <el-select v-model="nodeCode" placeholder="请选择跳转节点">
+            <el-option
+              v-for="dict in anyNode"
+              :key="dict.nodeCode"
+              :label="dict.nodeName"
+              :value="dict.nodeCode"
+            ></el-option>
+          </el-select>
+        </el-form-item>
         <el-divider></el-divider>
-        <el-form-item label="审批意见" prop="message">
-            <el-input v-model="form.message" type="textarea" placeholder="请输入审批意见"
-                      :autosize="{minRows: 4, maxRows: 4}"/>
+        <el-form-item label="审批意见" prop="message" v-if="showApprovalFields">
+          <el-input v-model="form.message" type="textarea" placeholder="请输入审批意见" :autosize="{ minRows: 4, maxRows: 4 }" />
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <div slot="footer" class="dialog-footer" v-if="showApprovalFields">
         <el-button type="primary" @click="handleBtn('PASS')">审批通过</el-button>
         <el-button @click="handleBtn('REJECT')">退回</el-button>
       </div>
@@ -63,29 +57,35 @@
 
 <script>
 import { getLeave, handle } from "@/api/system/leave";
-import {anyNodeList} from "@/api/flow/execute";
+import { anyNodeList } from "@/api/flow/execute";
 
 export default {
   name: "Approve",
-  dicts: ['flow_status','leave_type'],
+  dicts: ['flow_status', 'leave_type'],
   props: {
-      /* 业务id */
-      value: {
-          type: String,
-          default: "",
-      },
+    /* 业务id */
+    value: {
+      type: String,
+      default: "",
+    },
 
-      /* 实例id */
-      taskId: {
-          type: String,
-          default: "",
-      },
+    /* 实例id */
+    taskId: {
+      type: String,
+      default: "",
+    },
 
-      /* 是否可以标编辑 */
-      disabled: {
-          type: Boolean,
-          default: false,
-      },
+    /* 是否可以标编辑 */
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
+
+    /* 传递的testLeaveVo数据 */
+    testLeaveVo: {
+      type: Object,
+      default: () => ({}),
+    },
   },
   data() {
     return {
@@ -118,28 +118,34 @@ export default {
         day: [
           { required: true, message: "请假天数不能为空", trigger: "blur" }
         ],
-      }
+      },
+      showApprovalFields: true // 控制审批意见和按钮是否显示
     };
   },
   created() {
-      this.reset();
+    this.reset();
+    if (this.testLeaveVo && Object.keys(this.testLeaveVo).length) {
+      this.form = { ...this.form, ...this.testLeaveVo };
+      this.showApprovalFields = false; // 隐藏审批意见和按钮
+    } else {
       getLeave(this.value).then(response => {
-          if (!response.data) {
-              this.$modal.alertWarning("代办任务不存在");
+        if (!response.data) {
+          this.$modal.alertWarning("代办任务不存在");
+        }
+        this.form = response.data;
+        anyNodeList(this.form.instanceId, this.form.nodeCode).then(response => {
+          if (response.code === 200 && response.data !== null && response.data !== undefined) {
+            this.showAnyNode = true;
+            this.anyNode = response.data;
           }
-          this.form = response.data;
-          anyNodeList(this.form.instanceId, this.form.nodeCode).then(response => {
-            if (response.code === 200 && response.data !== null && response.data !== undefined) {
-              this.showAnyNode = true;
-              this.anyNode = response.data;
-            }
-          });
+        });
       });
-      this.title = "办理"
-      this.open = true
+    }
+    this.title = "办理"
+    this.open = true
   },
   methods: {
-      // 取消按钮
+    // 取消按钮
     cancel() {
       this.open = false;
       this.reset();
@@ -168,16 +174,21 @@ export default {
     },
     /** 审核通过按钮 */
     handleBtn(skipType) {
-        this.$refs["form"].validate(valid => {
-            if (valid) {
-                handle(this.form, this.taskId, skipType, this.form.message, this.nodeCode).then(response => {
-                    this.$modal.msgSuccess("办理成功");
-                    this.open = false;
-                    this.$emit('refresh');
-                });
-            }
-        });
+      this.$refs["form"].validate(valid => {
+        if (valid) {
+          handle(this.form, this.taskId, skipType, this.form.message, this.nodeCode).then(response => {
+            this.$modal.msgSuccess("办理成功");
+            this.open = false;
+            this.$emit('refresh');
+          });
+        }
+      });
     },
+    // 获取请假类型标签
+    getLeaveTypeLabel(value) {
+      const type = this.dict.type.leave_type.find(dict => dict.value === value);
+      return type ? type.label : '';
+    }
   }
 };
 </script>

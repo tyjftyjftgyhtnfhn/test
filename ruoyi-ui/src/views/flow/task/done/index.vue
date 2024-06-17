@@ -65,7 +65,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="showDoneList(scope.row.instanceId)"
+            @click="showDoneList(scope.row.instanceId, scope.row.fromPath, scope.row.testLeaveVo)"
             v-hasPermi="['flow:execute:doneList']"
           >审批记录</el-button>
           <el-button
@@ -93,7 +93,7 @@
         width="100%"
         style="margin:0 auto"/>
     </el-dialog>
-<!--    <DoneList ref="dialog"></DoneList>-->
+    <!--    <DoneList ref="dialog"></DoneList>-->
   </div>
 </template>
 
@@ -151,9 +151,9 @@ export default {
       this.handleQuery();
     },
     /** 办理按钮操作 */
-    showDoneList(instanceId) {
-      const params = { disabled: false, pageNum: this.queryParams.pageNum };
-      this.$tab.openPage("流程历史记录", '/done/doneList/index/' + instanceId, params);
+    showDoneList(instanceId, fromPath, testLeaveVo) {
+      const params = { disabled: false, pageNum: this.queryParams.pageNum, fromPath, testLeaveVo };
+      this.$router.push({ path: `/done/doneList/index/${instanceId}`, query: params });
     },
     toFlowImage(instanceId) {
       flowImage(instanceId).then(response => {
