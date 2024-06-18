@@ -1,5 +1,6 @@
 package com.ruoyi.flow.controller;
 
+import com.alibaba.fastjson2.JSON;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.domain.entity.SysDept;
@@ -13,6 +14,7 @@ import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.service.HhDefService;
 import com.ruoyi.flow.vo.FlowHisTaskVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
+import com.ruoyi.flow.vo.TestLeaveVo;
 import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
@@ -27,11 +29,14 @@ import com.warm.flow.core.utils.StreamUtils;
 import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
 import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -132,6 +137,8 @@ public class ExecuteController extends BaseController {
         List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), "dept:" + sysUser.getDeptId(), sysUser);
         flowHisTask.setPermissionList(permissionList);
         List<FlowHisTaskVo> list = executeService.donePage(flowHisTask);
+        // 将最新的业务详情添加至list
+        addTestLeaveVo(list);
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
         if (CollectionUtils.isNotEmpty(list)) {
@@ -146,6 +153,18 @@ public class ExecuteController extends BaseController {
             }
         }
         return getDataTable(list);
+    }
+
+    /**
+     * 将业务详情json 转为TestLeaveVo对象 封装进返回结果以便后续展示数据
+     */
+    private void addTestLeaveVo(List<FlowHisTaskVo> list) {
+        list.stream()
+                .filter(taskVo -> taskVo.getExt() != null && !taskVo.getExt().isEmpty())
+                .forEach(taskVo -> {
+                    TestLeaveVo testLeaveVo = JSON.parseObject(taskVo.getExt(), TestLeaveVo.class);
+                    taskVo.setTestLeaveVo(testLeaveVo);
+                });
     }
 
     private String getName(String id) {
@@ -187,10 +206,11 @@ public class ExecuteController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:doneList')")
     @GetMapping("/doneList/{instanceId}")
-    public R<List<HisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
+    public R<List<FlowHisTaskVo>> doneList(@PathVariable("instanceId") Long instanceId) {
         List<HisTask> flowHisTasks = hisTaskService.orderById().desc().list(new FlowHisTask().setInstanceId(instanceId));
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
+        List<FlowHisTaskVo> flowHisTaskVos = new ArrayList<>();
         if (CollectionUtils.isNotEmpty(flowHisTasks)) {
             for (HisTask hisTask : flowHisTasks) {
                 if (StringUtils.isNotEmpty(hisTask.getApprover())) {
@@ -200,9 +220,14 @@ public class ExecuteController extends BaseController {
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
                     hisTask.setCollaborator(userMap.get(Long.valueOf(hisTask.getCollaborator())));
                 }
+                FlowHisTaskVo flowHisTaskVo = new FlowHisTaskVo();
+                BeanUtils.copyProperties(hisTask, flowHisTaskVo);
+                TestLeaveVo testLeaveVo = JSON.parseObject(hisTask.getExt(), TestLeaveVo.class);
+                flowHisTaskVo.setTestLeaveVo(testLeaveVo);
+                flowHisTaskVos.add(flowHisTaskVo);
             }
         }
-        return R.ok(flowHisTasks);
+        return R.ok(flowHisTaskVos);
     }
 
     /**
