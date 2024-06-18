@@ -9,7 +9,9 @@ import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.flow.service.ExecuteService;
+import com.ruoyi.flow.service.HhDefService;
 import com.ruoyi.flow.vo.FlowHisTaskVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import com.ruoyi.flow.vo.TestLeaveVo;
@@ -19,6 +21,7 @@ import com.ruoyi.system.service.ISysUserService;
 import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.constant.FlowCons;
 import com.warm.flow.core.entity.*;
+import com.warm.flow.core.enums.CooperateType;
 import com.warm.flow.core.enums.NodeType;
 import com.warm.flow.core.enums.UserType;
 import com.warm.flow.core.service.*;
@@ -28,18 +31,15 @@ import com.warm.flow.orm.entity.FlowTask;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * 流程实例Controller
@@ -77,6 +77,9 @@ public class ExecuteController extends BaseController {
 
     @Resource
     private ExecuteService executeService;
+
+    @Resource
+    private HhDefService hhDefService;
 
     /**
      * 分页待办任务列表
@@ -141,7 +144,8 @@ public class ExecuteController extends BaseController {
         if (CollectionUtils.isNotEmpty(list)) {
             for (FlowHisTaskVo hisTaskVo : list) {
                 if (StringUtils.isNotEmpty(hisTaskVo.getApprover())) {
-                    hisTaskVo.setApprover(userMap.get(Long.valueOf(hisTaskVo.getApprover())));
+                    String name = getName(hisTaskVo.getApprover());
+                    hisTaskVo.setApprover(name);
                 }
                 if (StringUtils.isNotEmpty(hisTaskVo.getCollaborator())) {
                     hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
@@ -207,7 +211,8 @@ public class ExecuteController extends BaseController {
         if (CollectionUtils.isNotEmpty(flowHisTasks)) {
             for (HisTask hisTask : flowHisTasks) {
                 if (StringUtils.isNotEmpty(hisTask.getApprover())) {
-                    hisTask.setApprover(userMap.get(Long.valueOf(hisTask.getApprover())));
+                    String name = getName(hisTask.getApprover());
+                    hisTask.setApprover(name);
                 }
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
                     hisTask.setCollaborator(userMap.get(Long.valueOf(hisTask.getCollaborator())));
@@ -252,66 +257,42 @@ public class ExecuteController extends BaseController {
     }
 
     /**
-     * 转办
+     * 处理非办理的流程交互类型
      *
-     * @param taskId             任务id
-     * @param assigneePermission 要转办用户
+     * @param warmFlowInteractiveTypeVo 要转办用户
      * @return 是否成功
      */
-    @GetMapping("/transfer/{taskId}/{assigneePermission}")
-    @Transactional(rollbackFor = Exception.class)
-    public R<Boolean> transfer(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        String userId = String.valueOf(sysUser.getUserId());
-        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
-
-        return R.ok(taskService.transfer(taskId
-                , userId
-                , permissionList
-                , Collections.singletonList(assigneePermission)
-                , "转办"));
+    @PostMapping("/interactiveType")
+    public R<Boolean> interactiveType(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo) {
+        return R.ok(hhDefService.interactiveType(warmFlowInteractiveTypeVo));
     }
 
     /**
-     * 加签
+     * 交互类型可以选择的用户
      *
-     * @param taskId             任务id
-     * @param assigneePermission 要加签用户
+     * @param warmFlowInteractiveTypeVo 交互类型请求类
      * @return 是否成功
      */
-    @GetMapping("/addSignature/{taskId}/{assigneePermission}")
-    @Transactional(rollbackFor = Exception.class)
-    public R<Boolean> addSignature(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        String userId = String.valueOf(sysUser.getUserId());
-        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
-
-        return R.ok(taskService.addSignature(taskId
-                , userId
-                , permissionList
-                , Collections.singletonList(assigneePermission)
-                , "加签"));
-    }
-
-    /**
-     * 委派
-     *
-     * @param taskId             任务id
-     * @param assigneePermission 要委派用户
-     * @return 是否成功
-     */
-    @GetMapping("/depute/{taskId}/{assigneePermission}")
-    @Transactional(rollbackFor = Exception.class)
-    public R<Boolean> depute(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        String userId = String.valueOf(sysUser.getUserId());
-        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
-
-        return R.ok(taskService.depute(taskId
-                , userId
-                , permissionList
-                , Collections.singletonList(assigneePermission)
-                , "委派"));
+    @GetMapping("/interactiveTypeSysUser")
+    public TableDataInfo interactiveTypeSysUser(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo) {
+        startPage();
+        SysUser currentUser = SecurityUtils.getLoginUser().getUser();
+        Long userId = currentUser.getUserId();
+        Integer operatorType = warmFlowInteractiveTypeVo.getOperatorType();
+        List<SysUser> list;
+        Long taskId = warmFlowInteractiveTypeVo.getTaskId();
+        List<User> users = flowUserservice.listByAssociatedAndTypes(taskId);
+        if (!Objects.equals(CooperateType.REDUCTION_SIGNATURE.getKey(), operatorType)) {
+            List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
+            warmFlowInteractiveTypeVo.setUserIds(userIds);
+            list = userService.selectNotUserList(warmFlowInteractiveTypeVo);
+        } else {
+            List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
+            warmFlowInteractiveTypeVo.setUserIds(userIds);
+            list = userService.selectUserList(warmFlowInteractiveTypeVo);
+            list = StreamUtils.filter(list, sysUser -> !Objects.equals(userId, sysUser.getUserId()));
+        }
+        return getDataTable(list);
     }
 
     /**
@@ -329,26 +310,5 @@ public class ExecuteController extends BaseController {
         permissionList.add(deptId);
         logger.info("当前用户所有权限[{}]", permissionList);
         return permissionList;
-    }
-
-    /**
-     * 减签
-     *
-     * @param taskId             任务id
-     * @param assigneePermission 要减签用户
-     * @return 是否成功
-     */
-    @GetMapping("/reductionSignature/{taskId}/{assigneePermission}")
-    @Transactional(rollbackFor = Exception.class)
-    public R<Boolean> reductionSignature(@PathVariable("taskId") Long taskId, @PathVariable("assigneePermission") String assigneePermission) {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        String userId = String.valueOf(sysUser.getUserId());
-        List<String> permissionList = permissionList(userId, "dept:" + sysUser.getDeptId(), sysUser);
-
-        return R.ok(taskService.reductionSignature(taskId
-                , userId
-                , permissionList
-                , Collections.singletonList(assigneePermission)
-                , "减签"));
     }
 }

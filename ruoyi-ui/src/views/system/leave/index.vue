@@ -2,7 +2,7 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="请假类型" prop="type">
-        <el-select v-model="queryParams.type" placeholder="请选择请假类型" clearable>
+        <el-select v-model="queryParams.type" filterable placeholder="请选择请假类型" clearable>
           <el-option
             v-for="dict in dict.type.leave_type"
             :key="dict.value"
@@ -184,7 +184,7 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="请假类型" prop="type">
-          <el-select v-model="form.type" placeholder="请选择请假类型">
+          <el-select v-model="form.type" filterable placeholder="请选择请假类型">
             <el-option
               v-for="dict in dict.type.leave_type"
               :key="dict.value"

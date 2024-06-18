@@ -2,6 +2,7 @@ package com.ruoyi.system.service;
 
 import java.util.List;
 import com.ruoyi.common.core.domain.entity.SysUser;
+import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
 
 /**
  * 用户 业务层
@@ -203,4 +204,20 @@ public interface ISysUserService
      * @return 结果
      */
     public String importUser(List<SysUser> userList, Boolean isUpdateSupport, String operName);
+
+    /**
+     * 根据条件分页查询不等于用户列表的所有用户
+     *
+     * @param warmFlowInteractiveTypeVo 用户编号集合
+     * @return 用户信息集合信息
+     */
+    public List<SysUser> selectNotUserList(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
+
+    /**
+     * 根据条件分页查询不等于用户列表的所有用户
+     *
+     * @param warmFlowInteractiveTypeVo 用户编号集合
+     * @return 用户信息集合信息
+     */
+    public List<SysUser> selectUserList(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
 }

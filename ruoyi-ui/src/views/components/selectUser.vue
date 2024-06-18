@@ -63,6 +63,7 @@
           <div style="text-align: right">
             <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+            <el-button type="primary" :disabled="checkedItemList.length === 0" @click="submitForm">确 定</el-button>
           </div>
         </el-form>
 
@@ -72,7 +73,7 @@
 
         <el-table ref="table" v-loading="loading" :data="userList" @row-click="handleCheck">
           <el-table-column width="50" align="center">
-            <template #header>
+            <template #header v-if="!['转办', '委派'].includes(type)">
                 <el-checkbox
                     :indeterminate="checkAllInfo.isIndeterminate"
                     v-model="checkAllInfo.isChecked"
@@ -110,15 +111,11 @@
         />
       </el-col>
     </el-row>
-    <div style="text-align: right;">
-      <el-button type="primary" :disabled="checkedItemList.length === 0" @click="submitForm">确 定</el-button>
-      <el-button @click="cancel">取 消</el-button>
-    </div>
   </div>
 </template>
 
 <script>
-import { listUser, deptTreeSelect } from "@/api/system/user";
+import * as api from "@/api/system/user";
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 
@@ -126,7 +123,7 @@ export default {
   name: "User",
   dicts: ['sys_normal_disable', 'sys_user_sex'],
   components: { Treeselect },
-  props: ["userVisible", "selectUser"],
+  props: ["userVisible", "selectUser", "postParams", "type"],
   data() {
     return {
       // 遮罩层
@@ -216,7 +213,15 @@ export default {
     /** 查询用户列表 */
     getList() {
       this.loading = true;
-      listUser(this.addDateRange(this.queryParams, this.dateRange)).then(response => {
+      let params = this.addDateRange(this.queryParams, this.dateRange);
+      let url = "listUser"
+      if (this.type) {
+        let postParams = JSON.parse(JSON.stringify(this.postParams));
+        url = postParams.url;
+        delete postParams.url;
+        params = { ...postParams, deptId: this.queryParams.deptId };
+      }
+      api[url](params).then(response => {
           this.total = response.total;
           this.loading = false;
           response.rows.forEach(item => {
@@ -229,7 +234,7 @@ export default {
     },
     /** 查询部门下拉树结构 */
     getDeptTree() {
-      deptTreeSelect().then(response => {
+      api.deptTreeSelect().then(response => {
         this.deptOptions = response.data;
       });
     },
@@ -290,18 +295,28 @@ export default {
     },
     // 单选
     handleCheck(row) {
-      this.userList.forEach(e => {
-        if (e.userId === row.userId) e.isChecked = !e.isChecked;
-      });
-      const checkedItemList = this.checkedItemList;
-      if (row.isChecked) {
-        checkedItemList.push({ userId: row.userId });
+      // 转办|委派仅支持单选
+      if (['转办', '委派'].includes(this.type)) {
+        this.userList.forEach(e => {
+          if (e.userId === row.userId) e.isChecked = true;
+          else e.isChecked = false;
+        });
+        this.checkedItemList = [{ userId: row.userId }];
       } else {
-        const index = checkedItemList.findIndex(n => n.userId === row.userId);
-        if (index !== -1) checkedItemList.splice(index, 1);
+        this.userList.forEach(e => {
+          if (e.userId === row.userId) e.isChecked = !e.isChecked;
+        });
+
+        const checkedItemList = this.checkedItemList;
+        if (row.isChecked) {
+          checkedItemList.push({ userId: row.userId });
+        } else {
+          const index = checkedItemList.findIndex(n => n.userId === row.userId);
+          if (index !== -1) checkedItemList.splice(index, 1);
+        }
+        this.checkedItemList = checkedItemList;
+        this.isCheckedAll();
       }
-      this.checkedItemList = checkedItemList;
-      this.isCheckedAll();
     },
     // 删除标签
     handleClose(userId) {

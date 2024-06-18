@@ -1,6 +1,8 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+
+import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
 import org.apache.ibatis.annotations.Param;
 import com.ruoyi.common.core.domain.entity.SysUser;
 
@@ -124,4 +126,20 @@ public interface SysUserMapper
      * @return 结果
      */
     public SysUser checkEmailUnique(String email);
+
+    /**
+     * 查询不为输入的所有用户
+     *
+     * @param warmFlowInteractiveTypeVo 输入用户编号集合
+     * @return 用户列表
+     */
+    List<SysUser> selectNotUserIds(@Param("warmFlowInteractiveTypeVo") WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
+
+    /**
+     * 查询包含输入的所有用户
+     *
+     * @param warmFlowInteractiveTypeVo 输入用户编号集合
+     * @return 用户列表
+     */
+    List<SysUser> selectUserIds(@Param("warmFlowInteractiveTypeVo")WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
 }
