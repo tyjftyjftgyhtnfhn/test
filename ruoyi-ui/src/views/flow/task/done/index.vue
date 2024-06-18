@@ -1,6 +1,8 @@
 <template>
   <div class="app-container">
+    <!-- 搜索表单 -->
     <el-form :model="queryParams" ref="queryForm" size="mini" :inline="true" v-show="showSearch" label-width="100px">
+      <!-- 任务名称输入框 -->
       <el-form-item label="任务名称" prop="nodeName">
         <el-input
           v-model="queryParams.nodeName"
@@ -9,6 +11,7 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
+      <!-- 流程状态选择框 -->
       <el-form-item label="流程状态" prop="flowStatus">
         <el-select v-model="queryParams.flowStatus" placeholder="请选择流程状态" clearable>
           <el-option
@@ -19,6 +22,7 @@
           />
         </el-select>
       </el-form-item>
+      <!-- 审批时间选择器 -->
       <el-form-item label="审批时间" prop="createTime">
         <el-date-picker
           clearable size="small"
@@ -28,12 +32,15 @@
           placeholder="选择创建时间">
         </el-date-picker>
       </el-form-item>
+      <!-- 搜索和重置按钮 -->
       <el-form-item>
         <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
+    <!-- 流程实例表格 -->
     <el-table :data="instanceList">
+      <!-- 表格列定义 -->
       <el-table-column type="selection" width="55" align="center" fixed />
       <el-table-column label="序号" width="55" align="center" key="id" prop="id">
         <template slot-scope="scope">
@@ -73,12 +80,18 @@
             type="text"
             @click="toFlowImage(scope.row.instanceId)"
           >流程图</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.testLeaveVo"
+            @click="handle(scope.row)"
+          >查看</el-button>
         </template>
       </el-table-column>
     </el-table>
 
     <pagination
-      v-show="total>0"
+      v-show="total > 0"
       :total="total"
       :page.sync="queryParams.pageNum"
       :limit.sync="queryParams.pageSize"
@@ -93,14 +106,17 @@
         width="100%"
         style="margin:0 auto"/>
     </el-dialog>
-    <!--    <DoneList ref="dialog"></DoneList>-->
+    <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :testLeaveVo="testLeaveVo" @refresh="getList"></component>
+    <!-- 动态加载的组件 -->
+    <el-dialog title="审批详情" :visible.sync="approveDialogVisible" width="80%">
+      <component :is="dynamicComponent" v-if="dynamicComponent" :testLeaveVo="testLeaveVo" :taskId="taskId" :disabled="false"/>
+    </el-dialog>
   </div>
 </template>
 
 <script>
 import { donePage } from "@/api/flow/execute";
-import {flowImage} from "@/api/flow/definition";
-
+import { flowImage } from "@/api/flow/definition";
 
 export default {
   name: "Done",
@@ -126,7 +142,13 @@ export default {
         flowStatus: null,
         createBy: null,
         createTime: null,
-      }
+      },
+      // 动态加载的组件相关
+      approve: null,
+      dynamicComponent: null,
+      approveDialogVisible: false,
+      testLeaveVo: null,
+      taskId: null,
     };
   },
   created() {
@@ -157,10 +179,29 @@ export default {
     },
     toFlowImage(instanceId) {
       flowImage(instanceId).then(response => {
-        this.flowChart = true
+        this.flowChart = true;
         this.imgUrl = "data:image/gif;base64," + response.data;
       });
     },
+    handle(row) {
+      // 设置任务ID和业务ID
+      this.taskId = row.id;
+      this.businessId = row.businessId;
+
+      // 获取或设置testLeaveVo数据
+      this.testLeaveVo = row.testLeaveVo || this.testLeaveVo;
+
+      // 获取或设置fromPath路径
+      const fromPath = row.fromPath || this.fromPath;
+
+      // 如果存在fromPath，则动态加载组件
+      if (fromPath) {
+        // 通过require动态加载组件
+        this.approve = (resolve) => require([`@/views/${fromPath}`], resolve);
+      } else {
+        this.approve = null;
+      }
+    }
   }
 };
 </script>
