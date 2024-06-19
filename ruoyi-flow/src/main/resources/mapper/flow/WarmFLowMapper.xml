@@ -90,7 +90,6 @@
                 #{task.nodeName}, '%')
             </if>
             <if test="task.instanceId != null ">and t.instance_id = #{task.instanceId}</if>
-            <if test="task.tenantId != null and task.tenantId != ''">and t.tenant_id = #{task.tenantId}</if>
         </where>
         order by t.create_time desc
     </select>
@@ -126,14 +125,13 @@
                            #{permission}
                        </foreach>
                    </if>
-                   <if test="hisTask.nodeCode != null  and hisTask.nodeCode != ''">and t.node_code =
+                   <if test="hisTask.nodeCode != null  and hisTask.nodeCode != ''">and node_code =
                        #{hisTask.nodeCode}
                    </if>
-                   <if test="hisTask.nodeName != null  and hisTask.nodeName != ''">and t.node_name like concat('%',
+                   <if test="hisTask.nodeName != null  and hisTask.nodeName != ''">and node_name like concat('%',
                        #{hisTask.nodeName}, '%')
                    </if>
-                   <if test="hisTask.instanceId != null ">and t.instance_id = #{hisTask.instanceId}</if>
-                   <if test="hisTask.tenantId != null  and hisTask.tenantId != ''">and t.tenant_id = #{hisTask.tenantId}</if>
+                   <if test="hisTask.instanceId != null ">and instance_id = #{hisTask.instanceId}</if>
                </where>
               GROUP BY instance_id ) tmp
         LEFT JOIN flow_his_task t ON t.id = tmp.id
