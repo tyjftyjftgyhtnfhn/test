@@ -88,7 +88,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setId(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().flowCode(getFlowType(testLeave))
-                .handler(user.getUser().getUserId().toString()).additionalHandler(testLeave.getAdditionalHandler());
+                .handler(user.getUser().getUserId().toString());
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
@@ -103,9 +103,9 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setCreateTime(DateUtils.getNowDate());
         // 新增抄送人方法
         //TODO 发送通知
-        if (StringUtils.isNotNull(flowParams.getAdditionalHandler())) {
+        if (StringUtils.isNotNull(testLeave.getAdditionalHandler())) {
             List<User> users = FlowFactory.userService().structureUser(instance.getId()
-                    , flowParams.getAdditionalHandler(), "4");
+                    , testLeave.getAdditionalHandler(), "4");
             FlowFactory.userService().saveBatch(users);
         }
 
