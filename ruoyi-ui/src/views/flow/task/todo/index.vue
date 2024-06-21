@@ -205,7 +205,11 @@ export default {
     handle(row) {
       this.taskId = row.id
       this.businessId = row.businessId
-      if (row.fromCustom == 'N' && row.fromPath) {
+      if(!row.fromPath){
+        row.fromPath='system/leave/approve.vue'
+      }
+
+      if (row.fromCustom == 'N') {
         // 实际情况是，不同条件对应不同的页面，所以用动态组件
         this.approve = (resolve) => require([`@/views/${row.fromPath}`], resolve)
       }
