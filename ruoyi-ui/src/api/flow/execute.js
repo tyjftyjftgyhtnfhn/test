@@ -18,6 +18,15 @@ export function donePage(query) {
   })
 }
 
+// 查询抄送任务列表
+export function copyPage(query) {
+  return request({
+    url: '/flow/execute/copyPage',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询已办任务列表
 export function doneList(instanceId) {
   return request({
