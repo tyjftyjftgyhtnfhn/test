@@ -1,1 +1,0 @@
-insert into sys_menu( parent_id, menu_name, order_num, path, component, is_frame, is_cache, menu_type, visible, status, icon, create_by, create_time )values( 11066, '抄送任务', 4, 'notice', 'flow/notice/index', 1, 0, 'C', 0, 0, 'email', 'admin', sysdate() )

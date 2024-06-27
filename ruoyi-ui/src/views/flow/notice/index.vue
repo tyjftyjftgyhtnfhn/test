@@ -57,12 +57,12 @@
             <el-button
               size="mini"
               type="text"
-              @click="toFlowImage(scope.row.instanceId)"
+              @click="toFlowImage(scope.row.id)"
             >流程图</el-button>
           </template>
         </el-table-column>
       </el-table>
-  
+
       <pagination
         v-show="total>0"
         :total="total"
@@ -70,24 +70,24 @@
         :limit.sync="queryParams.pageSize"
         @pagination="getList"
       />
-  
+
       <component v-bind:is="approve" v-model="businessId" :taskId="taskId" @refresh="getList"></component>
       <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
         <img :src="imgUrl" width="100%" style="margin:0 auto"/>
       </el-dialog>
-  
+
       <!-- 权限标识：选择用户 -->
       <el-dialog :title="`${dialogTitle}用户选择`" v-if="userVisible" :visible.sync="userVisible" width="80%" append-to-body>
         <selectUser :postParams="postParams" :type="dialogTitle" :selectUser.sync="form.assigneePermission" :userVisible.sync="userVisible" @handleUserSelect="handleUserSelect"></selectUser>
       </el-dialog>
     </div>
   </template>
-  
+
   <script>
   import * as api from "@/api/flow/execute";
   import { flowImage } from "@/api/flow/definition";
   import selectUser from "@/views/components/selectUser";
-  
+
   export default {
     name: "Todo",
     dicts: ['flow_status'],
@@ -225,4 +225,3 @@
     }
   };
   </script>
-  
