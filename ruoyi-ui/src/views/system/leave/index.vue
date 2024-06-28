@@ -215,6 +215,24 @@
         <el-form-item label="请假天数" prop="day">
           <el-input v-model="form.day" placeholder="请输入请假天数" />
         </el-form-item>
+
+        <el-form-item label="抄送人" prop="additionalHandler">
+            <el-select v-model="form.additionalHandler" multiple collapse-tags :disabled="disabled" :clearable="!disabled" filterable placeholder="请选择抄送人员">
+            <el-option-group
+              v-for="groupOption in groupOptions"
+              :key="groupOption.label"
+              :label="groupOption.label"
+              :disabled="disabled">
+              <el-option
+                v-for="item in groupOption.options"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value">
+              </el-option>
+            </el-option-group>
+          </el-select>
+        </el-form-item>
+
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
@@ -230,6 +248,7 @@
 <script>
 import {listLeave, getLeave, delLeave, addLeave, updateLeave, submit, termination} from "@/api/system/leave";
 import {flowImage} from "@/api/flow/definition";
+import {listUser} from "@/api/system/user";
 
 export default {
   name: "Leave",
@@ -258,6 +277,7 @@ export default {
       open: false,
       // 请假天数时间范围
       daterangeCreateTime: [],
+      groupOptions: [],
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -275,6 +295,7 @@ export default {
         startTime: null,
         endTime: null,
         day: null,
+        additionalHandler: []
       },
       // 表单校验
       rules: {
@@ -301,6 +322,7 @@ export default {
   },
   created() {
     this.getList();
+    this.getUser();
   },
   methods: {
     /** 查询OA 请假申请列表 */
@@ -315,6 +337,22 @@ export default {
         this.leaveList = response.rows;
         this.total = response.total;
         this.loading = false;
+      });
+
+    },
+    getUser(){
+      listUser().then(response => {
+        let groupOption = {
+          label: '用户',
+          options: response.rows.map(item =>{
+              return {
+                value: item.userId,
+                label: item.nickName
+              }
+            }
+          )
+        }
+        this.groupOptions.push(groupOption);
       });
     },
     // 取消按钮
