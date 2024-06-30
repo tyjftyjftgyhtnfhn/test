@@ -127,6 +127,20 @@ public class ExecuteController extends BaseController {
     }
 
     /**
+     * 分页抄送任务列表
+     * author：暗影
+     */
+    @PreAuthorize("@ss.hasPermi('flow:execute:copyPage')")
+    @GetMapping("/copyPage")
+    public TableDataInfo copyPage(FlowTask flowTask) {
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), "dept:" + sysUser.getDeptId(), sysUser);
+        flowTask.setPermissionList(permissionList);
+        startPage();
+        List<FlowTaskVo> list = executeService.copyPage(flowTask);
+        return getDataTable(list);
+    }
+    /**
      * 分页已办任务列表
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:donePage')")

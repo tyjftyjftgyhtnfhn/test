@@ -1,6 +1,8 @@
 package com.ruoyi.system.domain;
 
 import java.util.Date;
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
@@ -9,7 +11,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
  * OA 请假申请对象 test_leave
- * 
+ *
  * @author ruoyi
  * @date 2024-03-07
  */
@@ -55,105 +57,116 @@ public class TestLeave extends BaseEntity
     @Excel(name = "流程状态", readConverterExp = "0=待提交,1=审批中,2=,审=批通过,8=已完成,9=已退回,1=0失效")
     private Integer flowStatus;
 
+    /**抄送人*/
+    private List<String> additionalHandler;
+
     /** 删除标志（0代表存在 2代表删除） */
     private String delFlag;
 
-    public void setId(String id) 
+    public void setId(String id)
     {
         this.id = id;
     }
 
-    public String getId() 
+    public String getId()
     {
         return id;
     }
-    public void setType(Long type) 
+    public void setType(Long type)
     {
         this.type = type;
     }
 
-    public Long getType() 
+    public Long getType()
     {
         return type;
     }
-    public void setReason(String reason) 
+    public void setReason(String reason)
     {
         this.reason = reason;
     }
 
-    public String getReason() 
+    public String getReason()
     {
         return reason;
     }
-    public void setStartTime(Date startTime) 
+    public void setStartTime(Date startTime)
     {
         this.startTime = startTime;
     }
 
-    public Date getStartTime() 
+    public Date getStartTime()
     {
         return startTime;
     }
-    public void setEndTime(Date endTime) 
+    public void setEndTime(Date endTime)
     {
         this.endTime = endTime;
     }
 
-    public Date getEndTime() 
+    public Date getEndTime()
     {
         return endTime;
     }
-    public void setDay(Long day) 
+    public void setDay(Long day)
     {
         this.day = day;
     }
 
-    public Long getDay() 
+    public Long getDay()
     {
         return day;
     }
-    public void setInstanceId(Long instanceId) 
+    public void setInstanceId(Long instanceId)
     {
         this.instanceId = instanceId;
     }
 
-    public Long getInstanceId() 
+    public Long getInstanceId()
     {
         return instanceId;
     }
-    public void setNodeCode(String nodeCode) 
+    public void setNodeCode(String nodeCode)
     {
         this.nodeCode = nodeCode;
     }
 
-    public String getNodeCode() 
+    public String getNodeCode()
     {
         return nodeCode;
     }
-    public void setNodeName(String nodeName) 
+    public void setNodeName(String nodeName)
     {
         this.nodeName = nodeName;
     }
 
-    public String getNodeName() 
+    public String getNodeName()
     {
         return nodeName;
     }
-    public void setFlowStatus(Integer flowStatus) 
+    public void setFlowStatus(Integer flowStatus)
     {
         this.flowStatus = flowStatus;
     }
 
-    public Integer getFlowStatus() 
+    public Integer getFlowStatus()
     {
         return flowStatus;
     }
-    public void setDelFlag(String delFlag) 
+    public void setDelFlag(String delFlag)
     {
         this.delFlag = delFlag;
     }
 
-    public String getDelFlag() 
+    public List<String> getAdditionalHandler()
+    {
+        return additionalHandler;
+    }
+    public void setAdditionalHandler(List<String> additionalHandler)
+    {
+        this.additionalHandler=additionalHandler;
+    }
+    public String getDelFlag()
     {
         return delFlag;
     }
