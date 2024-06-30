@@ -22,4 +22,5 @@ public class FlowHisTaskVo extends FlowHisTask {
         this.insNodeName = insNodeName;
         return this;
     }
+
 }
