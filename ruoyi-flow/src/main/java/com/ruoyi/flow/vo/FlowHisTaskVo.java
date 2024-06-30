@@ -14,11 +14,6 @@ public class FlowHisTaskVo extends FlowHisTask {
      */
     private String insNodeName;
 
-    /**
-     * 业务详情
-     */
-    private TestLeaveVo testLeaveVo;
-
     public String getInsNodeName() {
         return insNodeName;
     }
@@ -28,12 +23,4 @@ public class FlowHisTaskVo extends FlowHisTask {
         return this;
     }
 
-    public TestLeaveVo getTestLeaveVo() {
-        return testLeaveVo;
-    }
-
-    public FlowHisTaskVo setTestLeaveVo(TestLeaveVo testLeaveVo) {
-        this.testLeaveVo = testLeaveVo;
-        return this;
-    }
 }

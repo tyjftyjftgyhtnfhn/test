@@ -28,7 +28,7 @@
       </el-table-column>
       <el-table-column label="业务详情" align="center" width="100">
         <template slot-scope="scope">
-          <el-button size="mini" v-if="scope.row.testLeaveVo" @click="handle(scope.row)">查看</el-button>
+          <el-button size="mini" v-if="scope.row.ext" @click="handle(scope.row)">查看</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -72,8 +72,15 @@ export default {
       this.businessId = row.businessId;
 
       // 获取或设置testLeaveVo数据
-      this.testLeaveVo = row.testLeaveVo || this.testLeaveVo;
-
+      // 解析ext字段的JSON数据
+      if (row.ext) {
+        try {
+          const parsedExt = JSON.parse(row.ext);
+          this.testLeaveVo = { ...parsedExt };
+        } catch (e) {
+          console.error('Invalid ext JSON format:', row.ext);
+        }
+      }
       // 获取或设置fromPath路径
       const fromPath = row.fromPath || this.fromPath;
 

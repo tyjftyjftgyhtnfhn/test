@@ -83,7 +83,7 @@
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.testLeaveVo"
+            v-if="scope.row.ext"
             @click="handle(scope.row)"
           >查看</el-button>
         </template>
@@ -188,9 +188,15 @@ export default {
       this.taskId = row.id;
       this.businessId = row.businessId;
 
-      // 获取或设置testLeaveVo数据
-      this.testLeaveVo = row.testLeaveVo || this.testLeaveVo;
-
+      // 解析ext字段的JSON数据
+      if (row.ext) {
+        try {
+          const parsedExt = JSON.parse(row.ext);
+          this.testLeaveVo = { ...parsedExt };
+        } catch (e) {
+          console.error('Invalid ext JSON format:', row.ext);
+        }
+      }
       // 获取或设置fromPath路径
       const fromPath = row.fromPath || this.fromPath;
 
@@ -203,5 +209,5 @@ export default {
       }
     }
   }
-};
+  };
 </script>
