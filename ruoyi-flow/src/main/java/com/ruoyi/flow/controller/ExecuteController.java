@@ -27,11 +27,13 @@ import com.warm.flow.core.utils.StreamUtils;
 import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
 import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -201,10 +203,11 @@ public class ExecuteController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:doneList')")
     @GetMapping("/doneList/{instanceId}")
-    public R<List<HisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
+    public R<List<FlowHisTaskVo>> doneList(@PathVariable("instanceId") Long instanceId) {
         List<HisTask> flowHisTasks = hisTaskService.orderById().desc().list(new FlowHisTask().setInstanceId(instanceId));
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
+        List<FlowHisTaskVo> flowHisTaskVos = new ArrayList<>();
         if (CollectionUtils.isNotEmpty(flowHisTasks)) {
             for (HisTask hisTask : flowHisTasks) {
                 if (StringUtils.isNotEmpty(hisTask.getApprover())) {
@@ -214,9 +217,12 @@ public class ExecuteController extends BaseController {
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
                     hisTask.setCollaborator(userMap.get(Long.valueOf(hisTask.getCollaborator())));
                 }
+                FlowHisTaskVo flowHisTaskVo = new FlowHisTaskVo();
+                BeanUtils.copyProperties(hisTask, flowHisTaskVo);
+                flowHisTaskVos.add(flowHisTaskVo);
             }
         }
-        return R.ok(flowHisTasks);
+        return R.ok(flowHisTaskVos);
     }
 
     /**

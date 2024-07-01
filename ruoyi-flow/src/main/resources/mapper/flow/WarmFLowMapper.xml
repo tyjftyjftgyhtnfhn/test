@@ -109,11 +109,13 @@
             t.instance_id,
             i.flow_status,
             t.message,
+            t.ext,
             t.create_time,
             t.update_time,
             t.tenant_id,
             i.business_id,
             i.node_name ins_node_name,
+            d.from_path fromPath,
             d.flow_name
         from ( SELECT MAX(id) as id
                FROM flow_his_task
