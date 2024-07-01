@@ -209,7 +209,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
         // 请假信息存入flowParams
-        flowParams.taskExt(JSON.toJSONString(testLeave));
+        flowParams.hisTaskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
         // 更新请假表
         testLeave.setNodeCode(instance.getNodeCode());
