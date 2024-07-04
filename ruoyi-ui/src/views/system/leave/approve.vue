@@ -130,7 +130,7 @@ export default {
     } else {
       getLeave(this.value).then(response => {
         if (!response.data) {
-          this.$modal.alertWarning("代办任务不存在");
+          this.$modal.alertWarning("待办任务不存在");
         }
         this.form = response.data;
         anyNodeList(this.form.instanceId, this.form.nodeCode).then(response => {
