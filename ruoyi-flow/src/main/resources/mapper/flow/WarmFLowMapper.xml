@@ -17,8 +17,8 @@
         <result property="tenantId" column="tenant_id"/>
         <result property="businessId" column="business_id"/>
         <result property="flowName" column="flow_name"/>
-        <result property="fromCustom" column="from_custom"/>
-        <result property="fromPath" column="from_path"/>
+        <result property="formCustom" column="form_custom"/>
+        <result property="formPath" column="form_path"/>
         <result property="delFlag" column="del_flag"/>
     </resultMap>
 
@@ -71,8 +71,8 @@
             i.business_id,
             i.flow_status,
             d.flow_name,
-            d.from_custom,
-            d.from_path
+            d.form_custom,
+            d.form_path
         FROM flow_task AS t
         LEFT JOIN flow_user uu ON uu.associated = t.id
         LEFT JOIN flow_definition d on t.definition_id = d.id
@@ -115,7 +115,7 @@
             t.tenant_id,
             i.business_id,
             i.node_name ins_node_name,
-            d.from_path fromPath,
+            d.form_path formPath,
             d.flow_name
         from ( SELECT MAX(id) as id
                FROM flow_his_task

@@ -22,14 +22,14 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="审批表单是否自定义" prop="fromCustom">
-          <el-radio-group v-model="form.fromCustom">
+        <el-form-item label="审批表单是否自定义" prop="formCustom">
+          <el-radio-group v-model="form.formCustom">
 <!--            <el-radio label="Y">是</el-radio>-->
             <el-radio label="N" >否</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="审批表单路径" prop="fromPath">
-          <el-input v-model="form.fromPath" placeholder="请输入审批表单路径" maxlength="100" show-word-limit/>
+        <el-form-item label="审批表单路径" prop="formPath">
+          <el-input v-model="form.formPath" placeholder="请输入审批表单路径" maxlength="100" show-word-limit/>
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -71,7 +71,7 @@ export default {
         isPublish: [
           { required: true, message: "是否开启流程不能为空", trigger: "change" }
         ],
-        fromCustom: [
+        formCustom: [
           { required: true, message: "请选择审批表单是否自定义", trigger: "change" }
         ],
       }
@@ -109,8 +109,8 @@ export default {
         flowName: null,
         version: null,
         isPublish: null,
-        fromCustom: null,
-        fromPath: null,
+        formCustom: null,
+        formPath: null,
         createTime: null,
         updateTime: null,
         delFlag: null
