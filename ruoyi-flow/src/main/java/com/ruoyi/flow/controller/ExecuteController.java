@@ -11,7 +11,6 @@ import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.service.HhDefService;
-import com.ruoyi.flow.vo.FlowHisTaskVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysRoleService;
@@ -134,7 +133,7 @@ public class ExecuteController extends BaseController {
         List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), "dept:" + sysUser.getDeptId(), sysUser);
         flowTask.setPermissionList(permissionList);
         startPage();
-        List<FlowTaskVo> list = executeService.copyPage(flowTask);
+        List<FlowHisTask> list = executeService.copyPage(flowTask);
         return getDataTable(list);
     }
     /**
@@ -147,11 +146,11 @@ public class ExecuteController extends BaseController {
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
         List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), "dept:" + sysUser.getDeptId(), sysUser);
         flowHisTask.setPermissionList(permissionList);
-        List<FlowHisTaskVo> list = executeService.donePage(flowHisTask);
+        List<FlowHisTask> list = executeService.donePage(flowHisTask);
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
         if (CollectionUtils.isNotEmpty(list)) {
-            for (FlowHisTaskVo hisTaskVo : list) {
+            for (FlowHisTask hisTaskVo : list) {
                 if (StringUtils.isNotEmpty(hisTaskVo.getApprover())) {
                     String name = getName(hisTaskVo.getApprover());
                     hisTaskVo.setApprover(name);
@@ -203,11 +202,11 @@ public class ExecuteController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:doneList')")
     @GetMapping("/doneList/{instanceId}")
-    public R<List<FlowHisTaskVo>> doneList(@PathVariable("instanceId") Long instanceId) {
+    public R<List<FlowHisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
         List<HisTask> flowHisTasks = hisTaskService.orderById().desc().list(new FlowHisTask().setInstanceId(instanceId));
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
-        List<FlowHisTaskVo> flowHisTaskVos = new ArrayList<>();
+        List<FlowHisTask> flowHisTaskList = new ArrayList<>();
         if (CollectionUtils.isNotEmpty(flowHisTasks)) {
             for (HisTask hisTask : flowHisTasks) {
                 if (StringUtils.isNotEmpty(hisTask.getApprover())) {
@@ -217,12 +216,12 @@ public class ExecuteController extends BaseController {
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
                     hisTask.setCollaborator(userMap.get(Long.valueOf(hisTask.getCollaborator())));
                 }
-                FlowHisTaskVo flowHisTaskVo = new FlowHisTaskVo();
-                BeanUtils.copyProperties(hisTask, flowHisTaskVo);
-                flowHisTaskVos.add(flowHisTaskVo);
+                FlowHisTask flowHisTask = new FlowHisTask();
+                BeanUtils.copyProperties(hisTask, flowHisTask);
+                flowHisTaskList.add(flowHisTask);
             }
         }
-        return R.ok(flowHisTaskVos);
+        return R.ok(flowHisTaskList);
     }
 
     /**

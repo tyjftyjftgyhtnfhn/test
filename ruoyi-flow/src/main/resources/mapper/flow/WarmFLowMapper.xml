@@ -33,7 +33,7 @@
         <result property="delFlag" column="del_flag"/>
     </resultMap>
 
-    <resultMap type="com.ruoyi.flow.vo.FlowHisTaskVo" id="FlowHisTaskResult">
+    <resultMap type="com.warm.flow.orm.entity.FlowHisTask" id="FlowHisTaskResult">
         <result property="id" column="id"/>
         <result property="nodeCode" column="node_code"/>
         <result property="nodeName" column="node_name"/>
@@ -51,7 +51,6 @@
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
         <result property="businessId" column="business_id"/>
-        <result property="insNodeName" column="ins_node_name"/>
         <result property="tenantId" column="tenant_id"/>
         <result property="flowName" column="flow_name"/>
         <result property="delFlag" column="del_flag"/>
@@ -107,20 +106,18 @@
             t.target_node_name,
             t.definition_id,
             t.instance_id,
-            i.flow_status,
+            t.flow_status,
             t.message,
             t.ext,
             t.create_time,
             t.update_time,
             t.tenant_id,
             i.business_id,
-            i.node_name ins_node_name,
             d.form_path formPath,
             d.flow_name
         from ( SELECT MAX(id) as id
                FROM flow_his_task
                <where>
-                   flow_status <![CDATA[<> '10']]>
                    <if test="hisTask.permissionList != null and hisTask.permissionList.size > 0">
                        AND approver in
                        <foreach item="permission" collection="hisTask.permissionList" open="(" separator="," close=")">

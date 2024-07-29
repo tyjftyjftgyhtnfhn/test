@@ -128,7 +128,7 @@
       <el-table-column label="创建者" align="center" prop="createBy" />
       <el-table-column label="创建时间" align="center" prop="createTime" width="180">
         <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
+          <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -151,7 +151,7 @@
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.flowStatus !== '8'"
+            v-if="scope.row.nodeType !== '2'"
             @click="termination(scope.row.instanceId)"
             v-hasPermi="['system:leave:submit']"
           >终止</el-button>
@@ -181,7 +181,7 @@
     />
 
     <!-- 添加或修改OA 请假申请对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="800px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="请假类型" prop="type">
           <el-select v-model="form.type" filterable placeholder="请选择请假类型">
@@ -216,6 +216,13 @@
         </el-form-item>
         <el-form-item label="请假天数" prop="day">
           <el-input v-model="form.day" placeholder="请输入请假天数" />
+        </el-form-item>
+
+        <el-form-item label="自定义流程状态" prop="flowStatus">
+          <el-input v-model="form.flowStatus" placeholder="只支持整数" />
+          <el-tooltip class="item" effect="dark" content="warm-flow工作流默认内置了一套流程状态，如果此字段填写可以自定义流程状态">
+            <i class="el-icon-question"></i>
+          </el-tooltip>
         </el-form-item>
 
         <el-form-item label="抄送人" prop="additionalHandler">
@@ -297,6 +304,7 @@ export default {
         startTime: null,
         endTime: null,
         day: null,
+        flowStatus: null,
         additionalHandler: []
       },
       // 表单校验

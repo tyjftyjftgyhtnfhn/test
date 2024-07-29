@@ -95,11 +95,13 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
+        flowParams.setFlowStatus(testLeave.getFlowStatus());
 
         Instance instance = insService.start(id, flowParams);
         testLeave.setInstanceId(instance.getId());
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
         testLeave.setCreateTime(DateUtils.getNowDate());
         // 新增抄送人方法
@@ -175,10 +177,12 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
         flowParams.variable(variable);
+        flowParams.setFlowStatus(testLeave.getFlowStatus());
 
         Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
         testLeave.setUpdateTime(DateUtils.getNowDate());
         return testLeaveMapper.updateTestLeave(testLeave);
@@ -208,12 +212,15 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
+        flowParams.setFlowStatus(testLeave.getFlowStatus());
+
         // 请假信息存入flowParams
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
         // 更新请假表
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
         return testLeaveMapper.updateTestLeave(testLeave);
     }
@@ -227,8 +234,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             throw new ServiceException("流程实例不存在");
         }
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(instance.getBusinessId());
+        flowParams.setFlowStatus(testLeave.getFlowStatus());
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
 
         return testLeaveMapper.updateTestLeave(testLeave);
