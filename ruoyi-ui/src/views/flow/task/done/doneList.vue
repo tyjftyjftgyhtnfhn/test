@@ -45,7 +45,7 @@ export default {
   data() {
     return {
       instanceId: "",
-      fromPath: "",
+      formPath: "",
       // 历史任务记录表格数据
       taskList: [],
       taskId: "",
@@ -56,7 +56,7 @@ export default {
   },
   created() {
     this.instanceId = this.$route.params.instanceId;
-    this.fromPath = this.$route.query.fromPath;
+    this.formPath = this.$route.query.formPath;
     this.testLeaveVo = this.$route.query.testLeaveVo; // 接收传递过来的testLeaveVo
     this.fetchTaskList();
   },
@@ -81,13 +81,13 @@ export default {
           console.error('Invalid ext JSON format:', row.ext);
         }
       }
-      // 获取或设置fromPath路径
-      const fromPath = row.fromPath || this.fromPath;
+      // 获取或设置formPath路径
+      const formPath = row.formPath || this.formPath;
 
-      // 如果存在fromPath，则动态加载组件
-      if (fromPath) {
+      // 如果存在formPath，则动态加载组件
+      if (formPath) {
         // 通过require动态加载组件
-        this.approve = (resolve) => require([`@/views/${fromPath}`], resolve);
+        this.approve = (resolve) => require([`@/views/${formPath}`], resolve);
       } else {
         this.approve = null;
       }
