@@ -12,6 +12,9 @@
         <el-form-item label="流程版本" prop="version">
           <el-input v-model="form.version" placeholder="请输入流程版本" maxlength="20" show-word-limit/>
         </el-form-item>
+        <el-form-item label="扩展字段" prop="ext" description="比如流程分类">
+          <el-input v-model="form.ext" placeholder="请输入流程版本" maxlength="20" show-word-limit/>
+        </el-form-item>
         <el-form-item label="是否发布" prop="isPublish" v-if="disabled">
           <el-select v-model="form.isPublish" placeholder="请选择是否开启流程">
             <el-option
