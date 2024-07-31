@@ -70,8 +70,8 @@
             i.business_id,
             i.flow_status,
             d.flow_name,
-            d.form_custom,
-            d.form_path
+            t.form_custom,
+            t.form_path
         FROM flow_task AS t
         LEFT JOIN flow_user uu ON uu.associated = t.id
         LEFT JOIN flow_definition d on t.definition_id = d.id
@@ -113,7 +113,7 @@
             t.update_time,
             t.tenant_id,
             i.business_id,
-            d.form_path formPath,
+            t.form_path formPath,
             d.flow_name
         from ( SELECT MAX(id) as id
                FROM flow_his_task

@@ -15,6 +15,13 @@
         </template>
       </el-table-column>
       <el-table-column label="协作人" align="center" prop="collaborator" :show-overflow-tooltip="true"/>
+<!--       <el-table-column label="流转类型" align="center" prop="skipType" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <el-tag v-if="scope.row.skipType==='PASS'">通过</el-tag>
+          <el-tag v-if="scope.row.skipType==='REJECT'" type="danger">退回</el-tag>
+          <el-tag v-if="scope.row.skipType==='NONE'" type="info">无动作</el-tag>
+        </template>
+      </el-table-column> -->
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
