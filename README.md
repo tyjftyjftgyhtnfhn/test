@@ -11,7 +11,7 @@
 
 ## 部署流程
 其他按照ruoyi-vue部署流程即可  
-全量脚本执行（包含工作流表）：[warm-flow-all.sql](sql%2Fwarm-flow-all.sql)  
+全量脚本执行（不含工作流表）：[warm-flow-all.sql](sql%2Fwarm-flow-all.sql)  
 版本更新执行：warm-flow-xxx.sql
 
 
@@ -19,7 +19,7 @@
 
 ### warm-flow
 
-🎉国产自研工作流，其特点简单易用(只有7张表)，易阅读，五脏俱全，组件独立，可扩展，可满足中小项目的组件。
+🎉国产自研工作流，其特点简单易用轻量，易阅读，五脏俱全，组件独立，可扩展，可满足中小项目的组件。
 
 >   **联系方式：qq群：778470567， 微信：warm-houhou**
 >   **工作流地址**：https://gitee.com/warm_4/warm-flow.git

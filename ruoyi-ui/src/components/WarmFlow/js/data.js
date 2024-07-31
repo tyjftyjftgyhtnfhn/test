@@ -3,8 +3,8 @@ const graphData = {
   flowName: "请假流程-串行1",
   flowCode: "leaveFlow-serial1",
   version: "1.0",
-  fromCustom: "N",
-  fromPath: "test/leave/approve",
+  formCustom: "N",
+  formPath: "test/leave/approve",
   nodes: [
     {
       id: "node_id_1",

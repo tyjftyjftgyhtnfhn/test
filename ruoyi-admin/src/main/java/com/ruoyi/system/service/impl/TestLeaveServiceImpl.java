@@ -1,19 +1,23 @@
 package com.ruoyi.system.service.impl;
 
+import com.alibaba.fastjson2.JSON;
 import com.ruoyi.common.core.domain.entity.SysDictData;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.model.LoginUser;
 import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.SecurityUtils;
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.enums.FlowType;
 import com.ruoyi.system.mapper.TestLeaveMapper;
 import com.ruoyi.system.service.ISysDictDataService;
 import com.ruoyi.system.service.ISysDictTypeService;
 import com.ruoyi.system.service.ITestLeaveService;
+import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.dto.FlowParams;
 import com.warm.flow.core.entity.Instance;
+import com.warm.flow.core.entity.User;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.service.TaskService;
@@ -29,12 +33,12 @@ import java.util.stream.Collectors;
 
 /**
  * OA 请假申请Service业务层处理
- * 
+ *
  * @author ruoyi
  * @date 2024-03-07
  */
 @Service
-public class TestLeaveServiceImpl implements ITestLeaveService 
+public class TestLeaveServiceImpl implements ITestLeaveService
 {
     @Autowired
     private TestLeaveMapper testLeaveMapper;
@@ -50,7 +54,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     /**
      * 查询OA 请假申请
-     * 
+     *
      * @param id OA 请假申请主键
      * @return OA 请假申请
      */
@@ -62,7 +66,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     /**
      * 查询OA 请假申请列表
-     * 
+     *
      * @param testLeave OA 请假申请
      * @return OA 请假申请
      */
@@ -74,7 +78,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     /**
      * 新增OA 请假申请
-     * 
+     *
      * @param testLeave OA 请假申请
      * @return 结果
      */
@@ -91,19 +95,22 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
+        flowParams.setFlowStatus(testLeave.getFlowStatus());
 
         Instance instance = insService.start(id, flowParams);
         testLeave.setInstanceId(instance.getId());
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
         testLeave.setCreateTime(DateUtils.getNowDate());
-        // 新增抄送人
-//        if (StringUtils.isNotNull(flowParams.getAdditionalHandler())) {
-//            List<User> users = FlowFactory.userService().structureUser(instance.getId()
-//                    , flowParams.getAdditionalHandler(), "4");
-//            FlowFactory.userService().saveBatch(users);
-//        }
+        // 新增抄送人方法
+        //TODO 发送通知
+        if (StringUtils.isNotNull(testLeave.getAdditionalHandler())) {
+            List<User> users = FlowFactory.userService().structureUser(instance.getId()
+                    , testLeave.getAdditionalHandler(), "4");
+            FlowFactory.userService().saveBatch(users);
+        }
 
 
         return testLeaveMapper.insertTestLeave(testLeave);
@@ -111,7 +118,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     /**
      * 修改OA 请假申请
-     * 
+     *
      * @param testLeave OA 请假申请
      * @return 结果
      */
@@ -124,7 +131,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     /**
      * 批量删除OA 请假申请
-     * 
+     *
      * @param ids 需要删除的OA 请假申请主键
      * @return 结果
      */
@@ -141,7 +148,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     /**
      * 删除OA 请假申请信息
-     * 
+     *
      * @param id OA 请假申请主键
      * @return 结果
      */
@@ -170,10 +177,12 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
         flowParams.variable(variable);
+        flowParams.setFlowStatus(testLeave.getFlowStatus());
 
         Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
         testLeave.setUpdateTime(DateUtils.getNowDate());
         return testLeaveMapper.updateTestLeave(testLeave);
@@ -203,10 +212,15 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
+        flowParams.setFlowStatus(testLeave.getFlowStatus());
 
+        // 请假信息存入flowParams
+        flowParams.hisTaskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
+        // 更新请假表
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
         return testLeaveMapper.updateTestLeave(testLeave);
     }
@@ -220,8 +234,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             throw new ServiceException("流程实例不存在");
         }
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(instance.getBusinessId());
+        flowParams.setFlowStatus(testLeave.getFlowStatus());
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
 
         return testLeaveMapper.updateTestLeave(testLeave);

@@ -1,9 +1,10 @@
 package com.ruoyi.flow.mapper;
 
-import com.ruoyi.flow.vo.FlowHisTaskVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import com.warm.flow.core.entity.HisTask;
 import com.warm.flow.core.entity.Task;
+import com.warm.flow.orm.entity.FlowHisTask;
+import com.warm.flow.orm.entity.FlowTask;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
@@ -28,5 +29,12 @@ public interface WarmFlowMapper {
      * @param hisTask
      * @return
      */
-    List<FlowHisTaskVo> donePage(@Param("hisTask") HisTask hisTask);
+    List<FlowHisTask> donePage(@Param("hisTask") HisTask hisTask);
+
+    /**
+     * 分页获取抄送任务
+     * @param flowTask
+     * @return
+     */
+    List<FlowHisTask> copyPage(@Param("task") FlowTask flowTask);
 }

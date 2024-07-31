@@ -1,9 +1,10 @@
 package com.ruoyi.flow.service;
 
-import com.ruoyi.flow.vo.FlowHisTaskVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import com.warm.flow.core.entity.HisTask;
 import com.warm.flow.core.entity.Task;
+import com.warm.flow.orm.entity.FlowHisTask;
+import com.warm.flow.orm.entity.FlowTask;
 
 import java.util.List;
 
@@ -28,5 +29,7 @@ public interface ExecuteService {
      * @param hisTask
      * @return
      */
-    List<FlowHisTaskVo> donePage(HisTask hisTask);
+    List<FlowHisTask > donePage(HisTask hisTask);
+
+    List<FlowHisTask > copyPage(FlowTask flowTask);
 }

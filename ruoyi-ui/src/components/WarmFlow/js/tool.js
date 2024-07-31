@@ -68,7 +68,7 @@ export const parseXml2Dom = (xml) => {
 // 节点标签
 const NODE_NAMES = ['start', 'between', 'serial', 'parallel', 'end']
 // 流程节点属性
-const DEFINITION_KEYS = ['flowCode', 'flowName', 'version', 'fromCustom', 'fromPath']
+const DEFINITION_KEYS = ['flowCode', 'flowName', 'version', 'formCustom', 'formPath']
 // 节点属性
 const NODE_ATTR_KEYS = ['nodeType', 'nodeCode', 'nodeName', 'coordinate', 'nodeRatio', 'permissionFlag', "skipAnyNode"
   , "listenerType", "listenerPath"]
@@ -201,8 +201,8 @@ export const logicFlowJsonToFlowXml = (data) => {
     flowCode: data.flowCode, // 流程定义编码
     flowName: data.flowName, // 流程定义名称
     version: data.version, // 流程定义版本号
-    fromCustom: data.fromCustom, // 表单自定义
-    fromPath: data.fromPath, // 表单自定义路径
+    formCustom: data.formCustom, // 表单自定义
+    formPath: data.formPath, // 表单自定义路径
   }
   /**
    * 获取开始节点

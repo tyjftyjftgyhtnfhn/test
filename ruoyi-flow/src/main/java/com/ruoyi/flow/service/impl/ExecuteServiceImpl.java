@@ -2,10 +2,11 @@ package com.ruoyi.flow.service.impl;
 
 import com.ruoyi.flow.mapper.WarmFlowMapper;
 import com.ruoyi.flow.service.ExecuteService;
-import com.ruoyi.flow.vo.FlowHisTaskVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import com.warm.flow.core.entity.HisTask;
 import com.warm.flow.core.entity.Task;
+import com.warm.flow.orm.entity.FlowHisTask;
+import com.warm.flow.orm.entity.FlowTask;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -28,7 +29,12 @@ public class ExecuteServiceImpl implements ExecuteService {
     }
 
     @Override
-    public List<FlowHisTaskVo> donePage(HisTask hisTask) {
+    public List<FlowHisTask > donePage(HisTask hisTask) {
         return flowMapper.donePage(hisTask);
+    }
+
+    @Override
+    public List<FlowHisTask > copyPage(FlowTask flowTask) {
+        return flowMapper.copyPage(flowTask);
     }
 }

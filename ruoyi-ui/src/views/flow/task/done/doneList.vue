@@ -26,13 +26,18 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
+      <el-table-column label="业务详情" align="center" width="100">
+        <template slot-scope="scope">
+          <el-button size="mini" v-if="scope.row.ext" @click="handle(scope.row)">查看</el-button>
+        </template>
+      </el-table-column>
     </el-table>
+    <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :testLeaveVo="testLeaveVo" @refresh="fetchTaskList"></component>
   </div>
 </template>
 
 <script>
-
-import { doneList } from '@/api/flow/execute'
+import { doneList } from '@/api/flow/execute';
 
 export default {
   name: "DoneList",
@@ -40,15 +45,53 @@ export default {
   data() {
     return {
       instanceId: "",
+      formPath: "",
       // 历史任务记录表格数据
       taskList: [],
+      taskId: "",
+      businessId: "",
+      approve: null,
+      testLeaveVo: null
     };
   },
   created() {
-    this.instanceId = this.$route.params && this.$route.params.instanceId;
-    doneList(this.instanceId).then(response => {
-      this.taskList = response.data;
-    });
+    this.instanceId = this.$route.params.instanceId;
+    this.formPath = this.$route.query.formPath;
+    this.testLeaveVo = this.$route.query.testLeaveVo; // 接收传递过来的testLeaveVo
+    this.fetchTaskList();
   },
+  methods: {
+    fetchTaskList() {
+      doneList(this.instanceId).then(response => {
+        this.taskList = response.data;
+      });
+    },
+    handle(row) {
+      // 设置任务ID和业务ID
+      this.taskId = row.id;
+      this.businessId = row.businessId;
+
+      // 获取或设置testLeaveVo数据
+      // 解析ext字段的JSON数据
+      if (row.ext) {
+        try {
+          const parsedExt = JSON.parse(row.ext);
+          this.testLeaveVo = { ...parsedExt };
+        } catch (e) {
+          console.error('Invalid ext JSON format:', row.ext);
+        }
+      }
+      // 获取或设置formPath路径
+      const formPath = row.formPath || this.formPath;
+
+      // 如果存在formPath，则动态加载组件
+      if (formPath) {
+        // 通过require动态加载组件
+        this.approve = (resolve) => require([`@/views/${formPath}`], resolve);
+      } else {
+        this.approve = null;
+      }
+    }
+  }
 };
 </script>
