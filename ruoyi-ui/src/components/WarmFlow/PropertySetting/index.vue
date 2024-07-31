@@ -89,6 +89,7 @@ export default {
         } else {
           let nodeRatio = n.properties.nodeRatio || "";
           n.properties.collaborativeWay = nodeRatio === "0.000" ? "1" : nodeRatio === "100.000" ? "3" : nodeRatio ? "2" : "1";
+          n.properties.formCustom = n.properties.formCustom || "";
           this.form = {
             nodeType: n.type,
             nodeCode: n.id,
@@ -159,6 +160,16 @@ export default {
       // 监听监听器路径变化并更新
       this.lf.setProperties(this.objId, {
         listenerPath: n
+      })
+    },
+    'form.formCustom' (n) {
+      this.lf.setProperties(this.objId, {
+        formCustom: n || ""
+      })
+    },
+    'form.formPath' (n) {
+      this.lf.setProperties(this.objId, {
+        formPath: n
       })
     },
     'form.skipCondition' (n) {
