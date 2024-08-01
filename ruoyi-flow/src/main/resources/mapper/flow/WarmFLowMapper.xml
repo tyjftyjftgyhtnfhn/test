@@ -52,6 +52,7 @@
         <result property="updateTime" column="update_time"/>
         <result property="businessId" column="business_id"/>
         <result property="tenantId" column="tenant_id"/>
+        <result property="formPath" column="form_path"/>
         <result property="flowName" column="flow_name"/>
         <result property="delFlag" column="del_flag"/>
     </resultMap>
@@ -106,14 +107,14 @@
             t.target_node_name,
             t.definition_id,
             t.instance_id,
-            t.flow_status,
+            i.flow_status,
             t.message,
             t.ext,
             t.create_time,
             t.update_time,
             t.tenant_id,
             i.business_id,
-            t.form_path formPath,
+            t.form_path,
             d.flow_name
         from ( SELECT MAX(id) as id
                FROM flow_his_task
