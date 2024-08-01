@@ -1,7 +1,8 @@
 package com.ruoyi.system.service;
 
-import java.util.List;
 import com.ruoyi.system.domain.TestLeave;
+
+import java.util.List;
 
 /**
  * OA 请假申请Service接口
@@ -31,9 +32,10 @@ public interface ITestLeaveService
      * 新增OA 请假申请
      * 
      * @param testLeave OA 请假申请
+     * @param flowStatus 自定义流程状态扩展
      * @return 结果
      */
-    public int insertTestLeave(TestLeave testLeave);
+    public int insertTestLeave(TestLeave testLeave, Integer flowStatus);
 
     /**
      * 修改OA 请假申请
@@ -63,9 +65,10 @@ public interface ITestLeaveService
      * 提交审批
      *
      * @param id
+     * @param flowStatus 自定义流程状态扩展
      * @return
      */
-    public int submit(String id);
+    public int submit(String id, Integer flowStatus);
 
     /**
      * 办理
@@ -75,9 +78,10 @@ public interface ITestLeaveService
      * @param skipType
      * @param message
      * @param nodeCode
+     * @param flowStatus 自定义流程状态扩展
      * @return
      */
-    int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode);
+    int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, Integer flowStatus);
 
     /**
      * 终止流程，提前结束

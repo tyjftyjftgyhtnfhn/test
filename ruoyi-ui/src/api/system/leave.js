@@ -18,9 +18,9 @@ export function getLeave(id) {
 }
 
 // 新增OA 请假申请
-export function addLeave(data) {
+export function addLeave(data, flowStatus) {
   return request({
-    url: '/system/leave',
+    url: '/system/leave?flowStatus=' + flowStatus,
     method: 'post',
     data: data
   })
@@ -44,17 +44,18 @@ export function delLeave(id) {
 }
 
 // 提交审批OA 请假申请
-export function submit(id) {
+export function submit(id, flowStatus) {
   return request({
-    url: '/system/leave/submit/' + id,
+    url: '/system/leave/submit?id=' + id + '&flowStatus=' + flowStatus,
     method: 'get'
   })
 }
 
 // 办理OA 请假申请
-export function handle(data, taskId, skipType, message, nodeCode) {
+export function handle(data, taskId, skipType, message, nodeCode, flowStatus) {
   return request({
-    url: '/system/leave/handle?taskId=' + taskId + '&skipType=' + skipType + '&message=' + message + '&nodeCode=' + nodeCode,
+    url: '/system/leave/handle?taskId=' + taskId + '&skipType=' + skipType + '&message=' + message
+      + '&nodeCode=' + nodeCode + '&flowStatus=' + flowStatus,
     data: data,
     method: 'post'
   })

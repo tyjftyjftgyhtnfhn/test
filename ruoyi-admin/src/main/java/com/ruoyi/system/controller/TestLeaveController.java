@@ -1,29 +1,22 @@
 package com.ruoyi.system.controller;
 
-import java.util.List;
-import javax.annotation.Resource;
-import javax.servlet.http.HttpServletResponse;
-
-import com.warm.flow.core.service.TaskService;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
+import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.enums.BusinessType;
+import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.service.ITestLeaveService;
-import com.ruoyi.common.utils.poi.ExcelUtil;
-import com.ruoyi.common.core.page.TableDataInfo;
+import com.warm.flow.core.service.TaskService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.util.List;
 
 /**
  * OA 请假申请Controller
@@ -83,9 +76,9 @@ public class TestLeaveController extends BaseController
     @Log(title = "OA 请假申请", businessType = BusinessType.INSERT)
     @PostMapping
     @Transactional(rollbackFor = Exception.class)
-    public AjaxResult add(@RequestBody TestLeave testLeave)
+    public AjaxResult add(@RequestBody TestLeave testLeave, Integer flowStatus)
     {
-        return toAjax(testLeaveService.insertTestLeave(testLeave));
+        return toAjax(testLeaveService.insertTestLeave(testLeave, flowStatus));
     }
 
     /**
@@ -117,10 +110,10 @@ public class TestLeaveController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('system:leave:submit')")
     @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
-    @GetMapping(value = "/submit/{id}")
+    @GetMapping(value = "/submit")
     @Transactional(rollbackFor = Exception.class)
-    public AjaxResult submit(@PathVariable("id") String id) {
-        return toAjax(testLeaveService.submit(id));
+    public AjaxResult submit(String id, Integer flowStatus) {
+        return toAjax(testLeaveService.submit(id, flowStatus));
     }
 
     /**
@@ -130,8 +123,9 @@ public class TestLeaveController extends BaseController
     @Log(title = "流程实例", businessType = BusinessType.OTHER)
     @PostMapping("/handle")
     @Transactional(rollbackFor = Exception.class)
-    public AjaxResult handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
-        return toAjax(testLeaveService.handle(testLeave, taskId, skipType, message, nodeCode));
+    public AjaxResult handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message
+            , String nodeCode, Integer flowStatus) {
+        return toAjax(testLeaveService.handle(testLeave, taskId, skipType, message, nodeCode, flowStatus));
     }
 
     /**

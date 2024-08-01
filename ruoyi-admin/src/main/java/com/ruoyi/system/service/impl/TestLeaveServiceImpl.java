@@ -9,9 +9,7 @@ import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.domain.TestLeave;
-import com.ruoyi.system.enums.FlowType;
 import com.ruoyi.system.mapper.TestLeaveMapper;
-import com.ruoyi.system.service.ISysDictDataService;
 import com.ruoyi.system.service.ISysDictTypeService;
 import com.ruoyi.system.service.ITestLeaveService;
 import com.warm.flow.core.FlowFactory;
@@ -83,7 +81,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
      * @return 结果
      */
     @Override
-    public int insertTestLeave(TestLeave testLeave)
+    public int insertTestLeave(TestLeave testLeave, Integer flowStatus)
     {
         String id = IdUtils.nextIdStr();
         testLeave.setId(id);
@@ -95,7 +93,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
-        flowParams.setFlowStatus(testLeave.getFlowStatus());
+        // 自定义流程状态扩展
+        if (Objects.nonNull(flowStatus)) {
+            flowParams.setFlowStatus(flowStatus);
+        }
 
         Instance instance = insService.start(id, flowParams);
         testLeave.setInstanceId(instance.getId());
@@ -160,7 +161,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public int submit(String id) {
+    public int submit(String id, Integer flowStatus) {
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
@@ -173,11 +174,14 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
         permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
+        // 自定义流程状态扩展
+        if (Objects.nonNull(flowStatus)) {
+            flowParams.setFlowStatus(flowStatus);
+        }
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
         flowParams.variable(variable);
-        flowParams.setFlowStatus(testLeave.getFlowStatus());
 
         Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
@@ -190,7 +194,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode) {
+    public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, Integer flowStatus) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
@@ -212,8 +216,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("testLeave", testLeave);
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
-        flowParams.setFlowStatus(testLeave.getFlowStatus());
-
+        // 自定义流程状态扩展
+        if (Objects.nonNull(flowStatus)) {
+            flowParams.setFlowStatus(flowStatus);
+        }
         // 请假信息存入flowParams
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
@@ -234,7 +240,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             throw new ServiceException("流程实例不存在");
         }
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(instance.getBusinessId());
-        flowParams.setFlowStatus(testLeave.getFlowStatus());
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setNodeType(instance.getNodeType());

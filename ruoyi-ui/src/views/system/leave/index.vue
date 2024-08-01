@@ -145,7 +145,7 @@
             size="mini"
             type="text"
             v-if="scope.row.nodeCode === '2'"
-            @click="handleSubmit(scope.row.id)"
+            @click="showSubmitForm(scope.row)"
             v-hasPermi="['system:leave:submit']"
           >提交审批</el-button>
           <el-button
@@ -184,7 +184,7 @@
     <el-dialog :title="title" :visible.sync="open" width="800px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="请假类型" prop="type">
-          <el-select v-model="form.type" filterable placeholder="请选择请假类型">
+          <el-select v-model="form.type" filterable placeholder="请选择请假类型" :disabled="disabled">
             <el-option
               v-for="dict in dict.type.leave_type"
               :key="dict.value"
@@ -194,7 +194,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="请假原因" prop="reason">
-          <el-input v-model="form.reason" type="textarea" placeholder="请输入内容" />
+          <el-input v-model="form.reason" type="textarea" placeholder="请输入内容" :disabled="disabled"/>
         </el-form-item>
         <el-form-item label="开始时间" prop="startTime">
           <el-date-picker clearable
@@ -203,6 +203,7 @@
                           value-format="yyyy-MM-dd"
                           placeholder="请选择开始时间"
                           @change="calculateLeaveDays"
+                          :disabled="disabled"
           ></el-date-picker>
         </el-form-item>
         <el-form-item label="结束时间" prop="endTime">
@@ -212,14 +213,15 @@
                           value-format="yyyy-MM-dd"
                           placeholder="请选择结束时间"
                           @change="calculateLeaveDays"
+                          :disabled="disabled"
           ></el-date-picker>
         </el-form-item>
         <el-form-item label="请假天数" prop="day">
-          <el-input v-model="form.day" placeholder="请输入请假天数" />
+          <el-input v-model="form.day" placeholder="请输入请假天数" :disabled="disabled"/>
         </el-form-item>
 
         <el-form-item label="自定义流程状态" prop="flowStatus">
-          <el-input v-model="form.flowStatus" placeholder="只支持整数" />
+          <el-input v-model="flowStatus" placeholder="只支持整数"/>
           <el-tooltip class="item" effect="dark" content="warm-flow工作流默认内置了一套流程状态，如果此字段填写可以自定义流程状态">
             <i class="el-icon-question"></i>
           </el-tooltip>
@@ -245,7 +247,8 @@
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="open = false">取消</el-button>
-        <el-button type="primary" @click="submitForm">确定</el-button>
+        <el-button type="primary" v-if="!disabled" @click="submitForm">确定</el-button>
+        <el-button type="primary" v-if="disabled" @click="handleSubmit">提交审批</el-button>
       </div>
     </el-dialog>
     <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
@@ -270,6 +273,9 @@ export default {
       ids: [],
       flowChart: false,
       imgUrl: "",
+      // 自定义流程状态扩展
+      flowStatus: "",
+      disabled: false,
       // 非单个禁用
       single: true,
       // 非多个禁用
@@ -389,6 +395,8 @@ export default {
         updateTime: null,
         delFlag: null
       };
+      this.disabled = false;
+      this.flowStatus = "";
       this.resetForm("form");
     },
     /** 搜索按钮操作 */
@@ -469,6 +477,19 @@ export default {
         this.form.day = '';
       }
     },
+
+    /** 修改按钮操作 */
+    showSubmitForm(row) {
+      this.reset();
+      const id = row.id || this.ids
+      getLeave(id).then(response => {
+        this.form = response.data;
+        this.open = true;
+        this.disabled = true;
+        this.title = "OA请假申请审批";
+      });
+    },
+
     /** 提交按钮 */
     submitForm() {
       this.$refs["form"].validate(valid => {
@@ -480,7 +501,7 @@ export default {
               this.getList();
             });
           } else {
-            addLeave(this.form).then(response => {
+            addLeave(this.form, this.flowStatus).then(response => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -491,13 +512,12 @@ export default {
     },
 
     /** 提交审批按钮操作 */
-    handleSubmit(id){
-      this.$modal.confirm('你确定提交审批吗').then(function() {
-        return submit(id);
-      }).then(() => {
-        this.getList();
+    handleSubmit(){
+      submit(this.form.id, this.flowStatus).then(response => {
         this.$modal.msgSuccess("提交审批成功");
-      }).catch(() => {});
+        this.open = false;
+        this.getList();
+      })
     },
     toFlowImage(instanceId) {
       flowImage(instanceId).then(response => {
