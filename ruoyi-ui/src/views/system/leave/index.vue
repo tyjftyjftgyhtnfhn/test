@@ -151,7 +151,7 @@
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.nodeType !== '2'"
+            v-if="scope.row.nodeType !== 2"
             @click="termination(scope.row.instanceId)"
             v-hasPermi="['system:leave:submit']"
           >终止</el-button>

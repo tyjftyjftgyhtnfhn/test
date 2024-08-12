@@ -84,7 +84,7 @@ public class ExecuteController extends BaseController {
     @GetMapping("/toDoPage")
     public TableDataInfo toDoPage(FlowTask flowTask) {
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), "dept:" + sysUser.getDeptId(), sysUser);
+        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), sysUser.getDeptId(), sysUser);
         flowTask.setPermissionList(permissionList);
         startPage();
         List<FlowTaskVo> list = executeService.toDoPage(flowTask);
@@ -130,7 +130,7 @@ public class ExecuteController extends BaseController {
     @GetMapping("/copyPage")
     public TableDataInfo copyPage(FlowTask flowTask) {
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), "dept:" + sysUser.getDeptId(), sysUser);
+        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), sysUser.getDeptId(), sysUser);
         flowTask.setPermissionList(permissionList);
         startPage();
         List<FlowHisTask> list = executeService.copyPage(flowTask);
@@ -144,7 +144,7 @@ public class ExecuteController extends BaseController {
     public TableDataInfo donePage(FlowHisTask flowHisTask) {
         startPage();
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), "dept:" + sysUser.getDeptId(), sysUser);
+        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), sysUser.getDeptId(), sysUser);
         flowHisTask.setPermissionList(permissionList);
         List<FlowHisTask> list = executeService.donePage(flowHisTask);
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
@@ -300,11 +300,16 @@ public class ExecuteController extends BaseController {
      * @param sysUser 登陆用户
      * @return 权限列表
      */
-    private List<String> permissionList(String userId, String deptId, SysUser sysUser) {
+    private List<String> permissionList(String userId, Long deptId, SysUser sysUser) {
         List<SysRole> roles = sysUser.getRoles();
-        List<String> permissionList = StreamUtils.toList(roles, role -> "role:" + role.getRoleId());
+        List<String> permissionList = new ArrayList<>();
+        if (CollectionUtils.isNotEmpty(roles)) {
+            permissionList = StreamUtils.toList(roles, role -> "role:" + role.getRoleId());
+        }
         permissionList.add(userId);
-        permissionList.add(deptId);
+        if (Objects.nonNull(deptId)) {
+            permissionList.add("dept:" + deptId);
+        }
         logger.info("当前用户所有权限[{}]", permissionList);
         return permissionList;
     }
