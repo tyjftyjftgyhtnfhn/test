@@ -62,7 +62,6 @@ public class TestLeaveController extends BaseController
     /**
      * 获取OA 请假申请详细信息
      */
-    @PreAuthorize("@ss.hasPermi('system:leave:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") String id)
     {
@@ -119,7 +118,6 @@ public class TestLeaveController extends BaseController
     /**
      * 办理
      */
-    @PreAuthorize("@ss.hasPermi('system:execute:handle')")
     @Log(title = "流程实例", businessType = BusinessType.OTHER)
     @PostMapping("/handle")
     @Transactional(rollbackFor = Exception.class)
