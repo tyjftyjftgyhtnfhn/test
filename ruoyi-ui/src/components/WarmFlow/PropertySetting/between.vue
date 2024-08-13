@@ -80,7 +80,7 @@
       <slot name="form-item-task-skipAnyNode" :model="form" field="skipAnyNode">
         <el-form-item label="是否可以跳转任意节点">
           <el-radio-group v-model="form.skipAnyNode">
-            <el-radio label="N" >否</el-radio>
+            <el-radio label="N">否</el-radio>
             <el-radio label="Y">是</el-radio>
           </el-radio-group>
         </el-form-item>
@@ -90,7 +90,7 @@
           <el-select v-model="form.listenerType" multiple>
             <el-option label="任务创建" value="create"></el-option>
             <el-option label="任务开始办理" value="start"></el-option>
-            <el-option label="在任务被分配给用户或组时触发" value="assignment"></el-option>
+            <el-option label="分派监听器" value="assignment"></el-option>
             <el-option label="权限认证" value="permission"></el-option>
             <el-option label="任务完成" value="finish"></el-option>
           </el-select>
@@ -102,6 +102,20 @@
           <el-tooltip class="item" effect="dark" content="输入监听器的路径，以@@分隔，顺序与监听器类型一致">
             <i class="el-icon-question"></i>
           </el-tooltip>
+        </el-form-item>
+      </slot>
+      <slot name="form-item-task-formCustom" :model="form" field="formCustom">
+        <el-form-item label="审批表单是否自定义">
+          <el-select v-model="form.formCustom">
+            <el-option label="使用流程表单" :value="''"></el-option>
+            <!-- <el-option label="节点自定义表单" value="Y"></el-option> -->
+            <el-option label="节点表单路径" value="N"></el-option>
+          </el-select>
+        </el-form-item>
+      </slot>
+      <slot name="form-item-task-formPath" :model="form" field="formPath" v-if="form.formCustom === 'N'">
+        <el-form-item label="审批表单路径">
+          <el-input v-model="form.formPath"></el-input>
         </el-form-item>
       </slot>
     </el-form>

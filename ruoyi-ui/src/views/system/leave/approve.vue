@@ -32,6 +32,12 @@
           <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ form.day }}</div>
           <el-input v-else v-model="form.day" placeholder="请输入请假天数" />
         </el-form-item>
+        <el-form-item label="自定义流程状态" prop="flowStatus">
+          <el-input v-model="flowStatus" placeholder="只支持整数" />
+          <el-tooltip class="item" effect="dark" content="warm-flow工作流默认内置了一套流程状态，如果此字段填写可以自定义流程状态">
+            <i class="el-icon-question"></i>
+          </el-tooltip>
+        </el-form-item>
         <el-form-item label="跳转节点" prop="showAnyNode" v-if="showAnyNode">
           <el-select v-model="nodeCode" placeholder="请选择跳转节点">
             <el-option
@@ -101,6 +107,8 @@ export default {
       anyNode: [],
       // 指定跳转节点
       nodeCode: "",
+      // 自定义流程状态扩展
+      flowStatus: "",
       // 表单校验
       rules: {
         type: [
@@ -130,7 +138,7 @@ export default {
     } else {
       getLeave(this.value).then(response => {
         if (!response.data) {
-          this.$modal.alertWarning("代办任务不存在");
+          this.$modal.alertWarning("待办任务不存在");
         }
         this.form = response.data;
         anyNodeList(this.form.instanceId, this.form.nodeCode).then(response => {
@@ -170,13 +178,14 @@ export default {
         updateTime: null,
         delFlag: null
       };
+      this.flowStatus = "";
       this.resetForm("form");
     },
     /** 审核通过按钮 */
     handleBtn(skipType) {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          handle(this.form, this.taskId, skipType, this.form.message, this.nodeCode).then(response => {
+          handle(this.form, this.taskId, skipType, this.form.message, this.nodeCode, this.flowStatus).then(response => {
             this.$modal.msgSuccess("办理成功");
             this.open = false;
             this.$emit('refresh');

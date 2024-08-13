@@ -49,7 +49,7 @@
       </el-table-column>
       <el-table-column label="流程实例id" align="center" prop="instanceId" :show-overflow-tooltip="true"/>
       <el-table-column label="流程名称" align="center" prop="flowName" :show-overflow-tooltip="true"/>
-      <el-table-column label="任务名称" align="center" prop="insNodeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="任务名称" align="center" prop="targetNodeName" :show-overflow-tooltip="true"/>
       <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
       <el-table-column label="协作类型" align="center" prop="cooperateType" :show-overflow-tooltip="true">
         <template slot-scope="scope">
@@ -72,7 +72,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="showDoneList(scope.row.instanceId, scope.row.fromPath, scope.row.testLeaveVo)"
+            @click="showDoneList(scope.row.instanceId, scope.row.formPath, scope.row.testLeaveVo)"
             v-hasPermi="['flow:execute:doneList']"
           >审批记录</el-button>
           <el-button
@@ -173,8 +173,8 @@ export default {
       this.handleQuery();
     },
     /** 办理按钮操作 */
-    showDoneList(instanceId, fromPath, testLeaveVo) {
-      const params = { disabled: false, pageNum: this.queryParams.pageNum, fromPath, testLeaveVo };
+    showDoneList(instanceId, formPath, testLeaveVo) {
+      const params = { disabled: false, pageNum: this.queryParams.pageNum, formPath, testLeaveVo };
       this.$router.push({ path: `/done/doneList/index/${instanceId}`, query: params });
     },
     toFlowImage(instanceId) {
@@ -197,13 +197,13 @@ export default {
           console.error('Invalid ext JSON format:', row.ext);
         }
       }
-      // 获取或设置fromPath路径
-      const fromPath = row.fromPath || this.fromPath;
+      // 获取或设置formPath路径
+      const formPath = row.formPath || this.formPath;
 
-      // 如果存在fromPath，则动态加载组件
-      if (fromPath) {
+      // 如果存在formPath，则动态加载组件
+      if (formPath) {
         // 通过require动态加载组件
-        this.approve = (resolve) => require([`@/views/${fromPath}`], resolve);
+        this.approve = (resolve) => require([`@/views/${formPath}`], resolve);
       } else {
         this.approve = null;
       }

@@ -67,6 +67,7 @@
           <el-tag>{{scope.row.version}}</el-tag>
         </template>
       </el-table-column>
+      <el-table-column label="扩展字段" align="center" prop="ext" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="是否发布" align="center" prop="isPublish" width="140" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.is_publish" :value="scope.row.isPublish"/>

@@ -14,6 +14,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="instanceId"    column="instance_id"    />
         <result property="nodeCode"    column="node_code"    />
         <result property="nodeName"    column="node_name"    />
+        <result property="nodeType"    column="node_type"    />
         <result property="flowStatus"    column="flow_status"    />
         <result property="createBy"    column="create_by"    />
         <result property="createTime"    column="create_time"    />
@@ -23,7 +24,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectTestLeaveVo">
-        select id, type, reason, start_time, end_time, day, instance_id, node_code, node_name, flow_status, create_by, create_time, update_by, update_time, del_flag from test_leave
+        select id, type, reason, start_time, end_time, day, instance_id, node_code, node_name, node_type, flow_status, create_by, create_time, update_by, update_time, del_flag from test_leave
     </sql>
 
     <select id="selectTestLeaveList" parameterType="TestLeave" resultMap="TestLeaveResult">
@@ -63,6 +64,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="instanceId != null">instance_id,</if>
             <if test="nodeCode != null">node_code,</if>
             <if test="nodeName != null">node_name,</if>
+            <if test="nodeType != null and nodeType != ''">node_type,</if>
             <if test="flowStatus != null">flow_status,</if>
             <if test="createBy != null">create_by,</if>
             <if test="createTime != null">create_time,</if>
@@ -80,6 +82,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="instanceId != null">#{instanceId},</if>
             <if test="nodeCode != null">#{nodeCode},</if>
             <if test="nodeName != null">#{nodeName},</if>
+            <if test="nodeType != null and nodeType != ''">#{nodeType},</if>
             <if test="flowStatus != null">#{flowStatus},</if>
             <if test="createBy != null">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
@@ -100,6 +103,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="instanceId != null">instance_id = #{instanceId},</if>
             <if test="nodeCode != null">node_code = #{nodeCode},</if>
             <if test="nodeName != null">node_name = #{nodeName},</if>
+            <if test="nodeType != null and nodeType != ''">node_type = #{nodeType},</if>
             <if test="flowStatus != null">flow_status = #{flowStatus},</if>
             <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>

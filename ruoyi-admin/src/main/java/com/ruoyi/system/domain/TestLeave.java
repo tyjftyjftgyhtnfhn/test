@@ -53,6 +53,11 @@ public class TestLeave extends BaseEntity
     @Excel(name = "流程节点名称")
     private String nodeName;
 
+    /**
+     * 节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）
+     */
+    private Integer nodeType;
+
     /** 流程状态（0待提交 1审批中 2 审批通过 3自动通过 8已完成 9已退回 10失效） */
     @Excel(name = "流程状态", readConverterExp = "0=待提交,1=审批中,2=,审=批通过,8=已完成,9=已退回,1=0失效")
     private Integer flowStatus;
@@ -144,6 +149,16 @@ public class TestLeave extends BaseEntity
     {
         return nodeName;
     }
+
+    public Integer getNodeType() {
+        return nodeType;
+    }
+
+    public TestLeave setNodeType(Integer nodeType) {
+        this.nodeType = nodeType;
+        return this;
+    }
+
     public void setFlowStatus(Integer flowStatus)
     {
         this.flowStatus = flowStatus;
@@ -183,6 +198,7 @@ public class TestLeave extends BaseEntity
             .append("instanceId", getInstanceId())
             .append("nodeCode", getNodeCode())
             .append("nodeName", getNodeName())
+            .append("nodeType", getNodeType())
             .append("flowStatus", getFlowStatus())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())

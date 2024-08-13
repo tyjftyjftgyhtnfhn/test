@@ -15,6 +15,13 @@
         </template>
       </el-table-column>
       <el-table-column label="协作人" align="center" prop="collaborator" :show-overflow-tooltip="true"/>
+<!--       <el-table-column label="流转类型" align="center" prop="skipType" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <el-tag v-if="scope.row.skipType==='PASS'">通过</el-tag>
+          <el-tag v-if="scope.row.skipType==='REJECT'" type="danger">退回</el-tag>
+          <el-tag v-if="scope.row.skipType==='NONE'" type="info">无动作</el-tag>
+        </template>
+      </el-table-column> -->
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
@@ -45,7 +52,7 @@ export default {
   data() {
     return {
       instanceId: "",
-      fromPath: "",
+      formPath: "",
       // 历史任务记录表格数据
       taskList: [],
       taskId: "",
@@ -56,7 +63,7 @@ export default {
   },
   created() {
     this.instanceId = this.$route.params.instanceId;
-    this.fromPath = this.$route.query.fromPath;
+    this.formPath = this.$route.query.formPath;
     this.testLeaveVo = this.$route.query.testLeaveVo; // 接收传递过来的testLeaveVo
     this.fetchTaskList();
   },
@@ -81,13 +88,13 @@ export default {
           console.error('Invalid ext JSON format:', row.ext);
         }
       }
-      // 获取或设置fromPath路径
-      const fromPath = row.fromPath || this.fromPath;
+      // 获取或设置formPath路径
+      const formPath = row.formPath || this.formPath;
 
-      // 如果存在fromPath，则动态加载组件
-      if (fromPath) {
+      // 如果存在formPath，则动态加载组件
+      if (formPath) {
         // 通过require动态加载组件
-        this.approve = (resolve) => require([`@/views/${fromPath}`], resolve);
+        this.approve = (resolve) => require([`@/views/${formPath}`], resolve);
       } else {
         this.approve = null;
       }
