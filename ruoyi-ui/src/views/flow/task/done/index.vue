@@ -86,6 +86,11 @@
             v-if="scope.row.ext"
             @click="handle(scope.row)"
           >查看</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="handleComponent"
+          >多组件加载</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -110,6 +115,10 @@
     <!-- 动态加载的组件 -->
     <el-dialog title="审批详情" :visible.sync="approveDialogVisible" width="80%">
       <component :is="dynamicComponent" v-if="dynamicComponent" :testLeaveVo="testLeaveVo" :taskId="taskId" :disabled="false"/>
+    </el-dialog>
+    <!-- 多组件加载 -->
+    <el-dialog title="多组件加载" :visible.sync="componentVisible" width="80%">
+      <component v-for="(item, index) in componentList" :key="index" v-bind:is="item.approve"></component>
     </el-dialog>
   </div>
 </template>
@@ -149,6 +158,8 @@ export default {
       approveDialogVisible: false,
       testLeaveVo: null,
       taskId: null,
+      componentVisible: false,
+      componentList: []
     };
   },
   created() {
@@ -207,7 +218,12 @@ export default {
       } else {
         this.approve = null;
       }
+    },
+    handleComponent() {
+      this.componentList.push({ approve: (resolve) => require([`@/views/system/role`], resolve) });
+      this.componentList.push({ approve: (resolve) => require([`@/views/system/user`], resolve) });
+      this.componentVisible = true;
     }
   }
-  };
+};
 </script>
