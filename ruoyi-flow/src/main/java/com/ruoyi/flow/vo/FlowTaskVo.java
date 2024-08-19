@@ -29,6 +29,11 @@ public class FlowTaskVo extends FlowTask {
      */
     private String flowStatus;
 
+    /**
+     * 激活状态
+     */
+    private Integer activityStatus;
+
     public String getApprover() {
         return approver;
     }
@@ -62,6 +67,15 @@ public class FlowTaskVo extends FlowTask {
 
     public FlowTaskVo setFlowStatus(String flowStatus) {
         this.flowStatus = flowStatus;
+        return this;
+    }
+
+    public Integer getActivityStatus() {
+        return activityStatus;
+    }
+
+    public FlowTaskVo setActivityStatus(Integer activityStatus) {
+        this.activityStatus = activityStatus;
         return this;
     }
 }

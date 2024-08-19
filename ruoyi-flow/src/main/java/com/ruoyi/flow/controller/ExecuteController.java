@@ -293,6 +293,28 @@ public class ExecuteController extends BaseController {
     }
 
     /**
+     * 激活流程
+     *
+     * @param instanceId
+     * @return
+     */
+    @GetMapping("/active/{instanceId}")
+    public R<Boolean> active(@PathVariable("instanceId") Long instanceId) {
+        return R.ok(insService.active(instanceId));
+    }
+
+    /**
+     * 挂起流程
+     *
+     * @param instanceId
+     * @return
+     */
+    @GetMapping("/unActive/{instanceId}")
+    public R<Boolean> unActive(@PathVariable("instanceId") Long instanceId) {
+        return R.ok(insService.unActive(instanceId));
+    }
+
+    /**
      * 获取权限
      *
      * @param userId  用户编号

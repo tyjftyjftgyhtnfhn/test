@@ -51,6 +51,11 @@
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
         </template>
       </el-table-column>
+      <el-table-column label="激活状态" align="center" prop="activityStatus" width="140" sortable="custom" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <dict-tag :options="dict.type.activity_status" :value="scope.row.activityStatus"/>
+        </template>
+      </el-table-column>
       <el-table-column label="创建时间" align="center" prop="createTime" width="160" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
@@ -91,6 +96,18 @@
           <el-button
             size="mini"
             type="text"
+            v-if="scope.row.activityStatus === 0"
+            @click="toActive(scope.row.instanceId)"
+          >激活</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.activityStatus === 1"
+            @click="toUnActive(scope.row.instanceId)"
+          >挂起</el-button>
+          <el-button
+            size="mini"
+            type="text"
             @click="toFlowImage(scope.row.instanceId)"
           >流程图</el-button>
         </template>
@@ -120,11 +137,12 @@
 <script>
 import * as api from "@/api/flow/execute";
 import { flowImage } from "@/api/flow/definition";
+import {active, unActive} from "@/api/flow/execute";
 import selectUser from "@/views/components/selectUser";
 
 export default {
   name: "Todo",
-  dicts: ['flow_status'],
+  dicts: ['flow_status', 'activity_status'],
   components: {
     selectUser
   },
@@ -258,7 +276,25 @@ export default {
         this.$modal.msgSuccess(`${this.dialogTitle}成功`);
         this.getList();
       });
-    }
+    },
+
+    toActive(instanceId) {
+      this.$modal.confirm('是否确认激活流程编号为"' + instanceId + '"的数据项？').then(function() {
+        return active(instanceId);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("激活成功");
+      }).catch(() => {});
+    },
+
+    toUnActive(instanceId) {
+      this.$modal.confirm('是否确认挂起流程编号为"' + instanceId + '"的数据项？').then(function() {
+        return unActive(instanceId);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("挂起成功");
+      }).catch(() => {});
+    },
   }
 };
 </script>

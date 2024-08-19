@@ -63,3 +63,19 @@ export function getTaskById(taskId) {
     method: 'get'
   })
 }
+
+// 激活流程
+export function active(instanceId) {
+  return request({
+    url: '/flow/execute/active/' + instanceId,
+    method: 'get'
+  })
+}
+
+// 挂起流程
+export function unActive(instanceId) {
+  return request({
+    url: '/flow/execute/unActive/' + instanceId,
+    method: 'get'
+  })
+}

@@ -19,6 +19,7 @@
         <result property="flowName" column="flow_name"/>
         <result property="formCustom" column="form_custom"/>
         <result property="formPath" column="form_path"/>
+        <result property="activityStatus" column="activity_status"/>
         <result property="delFlag" column="del_flag"/>
     </resultMap>
 
@@ -70,6 +71,7 @@
             t.tenant_id,
             i.business_id,
             i.flow_status,
+            i.activity_status,
             d.flow_name,
             t.form_custom,
             t.form_path
