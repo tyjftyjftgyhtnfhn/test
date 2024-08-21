@@ -11,8 +11,8 @@
 
 ## 部署流程
 其他按照ruoyi-vue部署流程即可  
-全量脚本执行（不含工作流表）：[warm-flow-all.sql](sql%2Fwarm-flow-all.sql)  
-版本更新执行：warm-flow-xxx.sql
+全量脚本执行（不含工作流表）：[warm-flow-all.sql](./sql/warm/warm-flow-all.sql)  
+版本更新执行：[warm-flow-xxx.sql](./sql/warm/v1-upgrade)
 
 
 ## 工作流
