@@ -25,12 +25,11 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="审批表单是否自定义" prop="formCustom">
+        <!-- <el-form-item label="审批表单是否自定义" prop="formCustom">
           <el-radio-group v-model="form.formCustom">
-<!--            <el-radio label="Y">是</el-radio>-->
             <el-radio label="N" >否</el-radio>
           </el-radio-group>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="审批表单路径" prop="formPath">
           <el-input v-model="form.formPath" placeholder="请输入审批表单路径" maxlength="100" show-word-limit/>
         </el-form-item>
