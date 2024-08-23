@@ -27,6 +27,14 @@ export function getUser(userId) {
   })
 }
 
+// 根据用户id查用户名
+export function idReverseDisplayName(ids) {
+  return request({
+    url: '/flow/execute/idReverseDisplayName/' + ids,
+    method: 'get'
+  })
+}
+
 // 新增用户
 export function addUser(data) {
   return request({
