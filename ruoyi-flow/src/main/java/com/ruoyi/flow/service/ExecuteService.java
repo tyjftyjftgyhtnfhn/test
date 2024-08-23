@@ -1,5 +1,6 @@
 package com.ruoyi.flow.service;
 
+import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import com.warm.flow.core.entity.HisTask;
 import com.warm.flow.core.entity.Task;
@@ -7,6 +8,7 @@ import com.warm.flow.orm.entity.FlowHisTask;
 import com.warm.flow.orm.entity.FlowTask;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author warm
@@ -32,4 +34,14 @@ public interface ExecuteService {
     List<FlowHisTask > donePage(HisTask hisTask);
 
     List<FlowHisTask > copyPage(FlowTask flowTask);
+
+    /**
+     * 根据ID反显姓名
+     *
+     * @param ids 需要反显姓名的用户ID
+     * @return {@link List<SysUser>}
+     * @author liangli
+     * @date 2024/8/21 17:11
+     **/
+    List<SysUser> idReverseDisplayName(Long[] ids);
 }
