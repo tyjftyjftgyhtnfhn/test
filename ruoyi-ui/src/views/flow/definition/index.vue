@@ -99,14 +99,14 @@
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.isPublish === 1"
+            v-if="scope.row.isPublish === 0"
             @click="handlePublish(scope.row.id)"
             v-hasPermi="['flow:definition:publish']"
           >发布</el-button>
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.isPublish === 0"
+            v-if="scope.row.isPublish === 1"
             @click="handleUpPublish(scope.row.id)"
             v-hasPermi="['flow:definition:upPublish']"
           >取消发布</el-button>
