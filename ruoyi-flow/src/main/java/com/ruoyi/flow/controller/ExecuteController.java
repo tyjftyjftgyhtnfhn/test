@@ -335,4 +335,18 @@ public class ExecuteController extends BaseController {
         logger.info("当前用户所有权限[{}]", permissionList);
         return permissionList;
     }
+
+    /**
+     * 根据ID反显姓名
+     *
+     * @param ids 需要反显姓名的用户ID
+     * @return {@link R< List<SysUser>>}
+     * @author liangli
+     * @date 2024/8/21 17:08
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:definition:query')")
+    @GetMapping(value = "/idReverseDisplayName/{ids}")
+    public R<List<SysUser>> idReverseDisplayName(@PathVariable Long[] ids) {
+        return R.ok(executeService.idReverseDisplayName(ids));
+    }
 }

@@ -42,40 +42,46 @@
         </el-form-item>
       </slot>
       <slot name="form-item-task-permissionFlag" :model="form" field="permissionFlag">
-        <el-form-item label="权限标识">
-          <el-select v-model="form.permissionFlag" multiple collapse-tags :disabled="disabled" :clearable="!disabled" filterable v-if="form.collaborativeWay === '1'">
-            <el-option-group
-              v-for="groupOption in groupOptions"
-              :key="groupOption.label"
-              :label="groupOption.label"
-              :disabled="disabled">
+        <el-tooltip
+          effect="dark"
+          :content="userNameList"
+          :disabled="!disabled"
+        >
+          <el-form-item label="权限标识">
+            <el-select v-model="form.permissionFlag" multiple collapse-tags :disabled="disabled" :clearable="!disabled" filterable v-if="form.collaborativeWay === '1'">
+              <el-option-group
+                v-for="groupOption in groupOptions"
+                :key="groupOption.label"
+                :label="groupOption.label"
+                :disabled="disabled">
+                <el-option
+                  v-for="item in groupOption.options"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value">
+                </el-option>
+              </el-option-group>
+            </el-select>
+            <el-select
+              v-else
+              v-model="form.permissionFlag"
+              multiple
+              collapse-tags
+              :disabled="disabled"
+              :clearable="!disabled"
+              @focus="initUser"
+              popper-class="dialogSelect"
+              :popper-append-to-body="false"
+            >
               <el-option
-                v-for="item in groupOption.options"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value">
+                v-for="item in form.permissionFlag"
+                :key="item"
+                :label="item"
+                :value="item">
               </el-option>
-            </el-option-group>
-          </el-select>
-          <el-select
-            v-else
-            v-model="form.permissionFlag"
-            multiple
-            collapse-tags
-            :disabled="disabled"
-            :clearable="!disabled"
-            @focus="initUser"
-            popper-class="dialogSelect"
-            :popper-append-to-body="false"
-          >
-            <el-option
-              v-for="item in form.permissionFlag"
-              :key="item"
-              :label="item"
-              :value="item">
-            </el-option>
-          </el-select>
-        </el-form-item>
+            </el-select>
+          </el-form-item>
+        </el-tooltip>
       </slot>
       <slot name="form-item-task-skipAnyNode" :model="form" field="skipAnyNode">
         <el-form-item label="是否可以跳转任意节点">
@@ -129,7 +135,7 @@
 
 <script>
 import {listRole} from "@/api/system/role";
-import {listUser} from "@/api/system/user";
+import {listUser, idReverseDisplayName} from "@/api/system/user";
 import {listDept} from "@/api/system/dept";
 import selectUser from "@/views/components/selectUser";
 
@@ -153,6 +159,7 @@ export default {
   data () {
     return {
       form: this.value,
+      userNameList: "",
       groupOptions: [],
       rules: {
         nodeRatio: [
@@ -179,8 +186,17 @@ export default {
       this.form.listenerType = this.form.listenerType.split(",")
     }
     this.getPermissionFlag();
+    if (this.disabled) this.getIdReverseDisplayName();
   },
   methods: {
+    // 根据id查用户名
+    getIdReverseDisplayName() {
+      if (this.form.collaborativeWay !== "1") {
+        idReverseDisplayName(this.form.permissionFlag.join(",")).then(res => {
+          this.userNameList = res.data ? res.data.map(e => e.nickName).join(",") : "";
+        });
+      }
+    },
     /** 选择角色权限范围触发 */
     getPermissionFlag() {
       let groupOptionCreateBy = {
@@ -192,43 +208,52 @@ export default {
       }
       this.groupOptions.push(groupOptionCreateBy);
       listRole().then(response => {
-      let groupOption = {
-        label: '角色',
-        options: response.rows.map(item =>{
-            return {
-              value: 'role:' + item.roleId,
-              label: item.roleName
-            }
-          }
-        )
-      }
-      this.groupOptions.push(groupOption);
-      listUser().then(response => {
         let groupOption = {
-          label: '用户',
+          label: '角色',
           options: response.rows.map(item =>{
               return {
-                value: item.userId,
-                label: item.nickName
+                value: 'role:' + item.roleId,
+                label: item.roleName
               }
             }
           )
         }
         this.groupOptions.push(groupOption);
-        listDept().then(response => {
+        listUser().then(response => {
           let groupOption = {
-            label: '部门',
-            options: response.data.map(item =>{
+            label: '用户',
+            options: response.rows.map(item =>{
                 return {
-                  value: 'dept:' + item.deptId,
-                  label: item.deptName
+                  value: item.userId,
+                  label: item.nickName
                 }
               }
             )
           }
           this.groupOptions.push(groupOption);
+          listDept().then(response => {
+            let groupOption = {
+              label: '部门',
+              options: response.data.map(item =>{
+                  return {
+                    value: 'dept:' + item.deptId,
+                    label: item.deptName
+                  }
+                }
+              )
+            }
+            this.groupOptions.push(groupOption);
+            if (this.disabled && this.form.collaborativeWay === "1") {
+              let userNameList = [];
+              this.groupOptions.forEach(e => {
+                e.options.forEach(o => {
+                  if (this.form.permissionFlag.includes(o.value)) userNameList.push(o.label);
+                });
+              });
+              this.userNameList = userNameList.join(",");
+            }
+          });
         });
-      });
       });
     },
     collaborativeWayChange(val) {

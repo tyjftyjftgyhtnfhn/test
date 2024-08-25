@@ -167,4 +167,11 @@
         ORDER BY create_time DESC
     </select>
 
+    <select id="idReverseDisplayName" parameterType="long" resultType="com.ruoyi.common.core.domain.entity.SysUser">
+        select user_id as userId,user_name as userName,nick_name as nickName
+        from sys_user where user_id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
 </mapper>
