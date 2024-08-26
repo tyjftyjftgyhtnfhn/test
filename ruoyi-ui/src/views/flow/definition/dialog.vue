@@ -67,9 +67,6 @@ export default {
         flowName: [
           { required: true, message: "流程名称不能为空", trigger: "blur" }
         ],
-        version: [
-          { required: true, message: "流程版本不能为空", trigger: "blur" }
-        ],
         isPublish: [
           { required: true, message: "是否开启流程不能为空", trigger: "change" }
         ],
