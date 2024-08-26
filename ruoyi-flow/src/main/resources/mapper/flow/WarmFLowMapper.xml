@@ -163,7 +163,7 @@
         <if test="task.nodeName != null and task.nodeName != ''">and b.node_name like concat('%',
             #{task.nodeName}, '%')
         </if>
-        <if test="task.nodeType != null">and b.flow_status = #{task.nodeType}</if>
+        <if test="task.nodeType != null">and b.node_type = #{task.nodeType}</if>
         ORDER BY create_time DESC
     </select>
 

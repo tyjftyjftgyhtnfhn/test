@@ -75,7 +75,7 @@ public class TestLeaveController extends BaseController
     @Log(title = "OA 请假申请", businessType = BusinessType.INSERT)
     @PostMapping
     @Transactional(rollbackFor = Exception.class)
-    public AjaxResult add(@RequestBody TestLeave testLeave, Integer flowStatus)
+    public AjaxResult add(@RequestBody TestLeave testLeave, String flowStatus)
     {
         return toAjax(testLeaveService.insertTestLeave(testLeave, flowStatus));
     }
@@ -111,7 +111,7 @@ public class TestLeaveController extends BaseController
     @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
     @GetMapping(value = "/submit")
     @Transactional(rollbackFor = Exception.class)
-    public AjaxResult submit(String id, Integer flowStatus) {
+    public AjaxResult submit(String id, String flowStatus) {
         return toAjax(testLeaveService.submit(id, flowStatus));
     }
 
@@ -122,7 +122,7 @@ public class TestLeaveController extends BaseController
     @PostMapping("/handle")
     @Transactional(rollbackFor = Exception.class)
     public AjaxResult handle(@RequestBody TestLeave testLeave, Long taskId, String skipType, String message
-            , String nodeCode, Integer flowStatus) {
+            , String nodeCode, String flowStatus) {
         return toAjax(testLeaveService.handle(testLeave, taskId, skipType, message, nodeCode, flowStatus));
     }
 
