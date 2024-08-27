@@ -73,6 +73,11 @@
           <dict-tag :options="dict.type.is_publish" :value="scope.row.isPublish"/>
         </template>
       </el-table-column>
+      <el-table-column label="激活状态" align="center" prop="activityStatus" width="140" sortable="custom" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <dict-tag :options="dict.type.activity_status" :value="scope.row.activityStatus"/>
+        </template>
+      </el-table-column>
       <el-table-column label="创建时间" align="center" prop="createTime" width="160" sortable="custom" :sort-orders="['descending', 'ascending']" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
@@ -89,6 +94,11 @@
           <el-button
             size="mini"
             type="text"
+            @click="toFlowImage(scope.row.id)"
+          >流程图</el-button>
+          <el-button
+            size="mini"
+            type="text"
             v-if="scope.row.isPublish === 0"
             @click="handlePublish(scope.row.id)"
             v-hasPermi="['flow:definition:publish']"
@@ -100,6 +110,18 @@
             @click="handleUpPublish(scope.row.id)"
             v-hasPermi="['flow:definition:upPublish']"
           >取消发布</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.activityStatus === 0"
+            @click="toActive(scope.row.id)"
+          >激活</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.activityStatus === 1"
+            @click="toUnActive(scope.row.id)"
+          >挂起</el-button>
           <el-button
             size="mini"
             type="text"
@@ -164,17 +186,28 @@
         <el-button @click="upload.open = false">取 消</el-button>
       </div>
     </el-dialog>
+
+    <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
+      <img :src="imgUrl" width="100%" style="margin:0 auto"/>
+    </el-dialog>
   </div>
 </template>
 
 <script>
-import {listDefinition, delDefinition, publish, unPublish, exportDefinition, copyDef} from '@/api/flow/definition'
+import {
+  listDefinition,
+  delDefinition,
+  publish,
+  unPublish,
+  copyDef,
+  flowChartNoColor, active, unActive
+} from '@/api/flow/definition'
 import Dialog from "@/views/flow/definition/dialog";
 import { getToken } from '@/utils/auth'
 
 export default {
   name: "Definition",
-  dicts: ['is_publish'],
+  dicts: ['is_publish', 'activity_status'],
   components: {
     Dialog
   },
@@ -182,6 +215,8 @@ export default {
     return {
       // 遮罩层
       loading: true,
+      imgUrl: "",
+      flowChart: false,
       // 唯一标识符
       uniqueId: "",
       // 选中数组
@@ -231,6 +266,7 @@ export default {
     }
   },
   methods: {
+    active,
     /** 查询流程定义列表 */
     getList() {
       this.loading = true;
@@ -346,6 +382,31 @@ export default {
       this.queryParams.orderByColumn = column.prop;
       this.queryParams.isAsc = column.order;
       this.getList();
+    },
+
+    toFlowImage(id) {
+      flowChartNoColor(id).then(response => {
+        this.flowChart = true
+        this.imgUrl = "data:image/gif;base64," + response.data;
+      });
+    },
+
+    toActive(id) {
+      this.$modal.confirm('是否确认激活流程定义编号为"' + id + '"的数据项？').then(function() {
+        return active(id);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("激活成功");
+      }).catch(() => {});
+    },
+
+    toUnActive(id) {
+      this.$modal.confirm('是否确认挂起流程定义编号为"' + id + '"的数据项？').then(function() {
+        return unActive(id);
+      }).then(() => {
+        this.getList();
+        this.$modal.msgSuccess("挂起成功");
+      }).catch(() => {});
     },
   }
 };

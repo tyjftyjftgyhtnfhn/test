@@ -63,7 +63,7 @@
           <div style="text-align: right">
             <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
-            <el-button type="primary" :disabled="checkedItemList.length === 0" @click="submitForm">确 定</el-button>
+            <el-button type="primary" size="mini" :disabled="checkedItemList.length === 0" @click="submitForm">确 定</el-button>
           </div>
         </el-form>
 
@@ -199,7 +199,9 @@ export default {
               return index !== -1;
             });
           });
-        } else this.checkedItemList = [];
+        } else {
+          this.checkedItemList = val.map(e => { return { userId: e } });
+        }
       },
       deep: true,
       immediate: true

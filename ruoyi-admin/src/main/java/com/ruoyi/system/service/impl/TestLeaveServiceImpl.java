@@ -81,7 +81,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
      * @return 结果
      */
     @Override
-    public int insertTestLeave(TestLeave testLeave, Integer flowStatus)
+    public int insertTestLeave(TestLeave testLeave, String flowStatus)
     {
         String id = IdUtils.nextIdStr();
         testLeave.setId(id);
@@ -94,7 +94,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
         // 自定义流程状态扩展
-        if (Objects.nonNull(flowStatus)) {
+        if (StringUtils.isNotEmpty(flowStatus)) {
             flowParams.setFlowStatus(flowStatus);
         }
 
@@ -161,7 +161,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public int submit(String id, Integer flowStatus) {
+    public int submit(String id, String flowStatus) {
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
@@ -175,7 +175,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
         // 自定义流程状态扩展
-        if (Objects.nonNull(flowStatus)) {
+        if (StringUtils.isNotEmpty(flowStatus)) {
             flowParams.setFlowStatus(flowStatus);
         }
         // 流程变量
@@ -194,7 +194,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, Integer flowStatus) {
+    public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, String flowStatus) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
@@ -217,7 +217,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
         // 自定义流程状态扩展
-        if (Objects.nonNull(flowStatus)) {
+        if (StringUtils.isNotEmpty(flowStatus)) {
             flowParams.setFlowStatus(flowStatus);
         }
         // 请假信息存入flowParams

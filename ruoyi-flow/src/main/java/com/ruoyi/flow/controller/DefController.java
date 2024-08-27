@@ -185,6 +185,18 @@ public class DefController extends BaseController {
     /**
      * 查询流程图
      *
+     * @param definitionId
+     * @return
+     * @throws IOException
+     */
+    @GetMapping("/flowChartNoColor/{definitionId}")
+    public R<String> flowChartNoColor(@PathVariable("definitionId") Long definitionId) throws IOException {
+        return R.ok(defService.flowChartNoColor(definitionId));
+    }
+
+    /**
+     * 查询流程图
+     *
      * @param instanceId
      * @return
      * @throws IOException
@@ -192,5 +204,27 @@ public class DefController extends BaseController {
     @GetMapping("/flowChart/{instanceId}")
     public R<String> flowChart(@PathVariable("instanceId") Long instanceId) throws IOException {
         return R.ok(defService.flowChart(instanceId));
+    }
+
+    /**
+     * 激活流程
+     *
+     * @param definitionId
+     * @return
+     */
+    @GetMapping("/active/{definitionId}")
+    public R<Boolean> active(@PathVariable("definitionId") Long definitionId) {
+        return R.ok(defService.active(definitionId));
+    }
+
+    /**
+     * 挂起流程
+     *
+     * @param definitionId
+     * @return
+     */
+    @GetMapping("/unActive/{definitionId}")
+    public R<Boolean> unActive(@PathVariable("definitionId") Long definitionId) {
+        return R.ok(defService.unActive(definitionId));
     }
 }
