@@ -33,6 +33,21 @@
         <el-form-item label="审批表单路径" prop="formPath">
           <el-input v-model="form.formPath" placeholder="请输入审批表单路径" maxlength="100" show-word-limit/>
         </el-form-item>
+        <el-form-item label="监听器类型" prop="formPath">
+          <el-select v-model="form.listenerType" multiple>
+            <el-option label="任务创建" value="create"></el-option>
+            <el-option label="任务开始办理" value="start"></el-option>
+            <el-option label="分派监听器" value="assignment"></el-option>
+            <el-option label="权限认证" value="permission"></el-option>
+            <el-option label="任务完成" value="finish"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="监听器路径" prop="formPath">
+          <el-input type="textarea" v-model="form.listenerPath" rows="8"></el-input>
+          <el-tooltip class="item" effect="dark" content="输入监听器的路径，以@@分隔，顺序与监听器类型一致">
+            <i class="el-icon-question"></i>
+          </el-tooltip>
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
@@ -84,6 +99,9 @@ export default {
       if (id) {
         await getDefinition(id).then(response => {
           this.form = response.data;
+          if (this.form.listenerType) {
+            this.form.listenerType = this.form.listenerType.split(",")
+          }
         });
       }
       this.open = true
@@ -120,6 +138,7 @@ export default {
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
+          this.form.listenerType = this.form.listenerType.join(",")
           if (this.form.id != null) {
             updateDefinition(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
