@@ -95,7 +95,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         flowParams.variable(variable);
         // 自定义流程状态扩展
         if (StringUtils.isNotEmpty(flowStatus)) {
-            flowParams.setFlowStatus(flowStatus);
+            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
 
         Instance instance = insService.start(id, flowParams);
@@ -176,7 +176,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         flowParams.permissionFlag(permissionList);
         // 自定义流程状态扩展
         if (StringUtils.isNotEmpty(flowStatus)) {
-            flowParams.setFlowStatus(flowStatus);
+            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
@@ -218,7 +218,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         flowParams.variable(variable);
         // 自定义流程状态扩展
         if (StringUtils.isNotEmpty(flowStatus)) {
-            flowParams.setFlowStatus(flowStatus);
+            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
         // 请假信息存入flowParams
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
