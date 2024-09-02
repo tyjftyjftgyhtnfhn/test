@@ -4,14 +4,13 @@
 
 
 >  **希望一键三连此项目和工作流项目，你的⭐️ Star ⭐️是我持续开发的动力，项目也活的更长**  
->   **工作流组件可二开、商用，但请注明出处，保留代码注释中的作者名，[但是使用前请先登记](https://gitee.com/warm_4/warm-flow/issues/I7Y57D)**  
 >
 >  **工作流地址**： **[gitee地址](https://gitee.com/dromara/warm-flow.git  )** |**[github地址](https://github.com/dromara/warm-flow.git)**
 
 
 ## 部署流程
 其他按照ruoyi-vue部署流程即可  
-### 开发平台脚本
+### hh-vue开发平台脚本
 全量脚本执行（不含工作流表）：[warm-flow-all.sql](./sql/warm/warm-flow-all.sql)  
 版本更新执行：[warm-flow-xxx.sql](./sql/warm/v1-upgrade)
 
