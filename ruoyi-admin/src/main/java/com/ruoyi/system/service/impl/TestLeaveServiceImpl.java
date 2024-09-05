@@ -19,6 +19,7 @@ import com.warm.flow.core.entity.User;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.service.TaskService;
+import com.warm.flow.core.utils.CollUtil;
 import com.warm.flow.core.utils.IdUtils;
 import com.warm.flow.core.utils.StreamUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,7 +60,14 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     @Override
     public TestLeave selectTestLeaveById(String id)
     {
-        return testLeaveMapper.selectTestLeaveById(id);
+        TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
+        List<String> permission = FlowFactory.userService().getPermission(testLeave.getInstanceId(), "4");
+        if (CollUtil.isNotEmpty(permission)) {
+            testLeave.setAdditionalHandler(permission);
+        }else {
+            testLeave.setAdditionalHandler(new ArrayList<>());
+        }
+        return testLeave;
     }
 
     /**
