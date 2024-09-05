@@ -1,0 +1,186 @@
+package com.ruoyi.flow.controller;
+
+import com.ruoyi.common.annotation.Log;
+import com.ruoyi.common.constant.HttpStatus;
+import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.R;
+import com.ruoyi.common.core.page.PageDomain;
+import com.ruoyi.common.core.page.TableDataInfo;
+import com.ruoyi.common.core.page.TableSupport;
+import com.ruoyi.common.enums.BusinessType;
+import com.warm.flow.core.FlowFactory;
+import com.warm.flow.core.entity.Definition;
+import com.warm.flow.core.entity.Form;
+import com.warm.flow.core.service.DefService;
+import com.warm.flow.core.service.FormService;
+import com.warm.flow.core.utils.page.Page;
+import com.warm.flow.orm.entity.FlowDefinition;
+import org.dom4j.Document;
+import org.dom4j.io.OutputFormat;
+import org.dom4j.io.XMLWriter;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * 表单Controller
+ *
+ * @author liangli
+ * @date 2024-09-05
+ */
+@Validated
+@RestController
+@RequestMapping("/flow/form")
+public class FormController extends BaseController {
+    private final FormService formService;
+
+    public FormController(FormService formService) {
+        this.formService = formService;
+    }
+
+    /**
+     * 表单列表
+     *
+     * @param form 携带的查询参数
+     * @return {@link R<List<Form>>}
+     * @author liangli
+     * @date 2024/9/5 15:07
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:form:query')")
+    @GetMapping(value = "/list")
+    public R<List<Form>> list(Form form) {
+        return R.ok(formService.list(form));
+    }
+
+    /**
+     * 查询表单详情
+     *
+     * @param id 表单ID
+     * @return {@link R< Form>}
+     * @author liangli
+     * @date 2024/9/5 15:41
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:form:query')")
+    @GetMapping(value = "/findFormById/{id}")
+    public R<Form> findFormById(@PathVariable("id") Long id) {
+        return R.ok(formService.getById(id));
+    }
+
+    /**
+     * 提交表单
+     *
+     * @param content 表单ID对应的表单内容
+     * @return {@link R<Boolean>}
+     * @author liangli
+     * @date 2024/9/5 15:07
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:form:add')")
+    @Log(title = "提交表单", businessType = BusinessType.INSERT)
+    @PutMapping("/add")
+    public R<Boolean> saveFormContent(String content) {
+        return R.ok(formService.updateById(FlowFactory.newForm().setFormContent(content)));
+    }
+
+    /**
+     * 提交表单
+     *
+     * @param form 携带的查询参数
+     * @return {@link R<Boolean>}
+     * @author liangli
+     * @date 2024/9/5 15:07
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:form:add')")
+    @Log(title = "提交表单", businessType = BusinessType.INSERT)
+    @PutMapping("/add")
+    public R<Boolean> add(@RequestBody Form form) {
+        return R.ok(formService.save(form));
+    }
+
+    /**
+     * 发布表单
+     *
+     * @param id 表单ID
+     * @return {@link R<Boolean>}
+     * @author liangli
+     * @date 2024/9/5 15:26
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:form:publish')")
+    @Log(title = "发布表单", businessType = BusinessType.INSERT)
+    @GetMapping("/publish/{id}")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> publish(@PathVariable("id") Long id) {
+        return R.ok(formService.publish(id));
+    }
+
+    /**
+     * 取消表单
+     *
+     * @param id 表单ID
+     * @return {@link R<Boolean>}
+     * @author liangli
+     * @date 2024/9/5 15:26
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:form:publish')")
+    @Log(title = "取消发布表单", businessType = BusinessType.INSERT)
+    @GetMapping("/unPublish/{id}")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> unPublish(@PathVariable("id") Long id) {
+        return R.ok(formService.unPublish(id));
+    }
+
+    /**
+     * 修改表单
+     *
+     * @param form 表单
+     * @return {@link R<Boolean>}
+     * @author liangli
+     * @date 2024/9/5 15:26
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:form:edit')")
+    @Log(title = "流程定义", businessType = BusinessType.UPDATE)
+    @PutMapping
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> edit(@RequestBody Form form) {
+        return R.ok(formService.updateById(form));
+    }
+
+    /**
+     * 删除表单
+     *
+     * @param ids 表单ID
+     * @return {@link R<Boolean>}
+     * @author liangli
+     * @date 2024/9/5 16:19
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:form:remove')")
+    @Log(title = "流程定义", businessType = BusinessType.DELETE)
+    @DeleteMapping("/{ids}")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> remove(@PathVariable List<Long> ids) {
+        return R.ok(formService.removeByIds(ids));
+    }
+
+    /**
+     * 复制表单
+     *
+     * @param id 表单ID
+     * @return {@link R<Boolean>}
+     * @author liangli
+     * @date 2024/9/5 16:19
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:form:add')")
+    @Log(title = "流程定义", businessType = BusinessType.INSERT)
+    @GetMapping("/copyDef/{id}")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Boolean> copyDef(@PathVariable("id") Long id) {
+        return R.ok(formService.copyForm(id));
+    }
+}
