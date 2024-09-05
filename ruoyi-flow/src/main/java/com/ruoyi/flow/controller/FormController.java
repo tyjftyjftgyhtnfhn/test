@@ -84,7 +84,7 @@ public class FormController extends BaseController {
      **/
     @PreAuthorize("@ss.hasPermi('flow:form:add')")
     @Log(title = "提交表单", businessType = BusinessType.INSERT)
-    @PutMapping("/add")
+    @PutMapping("/saveFormContent")
     public R<Boolean> saveFormContent(String content) {
         return R.ok(formService.updateById(FlowFactory.newForm().setFormContent(content)));
     }
