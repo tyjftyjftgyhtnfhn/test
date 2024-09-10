@@ -177,6 +177,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/flow/flow-design1',
+    component: Layout,
+    hidden: true,
+    permissions: ['flow:definition:design'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/flow/definition/warm-flow'),
+        name: 'Design',
+        meta: { title: '流程设计', activeMenu: '/flow/definition' }
+      }
+    ]
+  },
+  {
     path: '/done/doneList',
     component: Layout,
     hidden: true,

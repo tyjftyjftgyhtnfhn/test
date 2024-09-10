@@ -301,6 +301,7 @@ export default {
     handleDesign(id, isPublish) {
       const params = { disabled: isPublish === 1, pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
+      // this.$tab.openPage("流程设计", '/flow/flow-design1/index/' + id, params);
     },
 
     /** 发布按钮操作 */
