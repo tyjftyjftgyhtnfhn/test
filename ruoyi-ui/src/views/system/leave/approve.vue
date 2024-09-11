@@ -33,7 +33,7 @@
           <el-input v-else v-model="form.day" placeholder="请输入请假天数" />
         </el-form-item>
         <el-form-item label="自定义流程状态" prop="flowStatus">
-          <el-input v-model="flowStatus" placeholder="只支持整数" />
+          <el-input v-model="flowStatus"/>
           <el-tooltip class="item" effect="dark" content="warm-flow工作流默认内置了一套流程状态，如果此字段填写可以自定义流程状态">
             <i class="el-icon-question"></i>
           </el-tooltip>

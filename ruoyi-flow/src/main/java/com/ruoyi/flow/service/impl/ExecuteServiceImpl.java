@@ -1,5 +1,6 @@
 package com.ruoyi.flow.service.impl;
 
+import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.flow.mapper.WarmFlowMapper;
 import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.vo.FlowTaskVo;
@@ -11,11 +12,12 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Objects;
 
 /**
- * @author warm
- * @description: 流程执行serviceImpl
- * @date: 2023/5/29 13:09
+ * @AUTHOR WARM
+ * @DESCRIPTION: 流程执行SERVICEIMPL
+ * @DATE: 2023/5/29 13:09
  */
 @Service
 public class ExecuteServiceImpl implements ExecuteService {
@@ -29,12 +31,28 @@ public class ExecuteServiceImpl implements ExecuteService {
     }
 
     @Override
-    public List<FlowHisTask > donePage(HisTask hisTask) {
+    public List<FlowHisTask> donePage(HisTask hisTask) {
         return flowMapper.donePage(hisTask);
     }
 
     @Override
-    public List<FlowHisTask > copyPage(FlowTask flowTask) {
+    public List<FlowHisTask> copyPage(FlowTask flowTask) {
         return flowMapper.copyPage(flowTask);
+    }
+
+    /**
+     * 根据ID反显姓名
+     *
+     * @param ids 需要反显姓名的用户ID
+     * @return {@link List<SysUser>}
+     * @author liangli
+     * @date 2024/8/21 17:11
+     **/
+    @Override
+    public List<SysUser> idReverseDisplayName(Long[] ids) {
+        if (Objects.isNull(ids) || ids.length == 0) {
+            return null;
+        }
+        return flowMapper.idReverseDisplayName(ids);
     }
 }

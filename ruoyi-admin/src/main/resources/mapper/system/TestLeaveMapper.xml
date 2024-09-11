@@ -32,7 +32,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <where>  
             <if test="type != null "> and type = #{type}</if>
             <if test="day != null "> and day = #{day}</if>
-            <if test="flowStatus != null "> and flow_status = #{flowStatus}</if>
+            <if test="flowStatus != null  and flowStatus != ''"> and flow_status = #{flowStatus}</if>
             <if test="createBy != null  and createBy != ''"> and create_by = #{createBy}</if>
             <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''"> and create_time between #{params.beginCreateTime} and #{params.endCreateTime}</if>
         </where>
@@ -65,7 +65,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nodeCode != null">node_code,</if>
             <if test="nodeName != null">node_name,</if>
             <if test="nodeType != null and nodeType != ''">node_type,</if>
-            <if test="flowStatus != null">flow_status,</if>
+            <if test="flowStatus != null and flowStatus != ''">flow_status,</if>
             <if test="createBy != null">create_by,</if>
             <if test="createTime != null">create_time,</if>
             <if test="updateBy != null">update_by,</if>
@@ -83,7 +83,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nodeCode != null">#{nodeCode},</if>
             <if test="nodeName != null">#{nodeName},</if>
             <if test="nodeType != null and nodeType != ''">#{nodeType},</if>
-            <if test="flowStatus != null">#{flowStatus},</if>
+            <if test="flowStatus != null and flowStatus != ''">#{flowStatus},</if>
             <if test="createBy != null">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="updateBy != null">#{updateBy},</if>
@@ -104,7 +104,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="nodeCode != null">node_code = #{nodeCode},</if>
             <if test="nodeName != null">node_name = #{nodeName},</if>
             <if test="nodeType != null and nodeType != ''">node_type = #{nodeType},</if>
-            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
+            <if test="flowStatus != null and flowStatus != ''">flow_status = #{flowStatus},</if>
             <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateBy != null">update_by = #{updateBy},</if>

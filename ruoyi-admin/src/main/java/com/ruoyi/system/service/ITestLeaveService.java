@@ -35,7 +35,7 @@ public interface ITestLeaveService
      * @param flowStatus 自定义流程状态扩展
      * @return 结果
      */
-    public int insertTestLeave(TestLeave testLeave, Integer flowStatus);
+    public int insertTestLeave(TestLeave testLeave, String flowStatus);
 
     /**
      * 修改OA 请假申请
@@ -68,7 +68,7 @@ public interface ITestLeaveService
      * @param flowStatus 自定义流程状态扩展
      * @return
      */
-    public int submit(String id, Integer flowStatus);
+    public int submit(String id, String flowStatus);
 
     /**
      * 办理
@@ -81,7 +81,7 @@ public interface ITestLeaveService
      * @param flowStatus 自定义流程状态扩展
      * @return
      */
-    int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, Integer flowStatus);
+    int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, String flowStatus);
 
     /**
      * 终止流程，提前结束

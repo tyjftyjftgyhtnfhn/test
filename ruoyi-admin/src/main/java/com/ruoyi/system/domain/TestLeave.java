@@ -1,13 +1,13 @@
 package com.ruoyi.system.domain;
 
-import java.util.Date;
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
 import com.ruoyi.common.core.domain.BaseEntity;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.util.Date;
+import java.util.List;
 
 /**
  * OA 请假申请对象 test_leave
@@ -60,7 +60,7 @@ public class TestLeave extends BaseEntity
 
     /** 流程状态（0待提交 1审批中 2 审批通过 3自动通过 8已完成 9已退回 10失效） */
     @Excel(name = "流程状态", readConverterExp = "0=待提交,1=审批中,2=,审=批通过,8=已完成,9=已退回,1=0失效")
-    private Integer flowStatus;
+    private String flowStatus;
 
     /**抄送人*/
     private List<String> additionalHandler;
@@ -159,15 +159,16 @@ public class TestLeave extends BaseEntity
         return this;
     }
 
-    public void setFlowStatus(Integer flowStatus)
+    public void setFlowStatus(String flowStatus)
     {
         this.flowStatus = flowStatus;
     }
 
-    public Integer getFlowStatus()
+    public String getFlowStatus()
     {
         return flowStatus;
     }
+
     public void setDelFlag(String delFlag)
     {
         this.delFlag = delFlag;

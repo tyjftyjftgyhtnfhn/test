@@ -19,6 +19,7 @@ import com.warm.flow.core.entity.User;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.service.TaskService;
+import com.warm.flow.core.utils.CollUtil;
 import com.warm.flow.core.utils.IdUtils;
 import com.warm.flow.core.utils.StreamUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,7 +60,14 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     @Override
     public TestLeave selectTestLeaveById(String id)
     {
-        return testLeaveMapper.selectTestLeaveById(id);
+        TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
+        List<String> permission = FlowFactory.userService().getPermission(testLeave.getInstanceId(), "4");
+        if (CollUtil.isNotEmpty(permission)) {
+            testLeave.setAdditionalHandler(permission);
+        }else {
+            testLeave.setAdditionalHandler(new ArrayList<>());
+        }
+        return testLeave;
     }
 
     /**
@@ -81,7 +89,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
      * @return 结果
      */
     @Override
-    public int insertTestLeave(TestLeave testLeave, Integer flowStatus)
+    public int insertTestLeave(TestLeave testLeave, String flowStatus)
     {
         String id = IdUtils.nextIdStr();
         testLeave.setId(id);
@@ -94,8 +102,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
         // 自定义流程状态扩展
-        if (Objects.nonNull(flowStatus)) {
-            flowParams.setFlowStatus(flowStatus);
+        if (StringUtils.isNotEmpty(flowStatus)) {
+            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
 
         Instance instance = insService.start(id, flowParams);
@@ -161,7 +169,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public int submit(String id, Integer flowStatus) {
+    public int submit(String id, String flowStatus) {
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
@@ -175,8 +183,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
         // 自定义流程状态扩展
-        if (Objects.nonNull(flowStatus)) {
-            flowParams.setFlowStatus(flowStatus);
+        if (StringUtils.isNotEmpty(flowStatus)) {
+            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
@@ -194,7 +202,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, Integer flowStatus) {
+    public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, String flowStatus) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
@@ -217,8 +225,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
         // 自定义流程状态扩展
-        if (Objects.nonNull(flowStatus)) {
-            flowParams.setFlowStatus(flowStatus);
+        if (StringUtils.isNotEmpty(flowStatus)) {
+            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
         // 请假信息存入flowParams
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
