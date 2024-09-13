@@ -178,7 +178,7 @@ public class FormController extends BaseController {
      **/
     @PreAuthorize("@ss.hasPermi('flow:form:add')")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
-    @GetMapping("/copyDef/{id}")
+    @GetMapping("/copyForm/{id}")
     @Transactional(rollbackFor = Exception.class)
     public R<Boolean> copyDef(@PathVariable("id") Long id) {
         return R.ok(formService.copyForm(id));
