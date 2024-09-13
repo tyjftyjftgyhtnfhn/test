@@ -180,7 +180,7 @@ public class FormController extends BaseController {
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
     @GetMapping("/copyForm/{id}")
     @Transactional(rollbackFor = Exception.class)
-    public R<Boolean> copyDef(@PathVariable("id") Long id) {
+    public R<Boolean> copyForm(@PathVariable("id") Long id) {
         return R.ok(formService.copyForm(id));
     }
 }
