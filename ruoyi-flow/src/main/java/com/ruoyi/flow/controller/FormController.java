@@ -85,7 +85,7 @@ public class FormController extends BaseController {
     @PreAuthorize("@ss.hasPermi('flow:form:add')")
     @Log(title = "提交表单", businessType = BusinessType.INSERT)
     @PutMapping("/saveFormContent")
-    public R<Boolean> saveFormContent(String content) {
+    public R<Boolean> saveFormContent(@RequestBody String content) {
         return R.ok(formService.updateById(FlowFactory.newForm().setFormContent(content)));
     }
 
@@ -146,7 +146,7 @@ public class FormController extends BaseController {
      **/
     @PreAuthorize("@ss.hasPermi('flow:form:edit')")
     @Log(title = "流程定义", businessType = BusinessType.UPDATE)
-    @PutMapping
+    @PutMapping("/edit")
     @Transactional(rollbackFor = Exception.class)
     public R<Boolean> edit(@RequestBody Form form) {
         return R.ok(formService.updateById(form));
@@ -178,7 +178,7 @@ public class FormController extends BaseController {
      **/
     @PreAuthorize("@ss.hasPermi('flow:form:add')")
     @Log(title = "流程定义", businessType = BusinessType.INSERT)
-    @GetMapping("/copyForm/{id}")
+    @PostMapping("/copyForm/{id}")
     @Transactional(rollbackFor = Exception.class)
     public R<Boolean> copyForm(@PathVariable("id") Long id) {
         return R.ok(formService.copyForm(id));
