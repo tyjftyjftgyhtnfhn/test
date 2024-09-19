@@ -47,8 +47,9 @@
           :content="userNameList"
           :disabled="!disabled"
         >
-          <el-form-item label="权限标识">
-            <el-select v-model="form.permissionFlag" multiple collapse-tags :disabled="disabled" :clearable="!disabled" filterable v-if="form.collaborativeWay === '1'">
+          <el-form-item label="办理人选择">
+            <el-select v-model="form.permissionFlag" multiple collapse-tags :disabled="disabled"  allow-create
+                       :clearable="!disabled" filterable v-if="form.collaborativeWay === '1'">
               <el-option-group
                 v-for="groupOption in groupOptions"
                 :key="groupOption.label"
