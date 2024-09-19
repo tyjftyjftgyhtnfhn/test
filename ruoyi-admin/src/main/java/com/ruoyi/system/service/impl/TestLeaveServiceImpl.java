@@ -189,6 +189,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
+        variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
 
         Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
