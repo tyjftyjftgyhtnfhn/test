@@ -189,6 +189,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
+        variable.put("handler1", "100");
+        variable.put("handler2", "101");
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
 
