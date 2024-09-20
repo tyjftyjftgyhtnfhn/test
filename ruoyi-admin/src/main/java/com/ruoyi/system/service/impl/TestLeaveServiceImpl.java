@@ -189,8 +189,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("testLeave", testLeave);
-        variable.put("handler1", "100");
-        variable.put("handler2", "101");
+        variable.put("handler", "100");
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
 
@@ -259,9 +258,14 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         return testLeaveMapper.updateTestLeave(testLeave);
     }
 
+    public String evalVariable() {
+        return "101";
+    }
+
     private String  getFlowType(TestLeave testLeave) {
         List<SysDictData> leaveType = sysDictTypeService.selectDictDataByType("leave_type");
         Map<String, String> map = StreamUtils.toMap(leaveType, SysDictData::getDictValue, SysDictData::getRemark);
         return map.get(testLeave.getType().toString());
     }
+
 }
