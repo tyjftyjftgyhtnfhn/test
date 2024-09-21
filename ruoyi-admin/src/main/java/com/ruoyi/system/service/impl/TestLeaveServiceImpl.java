@@ -258,10 +258,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         return testLeaveMapper.updateTestLeave(testLeave);
     }
 
-    public String evalVariable() {
-        return "101";
-    }
-
     private String  getFlowType(TestLeave testLeave) {
         List<SysDictData> leaveType = sysDictTypeService.selectDictDataByType("leave_type");
         Map<String, String> map = StreamUtils.toMap(leaveType, SysDictData::getDictValue, SysDictData::getRemark);

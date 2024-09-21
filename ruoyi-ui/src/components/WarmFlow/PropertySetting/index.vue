@@ -76,15 +76,24 @@ export default {
         let skipCondition = n.properties.skipCondition
         let conditionSpl = skipCondition ? skipCondition.split('@@|') : []
         let conditionSplTwo = conditionSpl && conditionSpl.length > 0 ? conditionSpl[1]: []
+        let condition, conditionType, conditionValue = '';
+        if (conditionSpl && conditionSpl.length > 0 && conditionSpl[0] === '@@spel') {
+          conditionType = 'spel'
+          conditionValue = conditionSplTwo
+        } else if (conditionSpl && conditionSpl.length > 0 && conditionSpl[0] !== '@@spel') {
+          condition = conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[0] : ''
+          conditionType = conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[1] : ''
+          conditionValue = conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[2] : ''
+        }
         if (n.type === 'skip') {
           this.form = {
             nodeType: n.type,
             skipType: n.properties.skipType,
             skipName: n.properties.skipName,
             skipCondition: skipCondition,
-            condition: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[0] : '',
-            conditionType: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[1] : '',
-            conditionValue: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[2] : ''
+            condition: condition,
+            conditionType: conditionType,
+            conditionValue: conditionValue
           }
         } else {
           let nodeRatio = n.properties.nodeRatio || "";
