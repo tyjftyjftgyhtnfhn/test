@@ -22,14 +22,13 @@ public class FinishListener implements Listener {
     private static final Logger log = LoggerFactory.getLogger(StartListener.class);
 
     @Override
-    public void notify(ListenerVariable variable) {
+    public void notify(ListenerVariable listenerVariable) {
         log.info("完成监听器");
-        Instance instance = variable.getInstance();
-        Map<String, Object> testLeaveMap = variable.getVariable();
-        if (StringUtils.isNotNull(testLeaveMap)) {
-            TestLeave testLeave = (TestLeave) testLeaveMap.get("testLeave");
+        Instance instance = listenerVariable.getInstance();
+        Map<String, Object> variable = listenerVariable.getVariable();
+        if (StringUtils.isNotNull(variable)) {
+            TestLeave testLeave = (TestLeave) variable.get("businessData");
         }
-        /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中更新了，这里就不用更新了*/
 //        testLeave.setNodeCode(instance.getNodeCode());
 //        testLeave.setNodeName(instance.getNodeName());
 //        testLeave.setFlowStatus(instance.getFlowStatus());

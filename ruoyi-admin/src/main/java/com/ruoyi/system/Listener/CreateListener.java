@@ -19,15 +19,15 @@ public class CreateListener implements Listener {
     @Resource
     private TestLeaveMapper testLeaveMapper;
 
-    private static final Logger log = LoggerFactory.getLogger(StartListener.class);
+    private static final Logger log = LoggerFactory.getLogger(CreateListener.class);
 
     @Override
-    public void notify(ListenerVariable variable) {
+    public void notify(ListenerVariable listenerVariable) {
         log.info("创建监听器");
-        Instance instance = variable.getInstance();
-        Map<String, Object> testLeaveMap = variable.getVariable();
-        if (StringUtils.isNotNull(testLeaveMap)) {
-            TestLeave testLeave = (TestLeave) testLeaveMap.get("testLeave");
+        Instance instance = listenerVariable.getInstance();
+        Map<String, Object> variable = listenerVariable.getVariable();
+        if (StringUtils.isNotNull(variable)) {
+            TestLeave testLeave = (TestLeave) variable.get("testLeave");
         }
         log.info("创建监听器结束");
     }

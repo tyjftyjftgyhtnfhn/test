@@ -37,10 +37,10 @@ public class GlobalAssignmentListener implements Listener {
     private static final Logger log = LoggerFactory.getLogger(GlobalAssignmentListener.class);
 
     @Override
-    public void notify(ListenerVariable variable) {
+    public void notify(ListenerVariable listenerVariable) {
         log.info("全局分派监听器开始执行......");
-        List<Task> tasks = variable.getNextTasks();
-        Instance instance = variable.getInstance();
+        List<Task> tasks = listenerVariable.getNextTasks();
+        Instance instance = listenerVariable.getInstance();
         if (CollUtil.isNotEmpty(tasks)) {
             for (Task task : tasks) {
                 List<String> permissionList = task.getPermissionList();
