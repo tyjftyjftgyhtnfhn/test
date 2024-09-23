@@ -43,6 +43,7 @@ public class GlobalStartListener implements Listener {
     public void notify(ListenerVariable listenerVariable) {
         log.info("全局开始监听器");
 
+        /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中传值了，这里就不用设置*/
         FlowParams flowParams = listenerVariable.getFlowParams();
         LoginUser user = SecurityUtils.getLoginUser();
         // 设置当前办理人id

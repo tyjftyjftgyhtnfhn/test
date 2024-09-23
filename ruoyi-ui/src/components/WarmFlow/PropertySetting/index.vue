@@ -97,7 +97,9 @@ export default {
           }
         } else {
           let nodeRatio = n.properties.nodeRatio || "";
-          n.properties.collaborativeWay = nodeRatio === "0.000" ? "1" : nodeRatio === "100.000" ? "3" : nodeRatio ? "2" : "1";
+          if (!n.properties.collaborativeWay) {
+            n.properties.collaborativeWay = nodeRatio === "0.000" ? "1" : nodeRatio === "100.000" ? "3" : nodeRatio ? "2" : "1";
+          }
           n.properties.formCustom = JSON.stringify(n.properties) === "{}" ? "N" : (n.properties.formCustom || "");
           this.form = {
             nodeType: n.type,

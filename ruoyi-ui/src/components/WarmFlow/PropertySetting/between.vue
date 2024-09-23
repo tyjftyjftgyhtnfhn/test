@@ -14,19 +14,19 @@
       <slot name="form-item-task-collaborativeWay" :model="form" field="collaborativeWay">
         <el-form-item label="协作方式">
           <el-radio-group v-model="form.collaborativeWay" @change="collaborativeWayChange">
-            <el-radio label="1">
+            <el-radio label="1" v-if="form.collaborativeWay ==='1'">
               或签
               <el-tooltip class="item" effect="dark" content="只需一个人审批">
                 <i class="el-icon-question" style="color: #000"></i>
               </el-tooltip>
             </el-radio>
-            <el-radio label="2">
+            <el-radio label="2" v-if="form.collaborativeWay ==='2'">
               票签
               <el-tooltip class="item" effect="dark" content="部分办理人审批，只支持选择用户">
                 <i class="el-icon-question" style="color: #000"></i>
               </el-tooltip>
             </el-radio>
-            <el-radio label="3">
+            <el-radio label="3" v-if="form.collaborativeWay ==='3'">
               会签
               <el-tooltip class="item" effect="dark" content="所有办理都需要审批，只支持选择用户">
                 <i class="el-icon-question" style="color: #000"></i>
