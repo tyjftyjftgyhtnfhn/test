@@ -67,6 +67,7 @@ export default {
       drawer: false,
       form: {},
       objId: undefined,
+      nodeCode: null
     }
   },
   watch: {
@@ -110,20 +111,8 @@ export default {
         }
       }
     },
-    'form.nodeCode' (n, o) {
-      // 监听节点编码变量并更新
-      if (n && o) {
-        if (['skip'].includes(this.node.type)) {
-          if (!this.lf.getEdgeModelById(n)) {
-            this.lf.changeEdgeId(o, n)
-          }
-        } else {
-          if (!this.lf.getNodeModelById(n)) {
-            this.lf.changeNodeId(o, n)
-          }
-        }
-        this.objId = n
-      }
+    'form.nodeCode' (n) {
+      this.nodeCode = n;
     },
     'form.skipType' (n) {
       // 监听跳转属性变化并更新
@@ -225,6 +214,18 @@ export default {
       this.drawer = true
     },
     handleClose () {
+      // 监听节点编码变量并更新
+      if (this.nodeCode && this.objId) {
+        if (['skip'].includes(this.node?.type)) {
+          if (!this.lf.getEdgeModelById(this.nodeCode)) {
+            this.lf.changeEdgeId(this.objId, this.nodeCode)
+          }
+        } else {
+          if (!this.lf.getNodeModelById(this.nodeCode)) {
+            this.lf.changeNodeId(this.objId, this.nodeCode)
+          }
+        }
+      }
       if (this.node?.type === "between") {
         this.$refs.between.$refs.form.validate(valid => {
           if (valid) {
