@@ -62,9 +62,10 @@ export function handle(data, taskId, skipType, message, nodeCode, flowStatus) {
 }
 
 // 终止流程
-export function termination(instanceId) {
+export function termination(data) {
   return request({
-    url: '/system/leave/termination/' + instanceId,
-    method: 'get'
+    url: '/system/leave/termination',
+    method: 'post',
+    data: data
   })
 }

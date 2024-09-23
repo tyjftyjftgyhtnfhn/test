@@ -129,13 +129,13 @@ public class TestLeaveController extends BaseController
     /**
      * 终止流程，提前结束
      *
-     * @param instanceId
+     * @param testLeave
      * @return
      */
-    @GetMapping("/termination/{instanceId}")
+    @PostMapping("/termination")
     @Transactional(rollbackFor = Exception.class)
-    public AjaxResult termination(@PathVariable("instanceId") Long instanceId) {
-        return toAjax(testLeaveService.termination(instanceId));
+    public AjaxResult termination(@RequestBody TestLeave testLeave) {
+        return toAjax(testLeaveService.termination(testLeave));
     }
 
 }

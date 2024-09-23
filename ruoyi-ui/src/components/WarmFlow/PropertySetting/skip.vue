@@ -16,8 +16,8 @@
       </slot>
       <slot name="form-item-task-skipCondition" v-if="skipConditionShow" :model="form" field="skipCondition">
         <el-form-item label="跳转条件">
-          <el-input v-model="form.condition" placeholder="条件名" style="width: 25%"/>
-          <el-select v-model="form.conditionType" placeholder="请选择条件方式" style="width: 40%;margin-left: 5px">
+          <el-input v-model="form.condition"  v-if="!spelFlag" placeholder="条件名" style="width: 20%"/>
+          <el-select v-model="form.conditionType" placeholder="请选择条件方式" style="width: 35%;margin-left: 1%" @change="changeOper">
             <el-option label="大于" value="gt"/>
             <el-option label="大于等于" value="ge"/>
             <el-option label="等于" value="eq"/>
@@ -26,8 +26,9 @@
             <el-option label="小于等于" value="le"/>
             <el-option label="包含" value="like"/>
             <el-option label="不包含" value="notNike"/>
+            <el-option label="spel表达式" value="spel"/>
           </el-select>
-          <el-input v-model="form.conditionValue" placeholder="条件值" style="width: 25%;margin-left: 5px"/>
+          <el-input v-model="form.conditionValue" placeholder="条件值" style="width: 42%;margin-left: 1%;margin-right: 1%;"/>
         </el-form-item>
 
       </slot>
@@ -36,9 +37,6 @@
 </template>
 
 <script>
-import {listRole} from "@/api/system/role";
-import {listUser} from "@/api/system/user";
-import {listDept} from "@/api/system/dept";
 
 export default {
   name: "Skip",
@@ -60,24 +58,37 @@ export default {
   },
   data () {
     return {
+      spelFlag: false,
       form: this.value,
     }
   },
   watch: {
     form: {
       handler (n) {
-        n.skipCondition = "@@" + (n.conditionType ? n.conditionType : '') + "@@|"
-          + (n.condition ? n.condition : '') + "@@"
-          + (n.conditionType ? n.conditionType : '') + "@@"
+        let skipCondition = n.skipCondition;
+        skipCondition = "@@" + n.conditionType + "@@|";
+        if (n.conditionType !== 'spel') {
+          skipCondition = skipCondition
+            + (n.condition ? n.condition : '') + "@@"
+            + n.conditionType + "@@";
+        }
+        n.skipCondition = skipCondition
           + (n.conditionValue ? n.conditionValue : '')
+
         this.$emit('change', n)
       },
       deep: true
     }
   },
   created() {
+    if (this.value.conditionType === 'spel') {
+      this.spelFlag = true;
+    }
   },
   methods: {
+    changeOper(obj) {
+      this.spelFlag = obj === 'spel';
+    }
   }
 }
 </script>
