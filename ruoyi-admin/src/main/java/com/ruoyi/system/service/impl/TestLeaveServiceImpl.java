@@ -4,6 +4,8 @@ import com.alibaba.fastjson2.JSON;
 import com.ruoyi.common.core.domain.entity.SysDictData;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.system.GlobalListener.GlobalFinishListener;
+import com.ruoyi.system.GlobalListener.GlobalStartListener;
 import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.mapper.TestLeaveMapper;
 import com.ruoyi.system.service.ISysDictTypeService;
@@ -152,6 +154,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int submit(String id, String flowStatus) {
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         FlowParams flowParams = FlowParams.build().skipType(SkipType.PASS.getKey());
+        /** 设置办理人id、所拥有的权限等操作，可在此处设置, 本案例放在全局全局开始监听器中{@link GlobalStartListener}*/
+
         // 自定义流程状态扩展
         if (StringUtils.isNotEmpty(flowStatus)) {
             flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
@@ -164,6 +168,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         flowParams.variable(variable);
 
         Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
+        /** 业务表新增或者更新操作，可在此处设置, 本案例放在全局完成监听器中{@link GlobalFinishListener}*/
+
         return instance != null? 1 : 0;
     }
 
@@ -175,7 +181,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
                 .skipType(skipType)
                 .nodeCode(nodeCode)
                 .message(message);
-
+        /** 设置办理人id、所拥有的权限等操作，可在此处设置, 本案例放在全局开始监听器中{@link GlobalStartListener}*/
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("businessData", testLeave);
@@ -188,6 +194,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 请假信息存入flowParams
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
+        /** 业务表新增或者更新操作，可在此处设置, 本案例放在全局完成监听器中{@link GlobalFinishListener}*/
+
         return instance != null? 1 : 0;
     }
 
@@ -196,7 +204,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         variable.put("businessData", testLeave);
         FlowParams flowParams = new FlowParams().variable(variable).message("终止流程");
+        /** 设置办理人id、所拥有的权限等操作，可在此处设置, 本案例放在全局开始监听器中{@link GlobalStartListener}*/
         Instance instance = insService.termination(testLeave.getInstanceId(), flowParams);
+        /** 业务表新增或者更新操作，可在此处设置, 本案例放在全局完成监听器中{@link GlobalFinishListener}*/
+
         return instance != null? 1 : 0;
     }
 
