@@ -185,8 +185,8 @@ export const dynamicRoutes = [
       {
         path: 'index/:id(\\d+)',
         component: () => import('@/views/flow/definition/warm-flow'),
-        name: 'Design',
-        meta: { title: '流程设计', activeMenu: '/flow/definition' }
+        name: 'WarmFlow',
+        meta: { title: '流程设计(开发中)', activeMenu: '/flow/definition' }
       }
     ]
   },
