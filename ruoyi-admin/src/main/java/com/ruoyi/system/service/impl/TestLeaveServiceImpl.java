@@ -97,6 +97,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         variable.put("businessData", testLeave);
         variable.put("flag", String.valueOf(testLeave.getDay()));
+        variable.put("handler1", "100");
+        variable.put("handler2", "101");
         flowParams.variable(variable);
         // 自定义流程状态扩展
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -163,7 +165,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         variable.put("businessData", testLeave);
-        variable.put("handler", "100");
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
 
