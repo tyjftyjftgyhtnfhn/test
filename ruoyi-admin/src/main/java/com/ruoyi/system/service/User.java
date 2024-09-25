@@ -1,0 +1,32 @@
+package com.ruoyi.system.service;
+
+import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
+
+/**
+ * 用户类
+ */
+@Component("user")
+public class User {
+
+    /**
+     * spel条件表达：判断大于等4
+     * @param flag 待判断的字符串
+     * @return boolean
+     */
+    public boolean eval(String flag) {
+        BigDecimal a = new BigDecimal(flag);
+        BigDecimal b = new BigDecimal("4");
+        return a.compareTo(b) > 0;
+    }
+
+    /**
+     * spel办理人变量表达式
+     * @param handler2 办理人
+     * @return String
+     */
+    public String evalVar(String handler2) {
+        return handler2;
+    }
+}

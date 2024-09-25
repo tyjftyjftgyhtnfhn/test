@@ -30,10 +30,10 @@ public class GlobalCreateListener implements Listener {
     private static final Logger log = LoggerFactory.getLogger(GlobalCreateListener.class);
 
     @Override
-    public void notify(ListenerVariable variable) {
+    public void notify(ListenerVariable listenerVariable) {
         log.info("全局创建监听器");
-        Instance instance = variable.getInstance();
-        Map<String, Object> testLeaveMap = variable.getVariable();
+        Instance instance = listenerVariable.getInstance();
+        Map<String, Object> variable = listenerVariable.getVariable();
         log.info("全局创建监听器结束");
     }
 }

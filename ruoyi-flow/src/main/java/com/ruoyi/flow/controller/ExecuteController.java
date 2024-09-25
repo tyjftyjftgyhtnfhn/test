@@ -187,10 +187,16 @@ public class ExecuteController extends BaseController {
                     return "角色:" + name;
                 }
             } else {
-                String name = userMap.get(Long.valueOf(id));
-                if (StringUtils.isNotEmpty(name)) {
-                    return "用户:" + name;
+                try {
+                    long parseLong = Long.parseLong(id);
+                    String name = userMap.get(parseLong);
+                    if (StringUtils.isNotEmpty(name)) {
+                        return "用户:" + name;
+                    }
+                } catch (NumberFormatException e) {
+                    return id;
                 }
+
             }
         }
         return "";

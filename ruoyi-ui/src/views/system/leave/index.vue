@@ -152,7 +152,7 @@
             size="mini"
             type="text"
             v-if="scope.row.nodeType !== 2"
-            @click="termination(scope.row.instanceId)"
+            @click="termination(scope.row)"
             v-hasPermi="['system:leave:submit']"
           >终止</el-button>
           <el-button
@@ -434,8 +434,8 @@ export default {
     },
 
     /** 终止按钮操作 */
-    termination(instanceId) {
-      termination(instanceId).then(() => {
+    termination(row) {
+      termination(row).then(() => {
         this.$modal.msgSuccess("终止成功");
         this.getList();
       })

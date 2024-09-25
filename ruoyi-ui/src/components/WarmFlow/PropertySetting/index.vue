@@ -67,6 +67,7 @@ export default {
       drawer: false,
       form: {},
       objId: undefined,
+      nodeCode: null
     }
   },
   watch: {
@@ -76,19 +77,30 @@ export default {
         let skipCondition = n.properties.skipCondition
         let conditionSpl = skipCondition ? skipCondition.split('@@|') : []
         let conditionSplTwo = conditionSpl && conditionSpl.length > 0 ? conditionSpl[1]: []
+        let condition, conditionType, conditionValue = '';
+        if (conditionSpl && conditionSpl.length > 0 && conditionSpl[0] === '@@spel') {
+          conditionType = 'spel'
+          conditionValue = conditionSplTwo
+        } else if (conditionSpl && conditionSpl.length > 0 && conditionSpl[0] !== '@@spel') {
+          condition = conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[0] : ''
+          conditionType = conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[1] : ''
+          conditionValue = conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[2] : ''
+        }
         if (n.type === 'skip') {
           this.form = {
             nodeType: n.type,
             skipType: n.properties.skipType,
             skipName: n.properties.skipName,
             skipCondition: skipCondition,
-            condition: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[0] : '',
-            conditionType: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[1] : '',
-            conditionValue: conditionSplTwo && conditionSplTwo.length > 0 ? conditionSplTwo.split("@@")[2] : ''
+            condition: condition,
+            conditionType: conditionType,
+            conditionValue: conditionValue
           }
         } else {
           let nodeRatio = n.properties.nodeRatio || "";
-          n.properties.collaborativeWay = nodeRatio === "0.000" ? "1" : nodeRatio === "100.000" ? "3" : nodeRatio ? "2" : "1";
+          if (!n.properties.collaborativeWay) {
+            n.properties.collaborativeWay = nodeRatio === "0.000" ? "1" : nodeRatio === "100.000" ? "3" : nodeRatio ? "2" : "1";
+          }
           n.properties.formCustom = JSON.stringify(n.properties) === "{}" ? "N" : (n.properties.formCustom || "");
           this.form = {
             nodeType: n.type,
@@ -99,20 +111,8 @@ export default {
         }
       }
     },
-    'form.nodeCode' (n, o) {
-      // 监听节点编码变量并更新
-      if (n && o) {
-        if (['skip'].includes(this.node.type)) {
-          if (!this.lf.getEdgeModelById(n)) {
-            this.lf.changeEdgeId(o, n)
-          }
-        } else {
-          if (!this.lf.getNodeModelById(n)) {
-            this.lf.changeNodeId(o, n)
-          }
-        }
-        this.objId = n
-      }
+    'form.nodeCode' (n) {
+      this.nodeCode = n;
     },
     'form.skipType' (n) {
       // 监听跳转属性变化并更新
@@ -214,6 +214,18 @@ export default {
       this.drawer = true
     },
     handleClose () {
+      // 监听节点编码变量并更新
+      if (this.nodeCode && this.objId) {
+        if (['skip'].includes(this.node?.type)) {
+          if (!this.lf.getEdgeModelById(this.nodeCode)) {
+            this.lf.changeEdgeId(this.objId, this.nodeCode)
+          }
+        } else {
+          if (!this.lf.getNodeModelById(this.nodeCode)) {
+            this.lf.changeNodeId(this.objId, this.nodeCode)
+          }
+        }
+      }
       if (this.node?.type === "between") {
         this.$refs.between.$refs.form.validate(valid => {
           if (valid) {
