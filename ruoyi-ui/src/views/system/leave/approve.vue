@@ -87,6 +87,12 @@ export default {
       default: false,
     },
 
+    /* 是否显示任意任意跳转选择框 */
+    showAnyNode: {
+      type: Boolean,
+      default: false,
+    },
+
     /* 传递的testLeaveVo数据 */
     testLeaveVo: {
       type: Object,
@@ -101,8 +107,6 @@ export default {
       open: false,
       // 表单参数
       form: {},
-      // 是否显示弹出层
-      showAnyNode: false,
       // 是否显示弹出层
       anyNode: [],
       // 指定跳转节点
@@ -141,12 +145,13 @@ export default {
           this.$modal.alertWarning("待办任务不存在");
         }
         this.form = response.data;
-        anyNodeList(this.form.instanceId, this.form.nodeCode).then(response => {
-          if (response.code === 200 && response.data !== null && response.data !== undefined) {
-            this.showAnyNode = true;
-            this.anyNode = response.data;
-          }
-        });
+        if (this.showAnyNode) {
+          anyNodeList(this.form.instanceId).then(response => {
+            if (response.code === 200 && response.data !== null && response.data !== undefined) {
+              this.anyNode = response.data;
+            }
+          });
+        }
       });
     }
     this.title = "办理"

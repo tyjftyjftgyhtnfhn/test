@@ -84,14 +84,6 @@
           </el-form-item>
         </el-tooltip>
       </slot>
-      <slot name="form-item-task-skipAnyNode" :model="form" field="skipAnyNode">
-        <el-form-item label="是否可以跳转任意节点">
-          <el-radio-group v-model="form.skipAnyNode">
-            <el-radio label="N">否</el-radio>
-            <el-radio label="Y">是</el-radio>
-          </el-radio-group>
-        </el-form-item>
-      </slot>
       <slot name="form-item-task-listenerType" :model="form" field="listenerType">
         <el-form-item label="监听器类型">
           <el-select v-model="form.listenerType" multiple>

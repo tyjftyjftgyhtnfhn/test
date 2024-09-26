@@ -16,10 +16,8 @@ import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
 import com.warm.flow.core.FlowFactory;
-import com.warm.flow.core.constant.FlowCons;
 import com.warm.flow.core.entity.*;
 import com.warm.flow.core.enums.CooperateType;
-import com.warm.flow.core.enums.NodeType;
 import com.warm.flow.core.enums.UserType;
 import com.warm.flow.core.service.*;
 import com.warm.flow.core.utils.StreamUtils;
@@ -245,17 +243,10 @@ public class ExecuteController extends BaseController {
      * 查询跳转任意节点列表
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:doneList')")
-    @GetMapping("/anyNodeList/{instanceId}/{nodeCode}")
-    public R<List<Node>> anyNodeList(@PathVariable("instanceId") Long instanceId
-            , @PathVariable("nodeCode") String nodeCode) {
+    @GetMapping("/anyNodeList/{instanceId}")
+    public R<List<Node>> anyNodeList(@PathVariable("instanceId") Long instanceId) {
         Instance instance = insService.getById(instanceId);
-        Node node = nodeService.getOne(FlowFactory.newNode().setDefinitionId(instance.getDefinitionId()).setNodeCode(nodeCode));
-        if (FlowCons.SKIP_ANY_N.equals(node.getSkipAnyNode())) {
-            return R.ok();
-        }
         List<Node> nodeList = nodeService.list(FlowFactory.newNode().setDefinitionId(instance.getDefinitionId()));
-        nodeList = StreamUtils.filter(nodeList, n -> (NodeType.isBetween(n.getNodeType())
-                || NodeType.isEnd(n.getNodeType())) && !nodeCode.equals(n.getNodeCode()));
         return R.ok(nodeList);
     }
 
