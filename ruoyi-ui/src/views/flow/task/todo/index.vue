@@ -72,6 +72,12 @@
           <el-button
             size="mini"
             type="text"
+            @click="skipAny(scope.row)"
+            v-hasPermi="['flow:execute:handle']"
+          >任意跳转</el-button>
+          <el-button
+            size="mini"
+            type="text"
             @click="transferShow(scope.row, '转办')"
             v-hasPermi="['flow:execute:handle']"
           >转办</el-button>
@@ -122,7 +128,8 @@
       @pagination="getList"
     />
 
-    <component v-bind:is="approve" v-model="businessId" :taskId="taskId" @refresh="getList"></component>
+    <component v-bind:is="approve" v-model="businessId" :taskId="taskId" :showAnyNode="showAnyNode"
+               @refresh="getList"></component>
     <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
       <img :src="imgUrl" width="100%" style="margin:0 auto"/>
     </el-dialog>
@@ -168,6 +175,7 @@ export default {
       approve: null,
       taskId: "",
       businessId: "",
+      showAnyNode: false,
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -223,6 +231,7 @@ export default {
     handle(row) {
       this.taskId = row.id
       this.businessId = row.businessId
+      this.showAnyNode = false
       if(!row.formPath){
         row.formPath='system/leave/approve.vue'
       }
@@ -232,6 +241,22 @@ export default {
         this.approve = (resolve) => require([`@/views/${row.formPath}`], resolve)
       }
     },
+
+    /** 办理按钮操作 */
+    skipAny(row) {
+      this.taskId = row.id
+      this.businessId = row.businessId
+      this.showAnyNode = true
+      if(!row.formPath){
+        row.formPath='system/leave/approve.vue'
+      }
+
+      if (row.formCustom == 'N') {
+        // 实际情况是，不同条件对应不同的页面，所以用动态组件
+        this.approve = (resolve) => require([`@/views/${row.formPath}`], resolve)
+      }
+    },
+
     toFlowImage(instanceId) {
       flowImage(instanceId).then(response => {
         this.flowChart = true

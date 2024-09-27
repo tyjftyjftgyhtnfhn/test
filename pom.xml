@@ -31,7 +31,7 @@
         <poi.version>4.1.2</poi.version>
         <velocity.version>2.3</velocity.version>
         <jwt.version>0.9.1</jwt.version>
-        <warm-flow>1.2.8</warm-flow>
+        <warm-flow>1.2.9</warm-flow>
     </properties>
 
     <!-- 依赖声明 -->

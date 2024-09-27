@@ -84,21 +84,12 @@
           </el-form-item>
         </el-tooltip>
       </slot>
-      <slot name="form-item-task-skipAnyNode" :model="form" field="skipAnyNode">
-        <el-form-item label="是否可以跳转任意节点">
-          <el-radio-group v-model="form.skipAnyNode">
-            <el-radio label="N">否</el-radio>
-            <el-radio label="Y">是</el-radio>
-          </el-radio-group>
-        </el-form-item>
-      </slot>
       <slot name="form-item-task-listenerType" :model="form" field="listenerType">
         <el-form-item label="监听器类型">
           <el-select v-model="form.listenerType" multiple>
             <el-option label="任务创建" value="create"></el-option>
             <el-option label="任务开始办理" value="start"></el-option>
             <el-option label="分派监听器" value="assignment"></el-option>
-            <el-option label="权限认证" value="permission"></el-option>
             <el-option label="任务完成" value="finish"></el-option>
           </el-select>
         </el-form-item>

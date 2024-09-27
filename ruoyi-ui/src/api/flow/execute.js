@@ -36,9 +36,9 @@ export function doneList(instanceId) {
 }
 
 // 查询跳转任意节点列表
-export function anyNodeList(instanceId, nodeCode) {
+export function anyNodeList(instanceId) {
   return request({
-    url: '/flow/execute/anyNodeList/' + instanceId + '/' + nodeCode,
+    url: '/flow/execute/anyNodeList/' + instanceId,
     method: 'get'
   })
 }
