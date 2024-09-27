@@ -90,7 +90,6 @@
             <el-option label="任务创建" value="create"></el-option>
             <el-option label="任务开始办理" value="start"></el-option>
             <el-option label="分派监听器" value="assignment"></el-option>
-            <el-option label="权限认证" value="permission"></el-option>
             <el-option label="任务完成" value="finish"></el-option>
           </el-select>
         </el-form-item>
