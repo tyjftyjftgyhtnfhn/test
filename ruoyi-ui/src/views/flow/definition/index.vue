@@ -17,6 +17,14 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="流程类别" prop="category">
+        <el-input
+          v-model="queryParams.category"
+          placeholder="请输入流程类别"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
       <el-form-item label="流程版本" prop="version">
         <el-input
           v-model="queryParams.version"
@@ -67,7 +75,7 @@
           <el-tag>{{scope.row.version}}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="扩展字段" align="center" prop="ext" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程类别" align="center" prop="category" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="是否发布" align="center" prop="isPublish" width="140" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.is_publish" :value="scope.row.isPublish"/>
