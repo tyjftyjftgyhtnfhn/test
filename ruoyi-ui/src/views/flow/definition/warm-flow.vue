@@ -12,7 +12,7 @@ export default {
     };
   },
   mounted() {
-    this.url = `${process.env.VUE_APP_IFRAME_URL}/flow-design/index/${this.$route.params.id}?disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
+    this.url = `http://localhost:80/dev-api/warm-flow/index/${this.$route.params.id}?disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
     this.iframeLoaded();
   },
   methods: {

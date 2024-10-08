@@ -178,7 +178,7 @@ public class DefController extends BaseController {
     @Log(title = "获取流程定义xml字符串", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
     @GetMapping("/xmlString/{id}")
-    public R<String> xmlString(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
+    public R<String> xmlString(@PathVariable("id") Long id) {
         return R.ok(defService.xmlString(id));
     }
 
