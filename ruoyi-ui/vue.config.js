@@ -41,7 +41,7 @@ module.exports = {
           ['^' + process.env.VUE_APP_BASE_API]: ''
         }
       },
-      "/warmjars/warm_flow": {
+      "/warmjars/flow": {
         target: 'http://localhost:8080',
         changeOrigin: true,
         ws: false,
