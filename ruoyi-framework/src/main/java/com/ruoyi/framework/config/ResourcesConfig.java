@@ -7,13 +7,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.CacheControl;
+import org.springframework.http.MediaType;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
-import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.config.annotation.*;
 
 import java.util.concurrent.TimeUnit;
 
@@ -28,6 +26,9 @@ public class ResourcesConfig implements WebMvcConfigurer
     @Autowired
     private RepeatSubmitInterceptor repeatSubmitInterceptor;
 
+
+
+
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry)
     {
@@ -36,9 +37,14 @@ public class ResourcesConfig implements WebMvcConfigurer
                 .addResourceLocations("file:" + RuoYiConfig.getProfile() + "/");
 
         /** swagger配置 */
-        registry.addResourceHandler("/swagger-ui/**", "/static/**")
-                .addResourceLocations("classpath:/META-INF/resources/webjars/springfox-swagger-ui/", "classpath:/static/")
+        registry.addResourceHandler("/swagger-ui/**")
+                .addResourceLocations("classpath:/META-INF/resources/webjars/springfox-swagger-ui/")
                 .setCacheControl(CacheControl.maxAge(5, TimeUnit.HOURS).cachePublic());
+
+        /** warm-flow配置 */
+        registry.addResourceHandler("/warmjars/**")
+                .addResourceLocations("classpath:/META-INF/resources/");
+
     }
 
     /**
@@ -76,6 +82,8 @@ public class ResourcesConfig implements WebMvcConfigurer
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
         // 将所有未匹配的请求重定向到index.html
-        registry.addViewController("/warm-flow/index/**").setViewName("forward:/index.html");
+        registry.addViewController("/warmjars/warm-flow/index/**")
+                .setViewName("forward:/index.html");
     }
+
 }

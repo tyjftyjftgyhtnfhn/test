@@ -1,5 +1,5 @@
 <template>
-  <i-frame :src="url" />
+  <i-frame :src="url"/>
 </template>
 <script>
 import iFrame from "@/components/iFrame/index";
@@ -12,7 +12,8 @@ export default {
     };
   },
   mounted() {
-    this.url = `http://localhost:80/dev-api/warm-flow/index/${this.$route.params.id}?disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
+    this.url = `http://localhost:80/warmjars/warm-flow/index/${this.$route.params.id}?disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
+
     this.iframeLoaded();
   },
   methods: {

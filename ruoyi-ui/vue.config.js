@@ -40,7 +40,22 @@ module.exports = {
         pathRewrite: {
           ['^' + process.env.VUE_APP_BASE_API]: ''
         }
-      }
+      },
+      "/warmjars/flow": {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+        ws: false,
+        pathRewrite: {
+          '^/warmjars': '/'
+        }
+      },
+     "/warmjars": {
+        target: `http://localhost:8080/warmjars`,
+        changeOrigin: true,
+        pathRewrite: {
+          '/warmjars': ''
+        }
+      },
     },
     disableHostCheck: true
   },
