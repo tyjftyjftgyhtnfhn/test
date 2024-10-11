@@ -12,7 +12,7 @@ export default {
     };
   },
   mounted() {
-    this.url = `http://localhost:80/warm-flow-ui/warm-flow/${this.$route.params.id}?disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
+    this.url = `/warm-flow-ui/warm-flow/${this.$route.params.id}?disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
 
     this.iframeLoaded();
   },
