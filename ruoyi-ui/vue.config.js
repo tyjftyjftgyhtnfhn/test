@@ -41,11 +41,11 @@ module.exports = {
           ['^' + process.env.VUE_APP_BASE_API]: ''
         }
       },
-     "/warmjars": {
+     "/warm-flow-ui": {
         target: `http://localhost:8080`,
         changeOrigin: true,
         pathRewrite: {
-          '/warmjars': '/warmjars'
+          '/warm-flow-ui': '/warm-flow-ui'
         }
       },
     },
