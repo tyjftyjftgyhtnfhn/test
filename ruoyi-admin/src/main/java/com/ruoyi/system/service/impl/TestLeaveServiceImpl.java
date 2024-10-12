@@ -90,15 +90,20 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     @Override
     public int insertTestLeave(TestLeave testLeave, String flowStatus)
     {
+        // 设置流转参数
         String id = IdUtils.nextIdStr();
         testLeave.setId(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().flowCode(getFlowType(testLeave))
-                .handler(user.getUser().getUserId().toString());
+        FlowParams flowParams = FlowParams.build().flowCode(getFlowType(testLeave));
+        // 设置办理人唯一标识，保存为流程实例的创建人
+        flowParams.handler(user.getUser().getUserId().toString());
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递
         variable.put("businessData", testLeave);
+        // 条件表达式替换，判断是否满足某个任务的跳转条件
         variable.put("flag", String.valueOf(testLeave.getDay()));
+        // 办理人变量表达式替换
         variable.put("handler1", "100");
         variable.put("handler2", "101");
         flowParams.variable(variable);
@@ -171,10 +176,14 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     @Override
     @Transactional(rollbackFor = Exception.class)
     public int submit(String id, String flowStatus) {
+        // 设置流转参数
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
-                .skipType(SkipType.PASS.getKey());
+        // 是通过流程还是退回流程
+        FlowParams flowParams = FlowParams.build().skipType(SkipType.PASS.getKey());
+        // 作为办理人保存到历史记录表
+        flowParams.handler(user.getUser().getUserId().toString());
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
@@ -207,10 +216,16 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, String flowStatus) {
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString())
-                .skipType(skipType)
-                .nodeCode(nodeCode)
-                .message(message);
+        // 是通过流程还是退回流程
+        FlowParams flowParams = FlowParams.build().skipType(SkipType.PASS.getKey());
+        // 作为办理人保存到历史记录表
+        flowParams.handler(user.getUser().getUserId().toString());
+        // 如果需要任意跳转流程，传入此参数
+        flowParams.nodeCode(nodeCode);
+        // 作为审批意见保存到历史记录表
+        flowParams.message(message);
+
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
@@ -223,14 +238,16 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递
         variable.put("businessData", testLeave);
+        // 办理人变量表达式替换
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
         // 自定义流程状态扩展
         if (StringUtils.isNotEmpty(flowStatus)) {
             flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
-        // 请假信息存入flowParams
+        // 请假信息存入flowParams,方便查看历史审批数据
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
         // 更新请假表
@@ -246,7 +263,11 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 设置流转参数
         FlowParams flowParams = new FlowParams();
         LoginUser user = SecurityUtils.getLoginUser();
-        flowParams.message("终止流程").handler(user.getUserId().toString());
+        // 作为审批意见保存到历史记录表
+        flowParams.message("终止流程");
+        // 作为办理人保存到历史记录表
+        flowParams.handler(user.getUserId().toString());
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
@@ -259,6 +280,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
 
         Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递
         variable.put("businessData", testLeave);
         flowParams.variable(variable);
 
