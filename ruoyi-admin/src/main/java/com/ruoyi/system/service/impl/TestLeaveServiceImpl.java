@@ -129,6 +129,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
                     , testLeave.getAdditionalHandler(), "4");
             FlowFactory.userService().saveBatch(users);
         }
+        // 此处可以发送消息通知，比如短信通知，邮件通知等，代码自己实现
+
         return testLeaveMapper.insertTestLeave(testLeave);
     }
 
