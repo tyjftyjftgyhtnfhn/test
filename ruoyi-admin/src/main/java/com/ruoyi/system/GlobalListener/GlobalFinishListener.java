@@ -49,37 +49,38 @@ public class GlobalFinishListener implements Listener {
     @Override
     public void notify(ListenerVariable listenerVariable) {
         log.info("全局完成监听器");
-        Instance instance = listenerVariable.getInstance();
-        Map<String, Object> variable = listenerVariable.getVariable();
-        Object o = variable.get("businessData");
 
-        /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中更新了，这里就不用更新了*/
-        // 更新业务数据
-        if (ObjectUtil.isNotNull(o)) {
-            // 可以统一使用一个全局监听器，不同实体类，不同的操作
-            if (o instanceof TestLeave) {
-                TestLeave testLeave = (TestLeave) o;
-                testLeave.setNodeCode(instance.getNodeCode());
-                testLeave.setNodeName(instance.getNodeName());
-                testLeave.setNodeType(instance.getNodeType());
-                testLeave.setFlowStatus(instance.getFlowStatus());
-                // 如果没有实例id，说明是新增
-                if (ObjectUtil.isNull(testLeave.getInstanceId())) {
-                    testLeave.setInstanceId(instance.getId());
-                    testLeaveMapper.insertTestLeave(testLeave);
-                    testLeave.setCreateTime(DateUtils.getNowDate());
-                    // 新增抄送人方法，也可发送通知
-                    if (StringUtils.isNotNull(testLeave.getAdditionalHandler())) {
-                        List<User> users = FlowFactory.userService().structureUser(instance.getId()
-                                , testLeave.getAdditionalHandler(), "4");
-                        FlowFactory.userService().saveBatch(users);
-                    }
-                } else {
-                    testLeave.setUpdateTime(DateUtils.getNowDate());
-                    testLeaveMapper.updateTestLeave(testLeave);
-                }
-            }
-        }
+//        Instance instance = listenerVariable.getInstance();
+//        Map<String, Object> variable = listenerVariable.getVariable();
+//        Object o = variable.get("businessData");
+//
+//        /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中更新了，这里就不用更新了*/
+//        // 更新业务数据
+//        if (ObjectUtil.isNotNull(o)) {
+//            // 可以统一使用一个全局监听器，不同实体类，不同的操作
+//            if (o instanceof TestLeave) {
+//                TestLeave testLeave = (TestLeave) o;
+//                testLeave.setNodeCode(instance.getNodeCode());
+//                testLeave.setNodeName(instance.getNodeName());
+//                testLeave.setNodeType(instance.getNodeType());
+//                testLeave.setFlowStatus(instance.getFlowStatus());
+//                // 如果没有实例id，说明是新增
+//                if (ObjectUtil.isNull(testLeave.getInstanceId())) {
+//                    testLeave.setInstanceId(instance.getId());
+//                    testLeaveMapper.insertTestLeave(testLeave);
+//                    testLeave.setCreateTime(DateUtils.getNowDate());
+//                    // 新增抄送人方法，也可发送通知
+//                    if (StringUtils.isNotNull(testLeave.getAdditionalHandler())) {
+//                        List<User> users = FlowFactory.userService().structureUser(instance.getId()
+//                                , testLeave.getAdditionalHandler(), "4");
+//                        FlowFactory.userService().saveBatch(users);
+//                    }
+//                } else {
+//                    testLeave.setUpdateTime(DateUtils.getNowDate());
+//                    testLeaveMapper.updateTestLeave(testLeave);
+//                }
+//            }
+//        }
 
         log.info("全局完成监听器结束;{}", "任务完成");
     }
