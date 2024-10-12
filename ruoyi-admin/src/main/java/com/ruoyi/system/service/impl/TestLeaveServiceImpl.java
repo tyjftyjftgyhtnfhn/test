@@ -94,7 +94,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         String id = IdUtils.nextIdStr();
         testLeave.setId(id);
         LoginUser user = SecurityUtils.getLoginUser();
-        FlowParams flowParams = FlowParams.build().flowCode(getFlowType(testLeave));
+        // 从字典表中获取流程编码
+        String flowCode = getFlowType(testLeave);
+        // 传递流程编码，绑定流程定义
+        FlowParams flowParams = FlowParams.build().flowCode(flowCode);
         // 设置办理人唯一标识，保存为流程实例的创建人
         flowParams.handler(user.getUser().getUserId().toString());
         // 流程变量
