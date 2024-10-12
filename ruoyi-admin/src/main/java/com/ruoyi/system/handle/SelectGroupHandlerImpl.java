@@ -7,7 +7,7 @@ import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
-import com.warm.flow.ui.entity.SelectGroup;
+import com.warm.flow.ui.vo.SelectGroup;
 import com.warm.flow.ui.service.SelectGroupHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
