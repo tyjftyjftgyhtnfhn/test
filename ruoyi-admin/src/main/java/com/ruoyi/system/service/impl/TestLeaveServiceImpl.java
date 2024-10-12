@@ -2,10 +2,12 @@ package com.ruoyi.system.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.ruoyi.common.core.domain.entity.SysDictData;
+import com.ruoyi.common.core.domain.entity.SysRole;
+import com.ruoyi.common.core.domain.model.LoginUser;
+import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.system.GlobalListener.GlobalFinishListener;
-import com.ruoyi.system.GlobalListener.GlobalStartListener;
 import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.mapper.TestLeaveMapper;
 import com.ruoyi.system.service.ISysDictTypeService;
@@ -13,6 +15,7 @@ import com.ruoyi.system.service.ITestLeaveService;
 import com.warm.flow.core.FlowFactory;
 import com.warm.flow.core.dto.FlowParams;
 import com.warm.flow.core.entity.Instance;
+import com.warm.flow.core.entity.User;
 import com.warm.flow.core.enums.SkipType;
 import com.warm.flow.core.service.InsService;
 import com.warm.flow.core.service.TaskService;
@@ -23,10 +26,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -90,13 +90,23 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     @Override
     public int insertTestLeave(TestLeave testLeave, String flowStatus)
     {
+        // 设置流转参数
         String id = IdUtils.nextIdStr();
         testLeave.setId(id);
-        FlowParams flowParams = FlowParams.build().flowCode(getFlowType(testLeave));
+        LoginUser user = SecurityUtils.getLoginUser();
+        // 从字典表中获取流程编码
+        String flowCode = getFlowType(testLeave);
+        // 传递流程编码，绑定流程定义 【必传】
+        FlowParams flowParams = FlowParams.build().flowCode(flowCode);
+        // 设置办理人唯一标识，保存为流程实例的创建人 【必传】
+        flowParams.handler(user.getUser().getUserId().toString());
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递 【按需传】
         variable.put("businessData", testLeave);
+        // 条件表达式替换，判断是否满足某个任务的跳转条件  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
+        // 办理人变量表达式替换  【按需传】
         variable.put("handler1", "100");
         variable.put("handler2", "101");
         flowParams.variable(variable);
@@ -105,8 +115,23 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
 
+        // 新增请假表
         Instance instance = insService.start(id, flowParams);
-        return instance != null? 1 : 0;
+        testLeave.setInstanceId(instance.getId());
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+        testLeave.setCreateTime(DateUtils.getNowDate());
+        // 新增抄送人方法  【按需】
+        if (StringUtils.isNotNull(testLeave.getAdditionalHandler())) {
+            List<User> users = FlowFactory.userService().structureUser(instance.getId()
+                    , testLeave.getAdditionalHandler(), "4");
+            FlowFactory.userService().saveBatch(users);
+        }
+        // 此处可以发送消息通知，比如短信通知，邮件通知等，代码自己实现
+
+        return testLeaveMapper.insertTestLeave(testLeave);
     }
 
     /**
@@ -154,64 +179,135 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     @Override
     @Transactional(rollbackFor = Exception.class)
     public int submit(String id, String flowStatus) {
+        // 设置流转参数
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
+        LoginUser user = SecurityUtils.getLoginUser();
+        // 是通过流程还是退回流程  【必传】
         FlowParams flowParams = FlowParams.build().skipType(SkipType.PASS.getKey());
-        /** 设置办理人id、所拥有的权限等操作，可在此处设置, 本案例放在全局全局开始监听器中{@link GlobalStartListener}*/
-
-        // 自定义流程状态扩展
+        // 作为办理人保存到历史记录表 【必传】
+        flowParams.handler(user.getUser().getUserId().toString());
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
+        List<SysRole> roles = user.getUser().getRoles();
+        List<String> permissionList = new ArrayList<>();
+        if (Objects.nonNull(roles)) {
+            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+        }
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
+        flowParams.permissionFlag(permissionList);
+        // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
             flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessData", testLeave);
+        // 办理人变量表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
 
+        // 更新请假表
         Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
-        /** 业务表新增或者更新操作，可在此处设置, 本案例放在全局完成监听器中{@link GlobalFinishListener}*/
-
-        return instance != null? 1 : 0;
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+        testLeave.setUpdateTime(DateUtils.getNowDate());
+        return testLeaveMapper.updateTestLeave(testLeave);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public int handle(TestLeave testLeave, Long taskId, String skipType, String message, String nodeCode, String flowStatus) {
         // 设置流转参数
-        FlowParams flowParams = FlowParams.build()
-                .skipType(skipType)
-                .nodeCode(nodeCode)
-                .message(message);
-        /** 设置办理人id、所拥有的权限等操作，可在此处设置, 本案例放在全局开始监听器中{@link GlobalStartListener}*/
+        LoginUser user = SecurityUtils.getLoginUser();
+        // 是通过流程还是退回流程 【必传】
+        FlowParams flowParams = FlowParams.build().skipType(SkipType.PASS.getKey());
+        // 作为办理人保存到历史记录表 【必传】
+        flowParams.handler(user.getUser().getUserId().toString());
+        // 如果需要任意跳转流程，传入此参数  【按需传】
+        flowParams.nodeCode(nodeCode);
+        // 作为审批意见保存到历史记录表  【按需传】
+        flowParams.message(message);
+
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
+        List<SysRole> roles = user.getUser().getRoles();
+        List<String> permissionList = new ArrayList<>();
+        if (Objects.nonNull(roles)) {
+            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+
+        }
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
+        flowParams.permissionFlag(permissionList);
+
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessData", testLeave);
+        // 办理人变量表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
-        // 自定义流程状态扩展
+        // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
             flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
-        // 请假信息存入flowParams
+        // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
-        /** 业务表新增或者更新操作，可在此处设置, 本案例放在全局完成监听器中{@link GlobalFinishListener}*/
 
-        return instance != null? 1 : 0;
+        // 更新请假表
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+        return testLeaveMapper.updateTestLeave(testLeave);
     }
 
     @Override
     public int termination(TestLeave testLeave) {
-        Map<String, Object> variable = new HashMap<>();
-        variable.put("businessData", testLeave);
-        FlowParams flowParams = new FlowParams().variable(variable).message("终止流程");
-        /** 设置办理人id、所拥有的权限等操作，可在此处设置, 本案例放在全局开始监听器中{@link GlobalStartListener}*/
-        Instance instance = insService.termination(testLeave.getInstanceId(), flowParams);
-        /** 业务表新增或者更新操作，可在此处设置, 本案例放在全局完成监听器中{@link GlobalFinishListener}*/
+        // 设置流转参数
+        FlowParams flowParams = new FlowParams();
+        LoginUser user = SecurityUtils.getLoginUser();
+        // 作为审批意见保存到历史记录表  【按需传】
+        flowParams.message("终止流程");
+        // 作为办理人保存到历史记录表 【必传】
+        flowParams.handler(user.getUserId().toString());
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
+        List<SysRole> roles = user.getUser().getRoles();
+        List<String> permissionList = new ArrayList<>();
+        if (Objects.nonNull(roles)) {
+            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
 
-        return instance != null? 1 : 0;
+        }
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
+        flowParams.permissionFlag(permissionList);
+
+
+        Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
+        variable.put("businessData", testLeave);
+        flowParams.variable(variable);
+
+        Instance instance = insService.termination(testLeave.getInstanceId(), flowParams);if (instance == null) {
+            throw new ServiceException("流程实例不存在");
+        }
+
+        // 更新请假表
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+        return testLeaveMapper.updateTestLeave(testLeave);
     }
 
+    /**
+     * 从字典表中获取流程编码
+     * @param testLeave 请假信息
+     * @return 流程编码
+     */
     private String  getFlowType(TestLeave testLeave) {
         List<SysDictData> leaveType = sysDictTypeService.selectDictDataByType("leave_type");
         Map<String, String> map = StreamUtils.toMap(leaveType, SysDictData::getDictValue, SysDictData::getRemark);
