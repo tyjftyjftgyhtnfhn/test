@@ -115,6 +115,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
         }
 
+        // 新增请假表
         Instance instance = insService.start(id, flowParams);
         testLeave.setInstanceId(instance.getId());
         testLeave.setNodeCode(instance.getNodeCode());
@@ -129,8 +130,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
                     , testLeave.getAdditionalHandler(), "4");
             FlowFactory.userService().saveBatch(users);
         }
-
-
         return testLeaveMapper.insertTestLeave(testLeave);
     }
 
@@ -207,6 +206,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
 
+        // 更新请假表
         Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
@@ -255,6 +255,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
+
         // 更新请假表
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
@@ -293,11 +294,11 @@ public class TestLeaveServiceImpl implements ITestLeaveService
             throw new ServiceException("流程实例不存在");
         }
 
+        // 更新请假表
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
-
         return testLeaveMapper.updateTestLeave(testLeave);
     }
 
