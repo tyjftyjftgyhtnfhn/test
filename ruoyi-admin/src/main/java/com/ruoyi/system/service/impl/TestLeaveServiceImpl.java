@@ -123,8 +123,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
         testLeave.setCreateTime(DateUtils.getNowDate());
-        // 新增抄送人方法
-        //TODO 发送通知
+        // 新增抄送人方法  【按需】
         if (StringUtils.isNotNull(testLeave.getAdditionalHandler())) {
             List<User> users = FlowFactory.userService().structureUser(instance.getId()
                     , testLeave.getAdditionalHandler(), "4");
