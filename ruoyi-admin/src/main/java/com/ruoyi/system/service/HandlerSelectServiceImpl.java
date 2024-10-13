@@ -70,8 +70,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
             sysDept.setDeptId(Long.valueOf(query.getId()));
         }
         sysDept.setDeptName(query.getHandlerName());
-        sysDept.getParams().put("beginTime", query.getStartTime());
-        sysDept.getParams().put("endTime", query.getEndTime());
+        sysDept.setParams(query.getParams());
         List<SysDept> deptList = deptService.selectDeptList(sysDept);
 
         List<HandlerAuth> handlerAuths = new ArrayList<>();
@@ -101,8 +100,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         }
         sysRole.setRoleKey(query.getHandlerCode());
         sysRole.setRoleName(query.getHandlerName());
-        sysRole.getParams().put("beginTime", query.getStartTime());
-        sysRole.getParams().put("endTime", query.getEndTime());
+        sysRole.setParams(query.getParams());
         List<SysRole> roleList = roleService.selectRoleList(sysRole);
 
         List<HandlerAuth> handlerAuths = new ArrayList<>();
@@ -135,8 +133,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         if (MathUtil.isNumeric(query.getGroupId())) {
             sysUser.setDeptId(Long.valueOf(query.getGroupId()));
         }
-        sysUser.getParams().put("beginTime", query.getStartTime());
-        sysUser.getParams().put("endTime", query.getEndTime());
+        sysUser.setParams(query.getParams());
         List<SysUser> userList = userService.selectUserList(sysUser);
 
         List<HandlerAuth> handlerAuths = new ArrayList<>();
