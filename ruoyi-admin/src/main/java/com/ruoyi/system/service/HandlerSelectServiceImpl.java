@@ -66,9 +66,6 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
     private HandlerSelectVo getDept(HandlerQuery query) {
         startPage();
         SysDept sysDept = new SysDept();
-        if (MathUtil.isNumeric(query.getId())) {
-            sysDept.setDeptId(Long.valueOf(query.getId()));
-        }
         sysDept.setDeptName(query.getHandlerName());
         sysDept.setParams(query.getParams());
         List<SysDept> deptList = deptService.selectDeptList(sysDept);
@@ -95,9 +92,6 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
     private HandlerSelectVo getRole(HandlerQuery query) {
         startPage();
         SysRole sysRole = new SysRole();
-        if (MathUtil.isNumeric(query.getId())) {
-            sysRole.setRoleId(Long.valueOf(query.getId()));
-        }
         sysRole.setRoleKey(query.getHandlerCode());
         sysRole.setRoleName(query.getHandlerName());
         sysRole.setParams(query.getParams());
@@ -125,9 +119,6 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
     private HandlerSelectVo getUser(HandlerQuery query) {
         startPage();
         SysUser sysUser = new SysUser();
-        if (MathUtil.isNumeric(query.getId())) {
-            sysUser.setUserId(Long.valueOf(query.getId()));
-        }
         sysUser.setUserName(query.getHandlerCode());
         sysUser.setNickName(query.getHandlerName());
         if (MathUtil.isNumeric(query.getGroupId())) {
