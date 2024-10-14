@@ -73,8 +73,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         List<HandlerAuth> handlerAuths = new ArrayList<>();
         for (SysDept dept : deptList) {
             HandlerAuth handlerAuth = new HandlerAuth();
-            handlerAuth.setId(dept.getDeptId())
-                    .setStorageId("dept:" + dept.getDeptId())
+            handlerAuth.setStorageId("dept:" + dept.getDeptId())
                     .setHandlerName(dept.getDeptName())
                     .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, dept.getCreateTime()));
             handlerAuths.add(handlerAuth);
@@ -100,8 +99,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         List<HandlerAuth> handlerAuths = new ArrayList<>();
         for (SysRole role : roleList) {
             HandlerAuth handlerAuth = new HandlerAuth();
-            handlerAuth.setId(role.getRoleId())
-                    .setStorageId("role:" + role.getRoleId())
+            handlerAuth.setStorageId("role:" + role.getRoleId())
                     .setHandlerCode(role.getRoleKey())
                     .setHandlerName(role.getRoleName())
                     .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, role.getCreateTime()));
@@ -130,10 +128,9 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         List<HandlerAuth> handlerAuths = new ArrayList<>();
         for (SysUser user : userList) {
             HandlerAuth handlerAuth = new HandlerAuth();
-            handlerAuth.setId(user.getUserId());
-            handlerAuth.setStorageId(user.getUserId().toString());
-            handlerAuth.setHandlerCode(user.getUserName());
-            handlerAuth.setHandlerName(user.getNickName());
+            handlerAuth.setStorageId(user.getUserId().toString())
+                    .setHandlerCode(user.getUserName())
+                    .setHandlerName(user.getNickName());
             if (user.getDept() != null) {
                 handlerAuth.setGroupName(user.getDept().getDeptName());
             }
