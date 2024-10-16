@@ -48,11 +48,6 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
     public List<HandlerSelectVo> getHandlerSelect(HandlerQuery query) {
         List<HandlerSelectVo> handlerSelectVos = new ArrayList<>();
 
-        if ("用户".equals(query.getHandlerType())) {
-            HandlerSelectVo handlerSelectVo = getUser(query);
-            handlerSelectVos.add(handlerSelectVo);
-        }
-
         if ("角色".equals(query.getHandlerType())) {
             HandlerSelectVo handlerSelectVo = getRole(query);
             handlerSelectVos.add(handlerSelectVo);
@@ -63,32 +58,12 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
             handlerSelectVos.add(handlerSelectVo);
         }
 
-        return handlerSelectVos;
-    }
-
-    /**
-     * 获取用户列表
-     * @param query 查询条件
-     * @return HandlerSelectVo
-     */
-    private HandlerSelectVo getDept(HandlerQuery query) {
-        startPage();
-        SysDept sysDept = new SysDept();
-        sysDept.setDeptName(query.getHandlerName());
-        sysDept.setParams(query.getParams());
-        List<SysDept> deptList = deptMapper.selectDeptList(sysDept);
-
-        List<HandlerAuth> handlerAuths = new ArrayList<>();
-        for (SysDept dept : deptList) {
-            HandlerAuth handlerAuth = new HandlerAuth();
-            handlerAuth.setStorageId("dept:" + dept.getDeptId())
-                    .setHandlerName(dept.getDeptName())
-                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, dept.getCreateTime()));
-            handlerAuths.add(handlerAuth);
+        if ("用户".equals(query.getHandlerType())) {
+            HandlerSelectVo handlerSelectVo = getUser(query);
+            handlerSelectVos.add(handlerSelectVo);
         }
 
-        return getResult(handlerAuths, new PageInfo<>(deptList).getTotal(), "部门");
-
+        return handlerSelectVos;
     }
 
     /**
@@ -115,6 +90,30 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         }
 
         return getResult(handlerAuths, new PageInfo<>(roleList).getTotal(), "角色");
+    }
+
+    /**
+     * 获取用户列表
+     * @param query 查询条件
+     * @return HandlerSelectVo
+     */
+    private HandlerSelectVo getDept(HandlerQuery query) {
+        startPage();
+        SysDept sysDept = new SysDept();
+        sysDept.setDeptName(query.getHandlerName());
+        sysDept.setParams(query.getParams());
+        List<SysDept> deptList = deptMapper.selectDeptList(sysDept);
+
+        List<HandlerAuth> handlerAuths = new ArrayList<>();
+        for (SysDept dept : deptList) {
+            HandlerAuth handlerAuth = new HandlerAuth();
+            handlerAuth.setStorageId("dept:" + dept.getDeptId())
+                    .setHandlerName(dept.getDeptName())
+                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, dept.getCreateTime()));
+            handlerAuths.add(handlerAuth);
+        }
+
+        return getResult(handlerAuths, new PageInfo<>(deptList).getTotal(), "部门");
     }
 
     /**

@@ -42,10 +42,10 @@ module.exports = {
         }
       },
      "/warm-flow-ui": {
-        target: `http://localhost:8080`,
+        target: `http://localhost:8080/warm-flow-ui`,
         changeOrigin: true,
         pathRewrite: {
-          '/warm-flow-ui': '/warm-flow-ui'
+          '/warm-flow-ui': '/'
         }
       },
     },
