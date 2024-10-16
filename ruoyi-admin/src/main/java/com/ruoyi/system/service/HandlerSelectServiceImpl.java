@@ -6,7 +6,6 @@ import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.utils.DateUtils;
-import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.mapper.SysDeptMapper;
 import com.ruoyi.system.mapper.SysRoleMapper;
 import com.ruoyi.system.mapper.SysUserMapper;
@@ -24,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static com.ruoyi.common.utils.PageUtils.startPage;
@@ -40,20 +40,25 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
     private SysDeptMapper deptMapper;
 
     @Override
+    public List<String> getHandlerType() {
+        return Arrays.asList("用户", "角色", "部门");
+    }
+
+    @Override
     public List<HandlerSelectVo> getHandlerSelect(HandlerQuery query) {
         List<HandlerSelectVo> handlerSelectVos = new ArrayList<>();
 
-        if (StringUtils.isEmpty(query.getHandlerType()) || "用户".equals(query.getHandlerType())) {
+        if ("用户".equals(query.getHandlerType())) {
             HandlerSelectVo handlerSelectVo = getUser(query);
             handlerSelectVos.add(handlerSelectVo);
         }
 
-        if (StringUtils.isEmpty(query.getHandlerType()) || "角色".equals(query.getHandlerType())) {
+        if ("角色".equals(query.getHandlerType())) {
             HandlerSelectVo handlerSelectVo = getRole(query);
             handlerSelectVos.add(handlerSelectVo);
         }
 
-        if (StringUtils.isEmpty(query.getHandlerType()) || "部门".equals(query.getHandlerType())) {
+        if ("部门".equals(query.getHandlerType())) {
             HandlerSelectVo handlerSelectVo = getDept(query);
             handlerSelectVos.add(handlerSelectVo);
         }
