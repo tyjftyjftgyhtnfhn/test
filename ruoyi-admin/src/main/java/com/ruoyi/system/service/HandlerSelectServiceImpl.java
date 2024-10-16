@@ -7,6 +7,9 @@ import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.system.mapper.SysDeptMapper;
+import com.ruoyi.system.mapper.SysRoleMapper;
+import com.ruoyi.system.mapper.SysUserMapper;
 import com.warm.flow.core.dto.FlowPage;
 import com.warm.flow.core.utils.MathUtil;
 import com.warm.flow.core.utils.StreamUtils;
@@ -28,13 +31,13 @@ import static com.ruoyi.common.utils.PageUtils.startPage;
 @Component
 public class HandlerSelectServiceImpl implements HandlerSelectService {
     @Autowired
-    private ISysUserService userService;
+    private SysUserMapper userMapper;
 
     @Autowired
-    private ISysRoleService roleService;
+    private SysRoleMapper roleMapper;
 
     @Autowired
-    private ISysDeptService deptService;
+    private SysDeptMapper deptMapper;
 
     @Override
     public List<HandlerSelectVo> getHandlerSelect(HandlerQuery query) {
@@ -68,7 +71,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         SysDept sysDept = new SysDept();
         sysDept.setDeptName(query.getHandlerName());
         sysDept.setParams(query.getParams());
-        List<SysDept> deptList = deptService.selectDeptList(sysDept);
+        List<SysDept> deptList = deptMapper.selectDeptList(sysDept);
 
         List<HandlerAuth> handlerAuths = new ArrayList<>();
         for (SysDept dept : deptList) {
@@ -94,7 +97,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         sysRole.setRoleKey(query.getHandlerCode());
         sysRole.setRoleName(query.getHandlerName());
         sysRole.setParams(query.getParams());
-        List<SysRole> roleList = roleService.selectRoleList(sysRole);
+        List<SysRole> roleList = roleMapper.selectRoleList(sysRole);
 
         List<HandlerAuth> handlerAuths = new ArrayList<>();
         for (SysRole role : roleList) {
@@ -123,7 +126,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
             sysUser.setDeptId(Long.valueOf(query.getGroupId()));
         }
         sysUser.setParams(query.getParams());
-        List<SysUser> userList = userService.selectUserList(sysUser);
+        List<SysUser> userList = userMapper.selectUserList(sysUser);
 
         List<HandlerAuth> handlerAuths = new ArrayList<>();
         for (SysUser user : userList) {
@@ -138,7 +141,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
             handlerAuths.add(handlerAuth);
         }
 
-        List<SysDept> deptList = deptService.selectDeptList(new SysDept());
+        List<SysDept> deptList = deptMapper.selectDeptList(new SysDept());
         List<Tree> treeList = StreamUtils.toList(deptList, dept -> {
             Tree tree = new Tree();
             tree.setId(dept.getDeptId().toString());
