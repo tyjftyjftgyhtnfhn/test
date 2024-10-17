@@ -18,7 +18,6 @@ import com.warm.flow.ui.service.HandlerSelectService;
 import com.warm.flow.ui.utils.TreeUtil;
 import com.warm.flow.ui.vo.HandlerAuth;
 import com.warm.flow.ui.vo.HandlerSelectVo;
-import com.warm.flow.ui.vo.TreeSelection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -45,25 +44,21 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
     }
 
     @Override
-    public List<HandlerSelectVo> getHandlerSelect(HandlerQuery query) {
-        List<HandlerSelectVo> handlerSelectVos = new ArrayList<>();
+    public HandlerSelectVo getHandlerSelect(HandlerQuery query) {
 
         if ("角色".equals(query.getHandlerType())) {
-            HandlerSelectVo handlerSelectVo = getRole(query);
-            handlerSelectVos.add(handlerSelectVo);
+            return getRole(query);
         }
 
         if ("部门".equals(query.getHandlerType())) {
-            HandlerSelectVo handlerSelectVo = getDept(query);
-            handlerSelectVos.add(handlerSelectVo);
+            return getDept(query);
         }
 
         if ("用户".equals(query.getHandlerType())) {
-            HandlerSelectVo handlerSelectVo = getUser(query);
-            handlerSelectVos.add(handlerSelectVo);
+            return getUser(query);
         }
 
-        return handlerSelectVos;
+        return new HandlerSelectVo();
     }
 
     /**
@@ -76,19 +71,20 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         SysRole sysRole = new SysRole();
         sysRole.setRoleKey(query.getHandlerCode());
         sysRole.setRoleName(query.getHandlerName());
-        sysRole.setParams(query.getParams());
+        sysRole.getParams().put("beginTime", query.getBeginTime());
+        sysRole.getParams().put("endTime", query.getEndTime());
+        // 查询角色列表
         List<SysRole> roleList = roleMapper.selectRoleList(sysRole);
 
         List<HandlerAuth> handlerAuths = new ArrayList<>();
+        // 遍历角色数据，封装为组件可识别的数据
         for (SysRole role : roleList) {
-            HandlerAuth handlerAuth = new HandlerAuth();
-            handlerAuth.setStorageId("role:" + role.getRoleId())
+            handlerAuths.add(new HandlerAuth()
+                    .setStorageId("role:" + role.getRoleId()) // 前面拼接role:  是为了防止用户、角色的主键重复
                     .setHandlerCode(role.getRoleKey())
                     .setHandlerName(role.getRoleName())
-                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, role.getCreateTime()));
-            handlerAuths.add(handlerAuth);
+                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, role.getCreateTime())));
         }
-
         return getResult(handlerAuths, new PageInfo<>(roleList).getTotal());
     }
 
@@ -101,23 +97,25 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         startPage();
         SysDept sysDept = new SysDept();
         sysDept.setDeptName(query.getHandlerName());
-        sysDept.setParams(query.getParams());
+        sysDept.getParams().put("beginTime", query.getBeginTime());
+        sysDept.getParams().put("endTime", query.getEndTime());
+        // 查询部门列表
         List<SysDept> deptList = deptMapper.selectDeptList(sysDept);
 
         List<HandlerAuth> handlerAuths = new ArrayList<>();
+        // 遍历部门数据，封装为组件可识别的数据
         for (SysDept dept : deptList) {
-            HandlerAuth handlerAuth = new HandlerAuth();
-            handlerAuth.setStorageId("dept:" + dept.getDeptId())
+            handlerAuths.add(new HandlerAuth()
+                    .setStorageId("dept:" + dept.getDeptId()) // 前面拼接dept:  是为了防止用户、角色的主键重复
                     .setHandlerName(dept.getDeptName())
-                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, dept.getCreateTime()));
-            handlerAuths.add(handlerAuth);
+                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, dept.getCreateTime())));
         }
 
         return getResult(handlerAuths, new PageInfo<>(deptList).getTotal());
     }
 
     /**
-     * 获取用户列表
+     * 获取用户列表, 同时构建左侧部门树状结构
      * @param query 查询条件
      * @return HandlerSelectVo
      */
@@ -126,52 +124,44 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         SysUser sysUser = new SysUser();
         sysUser.setUserName(query.getHandlerCode());
         sysUser.setNickName(query.getHandlerName());
+        // 办理人用户选择列表，需要展示左侧树状部门，所以可能会通过部门id
         if (MathUtil.isNumeric(query.getGroupId())) {
             sysUser.setDeptId(Long.valueOf(query.getGroupId()));
         }
-        sysUser.setParams(query.getParams());
+        sysUser.getParams().put("beginTime", query.getBeginTime());
+        sysUser.getParams().put("endTime", query.getEndTime());
+        // 查询用户列表
         List<SysUser> userList = userMapper.selectUserList(sysUser);
 
         List<HandlerAuth> handlerAuths = new ArrayList<>();
+        // 遍历部门数据，封装为组件可识别的数据
         for (SysUser user : userList) {
-            HandlerAuth handlerAuth = new HandlerAuth();
-            handlerAuth.setStorageId(user.getUserId().toString())
+            handlerAuths.add(new HandlerAuth()
+                    .setStorageId(user.getUserId().toString())
                     .setHandlerCode(user.getUserName())
-                    .setHandlerName(user.getNickName());
-            if (user.getDept() != null) {
-                handlerAuth.setGroupName(user.getDept().getDeptName());
-            }
-            handlerAuth.setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, user.getCreateTime()));
-            handlerAuths.add(handlerAuth);
+                    .setHandlerName(user.getNickName())
+                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, user.getCreateTime()))
+                    .setGroupName(user.getDept() != null ? user.getDept().getDeptName() : ""));
         }
-
-        List<SysDept> deptList = deptMapper.selectDeptList(new SysDept());
-        List<Tree> treeList = StreamUtils.toList(deptList, dept -> {
-            Tree tree = new Tree();
-            tree.setId(dept.getDeptId().toString());
-            tree.setName(dept.getDeptName());
-            tree.setParentId(dept.getParentId().toString());
-            return tree;
-        });
-        List<TreeSelection> treeSelections = TreeUtil.buildTree(treeList);
-
         HandlerSelectVo handlerSelectVo = getResult(handlerAuths, new PageInfo<>(userList).getTotal());
-        handlerSelectVo.setHaveTree(true);
-        handlerSelectVo.setTreeSelections(treeSelections);
+
+        // 查询部门列表，构建树状结构
+        List<SysDept> deptList = deptMapper.selectDeptList(new SysDept());
+        List<Tree> treeList = StreamUtils.toList(deptList, dept ->
+                new Tree().setId(dept.getDeptId().toString())
+                .setName(dept.getDeptName())
+                .setParentId(dept.getParentId().toString()));
+        // 通过递归，构建树状结构
+        handlerSelectVo.setTreeSelections(TreeUtil.buildTree(treeList));
         return handlerSelectVo;
     }
 
     private static HandlerSelectVo getResult(List<HandlerAuth> handlerAuths, long total) {
-        FlowPage<HandlerAuth> handlerAuthPage = new FlowPage<>();
-        handlerAuthPage.setCode(HttpStatus.SUCCESS);
-        handlerAuthPage.setMsg("查询成功");
-        handlerAuthPage.setRows(handlerAuths);
-        handlerAuthPage.setTotal(total);
-
-        HandlerSelectVo handlerSelectVo = new HandlerSelectVo();
-        handlerSelectVo.setHandlerAuths(handlerAuthPage);
-
-        return handlerSelectVo;
+        return new HandlerSelectVo().setHandlerAuths(new FlowPage<HandlerAuth>()
+                .setCode(HttpStatus.SUCCESS)
+                .setMsg("查询成功")
+                .setRows(handlerAuths)
+                .setTotal(total));
     }
 
 }
