@@ -89,7 +89,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
             handlerAuths.add(handlerAuth);
         }
 
-        return getResult(handlerAuths, new PageInfo<>(roleList).getTotal(), "角色");
+        return getResult(handlerAuths, new PageInfo<>(roleList).getTotal());
     }
 
     /**
@@ -113,7 +113,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
             handlerAuths.add(handlerAuth);
         }
 
-        return getResult(handlerAuths, new PageInfo<>(deptList).getTotal(), "部门");
+        return getResult(handlerAuths, new PageInfo<>(deptList).getTotal());
     }
 
     /**
@@ -155,13 +155,13 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         });
         List<TreeSelection> treeSelections = TreeUtil.buildTree(treeList);
 
-        HandlerSelectVo handlerSelectVo = getResult(handlerAuths, new PageInfo<>(userList).getTotal(), "用户");
+        HandlerSelectVo handlerSelectVo = getResult(handlerAuths, new PageInfo<>(userList).getTotal());
         handlerSelectVo.setHaveTree(true);
         handlerSelectVo.setTreeSelections(treeSelections);
         return handlerSelectVo;
     }
 
-    private static HandlerSelectVo getResult(List<HandlerAuth> handlerAuths, long total, String handlerType) {
+    private static HandlerSelectVo getResult(List<HandlerAuth> handlerAuths, long total) {
         FlowPage<HandlerAuth> handlerAuthPage = new FlowPage<>();
         handlerAuthPage.setCode(HttpStatus.SUCCESS);
         handlerAuthPage.setMsg("查询成功");
@@ -169,7 +169,6 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         handlerAuthPage.setTotal(total);
 
         HandlerSelectVo handlerSelectVo = new HandlerSelectVo();
-        handlerSelectVo.setHandlerType(handlerType);
         handlerSelectVo.setHandlerAuths(handlerAuthPage);
 
         return handlerSelectVo;
