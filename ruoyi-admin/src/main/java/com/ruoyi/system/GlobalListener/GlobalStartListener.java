@@ -15,19 +15,11 @@
  */
 package com.ruoyi.system.GlobalListener;
 
-import com.ruoyi.common.core.domain.entity.SysRole;
-import com.ruoyi.common.core.domain.model.LoginUser;
-import com.ruoyi.common.utils.SecurityUtils;
-import com.ruoyi.common.utils.StringUtils;
-import com.warm.flow.core.dto.FlowParams;
 import com.warm.flow.core.listener.Listener;
 import com.warm.flow.core.listener.ListenerVariable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
-import java.util.*;
-import java.util.stream.Collectors;
 
 @Component
 public class GlobalStartListener implements Listener {
@@ -36,7 +28,8 @@ public class GlobalStartListener implements Listener {
     private static final Logger log = LoggerFactory.getLogger(GlobalStartListener.class);
 
     /**
-     * 设置办理人id、所拥有的权限等操作，也可以放到业务代码中办理前设置，或者局部监听器
+     * 在开始监听器中预先设置办理人id、所拥有的权限等操作，减少重复代码
+     * 也可以放到业务代码中办理前设置，或者局部监听器
      * @param listenerVariable 监听器变量
      */
     @Override

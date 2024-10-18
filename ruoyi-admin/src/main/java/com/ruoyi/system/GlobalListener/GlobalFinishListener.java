@@ -15,23 +15,14 @@
  */
 package com.ruoyi.system.GlobalListener;
 
-import com.ruoyi.common.utils.DateUtils;
-import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.mapper.TestLeaveMapper;
-import com.warm.flow.core.FlowFactory;
-import com.warm.flow.core.entity.Instance;
-import com.warm.flow.core.entity.User;
 import com.warm.flow.core.listener.Listener;
 import com.warm.flow.core.listener.ListenerVariable;
-import com.warm.flow.core.utils.ObjectUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
-import java.util.List;
-import java.util.Map;
 
 @Component
 public class GlobalFinishListener implements Listener {
@@ -43,7 +34,8 @@ public class GlobalFinishListener implements Listener {
     private TestLeaveMapper testLeaveMapper;
 
     /**
-     * 业务表新增或者更新操作，也可以放到业务代码中办理完成后，或者局部监听器
+     * 组件办理完成后，通常需要业务表新增或者更新操作
+     * 也可以放到业务代码中办理完成后，或者局部监听器
      * @param listenerVariable 监听器变量
      */
     @Override
