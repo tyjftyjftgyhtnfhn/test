@@ -1,7 +1,6 @@
 package com.ruoyi.system.service;
 
 import com.github.pagehelper.PageInfo;
-import com.ruoyi.common.constant.HttpStatus;
 import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
@@ -9,24 +8,25 @@ import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.system.mapper.SysDeptMapper;
 import com.ruoyi.system.mapper.SysRoleMapper;
 import com.ruoyi.system.mapper.SysUserMapper;
-import com.warm.flow.core.dto.FlowPage;
 import com.warm.flow.core.utils.MathUtil;
-import com.warm.flow.core.utils.StreamUtils;
+import com.warm.flow.ui.dto.HandlerFunDto;
 import com.warm.flow.ui.dto.HandlerQuery;
-import com.warm.flow.ui.dto.Tree;
+import com.warm.flow.ui.dto.TreeFunDto;
 import com.warm.flow.ui.service.HandlerSelectService;
-import com.warm.flow.ui.utils.TreeUtil;
-import com.warm.flow.ui.vo.HandlerAuth;
 import com.warm.flow.ui.vo.HandlerSelectVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import static com.ruoyi.common.utils.PageUtils.startPage;
 
+/**
+ * 流程设计器-获取办理人权限设置列表接口实现类
+ *
+ * @author warm
+ */
 @Component
 public class HandlerSelectServiceImpl implements HandlerSelectService {
     @Autowired
@@ -63,6 +63,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
 
     /**
      * 获取角色列表
+     *
      * @param query 查询条件
      * @return HandlerSelectVo
      */
@@ -76,20 +77,20 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         // 查询角色列表
         List<SysRole> roleList = roleMapper.selectRoleList(sysRole);
 
-        List<HandlerAuth> handlerAuths = new ArrayList<>();
-        // 遍历角色数据，封装为组件可识别的数据
-        for (SysRole role : roleList) {
-            handlerAuths.add(new HandlerAuth()
-                    .setStorageId("role:" + role.getRoleId()) // 前面拼接role:  是为了防止用户、角色的主键重复
-                    .setHandlerCode(role.getRoleKey())
-                    .setHandlerName(role.getRoleName())
-                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, role.getCreateTime())));
-        }
-        return getResult(handlerAuths, new PageInfo<>(roleList).getTotal());
+        // 业务系统数据，转成组件内部能够显示的数据
+        HandlerFunDto<SysRole> handlerFunDto = new HandlerFunDto<>(roleList, new PageInfo<>(roleList).getTotal())
+                // 以下设置获取内置变量的Function
+                .setStorageId(role -> "role:" + role.getRoleId()) // 前面拼接role:  是为了防止用户、角色的主键重复
+                .setHandlerCode(SysRole::getRoleKey) // 权限编码
+                .setHandlerName(SysRole::getRoleName) // 权限名称
+                .setCreateTime(role -> DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, role.getCreateTime()));
+
+        return getHandlerSelectVo(handlerFunDto);
     }
 
     /**
      * 获取用户列表
+     *
      * @param query 查询条件
      * @return HandlerSelectVo
      */
@@ -102,20 +103,19 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         // 查询部门列表
         List<SysDept> deptList = deptMapper.selectDeptList(sysDept);
 
-        List<HandlerAuth> handlerAuths = new ArrayList<>();
-        // 遍历部门数据，封装为组件可识别的数据
-        for (SysDept dept : deptList) {
-            handlerAuths.add(new HandlerAuth()
-                    .setStorageId("dept:" + dept.getDeptId()) // 前面拼接dept:  是为了防止用户、角色的主键重复
-                    .setHandlerName(dept.getDeptName())
-                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, dept.getCreateTime())));
-        }
+        // 业务系统数据，转成组件内部能够显示的数据
+        HandlerFunDto<SysDept> handlerFunDto = new HandlerFunDto<>(deptList, new PageInfo<>(deptList).getTotal())
+                .setStorageId(dept -> "dept:" + dept.getDeptId()) // 前面拼接dept:  是为了防止用户、部门的主键重复
+                .setHandlerName(SysDept::getDeptName) // 权限名称
+                .setCreateTime(dept -> DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, dept.getCreateTime()));
 
-        return getResult(handlerAuths, new PageInfo<>(deptList).getTotal());
+        return getHandlerSelectVo(handlerFunDto);
+
     }
 
     /**
      * 获取用户列表, 同时构建左侧部门树状结构
+     *
      * @param query 查询条件
      * @return HandlerSelectVo
      */
@@ -132,36 +132,23 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         sysUser.getParams().put("endTime", query.getEndTime());
         // 查询用户列表
         List<SysUser> userList = userMapper.selectUserList(sysUser);
-
-        List<HandlerAuth> handlerAuths = new ArrayList<>();
-        // 遍历部门数据，封装为组件可识别的数据
-        for (SysUser user : userList) {
-            handlerAuths.add(new HandlerAuth()
-                    .setStorageId(user.getUserId().toString())
-                    .setHandlerCode(user.getUserName())
-                    .setHandlerName(user.getNickName())
-                    .setCreateTime(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, user.getCreateTime()))
-                    .setGroupName(user.getDept() != null ? user.getDept().getDeptName() : ""));
-        }
-        HandlerSelectVo handlerSelectVo = getResult(handlerAuths, new PageInfo<>(userList).getTotal());
-
         // 查询部门列表，构建树状结构
         List<SysDept> deptList = deptMapper.selectDeptList(new SysDept());
-        List<Tree> treeList = StreamUtils.toList(deptList, dept ->
-                new Tree().setId(dept.getDeptId().toString())
-                .setName(dept.getDeptName())
-                .setParentId(dept.getParentId().toString()));
-        // 通过递归，构建树状结构
-        handlerSelectVo.setTreeSelections(TreeUtil.buildTree(treeList));
-        return handlerSelectVo;
-    }
 
-    private static HandlerSelectVo getResult(List<HandlerAuth> handlerAuths, long total) {
-        return new HandlerSelectVo().setHandlerAuths(new FlowPage<HandlerAuth>()
-                .setCode(HttpStatus.SUCCESS)
-                .setMsg("查询成功")
-                .setRows(handlerAuths)
-                .setTotal(total));
-    }
+        // 业务系统数据，转成组件内部能够显示的数据
+        HandlerFunDto<SysUser> handlerFunDto = new HandlerFunDto<>(userList, new PageInfo<>(userList).getTotal())
+                .setStorageId(user -> user.getUserId().toString())
+                .setHandlerCode(SysUser::getUserName) // 权限编码
+                .setHandlerName(SysUser::getNickName) // 权限名称
+                .setCreateTime(user -> DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS, user.getCreateTime()))
+                .setGroupName(user -> user.getDept() != null ? user.getDept().getDeptName() : "");
 
+        // 业务系统机构，转成组件内部左侧树列表能够显示的数据
+        TreeFunDto<SysDept> treeFunDto = new TreeFunDto<>(deptList)
+                .setId(dept -> dept.getDeptId().toString()) // 左侧树ID
+                .setName(SysDept::getDeptName) // 左侧树名称
+                .setParentId(dept -> dept.getParentId().toString()); // 左侧树父级ID
+
+        return getHandlerSelectVo(handlerFunDto, treeFunDto);
+    }
 }
