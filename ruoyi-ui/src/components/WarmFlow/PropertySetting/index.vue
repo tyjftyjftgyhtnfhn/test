@@ -90,7 +90,7 @@ export default {
           this.form = {
             nodeType: n.type,
             skipType: n.properties.skipType,
-            skipName: n.properties.skipName,
+            skipName: n.text instanceof Object ? n.text.value : n.text,
             skipCondition: skipCondition,
             condition: condition,
             conditionType: conditionType,
@@ -105,8 +105,8 @@ export default {
           this.form = {
             nodeType: n.type,
             nodeCode: n.id,
+            ...n.properties,
             nodeName: n.text instanceof Object ? n.text.value : n.text,
-            ...n.properties
           }
         }
       }

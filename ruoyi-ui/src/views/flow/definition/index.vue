@@ -17,6 +17,14 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="流程类别" prop="category">
+        <el-input
+          v-model="queryParams.category"
+          placeholder="请输入流程类别"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
       <el-form-item label="流程版本" prop="version">
         <el-input
           v-model="queryParams.version"
@@ -67,7 +75,7 @@
           <el-tag>{{scope.row.version}}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="扩展字段" align="center" prop="ext" sortable="custom" :show-overflow-tooltip="true"/>
+      <el-table-column label="流程类别" align="center" prop="category" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="是否发布" align="center" prop="isPublish" width="140" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.is_publish" :value="scope.row.isPublish"/>
@@ -91,12 +99,6 @@
             @click="handleDesign(scope.row.id, scope.row.isPublish)"
             v-hasPermi="['flow:definition:queryDesign']"
           >流程设计</el-button>
-          <el-button
-            size="mini"
-            type="text"
-            @click="handleDesignNex(scope.row.id, scope.row.isPublish)"
-            v-hasPermi="['flow:definition:queryDesign']"
-          >流程设计(开发中)</el-button>
           <el-button
             size="mini"
             type="text"
@@ -307,11 +309,6 @@ export default {
     handleDesign(id, isPublish) {
       const params = { disabled: isPublish === 1, pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
-    },
-    /** 流程设计按钮操作 */
-    handleDesignNex(id, isPublish) {
-      const params = { disabled: isPublish === 1, pageNum: this.queryParams.pageNum };
-      this.$tab.openPage("流程设计(开发中)", '/flow/flow-design1/index/' + id, params);
     },
 
     /** 发布按钮操作 */

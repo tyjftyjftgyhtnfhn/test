@@ -28,7 +28,7 @@
         </dependency>
         <dependency>
             <groupId>io.github.minliuhua</groupId>
-            <artifactId>warm-flow-ui</artifactId>
+            <artifactId>warm-flow-plugin-ui-sb-web</artifactId>
         </dependency>
         <dependency>
             <groupId>com.ruoyi</groupId>
