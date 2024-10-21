@@ -291,7 +291,8 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("businessData", testLeave);
         flowParams.variable(variable);
 
-        Instance instance = insService.termination(testLeave.getInstanceId(), flowParams);if (instance == null) {
+        Instance instance = insService.termination(testLeave.getInstanceId(), flowParams);
+        if (instance == null) {
             throw new ServiceException("流程实例不存在");
         }
 
