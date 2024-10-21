@@ -170,23 +170,9 @@ export const dynamicRoutes = [
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/flow/definition/design'),
+        component: () => import('@/views/flow/definition/warm-flow'),
         name: 'Design',
         meta: { title: '流程设计', activeMenu: '/flow/definition' }
-      }
-    ]
-  },
-  {
-    path: '/flow/flow-design1',
-    component: Layout,
-    hidden: true,
-    permissions: ['flow:definition:design'],
-    children: [
-      {
-        path: 'index/:id(\\d+)',
-        component: () => import('@/views/flow/definition/warm-flow'),
-        name: 'WarmFlow',
-        meta: { title: '流程设计(开发中)', activeMenu: '/flow/definition' }
       }
     ]
   },

@@ -102,12 +102,6 @@
           <el-button
             size="mini"
             type="text"
-            @click="handleDesignNex(scope.row.id, scope.row.isPublish)"
-            v-hasPermi="['flow:definition:queryDesign']"
-          >流程设计(开发中)</el-button>
-          <el-button
-            size="mini"
-            type="text"
             @click="toFlowImage(scope.row.id)"
           >流程图</el-button>
           <el-button
@@ -315,11 +309,6 @@ export default {
     handleDesign(id, isPublish) {
       const params = { disabled: isPublish === 1, pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
-    },
-    /** 流程设计按钮操作 */
-    handleDesignNex(id, isPublish) {
-      const params = { disabled: isPublish === 1, pageNum: this.queryParams.pageNum };
-      this.$tab.openPage("流程设计(开发中)", '/flow/flow-design1/index/' + id, params);
     },
 
     /** 发布按钮操作 */
