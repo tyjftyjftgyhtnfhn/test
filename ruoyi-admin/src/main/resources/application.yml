@@ -35,7 +35,7 @@ server:
 logging:
   level:
     com.ruoyi: debug
-    org.springframework: debug
+    org.springframework: warn
     com.warm: debug
 
 # 用户配置
