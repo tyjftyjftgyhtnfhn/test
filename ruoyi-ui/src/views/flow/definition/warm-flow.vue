@@ -13,8 +13,7 @@ export default {
     };
   },
   mounted() {
-    this.url = `/warm-flow-ui/${this.$route.params.id}?disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
-    // this.url = `http://localhost:81/warm-flow-ui/${this.$route.params.id}?disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
+    this.url = process.env.VUE_APP_BASE_API + `/warm-flow-ui/index.html?id=${this.$route.params.id}&disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
 
     this.iframeLoaded();
   },
