@@ -13,7 +13,7 @@ export default {
     };
   },
   mounted() {
-    this.url = process.env.VUE_APP_BASE_API + `/warm-flow-ui/index.html?id=${this.$route.params.id}&disabled=${this.$route.query.disabled}&pageNum=${this.$route.query.pageNum}`;
+    this.url = process.env.VUE_APP_BASE_API + `/warm-flow-ui/index.html?id=${this.$route.params.id}&disabled=${this.$route.query.disabled}`;
 
     this.iframeLoaded();
   },
@@ -29,7 +29,7 @@ export default {
       }
     },
     close() {
-      const obj = { path: "/flow/definition", query: { t: Date.now(), pageNum: this.$route.query.pageNum } };
+      const obj = { path: "/flow/definition" };
       this.$tab.closeOpenPage(obj);
     }
   }
