@@ -30,7 +30,7 @@ public class CustomDataFillHandler implements DataFillHandler {
         RootEntity entity = (RootEntity) object;
         if (ObjectUtil.isNotNull(entity)) {
             entity.setCreateTime(ObjectUtil.isNotNull(entity.getCreateTime()) ? entity.getCreateTime() : new Date());
-            entity.setUpdateTime(ObjectUtil.isNotNull(entity.getUpdateTime()) ? entity.getCreateTime() : new Date());
+            entity.setUpdateTime(ObjectUtil.isNotNull(entity.getUpdateTime()) ? entity.getUpdateTime() : new Date());
         }
     }
 
