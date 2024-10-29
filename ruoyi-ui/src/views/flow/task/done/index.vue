@@ -142,7 +142,6 @@ export default {
       total: 0,
       // 流程实例表格数据
       instanceList: [],
-      todoDetail: null,
       // 查询参数
       queryParams: {
         pageNum: 1,
