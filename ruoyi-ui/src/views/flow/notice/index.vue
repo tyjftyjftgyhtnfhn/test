@@ -76,24 +76,16 @@
         <img :src="imgUrl" width="100%" style="margin:0 auto"/>
       </el-dialog>
 
-      <!-- 权限标识：选择用户 -->
-      <el-dialog :title="`${dialogTitle}用户选择`" v-if="userVisible" :visible.sync="userVisible" width="80%" append-to-body>
-        <selectUser :postParams="postParams" :type="dialogTitle" :selectUser.sync="form.assigneePermission" :userVisible.sync="userVisible" @handleUserSelect="handleUserSelect"></selectUser>
-      </el-dialog>
     </div>
   </template>
 
   <script>
   import * as api from "@/api/flow/execute";
   import { flowImage } from "@/api/flow/definition";
-  import selectUser from "@/views/components/selectUser";
 
   export default {
     name: "Todo",
     dicts: ['flow_status'],
-    components: {
-      selectUser
-    },
     data() {
       return {
         // 遮罩层
@@ -126,17 +118,6 @@
           flowName: null,
           createTime: null,
         },
-        // 表单参数
-        form: {},
-        // 表单校验
-        rules: {
-          assigneePermission: [
-            { required: true, message: "请选择", trigger: "change" }
-          ],
-        },
-        dialogTitle: "",
-        postParams: {},
-        userVisible: false
       };
     },
     created() {
@@ -183,45 +164,6 @@
           this.imgUrl = "data:image/gif;base64," + response.data;
         });
       },
-      /** 转办|加签|委派|减签弹框显示按钮操作 */
-      transferShow(row, title) {
-        this.form.assigneePermission = null;
-        this.taskId = row.id;
-        this.dialogTitle = title;
-        api.getTaskById(this.taskId).then(res => {
-          this.form.assigneePermission = res.data.assigneePermission ? res.data.assigneePermission.split(",") : [];
-        });
-        this.userVisible = true;
-        let operatorTypeObj = {
-          "转办": "1",
-          "加签": "6",
-          "委派": "3",
-          "减签": "7"
-        };
-        this.postParams = {
-          url: "interactiveTypeSysUser",
-          taskId: row.id,
-          operatorType: operatorTypeObj[title]
-        };
-      },
-      // 获取选中用户数据
-      handleUserSelect(checkedItemList) {
-        this.form.assigneePermission = checkedItemList.map(e => {
-          return e.userId;
-        });
-        let assigneePermission = JSON.parse(JSON.stringify(this.form.assigneePermission));
-        let operatorTypeObj = {
-          "转办": "2",
-          "加签": "6",
-          "委派": "3",
-          "减签": "7"
-        };
-        api.interactiveType(this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission,  operatorTypeObj[this.dialogTitle])
-        .then(() => {
-          this.$modal.msgSuccess(`${this.dialogTitle}成功`);
-          this.getList();
-        });
-      }
     }
   };
   </script>
