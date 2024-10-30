@@ -3,6 +3,7 @@ package com.ruoyi.flow.adapter;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
+import com.warm.flow.core.dto.FlowParams;
 import com.warm.flow.core.enums.CooperateType;
 import org.springframework.stereotype.Component;
 
@@ -23,6 +24,12 @@ public class AddSignatureAdapter extends AbstractWarmFlowAdapter implements Warm
         Long taskId = obj.getTaskId();
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
         String userId = String.valueOf(sysUser.getUserId());
-        return super.taskService.addSignature(taskId, userId, permissionList(sysUser, userId), obj.getAddHandlers(), this.type(obj.getOperatorType()));
+        FlowParams flowParams = new FlowParams()
+                .handler(userId)
+                .permissionFlag(permissionList(sysUser, userId))
+                .addHandlers(obj.getAddHandlers())
+                .message(this.type(obj.getOperatorType()));
+
+        return super.taskService.addSignature(taskId, flowParams);
     }
 }
