@@ -24,6 +24,8 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.List;
 
 /**
@@ -143,18 +145,27 @@ public class DefController extends BaseController {
     }
 
     @Log(title = "流程定义", businessType = BusinessType.IMPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
-    @PostMapping("/importDefinition")
+    @PreAuthorize("@ss.hasPermi('flow:definition:importXmlDefinition')")
+    @PostMapping("/importXmlDefinition")
     @Transactional(rollbackFor = Exception.class)
-    public R<Void> importDefinition(MultipartFile file) throws Exception {
+    public R<Void> importXmlDefinition(MultipartFile file) throws Exception {
         defService.importXml(file.getInputStream());
         return R.ok();
     }
 
+    @Log(title = "流程定义", businessType = BusinessType.IMPORT)
+    @PreAuthorize("@ss.hasPermi('flow:definition:importJsonDefinition')")
+    @PostMapping("/importJsonDefinition")
+    @Transactional(rollbackFor = Exception.class)
+    public R<Void> importJsonDefinition(MultipartFile file) throws Exception {
+        defService.importJson(file.getInputStream());
+        return R.ok();
+    }
+
     @Log(title = "流程定义", businessType = BusinessType.EXPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
-    @PostMapping("/exportDefinition/{id}")
-    public void exportDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
+    @PreAuthorize("@ss.hasPermi('flow:definition:exportXmlDefinition')")
+    @PostMapping("/exportXmlDefinition/{id}")
+    public void exportXmlDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
         Document document = defService.exportXml(id);
         // 设置生成xml的格式
         OutputFormat of = OutputFormat.createPrettyPrint();
@@ -163,7 +174,6 @@ public class DefController extends BaseController {
         of.setIndent(true);
         of.setIndent("    ");
         of.setNewlines(true);
-
         // 创建一个xml文档编辑器
         XMLWriter writer = new XMLWriter(response.getOutputStream(), of);
         writer.setEscapeText(false);
@@ -173,6 +183,22 @@ public class DefController extends BaseController {
         response.setHeader("Content-Disposition", "attachment;");
         writer.write(document);
         writer.close();
+    }
+
+    @Log(title = "流程定义", businessType = BusinessType.EXPORT)
+    @PreAuthorize("@ss.hasPermi('flow:definition:exportJsonDefinition')")
+    @PostMapping("/exportJsonDefinition/{id}")
+    public void exportJsonDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
+        InputStream inputStream = defService.exportJson(id);
+        response.setContentType("text/plain");
+        response.setHeader("Content-Disposition", "attachment; filename=flow.json\"");
+        try (OutputStream outputStream = response.getOutputStream()) {
+            byte[] buffer = new byte[1024];
+            int bytesRead;
+            while ((bytesRead = inputStream.read(buffer)) != -1) {
+                outputStream.write(buffer, 0, bytesRead);
+            }
+        }
     }
 
     @Log(title = "获取流程定义xml字符串", businessType = BusinessType.EXPORT)
