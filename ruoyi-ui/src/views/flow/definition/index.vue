@@ -54,9 +54,17 @@
           plain
           icon="el-icon-plus"
           size="mini"
-          @click="handleImport"
-          v-hasPermi="['flow:definition:importDefinition']"
-        >导入流程定义</el-button>
+          @click="handleXmlImport"
+          v-hasPermi="['flow:definition:importXmlDefinition']"
+        >导入xml流程定义</el-button>
+        <el-button
+          type="primary"
+          plain
+          icon="el-icon-plus"
+          size="mini"
+          @click="handleJsonImport"
+          v-hasPermi="['flow:definition:importJsonDefinition']"
+        >导入json流程定义</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
@@ -146,9 +154,15 @@
           <el-button
             size="mini"
             type="text"
-            @click="handleExport(scope.row)"
-            v-hasPermi="['flow:definition:exportDefinition']"
-          >导出流程</el-button>
+            @click="handleXmlExport(scope.row)"
+            v-hasPermi="['flow:definition:exportXmlDefinition']"
+          >导出xml流程</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="handleJsonExport(scope.row)"
+            v-hasPermi="['flow:definition:exportJsonDefinition']"
+          >导出Json流程</el-button>
           <el-button
             size="mini"
             type="text"
@@ -359,15 +373,27 @@ export default {
     },
 
     /** 导入按钮操作 */
-    handleImport() {
+    handleXmlImport() {
       this.upload.title = "用户导入";
       this.upload.open = true;
+      this.upload.url = process.env.VUE_APP_BASE_API + "/flow/definition/importXmlDefinition"
+    },
+    /** 导入按钮操作 */
+    handleJsonImport() {
+      this.upload.title = "用户导入";
+      this.upload.open = true;
+      this.upload.url = process.env.VUE_APP_BASE_API + "/flow/definition/importJsonDefinition"
     },
 
-    handleExport(row) {
-      this.download('/flow/definition/exportDefinition/' + row.id, {
+    handleXmlExport(row) {
+      this.download('/flow/definition/exportXmlDefinition/' + row.id, {
         ...this.queryParams
       }, row.flowCode + '_' + row.version + '.xml')
+    },
+    handleJsonExport(row) {
+      this.download('/flow/definition/exportJsonDefinition/' + row.id, {
+        ...this.queryParams
+      }, row.flowCode + '_' + row.version + '.json')
     },
 
     // 文件上传中处理
