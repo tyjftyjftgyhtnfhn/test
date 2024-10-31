@@ -3,8 +3,8 @@ package com.ruoyi.flow.adapter;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
-import com.warm.flow.core.dto.FlowParams;
-import com.warm.flow.core.enums.CooperateType;
+import org.dromara.warm.flow.core.dto.FlowParams;
+import org.dromara.warm.flow.core.enums.CooperateType;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;

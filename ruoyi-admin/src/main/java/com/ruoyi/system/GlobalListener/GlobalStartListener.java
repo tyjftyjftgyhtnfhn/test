@@ -15,8 +15,8 @@
  */
 package com.ruoyi.system.GlobalListener;
 
-import com.warm.flow.core.listener.Listener;
-import com.warm.flow.core.listener.ListenerVariable;
+import org.dromara.warm.flow.core.listener.Listener;
+import org.dromara.warm.flow.core.listener.ListenerVariable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;

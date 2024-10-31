@@ -23,7 +23,7 @@
         <result property="delFlag" column="del_flag"/>
     </resultMap>
 
-    <resultMap type="com.warm.flow.orm.entity.FlowUser" id="FlowUserResult">
+    <resultMap type="org.dromara.warm.flow.orm.entity.FlowUser" id="FlowUserResult">
         <result property="id" column="user_id"/>
         <result property="type" column="type"/>
         <result property="processedBy" column="processed_by"/>
@@ -34,7 +34,7 @@
         <result property="delFlag" column="del_flag"/>
     </resultMap>
 
-    <resultMap type="com.warm.flow.orm.entity.FlowHisTask" id="FlowHisTaskResult">
+    <resultMap type="org.dromara.warm.flow.orm.entity.FlowHisTask" id="FlowHisTaskResult">
         <result property="id" column="id"/>
         <result property="nodeCode" column="node_code"/>
         <result property="nodeName" column="node_name"/>

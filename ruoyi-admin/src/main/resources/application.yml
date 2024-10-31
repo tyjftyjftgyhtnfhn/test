@@ -35,8 +35,8 @@ server:
 logging:
   level:
     com.ruoyi: debug
-    org.springframework: debug
-    com.warm: debug
+    org.springframework: warn
+    org.dromara.warm: debug
 
 # 用户配置
 user:
