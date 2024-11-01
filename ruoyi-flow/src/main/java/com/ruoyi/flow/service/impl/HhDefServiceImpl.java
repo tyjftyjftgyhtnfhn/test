@@ -4,9 +4,9 @@ import com.ruoyi.common.utils.spring.SpringUtils;
 import com.ruoyi.flow.adapter.WarmFlowAdapter;
 import com.ruoyi.flow.service.HhDefService;
 import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
-import com.warm.flow.core.service.DefService;
-import com.warm.flow.core.service.NodeService;
-import com.warm.flow.core.service.SkipService;
+import org.dromara.warm.flow.core.service.DefService;
+import org.dromara.warm.flow.core.service.NodeService;
+import org.dromara.warm.flow.core.service.SkipService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

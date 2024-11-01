@@ -2,9 +2,9 @@ package com.ruoyi.flow.adapter;
 
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
-import com.warm.flow.core.enums.CooperateType;
-import com.warm.flow.core.service.TaskService;
-import com.warm.flow.core.utils.StreamUtils;
+import org.dromara.warm.flow.core.enums.CooperateType;
+import org.dromara.warm.flow.core.service.TaskService;
+import org.dromara.warm.flow.core.utils.StreamUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

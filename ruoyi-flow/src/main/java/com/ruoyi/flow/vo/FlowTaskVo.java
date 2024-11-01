@@ -1,6 +1,6 @@
 package com.ruoyi.flow.vo;
 
-import com.warm.flow.orm.entity.FlowTask;
+import org.dromara.warm.flow.orm.entity.FlowTask;
 
 /**
  * 待办任务vo

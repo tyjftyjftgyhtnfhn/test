@@ -1,6 +1,6 @@
 package com.ruoyi.system.handle;
 
-import com.warm.flow.core.handler.TenantHandler;
+import org.dromara.warm.flow.core.handler.TenantHandler;
 
 /**
  * 全局租户处理器（可通过配置文件注入，也可用@Bean/@Component方式

@@ -8,10 +8,10 @@ import com.ruoyi.common.core.page.PageDomain;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.core.page.TableSupport;
 import com.ruoyi.common.enums.BusinessType;
-import com.warm.flow.core.entity.Definition;
-import com.warm.flow.core.service.DefService;
-import com.warm.flow.orm.entity.FlowDefinition;
-import com.warm.flow.core.utils.page.Page;
+import org.dromara.warm.flow.core.entity.Definition;
+import org.dromara.warm.flow.core.service.DefService;
+import org.dromara.warm.flow.orm.entity.FlowDefinition;
+import org.dromara.warm.flow.core.utils.page.Page;
 import org.dom4j.Document;
 import org.dom4j.io.OutputFormat;
 import org.dom4j.io.XMLWriter;
@@ -122,15 +122,6 @@ public class DefController extends BaseController {
         return R.ok(defService.removeDef(ids));
     }
 
-    @Log(title = "流程定义", businessType = BusinessType.IMPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:importDefinition')")
-    @PostMapping("/saveXml")
-    @Transactional(rollbackFor = Exception.class)
-    public R<Void> saveXml(@RequestBody FlowDefinition def) throws Exception {
-        defService.saveXml(def);
-        return R.ok();
-    }
-
     /**
      * 复制流程定义
      */
@@ -173,13 +164,6 @@ public class DefController extends BaseController {
         response.setHeader("Content-Disposition", "attachment;");
         writer.write(document);
         writer.close();
-    }
-
-    @Log(title = "获取流程定义xml字符串", businessType = BusinessType.EXPORT)
-    @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
-    @GetMapping("/xmlString/{id}")
-    public R<String> xmlString(@PathVariable("id") Long id) {
-        return R.ok(defService.xmlString(id));
     }
 
     /**

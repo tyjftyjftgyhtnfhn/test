@@ -15,13 +15,13 @@
  */
 package com.ruoyi.system.GlobalListener;
 
-import com.warm.flow.core.constant.FlowCons;
-import com.warm.flow.core.entity.Instance;
-import com.warm.flow.core.entity.Task;
-import com.warm.flow.core.listener.Listener;
-import com.warm.flow.core.listener.ListenerVariable;
-import com.warm.flow.core.utils.CollUtil;
-import com.warm.flow.core.utils.StringUtils;
+import org.dromara.warm.flow.core.constant.FlowCons;
+import org.dromara.warm.flow.core.entity.Instance;
+import org.dromara.warm.flow.core.entity.Task;
+import org.dromara.warm.flow.core.listener.Listener;
+import org.dromara.warm.flow.core.listener.ListenerVariable;
+import org.dromara.warm.flow.core.utils.CollUtil;
+import org.dromara.warm.flow.core.utils.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;

@@ -41,13 +41,6 @@ module.exports = {
           ['^' + process.env.VUE_APP_BASE_API]: ''
         }
       },
-     "/warm-flow-ui": {
-        target: `http://localhost:8080/warm-flow-ui`,
-        changeOrigin: true,
-        pathRewrite: {
-          '/warm-flow-ui': '/'
-        }
-      },
     },
     disableHostCheck: true
   },

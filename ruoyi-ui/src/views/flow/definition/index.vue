@@ -266,6 +266,7 @@ export default {
     this.getList();
   },
   activated() {
+    debugger
     const time = this.$route.query.t;
     if (time != null && time != this.uniqueId) {
       this.uniqueId = time;

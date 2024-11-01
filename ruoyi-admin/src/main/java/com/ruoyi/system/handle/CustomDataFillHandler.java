@@ -1,9 +1,9 @@
 package com.ruoyi.system.handle;
 
-import com.warm.flow.core.entity.RootEntity;
-import com.warm.flow.core.handler.DataFillHandler;
-import com.warm.flow.core.utils.IdUtils;
-import com.warm.flow.core.utils.ObjectUtil;
+import org.dromara.warm.flow.core.entity.RootEntity;
+import org.dromara.warm.flow.core.handler.DataFillHandler;
+import org.dromara.warm.flow.core.utils.IdUtils;
+import org.dromara.warm.flow.core.utils.ObjectUtil;
 
 import java.util.Date;
 import java.util.Objects;
@@ -30,7 +30,7 @@ public class CustomDataFillHandler implements DataFillHandler {
         RootEntity entity = (RootEntity) object;
         if (ObjectUtil.isNotNull(entity)) {
             entity.setCreateTime(ObjectUtil.isNotNull(entity.getCreateTime()) ? entity.getCreateTime() : new Date());
-            entity.setUpdateTime(ObjectUtil.isNotNull(entity.getUpdateTime()) ? entity.getCreateTime() : new Date());
+            entity.setUpdateTime(ObjectUtil.isNotNull(entity.getUpdateTime()) ? entity.getUpdateTime() : new Date());
         }
     }
 

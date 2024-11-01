@@ -4,10 +4,10 @@ import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.flow.mapper.WarmFlowMapper;
 import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.vo.FlowTaskVo;
-import com.warm.flow.core.entity.HisTask;
-import com.warm.flow.core.entity.Task;
-import com.warm.flow.orm.entity.FlowHisTask;
-import com.warm.flow.orm.entity.FlowTask;
+import org.dromara.warm.flow.core.entity.HisTask;
+import org.dromara.warm.flow.core.entity.Task;
+import org.dromara.warm.flow.orm.entity.FlowHisTask;
+import org.dromara.warm.flow.orm.entity.FlowTask;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
