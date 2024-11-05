@@ -223,7 +223,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         // 是通过流程还是退回流程 【必传】
-        FlowParams flowParams = FlowParams.build().skipType(SkipType.PASS.getKey());
+        FlowParams flowParams = FlowParams.build().skipType(skipType);
         // 作为办理人保存到历史记录表 【必传】
         flowParams.handler(user.getUser().getUserId().toString());
         // 如果需要任意跳转流程，传入此参数  【按需传】
