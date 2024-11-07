@@ -13,9 +13,10 @@ import java.text.SimpleDateFormat;
 import java.util.TimeZone;
 
 /**
+ * jackson 配置
+ *
  * @author warm
- * @description: jackson 配置
- * @date: 2023/3/23 15:20
+ * @since 2023/3/23 15:20
  */
 @Configuration
 public class JacksonConfig {

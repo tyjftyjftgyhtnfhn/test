@@ -8,12 +8,12 @@ import org.dromara.warm.flow.orm.entity.FlowHisTask;
 import org.dromara.warm.flow.orm.entity.FlowTask;
 
 import java.util.List;
-import java.util.Map;
 
 /**
+ * 流程执行service
+ *
  * @author warm
- * @description: 流程执行service
- * @date: 2023/5/29 13:09
+ * @since 2023/5/29 13:09
  */
 public interface ExecuteService {
 
