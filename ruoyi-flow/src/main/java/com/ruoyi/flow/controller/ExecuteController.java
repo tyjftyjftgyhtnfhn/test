@@ -16,6 +16,8 @@ import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
 import org.dromara.warm.flow.core.FlowFactory;
+import org.dromara.warm.flow.core.dto.FlowForm;
+import org.dromara.warm.flow.core.dto.FlowParams;
 import org.dromara.warm.flow.core.entity.*;
 import org.dromara.warm.flow.core.enums.CooperateType;
 import org.dromara.warm.flow.core.enums.UserType;
@@ -345,5 +347,48 @@ public class ExecuteController extends BaseController {
     @GetMapping(value = "/idReverseDisplayName/{ids}")
     public R<List<SysUser>> idReverseDisplayName(@PathVariable Long[] ids) {
         return R.ok(executeService.idReverseDisplayName(ids));
+    }
+
+
+    /**
+     * 根据任务id获取表单及数据
+     *
+     * @param taskId 当前任务id
+     * @return {@link R< List<SysUser>>}
+     * @author liangli
+     * @date 2024/8/21 17:08
+     **/
+    @PreAuthorize("@ss.hasPermi('flow:execute:load')")
+    @GetMapping(value = "/load/{taskId}")
+    public R<FlowForm> load(@PathVariable("taskId") Long taskId) {
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        FlowParams flowParams = FlowParams.build()
+                .handler(String.valueOf(sysUser.getUserId()));
+        return R.ok(taskService.load(taskId, flowParams));
+    }
+
+    /**
+     * 通用表单流程审批接口
+     *
+     * @param formData
+     * @param taskId
+     * @param skipType
+     * @param message
+     * @param nodeCode
+     * @param flowStatus
+     * @return
+     */
+    @PreAuthorize("@ss.hasPermi('flow:execute:handle')")
+    @PostMapping(value = "/handle/{taskId}")
+    public R<Instance> handle(@RequestBody Map<String, Object> formData, @PathVariable("taskId") Long taskId, String skipType, String message
+            , String nodeCode, String flowStatus) {
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), sysUser.getDeptId(), sysUser);
+        FlowParams flowParams = FlowParams.build()
+                .skipType(skipType)
+                .nodeCode(nodeCode)
+                .message(message)
+                .permissionFlag(permissionList);
+        return R.ok(taskService.handle(taskId, flowParams, formData));
     }
 }
