@@ -60,6 +60,29 @@ public class FormController extends BaseController {
     }
 
     /**
+     * 已发布表单列表
+     *
+     * @param form 携带的查询参数
+     * @return {@link TableDataInfo}
+     * @author vanlin
+     * @date 2024/11/11 15:07
+     **/
+    @GetMapping(value = "/publishedList")
+    public TableDataInfo publishedList(FlowForm form) {
+        PageDomain pageDomain = TableSupport.buildPageRequest();
+        Page<Form> page = Page.pageOf(pageDomain.getPageNum(), pageDomain.getPageSize());
+        form.setIsPublish(1); //已发布
+        page = formService.orderByCreateTime().desc().page(form, page);
+
+        TableDataInfo rspData = new TableDataInfo();
+        rspData.setCode(HttpStatus.SUCCESS);
+        rspData.setMsg("查询成功");
+        rspData.setRows(page.getList());
+        rspData.setTotal(page.getTotal());
+        return rspData;
+    }
+
+    /**
      * 查询表单详情
      *
      * @param id 表单ID

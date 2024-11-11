@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * 流程实例Controller
@@ -351,7 +352,7 @@ public class ExecuteController extends BaseController {
 
 
     /**
-     * 根据任务id获取表单及数据
+     * 根据任务id获取待办任务表单及数据
      *
      * @param taskId 当前任务id
      * @return {@link R< List<SysUser>>}
@@ -361,10 +362,33 @@ public class ExecuteController extends BaseController {
     @PreAuthorize("@ss.hasPermi('flow:execute:load')")
     @GetMapping(value = "/load/{taskId}")
     public R<FlowForm> load(@PathVariable("taskId") Long taskId) {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        SysUser user = SecurityUtils.getLoginUser().getUser();
+
+        List<String> permissionList = permissionList(String.valueOf(user.getUserId()), user.getDeptId(), user);
         FlowParams flowParams = FlowParams.build()
-                .handler(String.valueOf(sysUser.getUserId()));
+                .handler(String.valueOf(user.getUserId()))
+                .permissionFlag(permissionList);
+
         return R.ok(taskService.load(taskId, flowParams));
+    }
+
+    /**
+     * 根据任务id获取已办任务表单及数据
+     *
+     * @param hisTaskId
+     * @return
+     */
+    @PreAuthorize("@ss.hasPermi('flow:execute:load')")
+    @GetMapping(value = "/hisLoad/{taskId}")
+    public R<FlowForm> hisLoad(@PathVariable("taskId") Long hisTaskId) {
+        SysUser user = SecurityUtils.getLoginUser().getUser();
+
+        List<String> permissionList = permissionList(String.valueOf(user.getUserId()), user.getDeptId(), user);
+        FlowParams flowParams = FlowParams.build()
+                .handler(String.valueOf(user.getUserId()))
+                .permissionFlag(permissionList);
+
+        return R.ok(taskService.hisLoad(hisTaskId, flowParams));
     }
 
     /**
@@ -382,13 +406,16 @@ public class ExecuteController extends BaseController {
     @PostMapping(value = "/handle/{taskId}")
     public R<Instance> handle(@RequestBody Map<String, Object> formData, @PathVariable("taskId") Long taskId, String skipType, String message
             , String nodeCode, String flowStatus) {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), sysUser.getDeptId(), sysUser);
+        SysUser user = SecurityUtils.getLoginUser().getUser();
+
+        List<String> permissionList = permissionList(String.valueOf(user.getUserId()), user.getDeptId(), user);
         FlowParams flowParams = FlowParams.build()
                 .skipType(skipType)
                 .nodeCode(nodeCode)
                 .message(message)
+                .handler(String.valueOf(user.getUserId()))
                 .permissionFlag(permissionList);
+
         return R.ok(taskService.handle(taskId, flowParams, formData));
     }
 }
