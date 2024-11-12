@@ -149,7 +149,7 @@ warm-flow:
   key_type: SnowId19
   # 是否开启设计ui，默认true
   ui: true
-  ## 如果需要工作流共享业务系统权限，默认Authorization
+  ## 如果需要工作流共享业务系统权限，默认Authorization，如果有多个token，用逗号分隔
   token-name: Authorization
 #  # 填充器，内部有默认实现，如果不满足实际业务，可通过此配置自定义实现
 #  data-fill-handler-path: com.ruoyi.system.handle.CustomDataFillHandler
