@@ -1,9 +1,10 @@
 package com.ruoyi.system.enums;
 
 /**
+ * 流程类型枚举
+ *
  * @author warm
- * @description: 流程类型枚举
- * @date: 2023/3/31 12:16
+ * @since 2023/3/31 12:16
  */
 public enum FlowType {
     /**

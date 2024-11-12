@@ -17,9 +17,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
+ * 流程定义serviceImpl
+ *
  * @author warm
- * @description: 流程定义serviceImpl
- * @date: 2023/5/29 13:09
+ * @since 2023/5/29 13:09
  */
 @Service
 public class HhDefServiceImpl implements HhDefService {
