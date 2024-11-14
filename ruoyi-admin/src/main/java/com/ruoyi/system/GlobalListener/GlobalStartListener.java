@@ -35,12 +35,12 @@ public class GlobalStartListener implements Listener {
     @Override
     public void notify(ListenerVariable listenerVariable) {
         log.info("全局开始监听器");
-//
+
 //        /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中传值了，这里就不用设置*/
 //        FlowParams flowParams = listenerVariable.getFlowParams();
 //        LoginUser user = SecurityUtils.getLoginUser();
 //        // 设置当前办理人id
-//        flowParams.setHandler(user.getUser().getUserId().toString());
+//        flowParams.handler(user.getUser().getUserId().toString());
 //
 //        // 设置办理人所拥有的权限，比如角色、部门、用户等
 //        List<String> permissionList = flowParams.getPermissionFlag();
@@ -54,7 +54,7 @@ public class GlobalStartListener implements Listener {
 //        }
 //        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
 //        permissionList.add(user.getUser().getUserId().toString());
-//        flowParams.setPermissionFlag(permissionList);
+//        flowParams.permissionFlag(permissionList);
 
         log.info("全局开始监听器结束;{}", "开启流程完成");
     }
