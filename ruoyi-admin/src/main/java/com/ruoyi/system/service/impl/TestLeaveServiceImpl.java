@@ -15,6 +15,7 @@ import com.ruoyi.system.service.ITestLeaveService;
 import org.dromara.warm.flow.core.FlowFactory;
 import org.dromara.warm.flow.core.dto.FlowParams;
 import org.dromara.warm.flow.core.entity.Instance;
+import org.dromara.warm.flow.core.entity.Task;
 import org.dromara.warm.flow.core.entity.User;
 import org.dromara.warm.flow.core.enums.SkipType;
 import org.dromara.warm.flow.core.service.InsService;
@@ -107,8 +108,12 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 条件表达式替换，判断是否满足某个任务的跳转条件  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         // 办理人变量表达式替换  【按需传】
-        variable.put("handler1", "100");
-        variable.put("handler2", "101");
+        variable.put("handler1", Arrays.asList(4, "5", 100L));
+        variable.put("handler2", 12L);
+        variable.put("handler3", new Object[] {9, "10", 102L});
+        variable.put("handler4", "15");
+        Task task = FlowFactory.newTask();
+        variable.put("handler5", task.setId(55L));
         flowParams.variable(variable);
         // 自定义流程状态扩展
         if (StringUtils.isNotEmpty(flowStatus)) {

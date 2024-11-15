@@ -1,5 +1,6 @@
 package com.ruoyi.system.service;
 
+import org.dromara.warm.flow.core.entity.Task;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -23,10 +24,19 @@ public class User {
 
     /**
      * spel办理人变量表达式
-     * @param handler2 办理人
+     * @param handler 办理人
      * @return String
      */
-    public String evalVar(String handler2) {
-        return handler2;
+    public Object evalVar(Object handler) {
+        return handler;
+    }
+
+    /**
+     * spel办理人变量表达式
+     * @param handler 办理人
+     * @return String
+     */
+    public Long evalVar(Task handler) {
+        return handler.getId();
     }
 }
