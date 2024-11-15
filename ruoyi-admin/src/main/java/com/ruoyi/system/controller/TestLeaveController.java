@@ -8,14 +8,11 @@ import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.service.ITestLeaveService;
-import org.dromara.warm.flow.core.handler.CheckAuthHander;
-import org.dromara.warm.flow.core.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
@@ -31,9 +28,6 @@ public class TestLeaveController extends BaseController
 {
     @Autowired
     private ITestLeaveService testLeaveService;
-
-    @Autowired
-    private CheckAuthHander checkAuthHander;
 
     /**
      * 查询OA 请假申请列表
@@ -137,17 +131,6 @@ public class TestLeaveController extends BaseController
     @Transactional(rollbackFor = Exception.class)
     public AjaxResult termination(@RequestBody TestLeave testLeave) {
         return toAjax(testLeaveService.termination(testLeave));
-    }
-
-    /**
-     * 获取当前登录人员是否有权限审批
-     *
-     * @param instanceId     审批流程id
-     * @param taskId         审批任务id
-     */
-    @GetMapping("/checkAuth")
-    public AjaxResult checkAuth(Long instanceId, Long taskId) {
-        return toAjax(checkAuthHander.checkAuth(instanceId,taskId, null));
     }
 
 }
