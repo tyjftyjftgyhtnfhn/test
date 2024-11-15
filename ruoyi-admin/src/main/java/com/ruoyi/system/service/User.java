@@ -36,7 +36,7 @@ public class User {
      * @param handler 办理人
      * @return String
      */
-    public Long evalVar(Task handler) {
+    public Long evalVarEntity(Task handler) {
         return handler.getId();
     }
 }
