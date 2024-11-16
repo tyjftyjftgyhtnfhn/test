@@ -1,4 +1,4 @@
-package com.ruoyi.system.Listener;
+package com.ruoyi.system.listener;
 
 import org.dromara.warm.flow.core.entity.Instance;
 import org.dromara.warm.flow.core.listener.Listener;
@@ -16,10 +16,10 @@ public class StartListener implements Listener {
 
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("开始监听器");
+        log.info("开始监听器......");
         Instance instance = listenerVariable.getInstance();
         Map<String, Object> variableMap = listenerVariable.getVariable();
 
-        log.info("开始监听器结束;{}", "开启流程完成");
+        log.info("开始监听器结束......");
     }
 }

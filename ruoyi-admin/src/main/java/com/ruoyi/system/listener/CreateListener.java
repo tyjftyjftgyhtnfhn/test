@@ -1,4 +1,4 @@
-package com.ruoyi.system.Listener;
+package com.ruoyi.system.listener;
 
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.domain.TestLeave;
@@ -23,12 +23,12 @@ public class CreateListener implements Listener {
 
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("创建监听器");
+        log.info("创建监听器......");
         Instance instance = listenerVariable.getInstance();
         Map<String, Object> variable = listenerVariable.getVariable();
         if (StringUtils.isNotNull(variable)) {
             TestLeave testLeave = (TestLeave) variable.get("testLeave");
         }
-        log.info("创建监听器结束");
+        log.info("创建监听器结束......");
     }
 }

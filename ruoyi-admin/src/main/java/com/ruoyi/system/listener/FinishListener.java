@@ -1,4 +1,4 @@
-package com.ruoyi.system.Listener;
+package com.ruoyi.system.listener;
 
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.domain.TestLeave;
@@ -19,11 +19,11 @@ public class FinishListener implements Listener {
     @Resource
     private TestLeaveMapper testLeaveMapper;
 
-    private static final Logger log = LoggerFactory.getLogger(StartListener.class);
+    private static final Logger log = LoggerFactory.getLogger(FinishListener.class);
 
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("完成监听器");
+        log.info("完成监听器......");
         Instance instance = listenerVariable.getInstance();
         Map<String, Object> variable = listenerVariable.getVariable();
         if (StringUtils.isNotNull(variable)) {
@@ -34,6 +34,6 @@ public class FinishListener implements Listener {
 //        testLeave.setFlowStatus(instance.getFlowStatus());
 //        testLeave.setUpdateTime(DateUtils.getNowDate());
 //        testLeaveMapper.updateTestLeave(testLeave);
-        log.info("完成监听器结束;{}", "任务完成");
+        log.info("完成监听器结束......");
     }
 }

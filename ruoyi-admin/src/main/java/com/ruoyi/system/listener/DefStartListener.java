@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-package com.ruoyi.system.deflistener;
+package com.ruoyi.system.listener;
 
 import org.dromara.warm.flow.core.listener.Listener;
 import org.dromara.warm.flow.core.listener.ListenerVariable;
@@ -34,7 +34,7 @@ public class DefStartListener implements Listener {
      */
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("流程开始监听器");
+        log.info("流程开始监听器......");
 
 //        /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中传值了，这里就不用设置*/
 //        FlowParams flowParams = listenerVariable.getFlowParams();
@@ -56,6 +56,6 @@ public class DefStartListener implements Listener {
 //        permissionList.add(user.getUser().getUserId().toString());
 //        flowParams.permissionFlag(permissionList);
 
-        log.info("流程开始监听器结束;{}", "开启流程完成");
+        log.info("流程开始监听器结束......");
     }
 }

@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-package com.ruoyi.system.deflistener;
+package com.ruoyi.system.listener;
 
 import org.dromara.warm.flow.core.entity.Instance;
 import org.dromara.warm.flow.core.listener.Listener;
@@ -31,9 +31,9 @@ public class DefCreateListener implements Listener {
 
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("流程创建监听器");
+        log.info("流程创建监听器......");
         Instance instance = listenerVariable.getInstance();
         Map<String, Object> variable = listenerVariable.getVariable();
-        log.info("流程创建监听器结束");
+        log.info("流程创建监听器结束......");
     }
 }

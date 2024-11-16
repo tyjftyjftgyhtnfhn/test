@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-package com.ruoyi.system.deflistener;
+package com.ruoyi.system.listener;
 
 import com.ruoyi.system.mapper.TestLeaveMapper;
 import org.dromara.warm.flow.core.listener.Listener;
@@ -40,7 +40,7 @@ public class DefFinishListener implements Listener {
      */
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("流程完成监听器");
+        log.info("流程完成监听器......");
 
 //        Instance instance = listenerVariable.getInstance();
 //        Map<String, Object> variable = listenerVariable.getVariable();
@@ -74,6 +74,6 @@ public class DefFinishListener implements Listener {
 //            }
 //        }
 
-        log.info("流程完成监听器结束;{}", "任务完成");
+        log.info("流程完成监听器结束......");
     }
 }
