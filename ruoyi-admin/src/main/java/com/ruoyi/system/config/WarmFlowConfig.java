@@ -32,7 +32,7 @@ public class WarmFlowConfig {
     }
 
 //    /**
-//     * 全家租户处理器（可配置文件注入，也可用@Bean/@Component方式）
+//     * 全局租户处理器（可配置文件注入，也可用@Bean/@Component方式）
 //     */
 //    @Bean
 //    public TenantHandler tenantHandler() {
