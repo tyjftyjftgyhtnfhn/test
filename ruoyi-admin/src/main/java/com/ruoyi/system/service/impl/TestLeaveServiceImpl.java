@@ -113,6 +113,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("handler4", "15");
         Task task = FlowFactory.newTask().setId(55L);
         variable.put("handler5", task);
+        variable.put("handler6", 77L);
 
         flowParams.variable(variable);
         // 自定义流程状态扩展
