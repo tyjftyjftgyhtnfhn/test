@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-package com.ruoyi.system.GlobalListener;
+package com.ruoyi.system.deflistener;
 
 import org.dromara.warm.flow.core.listener.Listener;
 import org.dromara.warm.flow.core.listener.ListenerVariable;
@@ -22,19 +22,19 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
-public class GlobalStartListener implements Listener {
+public class DefStartListener implements Listener {
 
 
-    private static final Logger log = LoggerFactory.getLogger(GlobalStartListener.class);
+    private static final Logger log = LoggerFactory.getLogger(DefStartListener.class);
 
     /**
      * 在开始监听器中预先设置办理人id、所拥有的权限等操作，减少重复代码
-     * 也可以放到业务代码中办理前设置，或者局部监听器
+     * 也可以放到业务代码中办理前设置，或者节点监听器
      * @param listenerVariable 监听器变量
      */
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("全局开始监听器");
+        log.info("流程开始监听器");
 
 //        /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中传值了，这里就不用设置*/
 //        FlowParams flowParams = listenerVariable.getFlowParams();
@@ -56,6 +56,6 @@ public class GlobalStartListener implements Listener {
 //        permissionList.add(user.getUser().getUserId().toString());
 //        flowParams.permissionFlag(permissionList);
 
-        log.info("全局开始监听器结束;{}", "开启流程完成");
+        log.info("流程开始监听器结束;{}", "开启流程完成");
     }
 }

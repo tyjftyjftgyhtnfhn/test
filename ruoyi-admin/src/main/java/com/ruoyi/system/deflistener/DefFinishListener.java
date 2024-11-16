@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-package com.ruoyi.system.GlobalListener;
+package com.ruoyi.system.deflistener;
 
 import com.ruoyi.system.mapper.TestLeaveMapper;
 import org.dromara.warm.flow.core.listener.Listener;
@@ -25,22 +25,22 @@ import org.springframework.stereotype.Component;
 import javax.annotation.Resource;
 
 @Component
-public class GlobalFinishListener implements Listener {
+public class DefFinishListener implements Listener {
 
 
-    private static final Logger log = LoggerFactory.getLogger(GlobalFinishListener.class);
+    private static final Logger log = LoggerFactory.getLogger(DefFinishListener.class);
 
     @Resource
     private TestLeaveMapper testLeaveMapper;
 
     /**
      * 组件办理完成后，通常需要业务表新增或者更新操作
-     * 也可以放到业务代码中办理完成后，或者局部监听器
+     * 也可以放到业务代码中办理完成后，或者节点监听器
      * @param listenerVariable 监听器变量
      */
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("全局完成监听器");
+        log.info("流程完成监听器");
 
 //        Instance instance = listenerVariable.getInstance();
 //        Map<String, Object> variable = listenerVariable.getVariable();
@@ -49,7 +49,7 @@ public class GlobalFinishListener implements Listener {
 //        /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中更新了，这里就不用更新了*/
 //        // 更新业务数据
 //        if (ObjectUtil.isNotNull(o)) {
-//            // 可以统一使用一个全局监听器，不同实体类，不同的操作
+//            // 可以统一使用一个流程监听器，不同实体类，不同的操作
 //            if (o instanceof TestLeave) {
 //                TestLeave testLeave = (TestLeave) o;
 //                testLeave.setNodeCode(instance.getNodeCode());
@@ -74,6 +74,6 @@ public class GlobalFinishListener implements Listener {
 //            }
 //        }
 
-        log.info("全局完成监听器结束;{}", "任务完成");
+        log.info("流程完成监听器结束;{}", "任务完成");
     }
 }

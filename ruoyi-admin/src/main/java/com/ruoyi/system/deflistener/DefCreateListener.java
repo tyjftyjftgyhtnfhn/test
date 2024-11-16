@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-package com.ruoyi.system.GlobalListener;
+package com.ruoyi.system.deflistener;
 
 import org.dromara.warm.flow.core.entity.Instance;
 import org.dromara.warm.flow.core.listener.Listener;
@@ -25,15 +25,15 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 @Component
-public class GlobalCreateListener implements Listener {
+public class DefCreateListener implements Listener {
 
-    private static final Logger log = LoggerFactory.getLogger(GlobalCreateListener.class);
+    private static final Logger log = LoggerFactory.getLogger(DefCreateListener.class);
 
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("全局创建监听器");
+        log.info("流程创建监听器");
         Instance instance = listenerVariable.getInstance();
         Map<String, Object> variable = listenerVariable.getVariable();
-        log.info("全局创建监听器结束");
+        log.info("流程创建监听器结束");
     }
 }
