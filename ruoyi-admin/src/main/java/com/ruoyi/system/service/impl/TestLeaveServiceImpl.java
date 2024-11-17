@@ -103,7 +103,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递 【按需传】
-        variable.put("businessData", testLeave);
+        variable.put("businessType", "testLeave");
         // 条件表达式替换，判断是否满足某个任务的跳转条件  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         // 办理人变量表达式替换  【按需传】
@@ -199,7 +199,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessData", testLeave);
+        variable.put("businessType", "testLeave");
         // 办理人变量表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
@@ -231,7 +231,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessData", testLeave);
+        variable.put("businessType", "testLeave");
         // 办理人变量表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
@@ -263,7 +263,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
 
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessData", testLeave);
+        variable.put("businessType", "testLeave");
         flowParams.variable(variable);
 
         Instance instance = insService.termination(testLeave.getInstanceId(), flowParams);

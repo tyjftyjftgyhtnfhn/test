@@ -1,7 +1,6 @@
 package com.ruoyi.system.listener;
 
 import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.mapper.TestLeaveMapper;
 import org.dromara.warm.flow.core.entity.Instance;
 import org.dromara.warm.flow.core.listener.Listener;
@@ -27,7 +26,8 @@ public class CreateListener implements Listener {
         Instance instance = listenerVariable.getInstance();
         Map<String, Object> variable = listenerVariable.getVariable();
         if (StringUtils.isNotNull(variable)) {
-            TestLeave testLeave = (TestLeave) variable.get("testLeave");
+            String businessId = instance.getBusinessId();
+            Object businessType = variable.get("businessType");
         }
         log.info("创建监听器结束......");
     }
