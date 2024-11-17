@@ -22,7 +22,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * 全局监听器: 整个系统只有一个，任务开始、分派、完成和创建、时期执行
+ * 全局监听器: 整个系统只有一个，任务开始、分派、完成和创建时期执行
  *
  * @author warm
  * @since 2024/11/17
