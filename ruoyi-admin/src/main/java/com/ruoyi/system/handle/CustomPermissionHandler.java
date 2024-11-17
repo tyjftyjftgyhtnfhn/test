@@ -33,4 +33,17 @@ public class CustomPermissionHandler implements PermissionHandler {
         return permissionList;
     }
 
+    /**
+     * 获取当前办理人
+     * @return 当前办理人
+     */
+    @Override
+    public String getHandler() {
+        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
+        if (sysUser.getUserId() != null) {
+            return String.valueOf(sysUser.getUserId());
+        }
+        return null;
+    }
+
 }

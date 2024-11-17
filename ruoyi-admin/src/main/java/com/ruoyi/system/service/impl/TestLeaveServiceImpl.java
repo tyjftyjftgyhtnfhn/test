@@ -2,6 +2,7 @@ package com.ruoyi.system.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.ruoyi.common.core.domain.entity.SysDictData;
+import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.model.LoginUser;
 import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.DateUtils;
@@ -103,6 +104,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递 【按需传】
+        variable.put("businessData", testLeave);
         variable.put("businessType", "testLeave");
         // 条件表达式替换，判断是否满足某个任务的跳转条件  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
@@ -192,6 +194,15 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         FlowParams flowParams = FlowParams.build().skipType(SkipType.PASS.getKey());
         // 作为办理人保存到历史记录表 【必传】
         flowParams.handler(user.getUser().getUserId().toString());
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
+        List<SysRole> roles = user.getUser().getRoles();
+        List<String> permissionList = new ArrayList<>();
+        if (Objects.nonNull(roles)) {
+            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+        }
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
+        flowParams.permissionFlag(permissionList);
         // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
             flowParams.flowStatus(flowStatus).hisStatus(flowStatus);

@@ -15,22 +15,16 @@
  */
 package com.ruoyi.system.listener;
 
-import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.mapper.TestLeaveMapper;
-import org.dromara.warm.flow.core.FlowFactory;
 import org.dromara.warm.flow.core.entity.Instance;
-import org.dromara.warm.flow.core.entity.User;
 import org.dromara.warm.flow.core.listener.Listener;
 import org.dromara.warm.flow.core.listener.ListenerVariable;
-import org.dromara.warm.flow.core.utils.ObjectUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
-import java.util.List;
 import java.util.Map;
 
 @Component
@@ -56,31 +50,34 @@ public class DefFinishListener implements Listener {
         if (StringUtils.isNotNull(variable)) {
             String businessId = instance.getBusinessId();
             Object businessType = variable.get("businessType");
-            /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中更新了，这里就不用更新了*/
-            // 更新业务数据
-            if ("testLeave".equals(businessType)) {
-                // 可以统一使用一个流程监听器，不同实体类，不同的操作
-                TestLeave testLeave = testLeaveMapper.selectTestLeaveById(businessId);
-                testLeave.setNodeCode(instance.getNodeCode());
-                testLeave.setNodeName(instance.getNodeName());
-                testLeave.setNodeType(instance.getNodeType());
-                testLeave.setFlowStatus(instance.getFlowStatus());
-                // 如果没有实例id，说明是新增
-                if (ObjectUtil.isNull(testLeave.getInstanceId())) {
-                    testLeave.setInstanceId(instance.getId());
-                    testLeaveMapper.insertTestLeave(testLeave);
-                    testLeave.setCreateTime(DateUtils.getNowDate());
-                    // 新增抄送人方法，也可发送通知
-                    if (StringUtils.isNotNull(testLeave.getAdditionalHandler())) {
-                        List<User> users = FlowFactory.userService().structureUser(instance.getId()
-                                , testLeave.getAdditionalHandler(), "4");
-                        FlowFactory.userService().saveBatch(users);
-                    }
-                } else {
-                    testLeave.setUpdateTime(DateUtils.getNowDate());
-                    testLeaveMapper.updateTestLeave(testLeave);
-                }
-            }
+//            /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中更新了，这里就不用更新了*/
+//            // 更新业务数据
+//            if ("testLeave".equals(businessType)) {
+//                // 可以统一使用一个流程监听器，不同实体类，不同的操作
+//                TestLeave testLeave = testLeaveMapper.selectTestLeaveById(businessId);
+//                if (ObjectUtil.isNull(testLeave)) {
+//                    testLeave = (TestLeave) variable.get("businessData");
+//                }
+//                testLeave.setNodeCode(instance.getNodeCode());
+//                testLeave.setNodeName(instance.getNodeName());
+//                testLeave.setNodeType(instance.getNodeType());
+//                testLeave.setFlowStatus(instance.getFlowStatus());
+//                // 如果没有实例id，说明是新增
+//                if (ObjectUtil.isNull(testLeave.getInstanceId())) {
+//                    testLeave.setInstanceId(instance.getId());
+//                    testLeaveMapper.insertTestLeave(testLeave);
+//                    testLeave.setCreateTime(DateUtils.getNowDate());
+//                    // 新增抄送人方法，也可发送通知
+//                    if (StringUtils.isNotNull(testLeave.getAdditionalHandler())) {
+//                        List<User> users = FlowFactory.userService().structureUser(instance.getId()
+//                                , testLeave.getAdditionalHandler(), "4");
+//                        FlowFactory.userService().saveBatch(users);
+//                    }
+//                } else {
+//                    testLeave.setUpdateTime(DateUtils.getNowDate());
+//                    testLeaveMapper.updateTestLeave(testLeave);
+//                }
+//            }
         }
 
         log.info("流程完成监听器结束......");
