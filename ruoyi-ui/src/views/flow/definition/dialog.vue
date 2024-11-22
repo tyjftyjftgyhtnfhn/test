@@ -29,7 +29,7 @@
         <el-form-item label="审批表单路径" prop="formPath">
           <el-input v-model="form.formPath" placeholder="请输入审批表单路径" maxlength="100" show-word-limit/>
         </el-form-item>
-        <el-form-item label="监听器" prop="listenerType">
+        <el-form-item label="监听器" prop="listenerRows" class="listenerItem">
           <el-table :data="form.listenerRows" style="width: 100%">
            <el-table-column prop="listenerType" width="150">
               <template slot="header">
@@ -56,13 +56,13 @@
                 </el-form-item>
               </template>
             </el-table-column>
-            <el-table-column label="操作" width="60">
+            <el-table-column label="操作" width="65" v-if="disabled">
               <template slot-scope="scope">
                 <el-button size="mini" type="danger" icon="el-icon-delete" @click="handleDeleteRow(scope.$index)"/>
               </template>
             </el-table-column>
           </el-table>
-          <el-button type="primary" @click="handleAddRow">增加行</el-button>
+          <el-button v-if="disabled" type="primary" @click="handleAddRow">增加行</el-button>
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -106,8 +106,9 @@ export default {
         formCustom: [
           { required: true, message: "请选择审批表单是否自定义", trigger: "change" }
         ],
-        listenerType: [{ required: true, message: '监听器不能为空', trigger: 'change' }],
-        listenerPath: [{ required: true, message: '监听器不能为空', trigger: 'blur' }]
+        listenerRows: [{ required: true, message: '监听器不能为空', trigger: ['change', 'blur'] }],
+        listenerType: [{ required: true, message: '监听器不能为空', trigger: ['change', 'blur'] }],
+        listenerPath: [{ required: true, message: '监听器不能为空', trigger: ['change', 'blur'] }]
       }
     };
   },
@@ -185,6 +186,7 @@ export default {
     // 增加行
     handleAddRow() {
       this.form.listenerRows.push({ listenerType: '', listenerPath: '' });
+      this.$refs.form.clearValidate("listenerRows");
     },
     // 删除行
     handleDeleteRow(index) {
@@ -193,3 +195,19 @@ export default {
   }
 };
 </script>
+
+<style scoped lang="scss">
+::v-deep.listenerItem {
+  .el-form-item__label {
+    float: none;
+    display: inline-block;
+    text-align: left;
+  }
+  .el-form-item__content {
+    margin-left: 0 !important;
+  }
+  .el-button {
+    margin-top: 10px;
+  }
+}
+</style>
