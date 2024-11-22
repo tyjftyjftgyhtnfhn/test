@@ -1,8 +1,9 @@
+
 <template>
   <div class="app-container">
     <!-- 添加或修改流程定义对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="110px"  :disabled="disabled">
+    <el-dialog :title="title" :visible.sync="open" width="800px" v-if="open" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="110px" :disabled="disabled">
         <el-form-item label="流程编码" prop="flowCode">
           <el-input v-model="form.flowCode" placeholder="请输入流程编码" maxlength="40" show-word-limit/>
         </el-form-item>
@@ -25,27 +26,43 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <!-- <el-form-item label="审批表单是否自定义" prop="formCustom">
-          <el-radio-group v-model="form.formCustom">
-            <el-radio label="N" >否</el-radio>
-          </el-radio-group>
-        </el-form-item> -->
         <el-form-item label="审批表单路径" prop="formPath">
           <el-input v-model="form.formPath" placeholder="请输入审批表单路径" maxlength="100" show-word-limit/>
         </el-form-item>
-        <el-form-item label="监听器类型" prop="formPath">
-          <el-select v-model="form.listenerType" multiple>
-            <el-option label="任务创建" value="create"></el-option>
-            <el-option label="任务开始办理" value="start"></el-option>
-            <el-option label="分派监听器" value="assignment"></el-option>
-            <el-option label="任务完成" value="finish"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="监听器路径" prop="formPath">
-          <el-input type="textarea" v-model="form.listenerPath" rows="8"></el-input>
-          <el-tooltip class="item" effect="dark" content="输入监听器的路径，以@@分隔，顺序与监听器类型一致">
-            <i class="el-icon-question"></i>
-          </el-tooltip>
+        <el-form-item label="监听器" prop="listenerType">
+          <el-table :data="form.listenerRows" style="width: 100%">
+           <el-table-column prop="listenerType" width="150">
+              <template slot="header">
+                <span style="color: red; margin-right: 4px">*</span>类型
+              </template>
+              <template slot-scope="scope">
+                <el-form-item :prop="'listenerRows.' + scope.$index + '.listenerType'" :rules="rules.listenerType">
+                  <el-select v-model="scope.row.listenerType" placeholder="请选择类型">
+                    <el-option label="开始" value="start"></el-option>
+                    <el-option label="分派" value="assignment"></el-option>
+                    <el-option label="完成" value="finish"></el-option>
+                    <el-option label="创建" value="create"></el-option>
+                  </el-select>
+                </el-form-item>
+              </template>
+            </el-table-column>
+            <el-table-column prop="listenerPath">
+               <template slot="header">
+                <span style="color: red; margin-right: 4px">*</span>路径
+              </template>
+              <template slot-scope="scope">
+                <el-form-item :prop="'listenerRows.' + scope.$index + '.listenerPath'" :rules="rules.listenerPath">
+                  <el-input v-model="scope.row.listenerPath" placeholder="请输入路径"></el-input>
+                </el-form-item>
+              </template>
+            </el-table-column>
+            <el-table-column label="操作" width="60">
+              <template slot-scope="scope">
+                <el-button size="mini" type="danger" icon="el-icon-delete" @click="handleDeleteRow(scope.$index)"/>
+              </template>
+            </el-table-column>
+          </el-table>
+          <el-button type="primary" @click="handleAddRow">增加行</el-button>
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -72,7 +89,9 @@ export default {
       // 是否显示弹出层
       open: false,
       // 表单参数
-      form: {},
+      form: {
+        listenerRows: [] // 新增的表格数据
+      },
       // 表单校验
       rules: {
         flowCode: [
@@ -87,6 +106,8 @@ export default {
         formCustom: [
           { required: true, message: "请选择审批表单是否自定义", trigger: "change" }
         ],
+        listenerType: [{ required: true, message: '监听器不能为空', trigger: 'change' }],
+        listenerPath: [{ required: true, message: '监听器不能为空', trigger: 'blur' }]
       }
     };
   },
@@ -99,7 +120,12 @@ export default {
         await getDefinition(id).then(response => {
           this.form = response.data;
           if (this.form.listenerType) {
-            this.form.listenerType = this.form.listenerType.split(",")
+            const listenerTypes = this.form.listenerType.split(",");
+            const listenerPaths = this.form.listenerPath.split("@@");
+            this.form.listenerRows = listenerTypes.map((type, index) => ({
+              listenerType: type,
+              listenerPath: listenerPaths[index]
+            }));
           }
         });
       }
@@ -129,7 +155,8 @@ export default {
         formPath: null,
         createTime: null,
         updateTime: null,
-        delFlag: null
+        delFlag: null,
+        listenerRows: [] // 初始化表格数据
       };
       this.resetForm("form");
     },
@@ -137,7 +164,8 @@ export default {
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          this.form.listenerType = this.form.listenerType.join(",")
+          this.form.listenerType = this.form.listenerRows.map(row => row.listenerType).join(",")
+          this.form.listenerPath = this.form.listenerRows.map(row => row.listenerPath).join("@@")
           if (this.form.id != null) {
             updateDefinition(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
@@ -154,6 +182,14 @@ export default {
         }
       });
     },
+    // 增加行
+    handleAddRow() {
+      this.form.listenerRows.push({ listenerType: '', listenerPath: '' });
+    },
+    // 删除行
+    handleDeleteRow(index) {
+      this.form.listenerRows.splice(index, 1);
+    }
   }
 };
 </script>
