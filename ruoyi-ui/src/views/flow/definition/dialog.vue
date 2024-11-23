@@ -133,6 +133,8 @@ export default {
               listenerType: type,
               listenerPath: listenerPaths[index]
             }));
+          } else {
+            this.form.listenerRows = [];
           }
         });
       }
@@ -166,6 +168,7 @@ export default {
         listenerRows: [] // 初始化表格数据
       };
       this.resetForm("form");
+      this.tabsValue = "1";
     },
     /** 提交按钮 */
     submitForm() {
