@@ -126,7 +126,6 @@ export default {
       if (id) {
         await getDefinition(id).then(response => {
           this.form = response.data;
-          this.form.listenerRows = [];
           if (this.form.listenerType) {
             const listenerTypes = this.form.listenerType.split(",");
             const listenerPaths = this.form.listenerPath.split("@@");
