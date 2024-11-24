@@ -15,9 +15,6 @@
           <el-form-item label="流程名称" prop="flowName">
             <el-input v-model="form.flowName" placeholder="请输入流程名称" maxlength="100" show-word-limit/>
           </el-form-item>
-          <el-form-item label="流程版本" prop="version">
-            <el-input v-model="form.version" placeholder="请输入流程版本" maxlength="20" show-word-limit/>
-          </el-form-item>
           <el-form-item label="流程类别" prop="category">
             <el-input v-model="form.category" placeholder="请输入流程类别" maxlength="20" show-word-limit/>
           </el-form-item>
@@ -137,6 +134,8 @@ export default {
               listenerType: type,
               listenerPath: listenerPaths[index]
             }));
+          } else {
+            this.form.listenerRows = [];
           }
         });
       }
@@ -170,6 +169,7 @@ export default {
         listenerRows: [] // 初始化表格数据
       };
       this.resetForm("form");
+      this.tabsValue = "1";
     },
     /** 提交按钮 */
     submitForm() {
