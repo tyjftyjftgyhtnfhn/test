@@ -35,10 +35,7 @@
         <div v-show="tabsValue === '2'">
           <el-form-item prop="listenerRows" class="listenerItem">
             <el-table :data="form.listenerRows" style="width: 100%">
-            <el-table-column prop="listenerType" width="150">
-                <template slot="header">
-                  <span style="color: red; margin-right: 4px">*</span>类型
-                </template>
+            <el-table-column prop="listenerType" width="150" label="类型">
                 <template slot-scope="scope">
                   <el-form-item :prop="'listenerRows.' + scope.$index + '.listenerType'" :rules="rules.listenerType">
                     <el-select v-model="scope.row.listenerType" placeholder="请选择类型">
@@ -50,10 +47,7 @@
                   </el-form-item>
                 </template>
               </el-table-column>
-              <el-table-column prop="listenerPath">
-                <template slot="header">
-                  <span style="color: red; margin-right: 4px">*</span>路径
-                </template>
+              <el-table-column prop="listenerPath" label="路径">
                 <template slot-scope="scope">
                   <el-form-item :prop="'listenerRows.' + scope.$index + '.listenerPath'" :rules="rules.listenerPath">
                     <el-input v-model="scope.row.listenerPath" placeholder="请输入路径"></el-input>
@@ -112,7 +106,6 @@ export default {
         formCustom: [
           { required: true, message: "请选择审批表单是否自定义", trigger: "change" }
         ],
-        listenerRows: [{ required: true, message: '监听器不能为空', trigger: ['change', 'blur'] }],
         listenerType: [{ required: true, message: '监听器不能为空', trigger: ['change', 'blur'] }],
         listenerPath: [{ required: true, message: '监听器不能为空', trigger: ['change', 'blur'] }]
       }
@@ -194,7 +187,7 @@ export default {
           if (errItems.length > 0) {
             this.tabsValue = "1";
             if (errItems.every(e => e.includes("listenerRows"))) this.tabsValue = "2";
-          } 
+          }
         }
       });
     },
