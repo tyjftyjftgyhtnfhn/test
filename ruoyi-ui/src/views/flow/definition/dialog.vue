@@ -8,7 +8,7 @@
         <el-tab-pane label="监听器" name="2"></el-tab-pane>
       </el-tabs>
       <el-form ref="form" :model="form" class="dialogForm" :rules="rules" label-width="110px" :disabled="disabled">
-        <template v-if="tabsValue === '1'">
+        <div v-show="tabsValue === '1'">
           <el-form-item label="流程编码" prop="flowCode">
             <el-input v-model="form.flowCode" placeholder="请输入流程编码" maxlength="40" show-word-limit/>
           </el-form-item>
@@ -31,8 +31,8 @@
           <el-form-item label="审批表单路径" prop="formPath">
             <el-input v-model="form.formPath" placeholder="请输入审批表单路径" maxlength="100" show-word-limit/>
           </el-form-item>
-        </template>
-        <template v-if="tabsValue === '2'">
+        </div>
+        <div v-show="tabsValue === '2'">
           <el-form-item prop="listenerRows" class="listenerItem">
             <el-table :data="form.listenerRows" style="width: 100%">
             <el-table-column prop="listenerType" width="150">
@@ -68,7 +68,7 @@
             </el-table>
             <el-button v-if="!disabled" style="margin-top: 10px;" type="primary" @click="handleAddRow">增加行</el-button>
           </el-form-item>
-        </template>
+        </div>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" v-if="!disabled" @click="submitForm">确 定</el-button>
@@ -172,7 +172,7 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.$refs["form"].validate(valid => {
+      this.$refs["form"].validate((valid, err) => {
         if (valid) {
           this.form.listenerType = this.form.listenerRows.map(row => row.listenerType).join(",")
           this.form.listenerPath = this.form.listenerRows.map(row => row.listenerPath).join("@@")
@@ -189,6 +189,12 @@ export default {
               this.$emit('refresh');
             });
           }
+        } else {
+          let errItems = Object.keys(err);
+          if (errItems.length > 0) {
+            this.tabsValue = "1";
+            if (errItems.every(e => e.includes("listenerRows"))) this.tabsValue = "2";
+          } 
         }
       });
     },
