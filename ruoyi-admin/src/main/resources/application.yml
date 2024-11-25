@@ -147,7 +147,7 @@ warm-flow:
   banner: true
   # id生成器类型, 不填默认为orm扩展自带生成器或者warm-flow内置的19位雪花算法, SnowId14:14位，SnowId15:15位， SnowFlake19：19位
   key_type: SnowId19
-  # 是否开启设计ui，默认true
+  # 是否开启设计器ui，默认true
   ui: true
   ## 如果需要工作流共享业务系统权限，默认Authorization，如果有多个token，用逗号分隔
   token-name: Authorization
