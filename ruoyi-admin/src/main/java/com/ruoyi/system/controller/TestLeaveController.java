@@ -8,19 +8,17 @@ import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.service.ITestLeaveService;
-import org.dromara.warm.flow.core.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
 /**
  * OA 请假申请Controller
- * 
+ *
  * @author ruoyi
  * @date 2024-03-07
  */
@@ -30,9 +28,6 @@ public class TestLeaveController extends BaseController
 {
     @Autowired
     private ITestLeaveService testLeaveService;
-
-    @Resource
-    private TaskService taskService;
 
     /**
      * 查询OA 请假申请列表

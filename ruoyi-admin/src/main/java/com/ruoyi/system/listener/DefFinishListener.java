@@ -13,9 +13,11 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-package com.ruoyi.system.GlobalListener;
+package com.ruoyi.system.listener;
 
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.mapper.TestLeaveMapper;
+import org.dromara.warm.flow.core.entity.Instance;
 import org.dromara.warm.flow.core.listener.Listener;
 import org.dromara.warm.flow.core.listener.ListenerVariable;
 import org.slf4j.Logger;
@@ -23,35 +25,39 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
+import java.util.Map;
 
 @Component
-public class GlobalFinishListener implements Listener {
+public class DefFinishListener implements Listener {
 
 
-    private static final Logger log = LoggerFactory.getLogger(GlobalFinishListener.class);
+    private static final Logger log = LoggerFactory.getLogger(DefFinishListener.class);
 
     @Resource
     private TestLeaveMapper testLeaveMapper;
 
     /**
      * 组件办理完成后，通常需要业务表新增或者更新操作
-     * 也可以放到业务代码中办理完成后，或者局部监听器
+     * 也可以放到业务代码中办理完成后，或者节点监听器
      * @param listenerVariable 监听器变量
      */
     @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("全局完成监听器");
+        log.info("流程完成监听器......");
 
-//        Instance instance = listenerVariable.getInstance();
-//        Map<String, Object> variable = listenerVariable.getVariable();
-//        Object o = variable.get("businessData");
-//
-//        /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中更新了，这里就不用更新了*/
-//        // 更新业务数据
-//        if (ObjectUtil.isNotNull(o)) {
-//            // 可以统一使用一个全局监听器，不同实体类，不同的操作
-//            if (o instanceof TestLeave) {
-//                TestLeave testLeave = (TestLeave) o;
+        Instance instance = listenerVariable.getInstance();
+        Map<String, Object> variable = listenerVariable.getVariable();
+        if (StringUtils.isNotNull(variable)) {
+            String businessId = instance.getBusinessId();
+            Object businessType = variable.get("businessType");
+//            /** 如果{@link com.ruoyi.system.service.impl.TestLeaveServiceImpl}中更新了，这里就不用更新了*/
+//            // 更新业务数据
+//            if ("testLeave".equals(businessType)) {
+//                // 可以统一使用一个流程监听器，不同实体类，不同的操作
+//                TestLeave testLeave = testLeaveMapper.selectTestLeaveById(businessId);
+//                if (ObjectUtil.isNull(testLeave)) {
+//                    testLeave = (TestLeave) variable.get("businessData");
+//                }
 //                testLeave.setNodeCode(instance.getNodeCode());
 //                testLeave.setNodeName(instance.getNodeName());
 //                testLeave.setNodeType(instance.getNodeType());
@@ -72,8 +78,8 @@ public class GlobalFinishListener implements Listener {
 //                    testLeaveMapper.updateTestLeave(testLeave);
 //                }
 //            }
-//        }
+        }
 
-        log.info("全局完成监听器结束;{}", "任务完成");
+        log.info("流程完成监听器结束......");
     }
 }

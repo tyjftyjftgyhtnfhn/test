@@ -15,6 +15,7 @@ import com.ruoyi.system.service.ITestLeaveService;
 import org.dromara.warm.flow.core.FlowFactory;
 import org.dromara.warm.flow.core.dto.FlowParams;
 import org.dromara.warm.flow.core.entity.Instance;
+import org.dromara.warm.flow.core.entity.Task;
 import org.dromara.warm.flow.core.entity.User;
 import org.dromara.warm.flow.core.enums.SkipType;
 import org.dromara.warm.flow.core.service.InsService;
@@ -104,11 +105,18 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递 【按需传】
         variable.put("businessData", testLeave);
+        variable.put("businessType", "testLeave");
         // 条件表达式替换，判断是否满足某个任务的跳转条件  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         // 办理人变量表达式替换  【按需传】
-        variable.put("handler1", "100");
-        variable.put("handler2", "101");
+        variable.put("handler1", Arrays.asList(4, "5", 100L));
+        variable.put("handler2", 12L);
+        variable.put("handler3", new Object[] {9, "10", 102L});
+        variable.put("handler4", "15");
+        Task task = FlowFactory.newTask().setId(55L);
+        variable.put("handler5", task);
+        variable.put("handler6", 77L);
+
         flowParams.variable(variable);
         // 自定义流程状态扩展
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -202,7 +210,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessData", testLeave);
+        variable.put("businessType", "testLeave");
         // 办理人变量表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
@@ -231,21 +239,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message(message);
 
-        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
-        List<SysRole> roles = user.getUser().getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (Objects.nonNull(roles)) {
-            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-
-        }
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(user.getUser().getUserId().toString());
-        flowParams.permissionFlag(permissionList);
-
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessData", testLeave);
+        variable.put("businessType", "testLeave");
         // 办理人变量表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
@@ -274,21 +271,10 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         flowParams.message("终止流程");
         // 作为办理人保存到历史记录表 【必传】
         flowParams.handler(user.getUserId().toString());
-        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
-        List<SysRole> roles = user.getUser().getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (Objects.nonNull(roles)) {
-            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-
-        }
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(user.getUser().getUserId().toString());
-        flowParams.permissionFlag(permissionList);
-
 
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessData", testLeave);
+        variable.put("businessType", "testLeave");
         flowParams.variable(variable);
 
         Instance instance = insService.termination(testLeave.getInstanceId(), flowParams);

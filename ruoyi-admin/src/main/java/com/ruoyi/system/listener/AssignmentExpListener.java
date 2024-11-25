@@ -13,12 +13,11 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-package com.ruoyi.system.Listener;
+package com.ruoyi.system.listener;
 
 import org.dromara.warm.flow.core.constant.FlowCons;
 import org.dromara.warm.flow.core.entity.Instance;
 import org.dromara.warm.flow.core.entity.Task;
-import org.dromara.warm.flow.core.listener.Listener;
 import org.dromara.warm.flow.core.listener.ListenerVariable;
 import org.dromara.warm.flow.core.utils.CollUtil;
 import org.dromara.warm.flow.core.utils.StringUtils;
@@ -29,16 +28,15 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- * 分派监听器
+ * 分派监听器表达式
  */
 @Component
-public class AssignmentListener implements Listener {
+public class AssignmentExpListener {
 
-    private static final Logger log = LoggerFactory.getLogger(AssignmentListener.class);
+    private static final Logger log = LoggerFactory.getLogger(AssignmentExpListener.class);
 
-    @Override
     public void notify(ListenerVariable listenerVariable) {
-        log.info("分派监听器开始执行......");
+        log.info("分派监听器表达式开始执行......");
         List<Task> tasks = listenerVariable.getNextTasks();
         Instance instance = listenerVariable.getInstance();
         if (CollUtil.isNotEmpty(tasks)) {
@@ -53,6 +51,6 @@ public class AssignmentListener implements Listener {
                 }
             }
         }
-        log.info("分派监听器执行结束......");
+        log.info("分派监听器表达式执行结束......");
     }
 }
