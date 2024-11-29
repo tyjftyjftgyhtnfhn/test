@@ -172,10 +172,8 @@ public class DefController extends BaseController {
     @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
     @PostMapping("/exportDefinition/{id}")
     public ResponseEntity<byte[]> exportDefinition(@PathVariable("id") Long id) {
-        Definition definition = defService.getAllDataDefinition(id);
-
         // 要导出的字符串
-        String content = JSON.toJSONString(definition, JSONWriter.Feature.PrettyFormat);
+        String content = JSON.toJSONString(defService.queryDesign(id), JSONWriter.Feature.PrettyFormat);
 
         // 设置响应头
         HttpHeaders headers = new HttpHeaders();
