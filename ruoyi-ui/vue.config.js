@@ -55,8 +55,7 @@ module.exports = {
     name: name,
     resolve: {
       alias: {
-        '@': resolve('src'),
-        '&': resolve('../../warm-flow/warm-flow-ui/warm-flow-vue3-base')
+        '@': resolve('src')
       }
     },
     plugins: [
