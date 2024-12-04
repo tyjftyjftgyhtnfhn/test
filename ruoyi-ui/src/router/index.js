@@ -184,7 +184,7 @@ export const dynamicRoutes = [
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('&/form/design'),
+        component: () => import('@/views/form/definition/warm-form'),
         name: 'formDesign',
         meta: { title: '表单设计', activeMenu: '/form/formDefinition' }
       }
