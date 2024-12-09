@@ -44,6 +44,7 @@ public class DefController extends BaseController {
     /**
      * 分页查询流程定义列表
      */
+    @PreAuthorize("@ss.hasPermi('flow:definition:list')")
     @GetMapping("/list")
     public TableDataInfo list(FlowDefinition flowDefinition) {
         // flow组件自带分页功能
