@@ -416,6 +416,8 @@ public class ExecuteController extends BaseController {
                 .handler(String.valueOf(user.getUserId()))
                 .permissionFlag(permissionList);
 
-        return R.ok(taskService.handle(taskId, flowParams, formData));
+        flowParams.formData(formData);
+
+        return R.ok(taskService.skip(taskId, flowParams));
     }
 }

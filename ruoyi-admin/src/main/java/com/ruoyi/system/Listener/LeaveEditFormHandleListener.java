@@ -30,7 +30,7 @@ public class LeaveEditFormHandleListener implements Listener {
 
         TestLeave testLeave = testLeaveService.selectTestLeaveById(businessId);
 
-        Map<String, Object> formData = listenerVariable.getParams();
+        Map<String, Object> formData = listenerVariable.getVariable();
         // reason 请假原因
         // startTime 开始时间
         // endTime 结束时间
