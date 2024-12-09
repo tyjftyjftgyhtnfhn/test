@@ -11,6 +11,7 @@ public enum FlowType {
      * 请假流程
      */
     TEST_LEAVE_SERIAL1("leaveFlow-serial1", "串行-简单"),
+    TEST_LEAVE_FORM1("leaveFlow-form1", "表单-简单"),
     TEST_LEAVE_SERIAL2("leaveFlow-serial2", "串行-通过互斥"),
     TEST_LEAVE_SERIAL3("leaveFlow-serial3", "串行-退回互斥"),
     TEST_LEAVE_PARALLEL1("leaveFlow-parallel1", "并行-汇聚"),
