@@ -31,9 +31,9 @@ public interface ExecuteService {
      * @param hisTask
      * @return
      */
-    List<FlowHisTask > donePage(HisTask hisTask);
+    List<FlowHisTask> donePage(HisTask hisTask);
 
-    List<FlowHisTask > copyPage(FlowTask flowTask);
+    List<FlowHisTask> copyPage(FlowTask flowTask);
 
     /**
      * 根据ID反显姓名
