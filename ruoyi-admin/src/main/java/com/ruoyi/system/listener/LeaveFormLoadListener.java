@@ -2,12 +2,15 @@ package com.ruoyi.system.listener;
 
 import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.service.ITestLeaveService;
+import org.dromara.warm.flow.core.constant.FlowCons;
 import org.dromara.warm.flow.core.listener.Listener;
 import org.dromara.warm.flow.core.listener.ListenerVariable;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -34,10 +37,12 @@ public class LeaveFormLoadListener implements Listener {
         // endTime 结束时间
         // day 天数
         formData.put("reason", testLeave.getReason());
-        formData.put("startTime", testLeave.getStartTime());
-        formData.put("endTime", testLeave.getEndTime());
+        List<String> time = new ArrayList<String>();
+        time.add(String.valueOf(testLeave.getStartTime()));
+        time.add(String.valueOf(testLeave.getEndTime()));
+        formData.put("time", time);
         formData.put("day", testLeave.getDay());
 
-        listenerVariable.setResult(formData);
+        listenerVariable.getInstance().getVariableMap().put(FlowCons.FORM_DATA, formData);
     }
 }
