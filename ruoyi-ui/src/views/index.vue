@@ -36,7 +36,7 @@
             size="mini"
             icon="el-icon-s-home"
             plain
-            @click="goTarget('http://www.warm-flow.cn/')"
+            @click="goTarget('https://warm-flow.dromara.org/')"
             >访问主页</el-button
           >
         </p>
