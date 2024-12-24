@@ -177,20 +177,6 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/form/form-design',
-    component: Layout,
-    hidden: true,
-    permissions: ['form:definition:design'],
-    children: [
-      {
-        path: 'index/:id(\\d+)',
-        component: () => import('@/views/form/definition/warm-form'),
-        name: 'formDesign',
-        meta: { title: '表单设计', activeMenu: '/form/formDefinition' }
-      }
-    ]
-  },
-  {
     path: '/done/doneList',
     component: Layout,
     hidden: true,

@@ -24,6 +24,7 @@ export default {
   methods: {
     iframeLoaded() {
       window.onmessage = (event) => {
+        console.log(event);
         switch (event.data.method) {
           case "close":
             this.close();

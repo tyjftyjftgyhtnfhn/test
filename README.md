@@ -38,7 +38,7 @@ Warm-Flow国产工作流引擎🎉，其特点简洁轻量，五脏俱全，可�
 版本更新执行：[warm-flow-xxx.sql](./sql/warm/v1-upgrade)
 
 ### 工作流脚本
-[Warm-Flow官网，脚本导入](https://warm-flow.dromara.org/master/guide/started.html#_1%E3%80%81%E5%AF%BC%E5%85%A5sql-%E6%8C%89%E9%9C%80%E6%B1%82%E6%89%A7%E8%A1%8C)
+[Warm-Flow官网，脚本导入](http://www.warm-flow.cn/master/guide/started.html#_1%E3%80%81%E5%AF%BC%E5%85%A5sql-%E6%8C%89%E9%9C%80%E6%B1%82%E6%89%A7%E8%A1%8C)
 
 
 
