@@ -77,7 +77,8 @@ export default {
             // 获取子页面内容高度
             this.offsetHeight = event.data.offsetHeight;
             break;
-          case "cancel":
+          case "submitSuccess":
+            this.$modal.msgSuccess("办理成功");
             this.cancel();
             break;
         }
@@ -88,6 +89,7 @@ export default {
       this.showFormDialog = false;
       this.$emit("update:visible", false);
       this.$refs.FormCreate.contentWindow.postMessage({ method: "reset" }, '*');
+      this.$emit('refresh');
     }
   }
 };
