@@ -9,7 +9,7 @@ export default {
   name: 'RuoYiDoc',
   data() {
     return {
-      url: 'https://warm-flow.dromara.org/'
+      url: 'http://www.warm-flow.cn/'
     }
   },
   methods: {
