@@ -38,32 +38,17 @@
           <el-button size="mini" v-if="scope.row.ext" @click="handle(scope.row)">查看</el-button>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
-        <template slot-scope="scope">
-          <el-button
-            size="mini"
-            type="text"
-            v-if="scope.row.nodeType === 1 && scope.row.formCustom === 'Y'"
-            @click="handleForm(scope.row.id)"
-          >查看</el-button>
-        </template>
-      </el-table-column>
     </el-table>
     <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :testLeaveVo="testLeaveVo" @refresh="fetchTaskList"></component>
-    <formDialog v-if="showFormDialog" :disabled="true" :formName="'查看'" :visible.sync="showFormDialog" :showApproval="false" :taskId="taskId" :type="'1'"></formDialog>
   </div>
 </template>
 
 <script>
 import { doneList } from '@/api/flow/execute';
-import formDialog from "../../../form/definition/formDialog";
 
 export default {
   name: "DoneList",
   dicts: ['flow_status', 'cooperate_type'],
-  components: {
-    formDialog
-  },
   data() {
     return {
       instanceId: "",
@@ -73,11 +58,10 @@ export default {
       taskId: "",
       businessId: "",
       approve: null,
-      testLeaveVo: null,
-      showFormDialog: false
+      testLeaveVo: null
     };
   },
-  activated() {
+  created() {
     this.instanceId = this.$route.params.instanceId;
     this.formPath = this.$route.query.formPath;
     this.testLeaveVo = this.$route.query.testLeaveVo; // 接收传递过来的testLeaveVo
@@ -114,11 +98,6 @@ export default {
       } else {
         this.approve = null;
       }
-    },
-    // 查看表单详情
-    handleForm(id) {
-      this.taskId = id;
-      this.showFormDialog = true;
     }
   }
 };
