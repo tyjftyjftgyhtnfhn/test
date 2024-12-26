@@ -56,8 +56,7 @@ export default {
     };
   },
   mounted() {
-    // this.url = process.env.VUE_APP_BASE_API + `/warm-flow-ui/index.html?type=formCreate&Authorization=Bearer ` + getToken();
-    this.url = `http://localhost:81/warm-flow-ui/index.html?type=formCreate&Authorization=Bearer ` + getToken();
+    this.url = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?type=formCreate&Authorization=Bearer ` + getToken();
     this.iframeLoaded();
   },
   methods: {

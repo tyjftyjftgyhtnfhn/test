@@ -85,8 +85,7 @@
 </template>
 
 <script>
-import { publishedList } from "@/api/form/definition";
-import { getDefinition, addDefinition, updateDefinition } from "@/api/flow/definition";
+import { getDefinition, addDefinition, updateDefinition, publishedList } from "@/api/flow/definition";
 
 export default {
   name: "Dialog",
@@ -104,6 +103,7 @@ export default {
       form: {
         listenerRows: [] // 新增的表格数据
       },
+      definitionList: [],
       // 表单校验
       rules: {
         flowCode: [
