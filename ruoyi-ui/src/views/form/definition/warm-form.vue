@@ -15,7 +15,6 @@ export default {
     };
   },
   mounted() {
-    console.log("ss:" + this.$route.params.id)
     this.url = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?type=form&id=${this.$route.params.id}&disabled=${this.$route.query.disabled}&Authorization=Bearer ` + getToken();
 
     this.iframeLoaded();

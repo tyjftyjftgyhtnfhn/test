@@ -17,7 +17,7 @@ import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
 import org.apache.commons.collections4.CollectionUtils;
 import org.dromara.warm.flow.core.FlowFactory;
-import org.dromara.warm.flow.core.dto.FlowForm;
+import org.dromara.warm.flow.core.dto.FlowDto;
 import org.dromara.warm.flow.core.dto.FlowParams;
 import org.dromara.warm.flow.core.entity.*;
 import org.dromara.warm.flow.core.enums.CooperateType;
@@ -359,7 +359,7 @@ public class ExecuteController extends BaseController {
      **/
     @PreAuthorize("@ss.hasPermi('flow:execute:load')")
     @GetMapping(value = "/load/{taskId}")
-    public R<FlowForm> load(@PathVariable("taskId") Long taskId) {
+    public R<FlowDto> load(@PathVariable("taskId") Long taskId) {
         SysUser user = SecurityUtils.getLoginUser().getUser();
 
         List<String> permissionList = permissionList(String.valueOf(user.getUserId()), user.getDeptId(), user);
@@ -378,7 +378,7 @@ public class ExecuteController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('flow:execute:load')")
     @GetMapping(value = "/hisLoad/{taskId}")
-    public R<FlowForm> hisLoad(@PathVariable("taskId") Long hisTaskId) {
+    public R<FlowDto> hisLoad(@PathVariable("taskId") Long hisTaskId) {
         SysUser user = SecurityUtils.getLoginUser().getUser();
 
         List<String> permissionList = permissionList(String.valueOf(user.getUserId()), user.getDeptId(), user);
