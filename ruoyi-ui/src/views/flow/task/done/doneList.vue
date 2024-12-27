@@ -15,13 +15,13 @@
         </template>
       </el-table-column>
       <el-table-column label="协作人" align="center" prop="collaborator" :show-overflow-tooltip="true"/>
-<!--       <el-table-column label="流转类型" align="center" prop="skipType" :show-overflow-tooltip="true">
-        <template slot-scope="scope">
-          <el-tag v-if="scope.row.skipType==='PASS'">通过</el-tag>
-          <el-tag v-if="scope.row.skipType==='REJECT'" type="danger">退回</el-tag>
-          <el-tag v-if="scope.row.skipType==='NONE'" type="info">无动作</el-tag>
-        </template>
-      </el-table-column> -->
+      <!--       <el-table-column label="流转类型" align="center" prop="skipType" :show-overflow-tooltip="true">
+              <template slot-scope="scope">
+                <el-tag v-if="scope.row.skipType==='PASS'">通过</el-tag>
+                <el-tag v-if="scope.row.skipType==='REJECT'" type="danger">退回</el-tag>
+                <el-tag v-if="scope.row.skipType==='NONE'" type="info">无动作</el-tag>
+              </template>
+            </el-table-column> -->
       <el-table-column label="流程状态" align="center" prop="flowStatus" :show-overflow-tooltip="true">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.flow_status" :value="scope.row.flowStatus"/>
@@ -38,17 +38,32 @@
           <el-button size="mini" v-if="scope.row.ext" @click="handle(scope.row)">查看</el-button>
         </template>
       </el-table-column>
+      <el-table-column label="操作" align="center" width="110" fixed="right" class-name="small-padding fixed-width">
+        <template slot-scope="scope">
+          <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.nodeType === 1 && scope.row.formCustom === 'Y'"
+            @click="handleForm(scope.row.id)"
+          >查看</el-button>
+        </template>
+      </el-table-column>
     </el-table>
     <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :testLeaveVo="testLeaveVo" @refresh="fetchTaskList"></component>
+    <formDialog v-if="showFormDialog" :disabled="true" :formName="'查看'" :visible.sync="showFormDialog" :showApproval="false" :taskId="taskId" :type="'1'"></formDialog>
   </div>
 </template>
 
 <script>
-import { doneList } from '@/api/flow/execute';
+import {doneList} from '@/api/flow/execute';
+import formDialog from "../../../form/definition/formDialog";
 
 export default {
   name: "DoneList",
   dicts: ['flow_status', 'cooperate_type'],
+  components: {
+    formDialog
+  },
   data() {
     return {
       instanceId: "",
@@ -58,10 +73,11 @@ export default {
       taskId: "",
       businessId: "",
       approve: null,
-      testLeaveVo: null
+      testLeaveVo: null,
+      showFormDialog: false
     };
   },
-  created() {
+  activated() {
     this.instanceId = this.$route.params.instanceId;
     this.formPath = this.$route.query.formPath;
     this.testLeaveVo = this.$route.query.testLeaveVo; // 接收传递过来的testLeaveVo
@@ -83,7 +99,7 @@ export default {
       if (row.ext) {
         try {
           const parsedExt = JSON.parse(row.ext);
-          this.testLeaveVo = { ...parsedExt };
+          this.testLeaveVo = {...parsedExt};
         } catch (e) {
           console.error('Invalid ext JSON format:', row.ext);
         }
@@ -98,6 +114,11 @@ export default {
       } else {
         this.approve = null;
       }
+    },
+    // 查看表单详情
+    handleForm(id) {
+      this.taskId = id;
+      this.showFormDialog = true;
     }
   }
 };

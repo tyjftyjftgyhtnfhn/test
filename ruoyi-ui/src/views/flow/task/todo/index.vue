@@ -128,8 +128,7 @@
       @pagination="getList"
     />
 
-    <component v-bind:is="approve" v-model="businessId" :taskId="taskId" :showAnyNode="showAnyNode"
-               @refresh="getList"></component>
+    <component v-bind:is="approve" v-model="businessId" :type="'0'" :taskId="taskId" :showAnyNode="showAnyNode" :formId="formPath" @refresh="getList"></component>
     <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
       <img :src="imgUrl" width="100%" style="margin:0 auto"/>
     </el-dialog>
@@ -175,6 +174,7 @@ export default {
       approve: null,
       taskId: "",
       businessId: "",
+      formPath: "",
       showAnyNode: false,
       // 查询参数
       queryParams: {
@@ -198,7 +198,7 @@ export default {
       userVisible: false
     };
   },
-  created() {
+  activated() {
     this.getList();
   },
   methods: {
@@ -239,6 +239,9 @@ export default {
       if (row.formCustom == 'N') {
         // 实际情况是，不同条件对应不同的页面，所以用动态组件
         this.approve = (resolve) => require([`@/views/${row.formPath}`], resolve)
+      } else if (row.formCustom === "Y") {
+        this.formPath = row.formPath;
+        this.approve = (resolve) => require([`@/views/form/definition/formDialog.vue`], resolve)
       }
     },
 
@@ -297,10 +300,10 @@ export default {
         "减签": "7"
       };
       api.interactiveType(this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission,  operatorTypeObj[this.dialogTitle])
-      .then(() => {
-        this.$modal.msgSuccess(`${this.dialogTitle}成功`);
-        this.getList();
-      });
+        .then(() => {
+          this.$modal.msgSuccess(`${this.dialogTitle}成功`);
+          this.getList();
+        });
     },
 
     toActive(instanceId) {
