@@ -1,7 +1,5 @@
 package com.ruoyi.flow.controller;
 
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONWriter;
 import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.constant.HttpStatus;
 import com.ruoyi.common.core.controller.BaseController;
@@ -140,40 +138,16 @@ public class DefController extends BaseController {
     @PostMapping("/importDefinition")
     @Transactional(rollbackFor = Exception.class)
     public R<Void> importDefinition(MultipartFile file) throws Exception {
-        defService.importXml(file.getInputStream());
+        defService.importIs(file.getInputStream());
         return R.ok();
     }
-
-//    @Log(title = "流程定义", businessType = BusinessType.EXPORT)
-//    @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
-//    @PostMapping("/exportDefinition/{id}")
-//    public void exportDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
-//        Document document = defService.exportXml(id);
-//        // 设置生成xml的格式
-//        OutputFormat of = OutputFormat.createPrettyPrint();
-//        // 设置编码格式
-//        of.setEncoding("UTF-8");
-//        of.setIndent(true);
-//        of.setIndent("    ");
-//        of.setNewlines(true);
-//
-//        // 创建一个xml文档编辑器
-//        XMLWriter writer = new XMLWriter(response.getOutputStream(), of);
-//        writer.setEscapeText(false);
-//        response.reset();
-//        response.setCharacterEncoding("UTF-8");
-//        response.setContentType("application/x-msdownload");
-//        response.setHeader("Content-Disposition", "attachment;");
-//        writer.write(document);
-//        writer.close();
-//    }
 
     @Log(title = "流程定义", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
     @PostMapping("/exportDefinition/{id}")
     public ResponseEntity<byte[]> exportDefinition(@PathVariable("id") Long id) {
         // 要导出的字符串
-        String content = JSON.toJSONString(defService.queryDesign(id), JSONWriter.Feature.PrettyFormat);
+        String content = defService.exportJson(id);
 
         // 设置响应头
         HttpHeaders headers = new HttpHeaders();

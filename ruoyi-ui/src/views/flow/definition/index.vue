@@ -174,7 +174,7 @@
       <el-upload
         ref="upload"
         :limit="1"
-        accept=".xml"
+        accept=".json"
         :headers="upload.headers"
         :action="upload.url"
         :disabled="upload.isUploading"
@@ -186,7 +186,7 @@
         <i class="el-icon-upload"></i>
         <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
         <div class="el-upload__tip text-center" slot="tip">
-          <span>仅允许导入xml格式文件。</span>
+          <span>仅允许导入json格式文件。</span>
         </div>
       </el-upload>
       <div slot="footer" class="dialog-footer">
@@ -367,7 +367,7 @@ export default {
     handleExport(row) {
       this.download('/flow/definition/exportDefinition/' + row.id, {
         ...this.queryParams
-      }, row.flowCode + '_' + row.version + '.xml')
+      }, row.flowCode + '_' + row.version + '.json')
     },
 
     // 文件上传中处理
