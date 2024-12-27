@@ -66,13 +66,13 @@
           <el-button
             size="mini"
             type="text"
-            @click="handle(scope.row)"
+            @click="handle(scope.row, false)"
             v-hasPermi="['flow:execute:handle']"
           >办理</el-button>
           <el-button
             size="mini"
             type="text"
-            @click="skipAny(scope.row)"
+            @click="handle(scope.row, true)"
             v-hasPermi="['flow:execute:handle']"
           >任意跳转</el-button>
           <el-button
@@ -228,10 +228,10 @@ export default {
       this.multiple = !selection.length
     },
     /** 办理按钮操作 */
-    handle(row) {
+    handle(row, showAnyNode) {
       this.taskId = row.id
       this.businessId = row.businessId
-      this.showAnyNode = false
+      this.showAnyNode = showAnyNode
       if(!row.formPath){
         row.formPath='system/leave/approve.vue'
       }
@@ -242,21 +242,6 @@ export default {
       } else if (row.formCustom === "Y") {
         this.formPath = row.formPath;
         this.approve = (resolve) => require([`@/views/form/definition/formDialog.vue`], resolve)
-      }
-    },
-
-    /** 办理按钮操作 */
-    skipAny(row) {
-      this.taskId = row.id
-      this.businessId = row.businessId
-      this.showAnyNode = true
-      if(!row.formPath){
-        row.formPath='system/leave/approve.vue'
-      }
-
-      if (row.formCustom == 'N') {
-        // 实际情况是，不同条件对应不同的页面，所以用动态组件
-        this.approve = (resolve) => require([`@/views/${row.formPath}`], resolve)
       }
     },
 

@@ -125,10 +125,9 @@ export function unActive(definitionId) {
 }
 
 // 查询已发布表单定义列表
-export function publishedList(query) {
+export function publishedList() {
   return request({
     url: '/warm-flow/published-form',
-    method: 'get',
-    params: query
+    method: 'get'
   })
 }

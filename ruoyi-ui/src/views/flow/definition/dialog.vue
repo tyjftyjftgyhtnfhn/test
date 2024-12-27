@@ -39,7 +39,7 @@
           </el-form-item>
           <el-form-item label="审批流程表单" v-else-if="form.formCustom === 'Y'">
             <el-select v-model="form.formPath">
-              <el-option v-for="item in definitionList" :key="id" :label="`${item.formName} ${item.version}`" :value="item.id"></el-option>
+              <el-option v-for="item in definitionList" :key="item.id" :label="`${item.formName} ${item.version}`" :value="item.id"></el-option>
             </el-select>
           </el-form-item>
         </div>
@@ -155,11 +155,8 @@ export default {
     },
     /** 查询表单定义列表 */
     getDefinition() {
-      publishedList({
-        pageNum: 1,
-        pageSize: 99999
-      }).then(response => {
-        this.definitionList = response.rows;
+      publishedList().then(response => {
+        this.definitionList = response.data;
       });
     },
     // 取消按钮

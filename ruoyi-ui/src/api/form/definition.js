@@ -9,14 +9,6 @@ export function listDefinition(query) {
   })
 }
 
-// 查询已发布表单定义列表
-export function publishedList() {
-  return request({
-    url: '/flow/form/publishedList',
-    method: 'get'
-  })
-}
-
 // 查询表单定义详细
 export function getDefinition(id) {
   return request({
