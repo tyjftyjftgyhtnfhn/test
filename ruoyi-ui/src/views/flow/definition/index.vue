@@ -208,7 +208,7 @@ import {
   publish,
   unPublish,
   copyDef,
-  flowChartNoColor, active, unActive
+  chartDef, active, unActive
 } from '@/api/flow/definition'
 import Dialog from "@/views/flow/definition/dialog";
 import { getToken } from '@/utils/auth'
@@ -393,7 +393,7 @@ export default {
     },
 
     toFlowImage(id) {
-      flowChartNoColor(id).then(response => {
+      chartDef(id).then(response => {
         this.flowChart = true
         this.imgUrl = "data:image/gif;base64," + response.data;
       });

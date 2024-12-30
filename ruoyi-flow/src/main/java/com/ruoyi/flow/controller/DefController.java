@@ -9,6 +9,7 @@ import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.core.page.TableSupport;
 import com.ruoyi.common.enums.BusinessType;
 import org.dromara.warm.flow.core.entity.Definition;
+import org.dromara.warm.flow.core.service.ChartService;
 import org.dromara.warm.flow.core.service.DefService;
 import org.dromara.warm.flow.core.utils.page.Page;
 import org.dromara.warm.flow.orm.entity.FlowDefinition;
@@ -38,6 +39,9 @@ import java.util.List;
 public class DefController extends BaseController {
     @Resource
     private DefService defService;
+
+    @Resource
+    private ChartService chartService;
 
     /**
      * 分页查询流程定义列表
@@ -164,12 +168,13 @@ public class DefController extends BaseController {
      * 查询流程图
      *
      * @param definitionId
+     *
      * @return
      * @throws IOException
      */
-    @GetMapping("/flowChartNoColor/{definitionId}")
-    public R<String> flowChartNoColor(@PathVariable("definitionId") Long definitionId) throws IOException {
-        return R.ok(defService.flowChartNoColor(definitionId));
+    @GetMapping("/chartDef/{definitionId}")
+    public R<String> chartDef(@PathVariable("definitionId") Long definitionId) throws IOException {
+        return R.ok(chartService.chartDef(definitionId));
     }
 
     /**

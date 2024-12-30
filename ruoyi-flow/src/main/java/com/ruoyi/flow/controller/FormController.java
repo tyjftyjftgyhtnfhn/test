@@ -8,7 +8,7 @@ import com.ruoyi.common.core.page.PageDomain;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.core.page.TableSupport;
 import com.ruoyi.common.enums.BusinessType;
-import org.dromara.warm.flow.core.FlowFactory;
+import org.dromara.warm.flow.core.FlowEngine;
 import org.dromara.warm.flow.core.entity.Form;
 import org.dromara.warm.flow.core.service.FormService;
 import org.dromara.warm.flow.core.utils.page.Page;
@@ -108,7 +108,7 @@ public class FormController extends BaseController {
     @PostMapping("/saveFormContent")
     @Transactional(rollbackFor = Exception.class)
     public R<Boolean> saveFormContent(@RequestBody FlowForm form) {
-        return R.ok(formService.updateById(FlowFactory.newForm().setFormContent(form.getFormContent()).setId(form.getId())));
+        return R.ok(formService.updateById(FlowEngine.newForm().setFormContent(form.getFormContent()).setId(form.getId())));
     }
 
     /**

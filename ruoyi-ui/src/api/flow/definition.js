@@ -93,9 +93,9 @@ export function copyDef(id) {
 }
 
 // 查看流程图
-export function flowChartNoColor(definitionId) {
+export function chartDef(definitionId) {
   return request({
-    url: '/flow/definition/flowChartNoColor/' + definitionId,
+    url: '/flow/definition/chartDef/' + definitionId,
     method: 'get'
   })
 }
