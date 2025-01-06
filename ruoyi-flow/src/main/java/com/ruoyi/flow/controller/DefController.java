@@ -186,7 +186,7 @@ public class DefController extends BaseController {
      */
     @GetMapping("/flowChart/{instanceId}")
     public R<String> flowChart(@PathVariable("instanceId") Long instanceId) throws IOException {
-        return R.ok(defService.flowChart(instanceId));
+        return R.ok(chartService.chartIns(instanceId));
     }
 
     /**
