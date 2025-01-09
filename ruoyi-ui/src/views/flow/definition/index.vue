@@ -173,7 +173,8 @@
     <el-dialog :title="upload.title" :visible.sync="upload.open" width="400px" append-to-body>
       <el-upload
         ref="upload"
-        :limit="1"
+        multiple
+        :limit="20"
         accept=".json"
         :headers="upload.headers"
         :action="upload.url"
