@@ -57,30 +57,31 @@ export default {
   },
   mounted() {
     this.url = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?type=formCreate&Authorization=Bearer ` + getToken();
-    this.iframeLoaded();
+    window.addEventListener("message", this.handleMessage);
+  },
+  beforeDestroy() {
+    window.removeEventListener("message", this.handleMessage);
   },
   methods: {
-    iframeLoaded() {
-      window.onmessage = (event) => {
-        switch (event.data.method) {
-          case "formInit":
-            let data = {
-              type: this.type,
-              formId: this.formId,
-              taskId: this.taskId,
-              disabled: this.disabled
-            };
-            this.$refs.FormCreate.contentWindow.postMessage({ method: "formInit", data }, '*');
-            break;
-          case "getOffsetHeight":
-            // 获取子页面内容高度
-            this.offsetHeight = event.data.offsetHeight;
-            break;
-          case "submitSuccess":
-            this.$modal.msgSuccess("办理成功");
-            this.cancel();
-            break;
-        }
+    handleMessage(event) {
+      switch (event.data.method) {
+        case "formInit":
+          let data = {
+            type: this.type,
+            formId: this.formId,
+            taskId: this.taskId,
+            disabled: this.disabled
+          };
+          this.$refs.FormCreate.contentWindow.postMessage({ method: "formInit", data }, '*');
+          break;
+        case "getOffsetHeight":
+          // 获取子页面内容高度
+          this.offsetHeight = event.data.offsetHeight;
+          break;
+        case "submitSuccess":
+          this.$modal.msgSuccess("办理成功");
+          this.cancel();
+          break;
       }
     },
     // 取消按钮
