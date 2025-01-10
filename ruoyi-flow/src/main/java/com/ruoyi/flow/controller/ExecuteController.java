@@ -148,13 +148,20 @@ public class ExecuteController extends BaseController {
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
         if (CollectionUtils.isNotEmpty(list)) {
-            for (FlowHisTask hisTaskVo : list) {
-                if (StringUtils.isNotEmpty(hisTaskVo.getApprover())) {
-                    String name = getName(hisTaskVo.getApprover());
-                    hisTaskVo.setApprover(name);
+            for (FlowHisTask hisTask : list) {
+                if (StringUtils.isNotEmpty(hisTask.getApprover())) {
+                    String name = getName(hisTask.getApprover());
+                    hisTask.setApprover(name);
                 }
-                if (StringUtils.isNotEmpty(hisTaskVo.getCollaborator())) {
-                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
+                if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
+                    String[] split = hisTask.getCollaborator().split(",");
+                    if (split.length > 1) {
+                        List<String> names = new ArrayList<>();
+                        for (String s : split) {
+                            names.add(userMap.get(Long.valueOf(s)));
+                        }
+                        hisTask.setCollaborator(StringUtils.join(names, ","));
+                    }
                 }
             }
         }
@@ -218,7 +225,14 @@ public class ExecuteController extends BaseController {
                     hisTask.setApprover(name);
                 }
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
-                    hisTask.setCollaborator(userMap.get(Long.valueOf(hisTask.getCollaborator())));
+                    String[] split = hisTask.getCollaborator().split(",");
+                    if (split.length > 1) {
+                        List<String> names = new ArrayList<>();
+                        for (String s : split) {
+                            names.add(userMap.get(Long.valueOf(s)));
+                        }
+                        hisTask.setCollaborator(StringUtils.join(names, ","));
+                    }
                 }
                 FlowHisTask flowHisTask = new FlowHisTask();
                 BeanUtils.copyProperties(hisTask, flowHisTask);
