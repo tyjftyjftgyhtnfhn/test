@@ -16,17 +16,18 @@ export default {
   },
   mounted() {
     this.url = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${this.$route.params.id}&disabled=${this.$route.query.disabled}&Authorization=Bearer ` + getToken();
-    this.iframeLoaded();
+    window.addEventListener("message", this.handleMessage);
+  },
+  beforeDestroy() {
+    window.removeEventListener("message", this.handleMessage);
   },
   methods: {
-    iframeLoaded() {
-      window.onmessage = (event) => {
-        console.log(event);
-        switch (event.data.method) {
-          case "close":
-            this.close();
-            break;
-        }
+    handleMessage(event) {
+      console.log(event.data.method, event);
+      switch (event.data.method) {
+        case "close":
+          this.close();
+          break;
       }
     },
     close() {
