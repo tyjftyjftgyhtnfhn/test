@@ -16,21 +16,21 @@ export default {
   },
   mounted() {
     this.url = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?type=form&id=${this.$route.params.id}&disabled=${this.$route.query.disabled}&Authorization=Bearer ` + getToken();
-
-    this.iframeLoaded();
+    window.addEventListener("message", this.handleMessage);
+  },
+  beforeDestroy() {
+    window.removeEventListener("message", this.handleMessage);
   },
   methods: {
-    iframeLoaded() {
-      window.onmessage = (event) => {
-        switch (event.data.method) {
-          case "close":
-            this.close();
-            break;
-        }
+    handleMessage(event) {
+      switch (event.data.method) {
+        case "close":
+          this.close();
+          break;
       }
     },
     close() {
-      const obj = { path: "/form/formDefinition" };
+      const obj = { path: "/flow/form" };
       this.$tab.closeOpenPage(obj);
     }
   }
