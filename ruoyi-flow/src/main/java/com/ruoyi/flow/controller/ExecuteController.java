@@ -19,6 +19,7 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.dromara.warm.flow.core.FlowEngine;
 import org.dromara.warm.flow.core.entity.*;
 import org.dromara.warm.flow.core.enums.CooperateType;
+import org.dromara.warm.flow.core.enums.NodeType;
 import org.dromara.warm.flow.core.enums.UserType;
 import org.dromara.warm.flow.core.service.*;
 import org.dromara.warm.flow.core.utils.StreamUtils;
@@ -261,6 +262,7 @@ public class ExecuteController extends BaseController {
     public R<List<Node>> anyNodeList(@PathVariable("instanceId") Long instanceId) {
         Instance instance = insService.getById(instanceId);
         List<Node> nodeList = nodeService.list(FlowEngine.newNode().setDefinitionId(instance.getDefinitionId()));
+        nodeList.removeIf(node -> NodeType.isGateWay(node.getNodeType()));
         return R.ok(nodeList);
     }
 
