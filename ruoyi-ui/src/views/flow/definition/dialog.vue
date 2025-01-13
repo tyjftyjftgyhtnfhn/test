@@ -31,7 +31,8 @@
           <el-form-item label="审批表单是否自定义" prop="formCustom">
             <el-select v-model="form.formCustom" clearable>
               <el-option label="表单路径" value="N"></el-option>
-              <el-option label="动态表单" value="Y"></el-option>
+              <!--TODO form 开发中-->
+<!--              <el-option label="动态表单" value="Y"></el-option>-->
             </el-select>
           </el-form-item>
           <el-form-item label="审批表单路径" prop="formPath" v-if="form.formCustom === 'N'">
@@ -128,7 +129,9 @@ export default {
     async show(id, disabled) {
       this.reset();
       this.disabled = disabled
-      this.getDefinition();
+      // TODO form 开发中
+      // this.getDefinition();
+
       if (id) {
         await getDefinition(id).then(response => {
           this.form = response.data;
