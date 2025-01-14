@@ -9,12 +9,13 @@ import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.core.page.TableSupport;
 import com.ruoyi.common.enums.BusinessType;
 import org.dromara.warm.flow.core.entity.Definition;
+import org.dromara.warm.flow.core.service.ChartService;
 import org.dromara.warm.flow.core.service.DefService;
-import org.dromara.warm.flow.orm.entity.FlowDefinition;
 import org.dromara.warm.flow.core.utils.page.Page;
-import org.dom4j.Document;
-import org.dom4j.io.OutputFormat;
-import org.dom4j.io.XMLWriter;
+import org.dromara.warm.flow.orm.entity.FlowDefinition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -22,8 +23,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 /**
@@ -38,6 +39,9 @@ import java.util.List;
 public class DefController extends BaseController {
     @Resource
     private DefService defService;
+
+    @Resource
+    private ChartService chartService;
 
     /**
      * 分页查询流程定义列表
@@ -138,44 +142,39 @@ public class DefController extends BaseController {
     @PostMapping("/importDefinition")
     @Transactional(rollbackFor = Exception.class)
     public R<Void> importDefinition(MultipartFile file) throws Exception {
-        defService.importXml(file.getInputStream());
+        defService.importIs(file.getInputStream());
         return R.ok();
     }
 
     @Log(title = "流程定义", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('flow:definition:exportDefinition')")
     @PostMapping("/exportDefinition/{id}")
-    public void exportDefinition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
-        Document document = defService.exportXml(id);
-        // 设置生成xml的格式
-        OutputFormat of = OutputFormat.createPrettyPrint();
-        // 设置编码格式
-        of.setEncoding("UTF-8");
-        of.setIndent(true);
-        of.setIndent("    ");
-        of.setNewlines(true);
+    public ResponseEntity<byte[]> exportDefinition(@PathVariable("id") Long id) {
+        // 要导出的字符串
+        String content = defService.exportJson(id);
 
-        // 创建一个xml文档编辑器
-        XMLWriter writer = new XMLWriter(response.getOutputStream(), of);
-        writer.setEscapeText(false);
-        response.reset();
-        response.setCharacterEncoding("UTF-8");
-        response.setContentType("application/x-msdownload");
-        response.setHeader("Content-Disposition", "attachment;");
-        writer.write(document);
-        writer.close();
+        // 设置响应头
+        HttpHeaders headers = new HttpHeaders();
+        headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=exported_string.txt");
+
+        // 返回响应
+        return ResponseEntity.ok()
+                .headers(headers)
+                .contentType(MediaType.TEXT_PLAIN)
+                .body(content.getBytes(StandardCharsets.UTF_8));
     }
 
     /**
      * 查询流程图
      *
      * @param definitionId
+     *
      * @return
      * @throws IOException
      */
-    @GetMapping("/flowChartNoColor/{definitionId}")
-    public R<String> flowChartNoColor(@PathVariable("definitionId") Long definitionId) throws IOException {
-        return R.ok(defService.flowChartNoColor(definitionId));
+    @GetMapping("/chartDef/{definitionId}")
+    public R<String> chartDef(@PathVariable("definitionId") Long definitionId) throws IOException {
+        return R.ok(chartService.chartDef(definitionId));
     }
 
     /**
@@ -187,7 +186,7 @@ public class DefController extends BaseController {
      */
     @GetMapping("/flowChart/{instanceId}")
     public R<String> flowChart(@PathVariable("instanceId") Long instanceId) throws IOException {
-        return R.ok(defService.flowChart(instanceId));
+        return R.ok(chartService.chartIns(instanceId));
     }
 
     /**

@@ -7,7 +7,7 @@
         <el-tab-pane label="基础设置" name="1"></el-tab-pane>
         <el-tab-pane label="监听器" name="2"></el-tab-pane>
       </el-tabs>
-      <el-form ref="form" :model="form" class="dialogForm" :rules="rules" label-width="110px" :disabled="disabled">
+      <el-form ref="form" :model="form" class="dialogForm" :rules="rules" label-width="150px" :disabled="disabled">
         <div v-show="tabsValue === '1'">
           <el-form-item label="流程编码" prop="flowCode">
             <el-input v-model="form.flowCode" placeholder="请输入流程编码" maxlength="40" show-word-limit/>
@@ -28,8 +28,20 @@
               ></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="审批表单路径" prop="formPath">
+          <el-form-item label="审批表单是否自定义" prop="formCustom">
+            <el-select v-model="form.formCustom" clearable>
+              <el-option label="表单路径" value="N"></el-option>
+              <!--TODO form 开发中-->
+<!--              <el-option label="动态表单" value="Y"></el-option>-->
+            </el-select>
+          </el-form-item>
+          <el-form-item label="审批表单路径" prop="formPath" v-if="form.formCustom === 'N'">
             <el-input v-model="form.formPath" placeholder="请输入审批表单路径" maxlength="100" show-word-limit/>
+          </el-form-item>
+          <el-form-item label="审批流程表单" v-else-if="form.formCustom === 'Y'">
+            <el-select v-model="form.formPath">
+              <el-option v-for="item in definitionList" :key="item.id" :label="`${item.formName} - v${item.version}`" :value="item.id"></el-option>
+            </el-select>
           </el-form-item>
         </div>
         <div v-show="tabsValue === '2'">
@@ -74,7 +86,7 @@
 </template>
 
 <script>
-import { getDefinition, addDefinition, updateDefinition } from "@/api/flow/definition";
+import { getDefinition, addDefinition, updateDefinition, publishedList } from "@/api/flow/definition";
 
 export default {
   name: "Dialog",
@@ -92,6 +104,7 @@ export default {
       form: {
         listenerRows: [] // 新增的表格数据
       },
+      definitionList: [],
       // 表单校验
       rules: {
         flowCode: [
@@ -116,6 +129,9 @@ export default {
     async show(id, disabled) {
       this.reset();
       this.disabled = disabled
+      // TODO form 开发中
+      // this.getDefinition();
+
       if (id) {
         await getDefinition(id).then(response => {
           this.form = response.data;
@@ -139,6 +155,12 @@ export default {
       } else {
         this.title = "新增"
       }
+    },
+    /** 查询表单定义列表 */
+    getDefinition() {
+      publishedList().then(response => {
+        this.definitionList = response.data;
+      });
     },
     // 取消按钮
     cancel() {

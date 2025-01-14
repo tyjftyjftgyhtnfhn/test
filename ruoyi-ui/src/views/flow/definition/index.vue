@@ -173,8 +173,9 @@
     <el-dialog :title="upload.title" :visible.sync="upload.open" width="400px" append-to-body>
       <el-upload
         ref="upload"
-        :limit="1"
-        accept=".xml"
+        multiple
+        :limit="20"
+        accept=".json"
         :headers="upload.headers"
         :action="upload.url"
         :disabled="upload.isUploading"
@@ -186,7 +187,7 @@
         <i class="el-icon-upload"></i>
         <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
         <div class="el-upload__tip text-center" slot="tip">
-          <span>仅允许导入xml格式文件。</span>
+          <span>仅允许导入json格式文件。</span>
         </div>
       </el-upload>
       <div slot="footer" class="dialog-footer">
@@ -208,7 +209,7 @@ import {
   publish,
   unPublish,
   copyDef,
-  flowChartNoColor, active, unActive
+  chartDef, active, unActive
 } from '@/api/flow/definition'
 import Dialog from "@/views/flow/definition/dialog";
 import { getToken } from '@/utils/auth'
@@ -266,7 +267,6 @@ export default {
     this.getList();
   },
   activated() {
-    debugger
     const time = this.$route.query.t;
     if (time != null && time != this.uniqueId) {
       this.uniqueId = time;
@@ -367,7 +367,7 @@ export default {
     handleExport(row) {
       this.download('/flow/definition/exportDefinition/' + row.id, {
         ...this.queryParams
-      }, row.flowCode + '_' + row.version + '.xml')
+      }, row.flowCode + '_' + row.version + '.json')
     },
 
     // 文件上传中处理
@@ -394,7 +394,7 @@ export default {
     },
 
     toFlowImage(id) {
-      flowChartNoColor(id).then(response => {
+      chartDef(id).then(response => {
         this.flowChart = true
         this.imgUrl = "data:image/gif;base64," + response.data;
       });

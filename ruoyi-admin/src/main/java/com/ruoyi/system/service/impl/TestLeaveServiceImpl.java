@@ -12,7 +12,7 @@ import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.mapper.TestLeaveMapper;
 import com.ruoyi.system.service.ISysDictTypeService;
 import com.ruoyi.system.service.ITestLeaveService;
-import org.dromara.warm.flow.core.FlowFactory;
+import org.dromara.warm.flow.core.FlowEngine;
 import org.dromara.warm.flow.core.dto.FlowParams;
 import org.dromara.warm.flow.core.entity.Instance;
 import org.dromara.warm.flow.core.entity.Task;
@@ -61,7 +61,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
     public TestLeave selectTestLeaveById(String id)
     {
         TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
-        List<String> permission = FlowFactory.userService().getPermission(testLeave.getInstanceId(), "4");
+        List<String> permission = FlowEngine.userService().getPermission(testLeave.getInstanceId(), "4");
         if (CollUtil.isNotEmpty(permission)) {
             testLeave.setAdditionalHandler(permission);
         }else {
@@ -113,7 +113,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("handler2", 12L);
         variable.put("handler3", new Object[] {9, "10", 102L});
         variable.put("handler4", "15");
-        Task task = FlowFactory.newTask().setId(55L);
+        Task task = FlowEngine.newTask().setId(55L);
         variable.put("handler5", task);
         variable.put("handler6", 77L);
 
@@ -133,9 +133,9 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setCreateTime(DateUtils.getNowDate());
         // 新增抄送人方法  【按需】
         if (StringUtils.isNotNull(testLeave.getAdditionalHandler())) {
-            List<User> users = FlowFactory.userService().structureUser(instance.getId()
+            List<User> users = FlowEngine.userService().structureUser(instance.getId()
                     , testLeave.getAdditionalHandler(), "4");
-            FlowFactory.userService().saveBatch(users);
+            FlowEngine.userService().saveBatch(users);
         }
         // 此处可以发送消息通知，比如短信通知，邮件通知等，代码自己实现
 

@@ -15,15 +15,16 @@ import com.ruoyi.flow.vo.FlowTaskVo;
 import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
-import org.dromara.warm.flow.core.FlowFactory;
+import org.apache.commons.collections4.CollectionUtils;
+import org.dromara.warm.flow.core.FlowEngine;
 import org.dromara.warm.flow.core.entity.*;
 import org.dromara.warm.flow.core.enums.CooperateType;
+import org.dromara.warm.flow.core.enums.NodeType;
 import org.dromara.warm.flow.core.enums.UserType;
 import org.dromara.warm.flow.core.service.*;
 import org.dromara.warm.flow.core.utils.StreamUtils;
 import org.dromara.warm.flow.orm.entity.FlowHisTask;
 import org.dromara.warm.flow.orm.entity.FlowTask;
-import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -35,7 +36,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
+/**load
  * 流程实例Controller
  *
  * @author hh
@@ -148,13 +149,20 @@ public class ExecuteController extends BaseController {
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
         if (CollectionUtils.isNotEmpty(list)) {
-            for (FlowHisTask hisTaskVo : list) {
-                if (StringUtils.isNotEmpty(hisTaskVo.getApprover())) {
-                    String name = getName(hisTaskVo.getApprover());
-                    hisTaskVo.setApprover(name);
+            for (FlowHisTask hisTask : list) {
+                if (StringUtils.isNotEmpty(hisTask.getApprover())) {
+                    String name = getName(hisTask.getApprover());
+                    hisTask.setApprover(name);
                 }
-                if (StringUtils.isNotEmpty(hisTaskVo.getCollaborator())) {
-                    hisTaskVo.setCollaborator(userMap.get(Long.valueOf(hisTaskVo.getCollaborator())));
+                if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
+                    String[] split = hisTask.getCollaborator().split(",");
+                    if (split.length > 1) {
+                        List<String> names = new ArrayList<>();
+                        for (String s : split) {
+                            names.add(userMap.get(Long.valueOf(s)));
+                        }
+                        hisTask.setCollaborator(StringUtils.join(names, ","));
+                    }
                 }
             }
         }
@@ -218,7 +226,14 @@ public class ExecuteController extends BaseController {
                     hisTask.setApprover(name);
                 }
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
-                    hisTask.setCollaborator(userMap.get(Long.valueOf(hisTask.getCollaborator())));
+                    String[] split = hisTask.getCollaborator().split(",");
+                    if (split.length > 1) {
+                        List<String> names = new ArrayList<>();
+                        for (String s : split) {
+                            names.add(userMap.get(Long.valueOf(s)));
+                        }
+                        hisTask.setCollaborator(StringUtils.join(names, ","));
+                    }
                 }
                 FlowHisTask flowHisTask = new FlowHisTask();
                 BeanUtils.copyProperties(hisTask, flowHisTask);
@@ -246,7 +261,8 @@ public class ExecuteController extends BaseController {
     @GetMapping("/anyNodeList/{instanceId}")
     public R<List<Node>> anyNodeList(@PathVariable("instanceId") Long instanceId) {
         Instance instance = insService.getById(instanceId);
-        List<Node> nodeList = nodeService.list(FlowFactory.newNode().setDefinitionId(instance.getDefinitionId()));
+        List<Node> nodeList = nodeService.list(FlowEngine.newNode().setDefinitionId(instance.getDefinitionId()));
+        nodeList.removeIf(node -> NodeType.isGateWay(node.getNodeType()));
         return R.ok(nodeList);
     }
 
@@ -346,4 +362,5 @@ public class ExecuteController extends BaseController {
     public R<List<SysUser>> idReverseDisplayName(@PathVariable Long[] ids) {
         return R.ok(executeService.idReverseDisplayName(ids));
     }
+
 }

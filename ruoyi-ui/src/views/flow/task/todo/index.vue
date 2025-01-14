@@ -42,7 +42,7 @@
       </el-table-column>
       <el-table-column label="id" width="100" align="center" prop="id" :show-overflow-tooltip="true"/>
       <el-table-column label="流程名称" align="center" prop="flowName" :show-overflow-tooltip="true"/>
-      <el-table-column label="任务名称" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
+      <el-table-column label="任务名称" width="200" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
       <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
       <el-table-column label="转办人" align="center" prop="transferredBy" :show-overflow-tooltip="true"/>
       <el-table-column label="委派人" align="center" prop="delegate" :show-overflow-tooltip="true"/>
@@ -66,13 +66,13 @@
           <el-button
             size="mini"
             type="text"
-            @click="handle(scope.row)"
+            @click="handle(scope.row, false)"
             v-hasPermi="['flow:execute:handle']"
           >办理</el-button>
           <el-button
             size="mini"
             type="text"
-            @click="skipAny(scope.row)"
+            @click="handle(scope.row, true)"
             v-hasPermi="['flow:execute:handle']"
           >任意跳转</el-button>
           <el-button
@@ -128,8 +128,7 @@
       @pagination="getList"
     />
 
-    <component v-bind:is="approve" v-model="businessId" :taskId="taskId" :showAnyNode="showAnyNode"
-               @refresh="getList"></component>
+    <component v-bind:is="approve" v-model="businessId" :type="'0'" :taskId="taskId" :showAnyNode="showAnyNode" :formId="formPath" @refresh="getList"></component>
     <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
       <img :src="imgUrl" width="100%" style="margin:0 auto"/>
     </el-dialog>
@@ -175,6 +174,7 @@ export default {
       approve: null,
       taskId: "",
       businessId: "",
+      formPath: "",
       showAnyNode: false,
       // 查询参数
       queryParams: {
@@ -198,7 +198,7 @@ export default {
       userVisible: false
     };
   },
-  created() {
+  activated() {
     this.getList();
   },
   methods: {
@@ -228,10 +228,10 @@ export default {
       this.multiple = !selection.length
     },
     /** 办理按钮操作 */
-    handle(row) {
+    handle(row, showAnyNode) {
       this.taskId = row.id
       this.businessId = row.businessId
-      this.showAnyNode = false
+      this.showAnyNode = showAnyNode
       if(!row.formPath){
         row.formPath='system/leave/approve.vue'
       }
@@ -239,21 +239,9 @@ export default {
       if (row.formCustom == 'N') {
         // 实际情况是，不同条件对应不同的页面，所以用动态组件
         this.approve = (resolve) => require([`@/views/${row.formPath}`], resolve)
-      }
-    },
-
-    /** 办理按钮操作 */
-    skipAny(row) {
-      this.taskId = row.id
-      this.businessId = row.businessId
-      this.showAnyNode = true
-      if(!row.formPath){
-        row.formPath='system/leave/approve.vue'
-      }
-
-      if (row.formCustom == 'N') {
-        // 实际情况是，不同条件对应不同的页面，所以用动态组件
-        this.approve = (resolve) => require([`@/views/${row.formPath}`], resolve)
+      } else if (row.formCustom === "Y") {
+        this.formPath = row.formPath;
+        this.approve = (resolve) => require([`@/views/form/definition/formDialog.vue`], resolve)
       }
     },
 
@@ -297,10 +285,10 @@ export default {
         "减签": "7"
       };
       api.interactiveType(this.taskId, Array.isArray(assigneePermission) ? assigneePermission.join(',') : assigneePermission,  operatorTypeObj[this.dialogTitle])
-      .then(() => {
-        this.$modal.msgSuccess(`${this.dialogTitle}成功`);
-        this.getList();
-      });
+        .then(() => {
+          this.$modal.msgSuccess(`${this.dialogTitle}成功`);
+          this.getList();
+        });
     },
 
     toActive(instanceId) {

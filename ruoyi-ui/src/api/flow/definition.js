@@ -93,9 +93,9 @@ export function copyDef(id) {
 }
 
 // 查看流程图
-export function flowChartNoColor(definitionId) {
+export function chartDef(definitionId) {
   return request({
-    url: '/flow/definition/flowChartNoColor/' + definitionId,
+    url: '/flow/definition/chartDef/' + definitionId,
     method: 'get'
   })
 }
@@ -120,6 +120,14 @@ export function active(definitionId) {
 export function unActive(definitionId) {
   return request({
     url: '/flow/definition/unActive/' + definitionId,
+    method: 'get'
+  })
+}
+
+// 查询已发布表单定义列表
+export function publishedList() {
+  return request({
+    url: '/warm-flow/published-form',
     method: 'get'
   })
 }
