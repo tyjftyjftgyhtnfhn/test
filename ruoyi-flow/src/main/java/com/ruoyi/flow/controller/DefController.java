@@ -170,10 +170,9 @@ public class DefController extends BaseController {
      * @param definitionId
      *
      * @return
-     * @throws IOException
      */
     @GetMapping("/chartDef/{definitionId}")
-    public R<String> chartDef(@PathVariable("definitionId") Long definitionId) throws IOException {
+    public R<String> chartDef(@PathVariable("definitionId") Long definitionId) {
         return R.ok(chartService.chartDef(definitionId));
     }
 
@@ -182,7 +181,6 @@ public class DefController extends BaseController {
      *
      * @param instanceId
      * @return
-     * @throws IOException
      */
     @GetMapping("/flowChart/{instanceId}")
     public R<String> flowChart(@PathVariable("instanceId") Long instanceId) throws IOException {
