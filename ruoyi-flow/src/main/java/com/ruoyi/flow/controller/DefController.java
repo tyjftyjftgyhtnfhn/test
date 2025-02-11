@@ -195,7 +195,7 @@ public class DefController extends BaseController {
                     BetweenChart betweenChart = (BetweenChart) flowChart;
                     Map<String, Object> extMap = betweenChart.getNodeJson().getExtMap();
                     // 给节点顶部增加文字说明
-                    betweenChart.topText("办理时间: 2025-02-08 12:12:12", Color.red);
+//                    betweenChart.topText("办理时间: 2025-02-08 12:12:12", Color.red);
                     if (MapUtil.isNotEmpty(extMap)) {
                         for(Map.Entry<String, Object> entry : extMap.entrySet()){
                             // 给节点中追加文字
