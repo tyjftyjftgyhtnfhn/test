@@ -89,7 +89,7 @@ public class NodeExtServiceImpl implements NodeExtService {
         nodeExt2.setCode("btn_auth");
         nodeExt2.setName("按钮权限");
         nodeExt2.setDesc("按钮权限设置");
-        nodeExt2.setType(1);
+        nodeExt2.setType(2);
 
         List<ChildNode> childs2 = new ArrayList<>();
 
