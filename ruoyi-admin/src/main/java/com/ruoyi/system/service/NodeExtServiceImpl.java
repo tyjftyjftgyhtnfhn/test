@@ -53,7 +53,7 @@ public class NodeExtServiceImpl implements NodeExtService {
         childNode3.setLabel("下一步角色");
         childNode3.setDesc("基础设置扩展属性3");
         childNode3.setType(3);
-        childNode3.setMust(true);
+        childNode3.setMust(false);
 
         List<DictItem> dictItems3 = new ArrayList<>();
         dictItems3.add(new DictItem("普通角色", "common", true));
@@ -65,10 +65,10 @@ public class NodeExtServiceImpl implements NodeExtService {
         // 第四个 ChildNode 对象
         ChildNode childNode4 = new ChildNode();
         childNode4.setCode("base4");
-        childNode4.setLabel("选择框");
+        childNode4.setLabel("单选框");
         childNode4.setDesc("基础设置扩展属性4");
         childNode4.setType(4);
-        childNode4.setMust(true);
+        childNode4.setMust(false);
 
         List<DictItem> dictItems4 = new ArrayList<>();
         dictItems4.add(new DictItem("是否弹窗选人", "1", true));
@@ -96,10 +96,10 @@ public class NodeExtServiceImpl implements NodeExtService {
         // 第一个 ChildNode 对象
         ChildNode childNode5 = new ChildNode();
         childNode5.setCode("new_tabs1");
-        childNode5.setLabel("选择框");
+        childNode5.setLabel("复选框");
         childNode5.setDesc("按钮权限1");
         childNode5.setType(4);
-        childNode5.setMust(true);
+        childNode5.setMust(false);
         childNode5.setMultiple(true);
 
         List<DictItem> dictItems5 = new ArrayList<>();
@@ -115,10 +115,10 @@ public class NodeExtServiceImpl implements NodeExtService {
 
         ChildNode childNode6 = new ChildNode();
         childNode6.setCode("new_tabs2");
-        childNode6.setLabel("下拉框");
+        childNode6.setLabel("下拉选-多选");
         childNode6.setDesc("基础设置扩展属性3");
         childNode6.setType(3);
-        childNode6.setMust(true);
+        childNode6.setMust(false);
         childNode6.setMultiple(true);
 
         List<DictItem> dictItems6 = new ArrayList<>();
