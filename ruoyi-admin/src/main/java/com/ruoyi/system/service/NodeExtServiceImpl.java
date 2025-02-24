@@ -50,22 +50,22 @@ public class NodeExtServiceImpl implements NodeExtService {
         // 第三个 ChildNode 对象
         ChildNode childNode3 = new ChildNode();
         childNode3.setCode("base3");
-        childNode3.setLabel("下拉框");
+        childNode3.setLabel("下一步角色");
         childNode3.setDesc("基础设置扩展属性3");
         childNode3.setType(3);
         childNode3.setMust(true);
 
         List<DictItem> dictItems3 = new ArrayList<>();
-        dictItems3.add(new DictItem("选项A", "1", true));
-        dictItems3.add(new DictItem("选项B", "2"));
-        dictItems3.add(new DictItem("选项C", "3"));
+        dictItems3.add(new DictItem("普通角色", "common", true));
+        dictItems3.add(new DictItem("领导", "leader"));
+        dictItems3.add(new DictItem("员工", "yuangong"));
         childNode3.setDict(dictItems3);
         childs1.add(childNode3);
 
         // 第四个 ChildNode 对象
         ChildNode childNode4 = new ChildNode();
         childNode4.setCode("base4");
-        childNode4.setLabel("复选框");
+        childNode4.setLabel("选择框");
         childNode4.setDesc("基础设置扩展属性4");
         childNode4.setType(4);
         childNode4.setMust(true);
@@ -86,7 +86,7 @@ public class NodeExtServiceImpl implements NodeExtService {
 
         // 第二个 NodeExt 对象
         NodeExt nodeExt2 = new NodeExt();
-        nodeExt2.setCode("btn_auth");
+        nodeExt2.setCode("new_tabs");
         nodeExt2.setName("按钮权限");
         nodeExt2.setDesc("按钮权限设置");
         nodeExt2.setType(2);
@@ -95,11 +95,12 @@ public class NodeExtServiceImpl implements NodeExtService {
 
         // 第一个 ChildNode 对象
         ChildNode childNode5 = new ChildNode();
-        childNode5.setCode("btn_auth1");
-        childNode5.setLabel("复选框");
+        childNode5.setCode("new_tabs1");
+        childNode5.setLabel("选择框");
         childNode5.setDesc("按钮权限1");
         childNode5.setType(4);
         childNode5.setMust(true);
+        childNode5.setMultiple(true);
 
         List<DictItem> dictItems5 = new ArrayList<>();
         dictItems5.add(new DictItem("是否弹窗选人", "1"));
@@ -111,6 +112,21 @@ public class NodeExtServiceImpl implements NodeExtService {
         dictItems5.add(new DictItem("是否能减签", "7"));
         childNode5.setDict(dictItems5);
         childs2.add(childNode5);
+
+        ChildNode childNode6 = new ChildNode();
+        childNode6.setCode("new_tabs2");
+        childNode6.setLabel("下拉框");
+        childNode6.setDesc("基础设置扩展属性3");
+        childNode6.setType(3);
+        childNode6.setMust(true);
+        childNode6.setMultiple(true);
+
+        List<DictItem> dictItems6 = new ArrayList<>();
+        dictItems6.add(new DictItem("选项A", "1", true));
+        dictItems6.add(new DictItem("选项B", "2"));
+        dictItems6.add(new DictItem("选项C", "3"));
+        childNode6.setDict(dictItems6);
+        childs2.add(childNode6);
 
         nodeExt2.setChilds(childs2);
         nodeExts.add(nodeExt2);
