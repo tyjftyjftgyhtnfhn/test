@@ -56,7 +56,7 @@ public class NodeExtServiceImpl implements NodeExtService {
         childNode3.setMust(true);
 
         List<DictItem> dictItems3 = new ArrayList<>();
-        dictItems3.add(new DictItem("选项A", "1"));
+        dictItems3.add(new DictItem("选项A", "1", true));
         dictItems3.add(new DictItem("选项B", "2"));
         dictItems3.add(new DictItem("选项C", "3"));
         childNode3.setDict(dictItems3);
@@ -71,8 +71,8 @@ public class NodeExtServiceImpl implements NodeExtService {
         childNode4.setMust(true);
 
         List<DictItem> dictItems4 = new ArrayList<>();
-        dictItems4.add(new DictItem("是否弹窗选人", "1"));
-        dictItems4.add(new DictItem("是否能委托", "2"));
+        dictItems4.add(new DictItem("是否弹窗选人", "1", true));
+        dictItems4.add(new DictItem("是否能委托", "2", true));
         dictItems4.add(new DictItem("是否能转办", "3"));
         dictItems4.add(new DictItem("是否能抄送", "4"));
         dictItems4.add(new DictItem("是否显示退回", "5"));
@@ -104,8 +104,8 @@ public class NodeExtServiceImpl implements NodeExtService {
         List<DictItem> dictItems5 = new ArrayList<>();
         dictItems5.add(new DictItem("是否弹窗选人", "1"));
         dictItems5.add(new DictItem("是否能委托", "2"));
-        dictItems5.add(new DictItem("是否能转办", "3"));
-        dictItems5.add(new DictItem("是否能抄送", "4"));
+        dictItems5.add(new DictItem("是否能转办", "3", true));
+        dictItems5.add(new DictItem("是否能抄送", "4", true));
         dictItems5.add(new DictItem("是否显示退回", "5"));
         dictItems5.add(new DictItem("是否能加签", "6"));
         dictItems5.add(new DictItem("是否能减签", "7"));
