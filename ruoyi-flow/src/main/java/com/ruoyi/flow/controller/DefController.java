@@ -8,9 +8,12 @@ import com.ruoyi.common.core.page.PageDomain;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.core.page.TableSupport;
 import com.ruoyi.common.enums.BusinessType;
+import org.dromara.warm.flow.core.chart.BetweenChart;
+import org.dromara.warm.flow.core.chart.FlowChart;
 import org.dromara.warm.flow.core.entity.Definition;
 import org.dromara.warm.flow.core.service.ChartService;
 import org.dromara.warm.flow.core.service.DefService;
+import org.dromara.warm.flow.core.utils.MapUtil;
 import org.dromara.warm.flow.core.utils.page.Page;
 import org.dromara.warm.flow.orm.entity.FlowDefinition;
 import org.springframework.http.HttpHeaders;
@@ -23,9 +26,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
-import java.io.IOException;
+import java.awt.*;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 流程定义Controller
@@ -183,8 +187,25 @@ public class DefController extends BaseController {
      * @return
      */
     @GetMapping("/flowChart/{instanceId}")
-    public R<String> flowChart(@PathVariable("instanceId") Long instanceId) throws IOException {
-        return R.ok(chartService.chartIns(instanceId));
+    public R<String> flowChart(@PathVariable("instanceId") Long instanceId) {
+        return R.ok(chartService.chartIns(instanceId, (flowChartChain) -> {
+            List<FlowChart> flowChartList = flowChartChain.getFlowChartList();
+            flowChartList.forEach(flowChart -> {
+                if (flowChart instanceof BetweenChart) {
+                    BetweenChart betweenChart = (BetweenChart) flowChart;
+                    Map<String, Object> extMap = betweenChart.getNodeJson().getExtMap();
+                    // 给节点顶部增加文字说明
+//                    betweenChart.topText("办理时间: 2025-02-08 12:12:12", Color.red);
+                    if (MapUtil.isNotEmpty(extMap)) {
+                        for(Map.Entry<String, Object> entry : extMap.entrySet()){
+                            // 给节点中追加文字
+                            betweenChart.addText(entry.getKey() + ":", Color.red);
+                            betweenChart.addText((String) entry.getValue(), Color.red);
+                        }
+                    }
+                }
+            });
+        }));
     }
 
     /**

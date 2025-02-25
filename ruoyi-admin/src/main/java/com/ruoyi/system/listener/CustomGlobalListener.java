@@ -15,11 +15,21 @@
  */
 package com.ruoyi.system.listener;
 
+import com.ruoyi.common.core.domain.entity.SysUser;
+import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.system.service.ISysUserService;
+import org.dromara.warm.flow.core.FlowEngine;
+import org.dromara.warm.flow.core.dto.DefJson;
+import org.dromara.warm.flow.core.dto.NodeJson;
 import org.dromara.warm.flow.core.listener.GlobalListener;
 import org.dromara.warm.flow.core.listener.ListenerVariable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * 全局监听器: 整个系统只有一个，任务开始、分派、完成和创建时期执行
@@ -31,6 +41,9 @@ import org.springframework.stereotype.Component;
 public class CustomGlobalListener implements GlobalListener {
 
     private static final Logger log = LoggerFactory.getLogger(CustomGlobalListener.class);
+
+    @Resource
+    private ISysUserService userService;
 
     /**
      * 开始监听器，任务开始办理时执行
@@ -49,6 +62,22 @@ public class CustomGlobalListener implements GlobalListener {
      */
     public void assignment(ListenerVariable listenerVariable) {
         log.info("全局分派监听器开始执行......");
+
+        String defJsonStr = listenerVariable.getInstance().getDefJson();
+        if (StringUtils.isNotBlank(defJsonStr)) {
+            DefJson defJson = FlowEngine.jsonConvert.strToBean(defJsonStr, DefJson.class);
+            for (NodeJson nodeJson : defJson.getNodeList()) {
+                if (nodeJson.getNodeCode().equals(listenerVariable.getNode().getNodeCode())) {
+                    Long userId = Long.valueOf(listenerVariable.getFlowParams().getHandler());
+                    SysUser sysUser = userService.selectUserById(userId);
+                    if (sysUser != null && StringUtils.isNotEmpty(sysUser.getNickName())) {
+                        nodeJson.getExtMap().put("办理人", sysUser.getNickName());
+                    }
+                    nodeJson.getExtMap().put("办理时间", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yy-MM-dd")));
+                }
+            }
+            listenerVariable.getInstance().setDefJson(FlowEngine.jsonConvert.objToStr(defJson));
+        }
 
         log.info("全局分派监听器执行结束......");
     }
