@@ -49,6 +49,7 @@ public class CustomGlobalListener implements GlobalListener {
      * 开始监听器，任务开始办理时执行
      * @param listenerVariable 监听器变量
      */
+    @Override
     public void start(ListenerVariable listenerVariable) {
         log.info("全局开始监听器开始执行......");
 
@@ -60,6 +61,7 @@ public class CustomGlobalListener implements GlobalListener {
      * 分派监听器，动态修改代办任务信息
      * @param listenerVariable  监听器变量
      */
+    @Override
     public void assignment(ListenerVariable listenerVariable) {
         log.info("全局分派监听器开始执行......");
 
@@ -86,6 +88,7 @@ public class CustomGlobalListener implements GlobalListener {
      * 完成监听器，当前任务完成后执行
      * @param listenerVariable  监听器变量
      */
+    @Override
     public void finish(ListenerVariable listenerVariable) {
         log.info("全局完成监听器开始执行......");
 
@@ -96,6 +99,7 @@ public class CustomGlobalListener implements GlobalListener {
      * 创建监听器，任务创建时执行
      * @param listenerVariable  监听器变量
      */
+    @Override
     public void create(ListenerVariable listenerVariable) {
         log.info("全局创建监听器开始执行......");
 

@@ -3,7 +3,7 @@ package com.ruoyi.flow.service.impl;
 import com.ruoyi.common.utils.spring.SpringUtils;
 import com.ruoyi.flow.adapter.WarmFlowAdapter;
 import com.ruoyi.flow.service.HhDefService;
-import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
+import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import org.dromara.warm.flow.core.service.DefService;
 import org.dromara.warm.flow.core.service.NodeService;
 import org.dromara.warm.flow.core.service.SkipService;

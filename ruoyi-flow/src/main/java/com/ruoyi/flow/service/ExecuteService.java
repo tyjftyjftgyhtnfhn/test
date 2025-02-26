@@ -1,6 +1,7 @@
 package com.ruoyi.flow.service;
 
 import com.ruoyi.common.core.domain.entity.SysUser;
+import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import org.dromara.warm.flow.core.entity.HisTask;
 import org.dromara.warm.flow.core.entity.Task;
@@ -44,4 +45,20 @@ public interface ExecuteService {
      * @date 2024/8/21 17:11
      **/
     List<SysUser> idReverseDisplayName(Long[] ids);
+
+    /**
+     * 根据条件分页查询不等于用户列表的所有用户
+     *
+     * @param warmFlowInteractiveTypeVo 用户编号集合
+     * @return 用户信息集合信息
+     */
+    public List<SysUser> selectNotUserList(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
+
+    /**
+     * 根据条件分页查询不等于用户列表的所有用户
+     *
+     * @param warmFlowInteractiveTypeVo 用户编号集合
+     * @return 用户信息集合信息
+     */
+    public List<SysUser> selectUserList(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
 }

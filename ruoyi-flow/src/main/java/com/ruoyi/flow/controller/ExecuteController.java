@@ -8,7 +8,7 @@ import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
+import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.service.HhDefService;
 import com.ruoyi.flow.vo.FlowTaskVo;
@@ -295,11 +295,11 @@ public class ExecuteController extends BaseController {
         if (!Objects.equals(CooperateType.REDUCTION_SIGNATURE.getKey(), operatorType)) {
             List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
             warmFlowInteractiveTypeVo.setUserIds(userIds);
-            list = userService.selectNotUserList(warmFlowInteractiveTypeVo);
+            list = executeService.selectNotUserList(warmFlowInteractiveTypeVo);
         } else {
             List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
             warmFlowInteractiveTypeVo.setUserIds(userIds);
-            list = userService.selectUserList(warmFlowInteractiveTypeVo);
+            list = executeService.selectUserList(warmFlowInteractiveTypeVo);
             list = StreamUtils.filter(list, sysUser -> !Objects.equals(userId, sysUser.getUserId()));
         }
         return getDataTable(list);

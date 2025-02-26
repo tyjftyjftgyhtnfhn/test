@@ -2,7 +2,7 @@ package com.ruoyi.flow.adapter;
 
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.utils.SecurityUtils;
-import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
+import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import org.dromara.warm.flow.core.dto.FlowParams;
 import org.dromara.warm.flow.core.enums.CooperateType;
 import org.springframework.stereotype.Component;
