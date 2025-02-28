@@ -1,6 +1,6 @@
 package com.ruoyi.flow.service;
 
-import com.ruoyi.common.vo.WarmFlowInteractiveTypeVo;
+import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 
 /**
  * 流程定义service

@@ -267,7 +267,6 @@ export default {
         "减签": "7"
       };
       this.postParams = {
-        url: "interactiveTypeSysUser",
         taskId: row.id,
         operatorType: operatorTypeObj[title]
       };

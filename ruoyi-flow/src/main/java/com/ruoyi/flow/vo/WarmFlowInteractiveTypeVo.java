@@ -1,4 +1,4 @@
-package com.ruoyi.common.vo;
+package com.ruoyi.flow.vo;
 
 import com.ruoyi.common.core.domain.BaseEntity;
 

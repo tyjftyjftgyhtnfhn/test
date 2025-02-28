@@ -115,9 +115,10 @@
 </template>
 
 <script>
-import * as api from "@/api/system/user";
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
+import {interactiveTypeSysUser} from "@/api/flow/execute";
+import {deptTreeSelect} from "@/api/system/user";
 
 export default {
   name: "User",
@@ -216,14 +217,12 @@ export default {
     getList() {
       this.loading = true;
       let params = this.addDateRange(this.queryParams, this.dateRange);
-      let url = "listUser"
       if (this.type) {
         let postParams = JSON.parse(JSON.stringify(this.postParams));
-        url = postParams.url;
         delete postParams.url;
         params = { ...postParams, deptId: this.queryParams.deptId };
       }
-      api[url](params).then(response => {
+      interactiveTypeSysUser(params).then(response => {
           this.total = response.total;
           this.loading = false;
           response.rows.forEach(item => {
@@ -236,7 +235,7 @@ export default {
     },
     /** 查询部门下拉树结构 */
     getDeptTree() {
-      api.deptTreeSelect().then(response => {
+      deptTreeSelect().then(response => {
         this.deptOptions = response.data;
       });
     },

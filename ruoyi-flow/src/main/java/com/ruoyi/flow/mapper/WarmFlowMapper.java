@@ -1,15 +1,15 @@
 package com.ruoyi.flow.mapper;
 
 import com.ruoyi.common.core.domain.entity.SysUser;
+import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
+import org.apache.ibatis.annotations.Param;
 import org.dromara.warm.flow.core.entity.HisTask;
 import org.dromara.warm.flow.core.entity.Task;
 import org.dromara.warm.flow.orm.entity.FlowHisTask;
 import org.dromara.warm.flow.orm.entity.FlowTask;
-import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * warm-flow工作流Mapper接口
@@ -49,4 +49,20 @@ public interface WarmFlowMapper {
      * @date 2024/8/21 17:11
      **/
     List<SysUser> idReverseDisplayName(@Param("ids") Long[] ids);
+
+    /**
+     * 查询不为输入的所有用户
+     *
+     * @param warmFlowInteractiveTypeVo 输入用户编号集合
+     * @return 用户列表
+     */
+    List<SysUser> selectNotUserIds(@Param("warmFlowInteractiveTypeVo") WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
+
+    /**
+     * 查询包含输入的所有用户
+     *
+     * @param warmFlowInteractiveTypeVo 输入用户编号集合
+     * @return 用户列表
+     */
+    List<SysUser> selectUserIds(@Param("warmFlowInteractiveTypeVo")WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
 }
