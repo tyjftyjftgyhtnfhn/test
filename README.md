@@ -33,13 +33,6 @@ Warm-Flow国产工作流引擎🎉，其特点简洁轻量，五脏俱全，灵�
 
 ## 部署流程
 其他按照ruoyi-vue部署流程即可  
-### hh-vue开发平台脚本
-全量脚本执行（不含工作流表）：[warm-flow-all.sql](./sql/warm/warm-flow-all.sql)  
-版本更新执行：[warm-flow-xxx.sql](./sql/warm/v1-upgrade)
-
-### 工作流脚本
-[Warm-Flow官网，脚本导入](https://warm-flow.dromara.org/master/primary/started.html#_1%E3%80%81%E5%AF%BC%E5%85%A5sql-%E6%8C%89%E9%9C%80%E6%B1%82%E6%89%A7%E8%A1%8C)
-
 
 
 ## 工作流
