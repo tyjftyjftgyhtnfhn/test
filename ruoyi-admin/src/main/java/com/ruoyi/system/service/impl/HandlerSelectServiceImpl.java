@@ -1,4 +1,4 @@
-package com.ruoyi.system.service;
+package com.ruoyi.system.service.impl;
 
 import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.core.domain.entity.SysDept;
