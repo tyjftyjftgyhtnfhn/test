@@ -32,7 +32,7 @@
         <velocity.version>2.3</velocity.version>
         <jwt.version>0.9.1</jwt.version>
         <warm-flow>1.6.7</warm-flow>
-        <warm-flow>1.6.7</warm-flow>
+        <warm-flow>1.6.8</warm-flow>
     </properties>
 
     <!-- 依赖声明 -->
