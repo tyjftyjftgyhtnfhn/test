@@ -1,4 +1,4 @@
-package com.ruoyi.system.service;
+package com.ruoyi.system.service.impl;
 
 import org.dromara.warm.flow.ui.service.NodeExtService;
 import org.dromara.warm.flow.ui.vo.NodeExt;
@@ -35,7 +35,7 @@ public class NodeExtServiceImpl implements NodeExtService {
         childNode1.setLabel("输入框");
         childNode1.setDesc("基础设置扩展属性1");
         childNode1.setType(1);
-        childNode1.setMust(true);
+        childNode1.setMust(false);
         childs1.add(childNode1);
 
         // 第二个 ChildNode 对象
