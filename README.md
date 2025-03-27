@@ -32,7 +32,8 @@ Warm-Flow国产工作流引擎🎉，其特点简洁轻量，五脏俱全，灵�
 
 
 ## 部署流程
-其他按照ruoyi-vue部署流程即可  
+- 导入[warm-flow-all.sql](https://gitee.com/min290/hh-vue/blob/master/sql/warm/warm-flow-all.sql)
+- 其他按照ruoyi-vue部署流程即可  
 
 
 ## 工作流
