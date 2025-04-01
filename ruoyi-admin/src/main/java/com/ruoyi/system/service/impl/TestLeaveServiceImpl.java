@@ -108,7 +108,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("businessType", "testLeave");
         // 条件表达式替换，判断是否满足某个任务的跳转条件  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
-        // 办理人变量表达式替换  【按需传】
+        // 办理人表达式替换  【按需传】
         variable.put("handler1", Arrays.asList(4, "5", 100L));
         variable.put("handler2", 12L);
         variable.put("handler3", new Object[] {9, "10", 102L});
@@ -211,7 +211,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人变量表达式替换  【按需传】
+        // 办理人表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
 
@@ -253,7 +253,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人变量表达式替换  【按需传】
+        // 办理人表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
         // 自定义流程状态扩展  【按需传】

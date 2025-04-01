@@ -53,7 +53,7 @@ public class LeaveEditFormHandleListener implements Listener {
 
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         listenerVariable.getFlowParams().getVariable().put("businessData", testLeave);
-        // 办理人变量表达式替换  【按需传】
+        // 办理人表达式替换  【按需传】
         listenerVariable.getFlowParams().getVariable().put("flag", String.valueOf(testLeave.getDay()));
     }
 }

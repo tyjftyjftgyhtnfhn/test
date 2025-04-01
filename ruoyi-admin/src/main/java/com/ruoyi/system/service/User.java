@@ -23,7 +23,7 @@ public class User {
     }
 
     /**
-     * spel办理人变量表达式
+     * spel办理人表达式
      * @param handler 办理人
      * @return String
      */
@@ -32,7 +32,7 @@ public class User {
     }
 
     /**
-     * spel办理人变量表达式
+     * spel办理人表达式
      * @param handler 办理人
      * @return String
      */
