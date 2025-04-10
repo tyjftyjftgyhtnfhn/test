@@ -143,8 +143,7 @@ public class ExecuteController extends BaseController {
     public TableDataInfo donePage(FlowHisTask flowHisTask) {
         startPage();
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), sysUser.getDeptId(), sysUser);
-        flowHisTask.setPermissionList(permissionList);
+        flowHisTask.setApprover(sysUser.getUserId().toString());
         List<FlowHisTask> list = executeService.donePage(flowHisTask);
         Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);

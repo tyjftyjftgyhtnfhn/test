@@ -108,7 +108,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("businessType", "testLeave");
         // 条件表达式替换，判断是否满足某个任务的跳转条件  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
-        // 办理人变量表达式替换  【按需传】
+        // 办理人表达式替换  【按需传】
         variable.put("handler1", Arrays.asList(4, "5", 100L));
         variable.put("handler2", 12L);
         variable.put("handler3", new Object[] {9, "10", 102L});
@@ -211,7 +211,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人变量表达式替换  【按需传】
+        // 办理人表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
 
@@ -239,11 +239,21 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message(message);
 
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
+        List<SysRole> roles = user.getUser().getRoles();
+        List<String> permissionList = new ArrayList<>();
+        if (Objects.nonNull(roles)) {
+            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+        }
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
+        flowParams.permissionFlag(permissionList);
+
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人变量表达式替换  【按需传】
+        // 办理人表达式替换  【按需传】
         variable.put("flag", String.valueOf(testLeave.getDay()));
         flowParams.variable(variable);
         // 自定义流程状态扩展  【按需传】
