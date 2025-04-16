@@ -61,6 +61,23 @@ export function handle(data, taskId, skipType, message, nodeCode, flowStatus) {
   })
 }
 
+// 驳回到上一个任务
+export function rejectLast(data, taskId, message, flowStatus) {
+  return request({
+    url: '/system/leave/rejectLast?taskId=' + taskId + '&message=' + message + '&flowStatus=' + flowStatus,
+    data: data,
+    method: 'post'
+  })
+}
+
+// 撤销
+export function revoke(id) {
+  return request({
+    url: '/system/leave/revoke/' + id,
+    method: 'get'
+  })
+}
+
 // 终止流程
 export function termination(data) {
   return request({

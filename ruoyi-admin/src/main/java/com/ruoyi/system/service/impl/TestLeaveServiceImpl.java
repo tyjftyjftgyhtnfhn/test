@@ -216,7 +216,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         flowParams.variable(variable);
 
         // 更新请假表
-        Instance instance = insService.skipByInsId(testLeave.getInstanceId(), flowParams);
+        Instance instance = taskService.skipByInsId(testLeave.getInstanceId(), flowParams);
         testLeave.setNodeCode(instance.getNodeCode());
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setNodeType(instance.getNodeType());
@@ -263,6 +263,81 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
         Instance instance = taskService.skip(taskId, flowParams);
+
+        // 更新请假表
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+        return testLeaveMapper.updateTestLeave(testLeave);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public int rejectLast(TestLeave testLeave, Long taskId, String message, String flowStatus) {
+        // 设置流转参数
+        LoginUser user = SecurityUtils.getLoginUser();
+        FlowParams flowParams = FlowParams.build();
+        // 作为办理人保存到历史记录表 【必传】
+        flowParams.handler(user.getUser().getUserId().toString());
+        // 作为审批意见保存到历史记录表  【按需传】
+        flowParams.message(message);
+
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
+        List<SysRole> roles = user.getUser().getRoles();
+        List<String> permissionList = new ArrayList<>();
+        if (Objects.nonNull(roles)) {
+            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
+        }
+        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
+        permissionList.add(user.getUser().getUserId().toString());
+        flowParams.permissionFlag(permissionList);
+
+        // 流程变量
+        Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
+        variable.put("businessType", "testLeave");
+        // 办理人表达式替换  【按需传】
+        variable.put("flag", String.valueOf(testLeave.getDay()));
+        flowParams.variable(variable);
+        // 自定义流程状态扩展  【按需传】
+        if (StringUtils.isNotEmpty(flowStatus)) {
+            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
+        }
+        // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
+        flowParams.hisTaskExt(JSON.toJSONString(testLeave));
+        Instance instance = taskService.rejectLast(taskId, flowParams);
+
+        // 更新请假表
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+        return testLeaveMapper.updateTestLeave(testLeave);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public int revoke(String id) {
+        TestLeave testLeave = selectTestLeaveById(id);
+        // 设置流转参数
+        LoginUser user = SecurityUtils.getLoginUser();
+        FlowParams flowParams = FlowParams.build();
+        // 作为办理人保存到历史记录表 【必传】
+        flowParams.handler(user.getUser().getUserId().toString());
+        // 作为审批意见保存到历史记录表  【按需传】
+        flowParams.message("撤销流程");
+
+        // 流程变量
+        Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
+        variable.put("businessType", "testLeave");
+        // 办理人表达式替换  【按需传】
+        variable.put("flag", String.valueOf(testLeave.getDay()));
+        flowParams.variable(variable);
+        // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
+        flowParams.hisTaskExt(JSON.toJSONString(testLeave));
+        Instance instance = taskService.revoke(testLeave.getInstanceId(), flowParams);
 
         // 更新请假表
         testLeave.setNodeCode(instance.getNodeCode());

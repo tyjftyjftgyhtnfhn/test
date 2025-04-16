@@ -122,6 +122,27 @@ public class TestLeaveController extends BaseController
     }
 
     /**
+     * 驳回上一个任务
+     */
+    @Log(title = "流程实例", businessType = BusinessType.OTHER)
+    @PostMapping("/rejectLast")
+    @Transactional(rollbackFor = Exception.class)
+    public AjaxResult rejectLast(@RequestBody TestLeave testLeave, Long taskId, String message
+            , String flowStatus) {
+        return toAjax(testLeaveService.rejectLast(testLeave, taskId, message, flowStatus));
+    }
+
+    /**
+     * 撤销流程
+     */
+    @Log(title = "流程实例", businessType = BusinessType.OTHER)
+    @GetMapping("/revoke/{id}")
+    @Transactional(rollbackFor = Exception.class)
+    public AjaxResult revoke(@PathVariable String id) {
+        return toAjax(testLeaveService.revoke(id));
+    }
+
+    /**
      * 终止流程，提前结束
      *
      * @param testLeave

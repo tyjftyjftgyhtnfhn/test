@@ -56,13 +56,14 @@
       <div slot="footer" class="dialog-footer" v-if="showApprovalFields">
         <el-button type="primary" @click="handleBtn('PASS')">审批通过</el-button>
         <el-button @click="handleBtn('REJECT')">退回</el-button>
+        <el-button @click="rejectLast" v-if="!showAnyNode">驳回到上一个任务</el-button>
       </div>
     </el-dialog>
   </div>
 </template>
 
 <script>
-import { getLeave, handle } from "@/api/system/leave";
+import {getLeave, handle, rejectLast} from "@/api/system/leave";
 import { anyNodeList } from "@/api/flow/execute";
 
 export default {
@@ -192,6 +193,19 @@ export default {
         if (valid) {
           handle(this.form, this.taskId, skipType, this.form.message, this.nodeCode, this.flowStatus).then(response => {
             this.$modal.msgSuccess("办理成功");
+            this.open = false;
+            this.$emit('refresh');
+          });
+        }
+      });
+    },
+
+    /** 驳回到上一个任务 */
+    rejectLast() {
+      this.$refs["form"].validate(valid => {
+        if (valid) {
+          rejectLast(this.form, this.taskId, this.form.message, this.flowStatus).then(response => {
+            this.$modal.msgSuccess("驳回到上一个任务成功");
             this.open = false;
             this.$emit('refresh');
           });
