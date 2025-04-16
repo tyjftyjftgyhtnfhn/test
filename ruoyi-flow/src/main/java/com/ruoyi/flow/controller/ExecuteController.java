@@ -261,7 +261,7 @@ public class ExecuteController extends BaseController {
     public R<List<Node>> anyNodeList(@PathVariable("instanceId") Long instanceId) {
         Instance instance = insService.getById(instanceId);
         List<Node> nodeList = nodeService.list(FlowEngine.newNode().setDefinitionId(instance.getDefinitionId()));
-        nodeList.removeIf(node -> NodeType.isGateWay(node.getNodeType()));
+        nodeList.removeIf(node -> NodeType.isGateWay(node.getNodeType()) || NodeType.isStart(node.getNodeType()));
         return R.ok(nodeList);
     }
 
