@@ -102,4 +102,20 @@ public interface ITestLeaveService
      * @param testLeave
      */
     int termination(TestLeave testLeave);
+
+    /**
+     * 拿回到最近办理的任务
+     * @param id 业务id
+     */
+    int taskBackByInsId(String id);
+
+    /**
+     * 拿回到最近办理的任务
+     *
+     * @param testLeave
+     * @param taskId
+     * @param message
+     * @param flowStatus 自定义流程状态扩展
+     */
+    int taskBack(TestLeave testLeave, Long taskId, String message, String flowStatus);
 }

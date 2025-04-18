@@ -70,10 +70,27 @@ export function rejectLast(data, taskId, message, flowStatus) {
   })
 }
 
+// 拿回到最近办理的任务
+export function taskBack(data, taskId, message, flowStatus) {
+  return request({
+    url: '/system/leave/taskBack?taskId=' + taskId + '&message=' + message + '&flowStatus=' + flowStatus,
+    data: data,
+    method: 'post'
+  })
+}
+
 // 撤销
 export function revoke(id) {
   return request({
     url: '/system/leave/revoke/' + id,
+    method: 'get'
+  })
+}
+
+// 拿回到最近办理的任务
+export function taskBackByInsId(id) {
+  return request({
+    url: '/system/leave/taskBackByInsId/' + id,
     method: 'get'
   })
 }

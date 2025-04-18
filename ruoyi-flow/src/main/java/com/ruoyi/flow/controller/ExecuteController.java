@@ -8,18 +8,16 @@ import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.service.HhDefService;
 import com.ruoyi.flow.vo.FlowTaskVo;
+import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
 import org.apache.commons.collections4.CollectionUtils;
-import org.dromara.warm.flow.core.FlowEngine;
 import org.dromara.warm.flow.core.entity.*;
 import org.dromara.warm.flow.core.enums.CooperateType;
-import org.dromara.warm.flow.core.enums.NodeType;
 import org.dromara.warm.flow.core.enums.UserType;
 import org.dromara.warm.flow.core.service.*;
 import org.dromara.warm.flow.core.utils.StreamUtils;
@@ -260,8 +258,8 @@ public class ExecuteController extends BaseController {
     @GetMapping("/anyNodeList/{instanceId}")
     public R<List<Node>> anyNodeList(@PathVariable("instanceId") Long instanceId) {
         Instance instance = insService.getById(instanceId);
-        List<Node> nodeList = nodeService.list(FlowEngine.newNode().setDefinitionId(instance.getDefinitionId()));
-        nodeList.removeIf(node -> NodeType.isGateWay(node.getNodeType()) || NodeType.isStart(node.getNodeType()));
+        Node startNode = nodeService.getStartNode(instance.getDefinitionId());
+        List<Node> nodeList = nodeService.suffixNodeList(startNode.getId());
         return R.ok(nodeList);
     }
 
