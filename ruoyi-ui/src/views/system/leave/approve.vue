@@ -56,13 +56,15 @@
       <div slot="footer" class="dialog-footer" v-if="showApprovalFields">
         <el-button type="primary" @click="handleBtn('PASS')">审批通过</el-button>
         <el-button @click="handleBtn('REJECT')">退回</el-button>
+        <el-button @click="rejectLast" v-if="!showAnyNode">驳回到上一个任务</el-button>
+        <el-button @click="taskBack" v-if="!showAnyNode">拿回</el-button>
       </div>
     </el-dialog>
   </div>
 </template>
 
 <script>
-import { getLeave, handle } from "@/api/system/leave";
+import {getLeave, handle, rejectLast, taskBack} from "@/api/system/leave";
 import { anyNodeList } from "@/api/flow/execute";
 
 export default {
@@ -198,6 +200,33 @@ export default {
         }
       });
     },
+
+    /** 驳回到上一个任务 */
+    rejectLast() {
+      this.$refs["form"].validate(valid => {
+        if (valid) {
+          rejectLast(this.form, this.taskId, this.form.message, this.flowStatus).then(response => {
+            this.$modal.msgSuccess("驳回到上一个任务成功");
+            this.open = false;
+            this.$emit('refresh');
+          });
+        }
+      });
+    },
+
+    /** 拿回 */
+    taskBack() {
+      this.$refs["form"].validate(valid => {
+        if (valid) {
+          taskBack(this.form, this.taskId, this.form.message, this.flowStatus).then(response => {
+            this.$modal.msgSuccess("拿回到最近办理的任务");
+            this.open = false;
+            this.$emit('refresh');
+          });
+        }
+      });
+    },
+
     // 获取请假类型标签
     getLeaveTypeLabel(value) {
       const type = this.dict.type.leave_type.find(dict => dict.value === value);

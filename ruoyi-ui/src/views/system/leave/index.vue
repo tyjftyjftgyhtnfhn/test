@@ -152,6 +152,19 @@
             size="mini"
             type="text"
             v-if="scope.row.nodeType !== 2"
+            @click="revoke(scope.row.id)"
+            v-hasPermi="['system:leave:submit']"
+          >撤销</el-button><el-button
+          <el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.nodeType !== 2"
+            @click="taskBackByInsId(scope.row.id)"
+            v-hasPermi="['system:leave:submit']"
+          >拿回</el-button><el-button
+            size="mini"
+            type="text"
+            v-if="scope.row.nodeType !== 2"
             @click="termination(scope.row)"
             v-hasPermi="['system:leave:submit']"
           >终止</el-button>
@@ -258,7 +271,17 @@
 </template>
 
 <script>
-import {listLeave, getLeave, delLeave, addLeave, updateLeave, submit, termination} from "@/api/system/leave";
+import {
+  listLeave,
+  getLeave,
+  delLeave,
+  addLeave,
+  updateLeave,
+  submit,
+  termination,
+  revoke,
+  taskBackByInsId
+} from "@/api/system/leave";
 import {flowImage} from "@/api/flow/definition";
 import {listUser} from "@/api/system/user";
 
@@ -487,6 +510,24 @@ export default {
         this.open = true;
         this.disabled = true;
         this.title = "OA请假申请审批";
+      });
+    },
+
+    /** 撤销按钮操作 */
+    revoke(id) {
+      revoke(id).then(response => {
+        this.$modal.msgSuccess("撤销成功");
+        this.open = false;
+        this.getList();
+      });
+    },
+
+    /** 拿回到最近办理的任务按钮操作 */
+    taskBackByInsId(id) {
+      taskBackByInsId(id).then(response => {
+        this.$modal.msgSuccess("拿回成功");
+        this.open = false;
+        this.getList();
       });
     },
 
