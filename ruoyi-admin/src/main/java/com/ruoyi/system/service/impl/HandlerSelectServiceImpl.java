@@ -92,7 +92,7 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
                     roleIdList.add(Long.valueOf(storageId.replace("role:", "")));
                 } else if (storageId.startsWith("dept:")) {
                     deptIdList.add(Long.valueOf(storageId.replace("dept:", "")));
-                } else {
+                } else if (MathUtil.isNumeric(storageId)){
                     userIdList.add(Long.valueOf(storageId));
                 }
             }
