@@ -5,20 +5,24 @@ import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.flow.mapper.WarmFlowMapper;
 import com.ruoyi.system.mapper.SysDeptMapper;
 import com.ruoyi.system.mapper.SysRoleMapper;
 import com.ruoyi.system.mapper.SysUserMapper;
+import org.dromara.warm.flow.core.utils.CollUtil;
+import org.dromara.warm.flow.core.utils.MapUtil;
 import org.dromara.warm.flow.core.utils.MathUtil;
+import org.dromara.warm.flow.core.utils.StreamUtils;
 import org.dromara.warm.flow.ui.dto.HandlerFunDto;
 import org.dromara.warm.flow.ui.dto.HandlerQuery;
 import org.dromara.warm.flow.ui.dto.TreeFunDto;
 import org.dromara.warm.flow.ui.service.HandlerSelectService;
+import org.dromara.warm.flow.ui.vo.HandlerFeedBackVo;
 import org.dromara.warm.flow.ui.vo.HandlerSelectVo;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
-import java.util.List;
+import javax.annotation.Resource;
+import java.util.*;
 
 import static com.ruoyi.common.utils.PageUtils.startPage;
 
@@ -29,14 +33,18 @@ import static com.ruoyi.common.utils.PageUtils.startPage;
  */
 @Component
 public class HandlerSelectServiceImpl implements HandlerSelectService {
-    @Autowired
+
+    @Resource
     private SysUserMapper userMapper;
 
-    @Autowired
+    @Resource
     private SysRoleMapper roleMapper;
 
-    @Autowired
+    @Resource
     private SysDeptMapper deptMapper;
+
+    @Resource
+    private WarmFlowMapper warmFlowMapper;
 
     /**
      * 获取办理人权限设置列表tabs页签，如：用户、角色和部门等，可以返回其中一种或者多种，按业务需求决定
@@ -68,6 +76,59 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
         }
 
         return new HandlerSelectVo();
+    }
+
+    @Override
+    public List<HandlerFeedBackVo> handlerFeedback(List<String> storageIds) {
+        List<HandlerFeedBackVo> handlerFeedBackVos = new ArrayList<>();
+        if (CollUtil.isNotEmpty(storageIds)) {
+            List<Long> roleIdList = new ArrayList<>();
+            List<Long> deptIdList = new ArrayList<>();
+            List<Long> userIdList = new ArrayList<>();
+
+            // 分别过滤出用户、角色和部门的id，分别用集合存储
+            for (String storageId : storageIds) {
+                if (storageId.startsWith("role:")) {
+                    roleIdList.add(Long.valueOf(storageId.replace("role:", "")));
+                } else if (storageId.startsWith("dept:")) {
+                    deptIdList.add(Long.valueOf(storageId.replace("dept:", "")));
+                } else if (MathUtil.isNumeric(storageId)){
+                    userIdList.add(Long.valueOf(storageId));
+                }
+            }
+
+            Map<String, String> authMap = new HashMap<>();
+            // 查询角色id对应的名称
+            if (CollUtil.isNotEmpty(roleIdList)) {
+                // 查询角色列表
+                List<SysRole> roleList = warmFlowMapper.selectRoleByIds(roleIdList);
+                authMap.putAll(StreamUtils.toMap(roleList, role -> "role:" + role.getRoleId()
+                        , SysRole::getRoleName));
+            }
+
+            // 查询部门id对应的名称
+            if (CollUtil.isNotEmpty(deptIdList)) {
+                List<SysDept> deptList = warmFlowMapper.selectDeptByIds(deptIdList);
+                authMap.putAll(StreamUtils.toMap(deptList, dept -> "dept:" + dept.getDeptId()
+                        , SysDept::getDeptName));
+            }
+
+            // 查询用户id对应的名称
+            if (CollUtil.isNotEmpty(userIdList)) {
+                List<SysUser> userList = warmFlowMapper.selectUserByIds(userIdList);
+                authMap.putAll(StreamUtils.toMap(userList, user -> String.valueOf(user.getUserId())
+                        , SysUser::getNickName));
+            }
+
+            // 遍历storageIds，按照原本的顺序回显名称
+            for (String storageId : storageIds) {
+                handlerFeedBackVos.add(new HandlerFeedBackVo()
+                        .setStorageId(storageId)
+                        .setHandlerName(MapUtil.isEmpty(authMap) ? "": authMap.get(storageId)));
+            }
+        }
+
+        return handlerFeedBackVos;
     }
 
     /**

@@ -1,5 +1,7 @@
 package com.ruoyi.flow.mapper;
 
+import com.ruoyi.common.core.domain.entity.SysDept;
+import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.flow.vo.FlowTaskVo;
@@ -65,4 +67,28 @@ public interface WarmFlowMapper {
      * @return 用户列表
      */
     List<SysUser> selectUserIds(@Param("warmFlowInteractiveTypeVo")WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
+
+    /**
+     * 通过角色ID集合查询角色
+     *
+     * @param roleIds 角色ID集合
+     * @return 角色对象信息
+     */
+    public List<SysRole> selectRoleByIds(List<Long> roleIds);
+
+    /**
+     * 根据部门ID集合查询信息
+     *
+     * @param deptIds 部门ID集合
+     * @return 部门信息
+     */
+    public List<SysDept> selectDeptByIds(List<Long> deptIds);
+
+    /**
+     * 通过用户ID集合查询用户
+     *
+     * @param userIds 用户ID集合
+     * @return 用户对象信息
+     */
+    List<SysUser> selectUserByIds(List<Long> userIds);
 }
