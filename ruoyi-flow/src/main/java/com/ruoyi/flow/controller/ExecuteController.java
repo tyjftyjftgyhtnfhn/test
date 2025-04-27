@@ -292,10 +292,12 @@ public class ExecuteController extends BaseController {
         if (!Objects.equals(CooperateType.REDUCTION_SIGNATURE.getKey(), operatorType)) {
             List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
             warmFlowInteractiveTypeVo.setUserIds(userIds);
+            startPage();
             list = executeService.selectNotUserList(warmFlowInteractiveTypeVo);
         } else {
             List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
             warmFlowInteractiveTypeVo.setUserIds(userIds);
+            startPage();
             list = executeService.selectUserList(warmFlowInteractiveTypeVo);
             list = StreamUtils.filter(list, sysUser -> !Objects.equals(userId, sysUser.getUserId()));
         }
