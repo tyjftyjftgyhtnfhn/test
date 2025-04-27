@@ -37,6 +37,7 @@ Dromara Warm-Flow，一款国产的工作流引擎，以其简洁轻量、五脏
 ## 部署流程
 - 导入[warm-flow-all.sql](https://gitee.com/min290/hh-vue/blob/master/sql/warm/warm-flow-all.sql)
 - 其他按照ruoyi-vue部署流程即可  
+- 导入[官网流程定义案例xml](https://gitee.com/dromara/warm-flow-test/tree/master/warm-flow-core-test/src/main/resources)
 
 
 ## 工作流
