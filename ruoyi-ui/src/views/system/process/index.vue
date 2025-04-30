@@ -138,12 +138,15 @@
         <el-form-item label="合同名称" prop="contractName">
           <el-input v-model="form.contractName" placeholder="请输入合同名称" />
         </el-form-item>
+        <el-divider/>
         <el-form-item label="结构和性质" v-if="form.nodeCode >= 1 || form.nodeType === 2" prop="structureAndNature">
           <el-input  v-model="form.structureAndNature" placeholder="请输入结构和性质" />
         </el-form-item>
+        <el-divider/>
         <el-form-item label="拟定条件" v-if="form.nodeCode >= 2 || form.nodeType === 2" prop="proposedConditions">
           <el-input v-model="form.proposedConditions" type="textarea" placeholder="请输入内容" />
         </el-form-item>
+        <el-divider/>
         <el-form-item label="谈判内容" v-if="form.nodeCode >= 3 || form.nodeType === 2">
           <editor v-model="form.negotiationContent" :min-height="192"/>
         </el-form-item>
@@ -153,9 +156,11 @@
         <el-form-item label="谈判结果" v-if="form.nodeCode >= 3 || form.nodeType === 2" prop="negotiationResult">
           <el-input v-model="form.negotiationResult" placeholder="请输入谈判结果" />
         </el-form-item>
+        <el-divider/>
         <el-form-item label="协商方案" v-if="form.nodeCode === 'negotiate' || form.adjustmentScheme || form.nodeType === 2" prop="adjustmentScheme">
           <el-input v-model="form.adjustmentScheme" type="textarea" placeholder="请输入内容" />
         </el-form-item>
+        <el-divider/>
         <el-form-item label="签订日期" v-if="form.nodeCode >= 4 || form.nodeType === 2" prop="signDate">
           <el-date-picker clearable
             v-model="form.signDate"
@@ -167,6 +172,7 @@
         <el-form-item label="签订人" v-if="form.nodeCode >= 4 || form.nodeType === 2" prop="signer">
           <el-input v-model="form.signer" placeholder="请输入签订人" />
         </el-form-item>
+        <el-divider/>
         <el-form-item label="备案日期" v-if="form.nodeCode >= 5 || form.nodeType === 2" prop="filingDate">
           <el-date-picker clearable
             v-model="form.filingDate"
