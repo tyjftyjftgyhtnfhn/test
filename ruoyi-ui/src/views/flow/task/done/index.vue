@@ -72,7 +72,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="showDoneList(scope.row.instanceId, scope.row.formPath, scope.row.testLeaveVo)"
+            @click="showDoneList(scope.row.instanceId, scope.row.formPath, scope.row.infoVo)"
             v-hasPermi="['flow:execute:doneList']"
           >审批记录</el-button>
           <el-button
@@ -111,10 +111,10 @@
         width="100%"
         style="margin:0 auto"/>
     </el-dialog>
-    <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :testLeaveVo="testLeaveVo" @refresh="getList"></component>
+    <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :infoVo="infoVo" @refresh="getList"></component>
     <!-- 动态加载的组件 -->
     <el-dialog title="审批详情" :visible.sync="approveDialogVisible" width="80%">
-      <component :is="dynamicComponent" v-if="dynamicComponent" :testLeaveVo="testLeaveVo" :taskId="taskId" :disabled="false"/>
+      <component :is="dynamicComponent" v-if="dynamicComponent" :infoVo="infoVo" :taskId="taskId" :disabled="false"/>
     </el-dialog>
     <!-- 多组件加载 -->
     <el-dialog title="多组件加载" :visible.sync="componentVisible" width="80%">
@@ -155,7 +155,7 @@ export default {
       approve: null,
       dynamicComponent: null,
       approveDialogVisible: false,
-      testLeaveVo: null,
+      infoVo: null,
       taskId: null,
       componentVisible: false,
       componentList: []
@@ -183,8 +183,8 @@ export default {
       this.handleQuery();
     },
     /** 办理按钮操作 */
-    showDoneList(instanceId, formPath, testLeaveVo) {
-      const params = { disabled: false, pageNum: this.queryParams.pageNum, formPath, testLeaveVo };
+    showDoneList(instanceId, formPath, infoVo) {
+      const params = { disabled: false, pageNum: this.queryParams.pageNum, formPath, infoVo };
       this.$router.push({ path: `/done/doneList/index/${instanceId}`, query: params });
     },
     toFlowImage(instanceId) {
@@ -202,7 +202,7 @@ export default {
       if (row.ext) {
         try {
           const parsedExt = JSON.parse(row.ext);
-          this.testLeaveVo = { ...parsedExt };
+          this.infoVo = { ...parsedExt };
         } catch (e) {
           console.error('Invalid ext JSON format:', row.ext);
         }

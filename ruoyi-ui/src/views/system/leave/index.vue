@@ -154,7 +154,7 @@
             v-if="scope.row.nodeType !== 2"
             @click="revoke(scope.row.id)"
             v-hasPermi="['system:leave:submit']"
-          >撤销</el-button><el-button
+          >撤销</el-button>
           <el-button
             size="mini"
             type="text"

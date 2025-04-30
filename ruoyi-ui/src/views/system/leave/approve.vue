@@ -4,7 +4,7 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" v-if="open" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="110px" :disabled="disabled">
         <el-form-item label="请假类型" prop="type">
-          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ getLeaveTypeLabel(form.type) }}</div>
+          <div v-if="infoVo && Object.keys(infoVo).length">{{ getLeaveTypeLabel(form.type) }}</div>
           <el-select v-else v-model="form.type" placeholder="请选择请假类型">
             <el-option
               v-for="dict in dict.type.leave_type"
@@ -15,21 +15,21 @@
           </el-select>
         </el-form-item>
         <el-form-item label="请假原因" prop="reason">
-          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ form.reason }}</div>
+          <div v-if="infoVo && Object.keys(infoVo).length">{{ form.reason }}</div>
           <el-input v-else v-model="form.reason" type="textarea" placeholder="请输入内容" maxlength="200" show-word-limit />
         </el-form-item>
         <el-form-item label="开始时间" prop="startTime">
-          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ form.startTime }}</div>
+          <div v-if="infoVo && Object.keys(infoVo).length">{{ form.startTime }}</div>
           <el-date-picker v-else clearable size="small" v-model="form.startTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择开始时间">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="结束时间" prop="endTime">
-          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ form.endTime }}</div>
+          <div v-if="infoVo && Object.keys(infoVo).length">{{ form.endTime }}</div>
           <el-date-picker v-else clearable size="small" v-model="form.endTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择结束时间">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="请假天数" prop="day">
-          <div v-if="testLeaveVo && Object.keys(testLeaveVo).length">{{ form.day }}</div>
+          <div v-if="infoVo && Object.keys(infoVo).length">{{ form.day }}</div>
           <el-input v-else v-model="form.day" placeholder="请输入请假天数" />
         </el-form-item>
         <el-form-item label="自定义流程状态" prop="flowStatus">
@@ -95,8 +95,8 @@ export default {
       default: false,
     },
 
-    /* 传递的testLeaveVo数据 */
-    testLeaveVo: {
+    /* 传递的infoVo数据 */
+    infoVo: {
       type: Object,
       default: () => ({}),
     },
@@ -138,8 +138,8 @@ export default {
   },
   created() {
     this.reset();
-    if (this.testLeaveVo && Object.keys(this.testLeaveVo).length) {
-      this.form = { ...this.form, ...this.testLeaveVo };
+    if (this.infoVo && Object.keys(this.infoVo).length) {
+      this.form = { ...this.form, ...this.infoVo };
       this.showApprovalFields = false; // 隐藏审批意见和按钮
     } else {
       getLeave(this.value).then(response => {
