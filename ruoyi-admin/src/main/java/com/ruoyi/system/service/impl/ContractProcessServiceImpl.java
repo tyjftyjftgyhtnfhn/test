@@ -2,19 +2,18 @@ package com.ruoyi.system.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.ruoyi.common.core.domain.entity.SysRole;
+import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.domain.model.LoginUser;
 import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.flow.mapper.WarmFlowMapper;
 import com.ruoyi.system.domain.ContractProcess;
 import com.ruoyi.system.mapper.ContractProcessMapper;
-import com.ruoyi.system.mapper.TestLeaveMapper;
 import com.ruoyi.system.service.IContractProcessService;
-import org.dromara.warm.flow.core.FlowEngine;
 import org.dromara.warm.flow.core.dto.FlowParams;
 import org.dromara.warm.flow.core.entity.Instance;
-import org.dromara.warm.flow.core.entity.Task;
 import org.dromara.warm.flow.core.service.InsService;
 import org.dromara.warm.flow.core.service.TaskService;
 import org.dromara.warm.flow.core.utils.IdUtils;
@@ -39,13 +38,13 @@ public class ContractProcessServiceImpl implements IContractProcessService
     private ContractProcessMapper contractProcessMapper;
 
     @Resource
-    private TestLeaveMapper testLeaveMapper;
-
-    @Resource
     private InsService insService;
 
     @Resource
     private TaskService taskService;
+
+    @Resource
+    private WarmFlowMapper flowMapper;
 
     /**
      * 查询合同流程
@@ -90,28 +89,16 @@ public class ContractProcessServiceImpl implements IContractProcessService
         flowParams.handler(user.getUser().getUserId().toString());
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
-        // 流程变量传递业务数据，按实际业务需求传递 【按需传】
-        variable.put("businessData", contractProcess);
-        variable.put("businessType", "contractProcess");
-        // 条件表达式替换，判断是否满足某个任务的跳转条件  【按需传】
-        variable.put("flag", String.valueOf(contractProcess.getProposedConditions()));
-        // 办理人表达式替换  【按需传】
-        variable.put("handler1", Arrays.asList(4, "5", 100L));
-        variable.put("handler2", 12L);
-        variable.put("handler3", new Object[] {9, "10", 102L});
-        variable.put("handler4", "15");
-        Task task = FlowEngine.newTask().setId(55L);
-        variable.put("handler5", task);
-        variable.put("handler6", 77L);
-
-        flowParams.variable(variable);
-        // 自定义流程状态扩展
-        if (StringUtils.isNotEmpty(flowStatus)) {
-            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
+        // 找到发起人部门领导，设置到流程变量，合同签订节点办理人表达式，会自动替换为该部门领导
+        List<SysUser> sysUsers = flowMapper.queryLeaderByDeptId(user.getDeptId());
+        if (StringUtils.isNotEmpty(sysUsers)) {
+            variable.put("leader", sysUsers.get(0).getUserId());
+            flowParams.variable(variable);
         }
 
-        // 新增请假表
         Instance instance = insService.start(String.valueOf(id), flowParams);
+
+        // 新增合同签订表
         contractProcess.setInstanceId(instance.getId());
         contractProcess.setNodeCode(instance.getNodeCode());
         contractProcess.setNodeName(instance.getNodeName());
@@ -188,22 +175,11 @@ public class ContractProcessServiceImpl implements IContractProcessService
         permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
 
-        // 流程变量
-        Map<String, Object> variable = new HashMap<>();
-        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessType", "contractProcess");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(contractProcess.getProposedConditions()));
-        flowParams.variable(variable);
-        // 自定义流程状态扩展  【按需传】
-        if (StringUtils.isNotEmpty(flowStatus)) {
-            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
-        }
-        // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
+        // 合同签订信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(contractProcess));
         Instance instance = taskService.skip(taskId, flowParams);
 
-        // 更新请假表
+        // 更新合同签订表
         contractProcess.setNodeCode(instance.getNodeCode());
         contractProcess.setNodeName(instance.getNodeName());
         contractProcess.setNodeType(instance.getNodeType());
@@ -232,22 +208,11 @@ public class ContractProcessServiceImpl implements IContractProcessService
         permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
 
-        // 流程变量
-        Map<String, Object> variable = new HashMap<>();
-        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessType", "contractProcess");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(contractProcess.getProposedConditions()));
-        flowParams.variable(variable);
-        // 自定义流程状态扩展  【按需传】
-        if (StringUtils.isNotEmpty(flowStatus)) {
-            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
-        }
-        // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
+        // 合同签订信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(contractProcess));
         Instance instance = taskService.rejectLast(taskId, flowParams);
 
-        // 更新请假表
+        // 更新合同签订表
         contractProcess.setNodeCode(instance.getNodeCode());
         contractProcess.setNodeName(instance.getNodeName());
         contractProcess.setNodeType(instance.getNodeType());
@@ -276,22 +241,11 @@ public class ContractProcessServiceImpl implements IContractProcessService
         permissionList.add(user.getUser().getUserId().toString());
         flowParams.permissionFlag(permissionList);
 
-        // 流程变量
-        Map<String, Object> variable = new HashMap<>();
-        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessType", "contractProcess");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(contractProcess.getProposedConditions()));
-        flowParams.variable(variable);
-        // 自定义流程状态扩展  【按需传】
-        if (StringUtils.isNotEmpty(flowStatus)) {
-            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
-        }
-        // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
+        // 合同签订信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(contractProcess));
         Instance instance = taskService.taskBack(taskId, flowParams);
 
-        // 更新请假表
+        // 更新合同签订表
         contractProcess.setNodeCode(instance.getNodeCode());
         contractProcess.setNodeName(instance.getNodeName());
         contractProcess.setNodeType(instance.getNodeType());
@@ -311,18 +265,11 @@ public class ContractProcessServiceImpl implements IContractProcessService
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message("撤销流程");
 
-        // 流程变量
-        Map<String, Object> variable = new HashMap<>();
-        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessType", "contractProcess");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(contractProcess.getProposedConditions()));
-        flowParams.variable(variable);
-        // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
+        // 合同签订信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(contractProcess));
         Instance instance = taskService.revoke(contractProcess.getInstanceId(), flowParams);
 
-        // 更新请假表
+        // 更新合同签订表
         contractProcess.setNodeCode(instance.getNodeCode());
         contractProcess.setNodeName(instance.getNodeName());
         contractProcess.setNodeType(instance.getNodeType());
@@ -342,18 +289,11 @@ public class ContractProcessServiceImpl implements IContractProcessService
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message("撤销流程");
 
-        // 流程变量
-        Map<String, Object> variable = new HashMap<>();
-        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessType", "contractProcess");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(contractProcess.getProposedConditions()));
-        flowParams.variable(variable);
-        // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
+        // 合同签订信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(contractProcess));
         Instance instance = taskService.taskBackByInsId(contractProcess.getInstanceId(), flowParams);
 
-        // 更新请假表
+        // 更新合同签订表
         contractProcess.setNodeCode(instance.getNodeCode());
         contractProcess.setNodeName(instance.getNodeName());
         contractProcess.setNodeType(instance.getNodeType());
@@ -371,17 +311,12 @@ public class ContractProcessServiceImpl implements IContractProcessService
         // 作为办理人保存到历史记录表 【必传】
         flowParams.handler(user.getUserId().toString());
 
-        Map<String, Object> variable = new HashMap<>();
-        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
-        variable.put("businessType", "contractProcess");
-        flowParams.variable(variable);
-
         Instance instance = taskService.terminationByInsId(contractProcess.getInstanceId(), flowParams);
         if (instance == null) {
             throw new ServiceException("流程实例不存在");
         }
 
-        // 更新请假表
+        // 更新合同签订表
         contractProcess.setNodeCode(instance.getNodeCode());
         contractProcess.setNodeName(instance.getNodeName());
         contractProcess.setNodeType(instance.getNodeType());

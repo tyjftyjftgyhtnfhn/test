@@ -91,4 +91,12 @@ public interface WarmFlowMapper {
      * @return 用户对象信息
      */
     List<SysUser> selectUserByIds(List<Long> userIds);
+
+    /**
+     * 通过部门id查询部门领导
+     *
+     * @param deptId 部门id
+     * @return 用户对象信息
+     */
+    List<SysUser> queryLeaderByDeptId(Long deptId);
 }

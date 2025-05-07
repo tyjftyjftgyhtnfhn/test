@@ -7,34 +7,29 @@
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.contractName }}</div>
             <el-input v-else   :disabled="true" v-model="form.contractName" placeholder="请输入合同名称" />
           </el-form-item>
-          <el-divider/>
-          <el-form-item label="结构和性质" v-if="form.nodeCode >= 1 || form.nodeType === 2" prop="structureAndNature">
+          <el-form-item label="结构和性质" v-if="form.nodeCode >= 1 || form.nodeType === 2 || form.nodeCode === 'negotiate'" prop="structureAndNature">
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.structureAndNature }}</div>
-            <el-input v-else :disabled="form.nodeCode > 1" v-model="form.structureAndNature" placeholder="请输入结构和性质" />
+            <el-input v-else :disabled="form.nodeCode > 1 || form.nodeCode === 'negotiate'" v-model="form.structureAndNature" placeholder="请输入结构和性质" />
           </el-form-item>
-        <el-divider/>
-          <el-form-item label="拟定条件" v-if="form.nodeCode >= 2 || form.nodeType === 2" prop="proposedConditions">
+          <el-form-item label="拟定条件" v-if="form.nodeCode >= 2 || form.nodeType === 2 || form.nodeCode === 'negotiate'" prop="proposedConditions">
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.proposedConditions }}</div>
-            <el-input v-else :disabled="form.nodeCode > 2" v-model="form.proposedConditions" type="textarea" placeholder="请输入内容" />
+            <el-input v-else :disabled="form.nodeCode > 2 || form.nodeCode === 'negotiate'" v-model="form.proposedConditions" type="textarea" placeholder="请输入内容" />
           </el-form-item>
-        <el-divider/>
-          <el-form-item label="谈判内容" v-if="form.nodeCode >= 3 || form.nodeType === 2">
+          <el-form-item label="谈判内容" v-if="form.nodeCode >= 3 || form.nodeType === 2 || form.nodeCode === 'negotiate'">
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.negotiationContent }}</div>
-            <editor v-else :disabled="form.nodeCode > 3" v-model="form.negotiationContent" :min-height="192"/>
+            <editor v-else :disabled="form.nodeCode > 3 || form.nodeCode === 'negotiate'" v-model="form.negotiationContent" :min-height="192"/>
           </el-form-item>
           <el-form-item label="谈判附件"  v-if="form.nodeCode >= 3 || form.nodeType === 2" prop="fileId">
-            <file-upload :disabled="form.nodeCode > 3" v-model="form.fileId"/>
+            <file-upload :disabled="form.nodeCode > 3 || form.nodeCode === 'negotiate'" v-model="form.fileId"/>
           </el-form-item>
-          <el-form-item label="谈判结果" v-if="form.nodeCode >= 3 || form.nodeType === 2" prop="negotiationResult">
+          <el-form-item label="谈判结果" v-if="form.nodeCode >= 3 || form.nodeType === 2 || form.nodeCode === 'negotiate'" prop="negotiationResult">
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.negotiationResult }}</div>
-            <el-input v-else :disabled="form.nodeCode > 3" v-model="form.negotiationResult" placeholder="请输入谈判结果" />
+            <el-input v-else :disabled="form.nodeCode > 3 || form.nodeCode === 'negotiate'" v-model="form.negotiationResult" placeholder="请输入谈判结果" />
           </el-form-item>
-        <el-divider/>
           <el-form-item label="协商方案" v-if="form.nodeCode === 'negotiate' || form.adjustmentScheme || form.nodeType === 2" prop="adjustmentScheme">
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.adjustmentScheme }}</div>
             <el-input v-else :disabled="form.nodeCode !== 'negotiate'" v-model="form.adjustmentScheme" type="textarea" placeholder="请输入内容" />
           </el-form-item>
-        <el-divider/>
           <el-form-item label="签订日期" v-if="form.nodeCode >= 4 || form.nodeType === 2" prop="signDate">
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.signDate }}</div>
             <el-date-picker  v-else :disabled="form.nodeCode > 4" clearable
@@ -48,7 +43,6 @@
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.signer }}</div>
             <el-input v-else :disabled="form.nodeCode > 4" v-model="form.signer" placeholder="请输入签订人" />
           </el-form-item>
-        <el-divider/>
           <el-form-item label="备案日期" v-if="form.nodeCode >= 5 || form.nodeType === 2" prop="filingDate">
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.filingDate }}</div>
             <el-date-picker v-else :disabled="form.nodeCode > 5" clearable
