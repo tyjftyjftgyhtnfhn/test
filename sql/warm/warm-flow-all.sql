@@ -363,3 +363,68 @@ INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (110, 2);
 INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (111, 2);
 INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (112, 2);
 INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (113, 2);
+
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('企业采购', '1061', '1', 'steps', 'system/steps/index', 1, 0, 'C', '0', '0', 'system:steps:list', '#', 'admin', sysdate(), '', null, '企业采购菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('企业采购查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'system:steps:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('企业采购新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'system:steps:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('企业采购修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'system:steps:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('企业采购删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'system:steps:remove',       '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('企业采购导出', @parentId, '5',  '#', '', 1, 0, 'F', '0', '0', 'system:steps:export',       '#', 'admin', sysdate(), '', null, '');
+
+CREATE TABLE `procurement_steps` (
+                                     `id` bigint NOT NULL COMMENT '主键ID',
+                                     `purchase_name` varchar(255) DEFAULT NULL COMMENT '采购名称',
+                                     `purchase_plan` varchar(2000) DEFAULT NULL COMMENT '采购计划',
+                                     `urgent` char(1) NULL COMMENT '是否加急（0加急 1不加急）',
+                                     `urgent_purchase_plan` varchar(2000) DEFAULT NULL COMMENT '加急采购计划',
+                                     `on_demand_procurement` varchar(255) COMMENT '按需采购',
+                                     `provide_items` varchar(255) COMMENT '提供物品',
+                                     `product_inspection` char(1) DEFAULT NULL COMMENT '产品验收是否合格（0合格 1不合格）',
+                                     `issue_invoice` varchar(255) COMMENT '出具发票',
+                                     `record_entry` varchar(2000) DEFAULT NULL COMMENT '登记记录',
+                                     `return_items` varchar(255) COMMENT '退货',
+                                     `warehousing` varchar(255) COMMENT '入库',
+                                     `receive_items` varchar(255) COMMENT '接收物品',
+                                     `maintain_records` varchar(2000) DEFAULT NULL COMMENT '做好记录',
+                                     `instance_id` bigint DEFAULT NULL COMMENT '流程实例的id',
+                                     `node_code` varchar(100) COMMENT '节点编码',
+                                     `node_name` varchar(100) COMMENT '流程节点名称',
+                                     `node_type` tinyint(1) NOT NULL COMMENT '节点类型（0开始节点 1中间节点 2结束节点 3互斥网关 4并行网关）',
+                                     `flow_status` varchar(20) DEFAULT NULL COMMENT '流程状态（0待提交 1审批中 2 审批通过 3自动通过 4终止 5作废 6撤销 7取回  8已完成 9已退回 10失效）',
+                                     `create_by` varchar(64) DEFAULT '' COMMENT '创建者',
+                                     `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+                                     `update_by` varchar(64) DEFAULT '' COMMENT '更新者',
+                                     `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+                                     `del_flag` char(1) DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+                                     PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB COMMENT='企业采购流程表表';
+
+INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `avatar`, `password`, `status`, `del_flag`, `login_ip`, `login_date`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (114, 108, 'procurement_steps_1', '需求部门(用户)', '00', '', '', '0', '', '$2a$10$6fokjBkNAFFW/Egx3zZvK.AqGxnxsFPumoOSdjgYAieMo4BQj6qSy', '0', '0', '', NULL, 'admin', '2025-05-09 15:57:33', '', NULL, NULL);
+INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `avatar`, `password`, `status`, `del_flag`, `login_ip`, `login_date`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (115, 108, 'procurement_steps_2', '财政部门(用户)', '00', '', '', '0', '', '$2a$10$T1U0jsXyItwUfkJsga648uBO86eo5dpu.DnQFeRiLNikCUmi.A8E.', '0', '0', '', NULL, 'admin', '2025-05-09 15:58:14', '', NULL, NULL);
+INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `avatar`, `password`, `status`, `del_flag`, `login_ip`, `login_date`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (116, 108, 'procurement_steps_3', '财政主管(用户)', '00', '', '', '0', '', '$2a$10$kc5BDFM5mVf.alEz0.XLce6KNjR.ZRi6SWXsD6NweDsy7UNhR9avm', '0', '0', '', NULL, 'admin', '2025-05-09 15:58:39', '', NULL, NULL);
+INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `avatar`, `password`, `status`, `del_flag`, `login_ip`, `login_date`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (117, 108, 'procurement_steps_4', '总经理(用户)', '00', '', '', '0', '', '$2a$10$TDhNZLPRoR9yblRMNLVu8uxx/.UCfiOX5wukealWuhv26LXXt5cSa', '0', '0', '', NULL, 'admin', '2025-05-09 15:59:01', 'admin', '2025-05-09 15:59:17', NULL);
+INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `avatar`, `password`, `status`, `del_flag`, `login_ip`, `login_date`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (119, 108, 'procurement_steps_5', '采购部门(用户)', '00', '', '', '0', '', '$2a$10$weDVKteBVpDBxiOfPUOE6.v7XScO0oTv/BGOYDNGETQKDkZrG.PIK', '0', '0', '', NULL, 'admin', '2025-05-09 16:00:35', '', NULL, NULL);
+INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `avatar`, `password`, `status`, `del_flag`, `login_ip`, `login_date`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (120, 108, 'procurement_steps_6', '供应商(用户)', '00', '', '', '0', '', '$2a$10$twZodXw3opMCx799MxGGD.1F2Wa7adofMnBwdjgezkPeExJje8Br2', '0', '0', '', NULL, 'admin', '2025-05-09 16:00:56', '', NULL, NULL);
+
+INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (114, 2);
+INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (115, 2);
+INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (116, 100);
+INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (117, 100);
+INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (119, 2);
+INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (120, 2);

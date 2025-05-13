@@ -92,6 +92,7 @@ public class ContractProcessController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:process:remove')")
     @Log(title = "合同流程", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
+    @Transactional(rollbackFor = Exception.class)
     public AjaxResult remove(@PathVariable Long[] ids)
     {
         return toAjax(contractProcessService.deleteContractProcessByIds(ids));

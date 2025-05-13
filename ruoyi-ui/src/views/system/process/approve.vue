@@ -5,7 +5,7 @@
       <el-form ref="form" :model="form" :rules="rules" label-width="110px" :disabled="disabled">
           <el-form-item label="合同名称" prop="contractName">
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.contractName }}</div>
-            <el-input v-else   :disabled="true" v-model="form.contractName" placeholder="请输入合同名称" />
+            <el-input v-else :disabled="true" v-model="form.contractName" placeholder="请输入合同名称" />
           </el-form-item>
           <el-form-item label="结构和性质" v-if="form.nodeCode >= 1 || form.nodeType === 2 || form.nodeCode === 'negotiate'" prop="structureAndNature">
             <div v-if="infoVo && Object.keys(infoVo).length">{{ form.structureAndNature }}</div>
@@ -233,12 +233,6 @@ export default {
         }
       });
     },
-
-    // 获取请假类型标签
-    getLeaveTypeLabel(value) {
-      const type = this.dict.type.leave_type.find(dict => dict.value === value);
-      return type ? type.label : '';
-    }
   }
 };
 </script>

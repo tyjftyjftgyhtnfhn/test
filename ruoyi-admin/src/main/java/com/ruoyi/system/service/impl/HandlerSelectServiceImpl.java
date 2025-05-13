@@ -122,9 +122,8 @@ public class HandlerSelectServiceImpl implements HandlerSelectService {
 
             // 遍历storageIds，按照原本的顺序回显名称
             for (String storageId : storageIds) {
-                handlerFeedBackVos.add(new HandlerFeedBackVo()
-                        .setStorageId(storageId)
-                        .setHandlerName(MapUtil.isEmpty(authMap) ? "": authMap.get(storageId)));
+                handlerFeedBackVos.add(new HandlerFeedBackVo(storageId
+                        , MapUtil.isEmpty(authMap) ? "": authMap.get(storageId)));
             }
         }
 
