@@ -5,6 +5,7 @@ CREATE TABLE `contract_process` (
                                     `structure_and_nature` text COMMENT '合同结构和性质描述',
                                     `proposed_conditions` text COMMENT '拟定的合同条件',
                                     `negotiation_content` text COMMENT '谈判内容',
+                                    `file_id` varchar(100) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT '谈判附件',
                                     `negotiation_result` varchar(50) DEFAULT NULL COMMENT '谈判结果（如成功、有异议等）',
                                     `adjustment_scheme` text COMMENT '协商后的调整方案',
                                     `sign_date` datetime DEFAULT NULL COMMENT '合同签订日期',
