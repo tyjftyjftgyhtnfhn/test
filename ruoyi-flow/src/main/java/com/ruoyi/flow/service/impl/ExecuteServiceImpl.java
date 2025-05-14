@@ -1,11 +1,10 @@
 package com.ruoyi.flow.service.impl;
 
-import com.ruoyi.common.annotation.DataScope;
 import com.ruoyi.common.core.domain.entity.SysUser;
-import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.flow.mapper.WarmFlowMapper;
 import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.vo.FlowTaskVo;
+import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import org.dromara.warm.flow.core.entity.HisTask;
 import org.dromara.warm.flow.core.entity.Task;
 import org.dromara.warm.flow.orm.entity.FlowHisTask;
@@ -65,7 +64,6 @@ public class ExecuteServiceImpl implements ExecuteService {
      * @param warmFlowInteractiveTypeVo 输入用户编号集合
      * @return 用户列表
      */
-    @DataScope(deptAlias = "d", userAlias = "u")
     @Override
     public List<SysUser> selectNotUserList(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo) {
         return flowMapper.selectNotUserIds(warmFlowInteractiveTypeVo);
