@@ -49,7 +49,7 @@
         </template>
       </el-table-column>
     </el-table>
-    <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :testLeaveVo="testLeaveVo" @refresh="fetchTaskList"></component>
+    <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :infoVo="infoVo" @refresh="fetchTaskList"></component>
     <formDialog v-if="showFormDialog" :disabled="true" :formName="'查看'" :visible.sync="showFormDialog" :showApproval="false" :taskId="taskId" :type="'1'"></formDialog>
   </div>
 </template>
@@ -73,14 +73,14 @@ export default {
       taskId: "",
       businessId: "",
       approve: null,
-      testLeaveVo: null,
+      infoVo: null,
       showFormDialog: false
     };
   },
   activated() {
     this.instanceId = this.$route.params.instanceId;
     this.formPath = this.$route.query.formPath;
-    this.testLeaveVo = this.$route.query.testLeaveVo; // 接收传递过来的testLeaveVo
+    this.infoVo = this.$route.query.infoVo; // 接收传递过来的infoVo
     this.fetchTaskList();
   },
   methods: {
@@ -94,12 +94,12 @@ export default {
       this.taskId = row.id;
       this.businessId = row.businessId;
 
-      // 获取或设置testLeaveVo数据
+      // 获取或设置infoVo数据
       // 解析ext字段的JSON数据
       if (row.ext) {
         try {
           const parsedExt = JSON.parse(row.ext);
-          this.testLeaveVo = {...parsedExt};
+          this.infoVo = {...parsedExt};
         } catch (e) {
           console.error('Invalid ext JSON format:', row.ext);
         }

@@ -146,27 +146,27 @@
             type="text"
             v-if="scope.row.nodeCode === '2'"
             @click="showSubmitForm(scope.row)"
-            v-hasPermi="['system:leave:submit']"
+            v-hasPermi="['system:leave:edit']"
           >提交审批</el-button>
           <el-button
             size="mini"
             type="text"
             v-if="scope.row.nodeType !== 2"
             @click="revoke(scope.row.id)"
-            v-hasPermi="['system:leave:submit']"
-          >撤销</el-button><el-button
+            v-hasPermi="['system:leave:edit']"
+          >撤销</el-button>
           <el-button
             size="mini"
             type="text"
             v-if="scope.row.nodeType !== 2"
             @click="taskBackByInsId(scope.row.id)"
-            v-hasPermi="['system:leave:submit']"
+            v-hasPermi="['system:leave:edit']"
           >拿回</el-button><el-button
             size="mini"
             type="text"
             v-if="scope.row.nodeType !== 2"
             @click="termination(scope.row)"
-            v-hasPermi="['system:leave:submit']"
+            v-hasPermi="['system:leave:edit']"
           >终止</el-button>
           <el-button
             size="mini"

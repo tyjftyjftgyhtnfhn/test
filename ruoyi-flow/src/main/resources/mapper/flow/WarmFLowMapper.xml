@@ -274,4 +274,13 @@
             #{userId}
         </foreach>
     </select>
+
+    <select id="queryLeaderByDeptId" parameterType="Long" resultMap="SysUserResult">
+        select u.user_id, u.dept_id, u.user_name, u.nick_name,
+               r.role_id, r.role_name, r.role_key as role_status
+        from sys_user u
+                 left join sys_user_role ur on u.user_id = ur.user_id
+                 left join sys_role r on r.role_id = ur.role_id
+        where u.dept_id = #{deptId} and r.role_key = 'leader'
+    </select>
 </mapper>

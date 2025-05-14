@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ContractProcessMapper">
+
+    <resultMap type="ContractProcess" id="ContractProcessResult">
+        <result property="id"    column="id"    />
+        <result property="contractName"    column="contract_name"    />
+        <result property="contractType"    column="contract_type"    />
+        <result property="structureAndNature"    column="structure_and_nature"    />
+        <result property="proposedConditions"    column="proposed_conditions"    />
+        <result property="negotiationContent"    column="negotiation_content"    />
+        <result property="fileId"    column="file_id"    />
+        <result property="negotiationResult"    column="negotiation_result"    />
+        <result property="adjustmentScheme"    column="adjustment_scheme"    />
+        <result property="signDate"    column="sign_date"    />
+        <result property="signer"    column="signer"    />
+        <result property="filingDate"    column="filing_date"    />
+        <result property="filingDepartment"    column="filing_department"    />
+        <result property="instanceId"    column="instance_id"    />
+        <result property="nodeCode"    column="node_code"    />
+        <result property="nodeName"    column="node_name"    />
+        <result property="nodeType"    column="node_type"    />
+        <result property="flowStatus"    column="flow_status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectContractProcessVo">
+        select id, contract_name, contract_type, structure_and_nature, proposed_conditions, negotiation_content, file_id, negotiation_result, adjustment_scheme, sign_date, signer, filing_date, filing_department, instance_id, node_code, node_name, node_type, flow_status, create_by, create_time, update_by, update_time, del_flag from contract_process
+    </sql>
+
+    <select id="selectContractProcessList" parameterType="ContractProcess" resultMap="ContractProcessResult">
+        <include refid="selectContractProcessVo"/>
+        <where>
+            <if test="contractName != null  and contractName != ''"> and contract_name like concat('%', #{contractName}, '%')</if>
+            <if test="contractType != null  and contractType != ''"> and contract_type = #{contractType}</if>
+            <if test="structureAndNature != null  and structureAndNature != ''"> and structure_and_nature = #{structureAndNature}</if>
+            <if test="proposedConditions != null  and proposedConditions != ''"> and proposed_conditions = #{proposedConditions}</if>
+            <if test="negotiationContent != null  and negotiationContent != ''"> and negotiation_content = #{negotiationContent}</if>
+            <if test="negotiationResult != null  and negotiationResult != ''"> and negotiation_result = #{negotiationResult}</if>
+            <if test="adjustmentScheme != null  and adjustmentScheme != ''"> and adjustment_scheme = #{adjustmentScheme}</if>
+            <if test="signDate != null "> and sign_date = #{signDate}</if>
+            <if test="signer != null  and signer != ''"> and signer = #{signer}</if>
+            <if test="filingDate != null "> and filing_date = #{filingDate}</if>
+            <if test="filingDepartment != null  and filingDepartment != ''"> and filing_department = #{filingDepartment}</if>
+            <if test="nodeName != null  and nodeName != ''"> and node_name like concat('%', #{nodeName}, '%')</if>
+            <if test="flowStatus != null  and flowStatus != ''"> and flow_status = #{flowStatus}</if>
+            <if test="updateTime != null "> and update_time = #{updateTime}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectContractProcessById" parameterType="Long" resultMap="ContractProcessResult">
+        <include refid="selectContractProcessVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectContractProcessByIds" parameterType="String" resultMap="ContractProcessResult">
+        <include refid="selectContractProcessVo"/>
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <insert id="insertContractProcess" parameterType="ContractProcess">
+        insert into contract_process
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="contractName != null and contractName != ''">contract_name,</if>
+            <if test="contractType != null">contract_type,</if>
+            <if test="structureAndNature != null">structure_and_nature,</if>
+            <if test="proposedConditions != null">proposed_conditions,</if>
+            <if test="negotiationContent != null">negotiation_content,</if>
+            <if test="fileId != null">file_id,</if>
+            <if test="negotiationResult != null">negotiation_result,</if>
+            <if test="adjustmentScheme != null">adjustment_scheme,</if>
+            <if test="signDate != null">sign_date,</if>
+            <if test="signer != null">signer,</if>
+            <if test="filingDate != null">filing_date,</if>
+            <if test="filingDepartment != null">filing_department,</if>
+            <if test="instanceId != null">instance_id,</if>
+            <if test="nodeCode != null">node_code,</if>
+            <if test="nodeName != null">node_name,</if>
+            <if test="nodeType != null">node_type,</if>
+            <if test="flowStatus != null">flow_status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="contractName != null and contractName != ''">#{contractName},</if>
+            <if test="contractType != null">#{contractType},</if>
+            <if test="structureAndNature != null">#{structureAndNature},</if>
+            <if test="proposedConditions != null">#{proposedConditions},</if>
+            <if test="negotiationContent != null">#{negotiationContent},</if>
+            <if test="fileId != null">#{fileId},</if>
+            <if test="negotiationResult != null">#{negotiationResult},</if>
+            <if test="adjustmentScheme != null">#{adjustmentScheme},</if>
+            <if test="signDate != null">#{signDate},</if>
+            <if test="signer != null">#{signer},</if>
+            <if test="filingDate != null">#{filingDate},</if>
+            <if test="filingDepartment != null">#{filingDepartment},</if>
+            <if test="instanceId != null">#{instanceId},</if>
+            <if test="nodeCode != null">#{nodeCode},</if>
+            <if test="nodeName != null">#{nodeName},</if>
+            <if test="nodeType != null">#{nodeType},</if>
+            <if test="flowStatus != null">#{flowStatus},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateContractProcess" parameterType="ContractProcess">
+        update contract_process
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="contractName != null and contractName != ''">contract_name = #{contractName},</if>
+            <if test="contractType != null">contract_type = #{contractType},</if>
+            <if test="structureAndNature != null">structure_and_nature = #{structureAndNature},</if>
+            <if test="proposedConditions != null">proposed_conditions = #{proposedConditions},</if>
+            <if test="negotiationContent != null">negotiation_content = #{negotiationContent},</if>
+            <if test="fileId != null">file_id = #{fileId},</if>
+            <if test="negotiationResult != null">negotiation_result = #{negotiationResult},</if>
+            <if test="adjustmentScheme != null">adjustment_scheme = #{adjustmentScheme},</if>
+            <if test="signDate != null">sign_date = #{signDate},</if>
+            <if test="signer != null">signer = #{signer},</if>
+            <if test="filingDate != null">filing_date = #{filingDate},</if>
+            <if test="filingDepartment != null">filing_department = #{filingDepartment},</if>
+            <if test="instanceId != null">instance_id = #{instanceId},</if>
+            <if test="nodeCode != null">node_code = #{nodeCode},</if>
+            <if test="nodeName != null">node_name = #{nodeName},</if>
+            <if test="nodeType != null">node_type = #{nodeType},</if>
+            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteContractProcessById" parameterType="Long">
+        delete from contract_process where id = #{id}
+    </delete>
+
+    <delete id="deleteContractProcessByIds" parameterType="String">
+        delete from contract_process where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ProcurementStepsMapper">
+
+    <resultMap type="ProcurementSteps" id="ProcurementStepsResult">
+        <result property="id"    column="id"    />
+        <result property="purchaseName"    column="purchase_name"    />
+        <result property="purchasePlan"    column="purchase_plan"    />
+        <result property="urgent"    column="urgent"    />
+        <result property="urgentPurchasePlan"    column="urgent_purchase_plan"    />
+        <result property="onDemandProcurement"    column="on_demand_procurement"    />
+        <result property="provideItems"    column="provide_items"    />
+        <result property="productInspection"    column="product_inspection"    />
+        <result property="issueInvoice"    column="issue_invoice"    />
+        <result property="recordEntry"    column="record_entry"    />
+        <result property="returnItems"    column="return_items"    />
+        <result property="warehousing"    column="warehousing"    />
+        <result property="receiveItems"    column="receive_items"    />
+        <result property="maintainRecords"    column="maintain_records"    />
+        <result property="instanceId"    column="instance_id"    />
+        <result property="nodeCode"    column="node_code"    />
+        <result property="nodeName"    column="node_name"    />
+        <result property="nodeType"    column="node_type"    />
+        <result property="flowStatus"    column="flow_status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectProcurementStepsVo">
+        select id, purchase_name, purchase_plan, urgent, urgent_purchase_plan, on_demand_procurement, provide_items, product_inspection, issue_invoice, record_entry, return_items, warehousing, receive_items, maintain_records, instance_id, node_code, node_name, node_type, flow_status, create_by, create_time, update_by, update_time, del_flag from procurement_steps
+    </sql>
+
+    <select id="selectProcurementStepsList" parameterType="ProcurementSteps" resultMap="ProcurementStepsResult">
+        <include refid="selectProcurementStepsVo"/>
+        <where>
+            <if test="purchaseName != null  and purchaseName != ''"> and purchase_name like concat('%', #{purchaseName}, '%')</if>
+            <if test="updateTime != null "> and update_time = #{updateTime}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectProcurementStepsById" parameterType="Long" resultMap="ProcurementStepsResult">
+        <include refid="selectProcurementStepsVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectProcurementStepsByIds" parameterType="String" resultMap="ProcurementStepsResult">
+        <include refid="selectProcurementStepsVo"/>
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <insert id="insertProcurementSteps" parameterType="ProcurementSteps">
+        insert into procurement_steps
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="purchaseName != null">purchase_name,</if>
+            <if test="purchasePlan != null">purchase_plan,</if>
+            <if test="urgent != null">urgent,</if>
+            <if test="urgentPurchasePlan != null">urgent_purchase_plan,</if>
+            <if test="onDemandProcurement != null">on_demand_procurement,</if>
+            <if test="provideItems != null">provide_items,</if>
+            <if test="productInspection != null">product_inspection,</if>
+            <if test="issueInvoice != null">issue_invoice,</if>
+            <if test="recordEntry != null">record_entry,</if>
+            <if test="returnItems != null">return_items,</if>
+            <if test="warehousing != null">warehousing,</if>
+            <if test="receiveItems != null">receive_items,</if>
+            <if test="maintainRecords != null">maintain_records,</if>
+            <if test="instanceId != null">instance_id,</if>
+            <if test="nodeCode != null">node_code,</if>
+            <if test="nodeName != null">node_name,</if>
+            <if test="nodeType != null">node_type,</if>
+            <if test="flowStatus != null">flow_status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="purchaseName != null">#{purchaseName},</if>
+            <if test="purchasePlan != null">#{purchasePlan},</if>
+            <if test="urgent != null">#{urgent},</if>
+            <if test="urgentPurchasePlan != null">#{urgentPurchasePlan},</if>
+            <if test="onDemandProcurement != null">#{onDemandProcurement},</if>
+            <if test="provideItems != null">#{provideItems},</if>
+            <if test="productInspection != null">#{productInspection},</if>
+            <if test="issueInvoice != null">#{issueInvoice},</if>
+            <if test="recordEntry != null">#{recordEntry},</if>
+            <if test="returnItems != null">#{returnItems},</if>
+            <if test="warehousing != null">#{warehousing},</if>
+            <if test="receiveItems != null">#{receiveItems},</if>
+            <if test="maintainRecords != null">#{maintainRecords},</if>
+            <if test="instanceId != null">#{instanceId},</if>
+            <if test="nodeCode != null">#{nodeCode},</if>
+            <if test="nodeName != null">#{nodeName},</if>
+            <if test="nodeType != null">#{nodeType},</if>
+            <if test="flowStatus != null">#{flowStatus},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProcurementSteps" parameterType="ProcurementSteps">
+        update procurement_steps
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="purchaseName != null">purchase_name = #{purchaseName},</if>
+            <if test="purchasePlan != null">purchase_plan = #{purchasePlan},</if>
+            <if test="urgent != null">urgent = #{urgent},</if>
+            <if test="urgentPurchasePlan != null">urgent_purchase_plan = #{urgentPurchasePlan},</if>
+            <if test="onDemandProcurement != null">on_demand_procurement = #{onDemandProcurement},</if>
+            <if test="provideItems != null">provide_items = #{provideItems},</if>
+            <if test="productInspection != null">product_inspection = #{productInspection},</if>
+            <if test="issueInvoice != null">issue_invoice = #{issueInvoice},</if>
+            <if test="recordEntry != null">record_entry = #{recordEntry},</if>
+            <if test="returnItems != null">return_items = #{returnItems},</if>
+            <if test="warehousing != null">warehousing = #{warehousing},</if>
+            <if test="receiveItems != null">receive_items = #{receiveItems},</if>
+            <if test="maintainRecords != null">maintain_records = #{maintainRecords},</if>
+            <if test="instanceId != null">instance_id = #{instanceId},</if>
+            <if test="nodeCode != null">node_code = #{nodeCode},</if>
+            <if test="nodeName != null">node_name = #{nodeName},</if>
+            <if test="nodeType != null">node_type = #{nodeType},</if>
+            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProcurementStepsById" parameterType="Long">
+        delete from procurement_steps where id = #{id}
+    </delete>
+
+    <delete id="deleteProcurementStepsByIds" parameterType="String">
+        delete from procurement_steps where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

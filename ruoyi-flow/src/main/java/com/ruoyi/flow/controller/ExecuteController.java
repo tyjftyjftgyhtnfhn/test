@@ -12,9 +12,10 @@ import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.service.HhDefService;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
-import com.ruoyi.system.service.ISysDeptService;
+import com.ruoyi.system.mapper.SysDeptMapper;
+import com.ruoyi.system.mapper.SysRoleMapper;
+import com.ruoyi.system.mapper.SysUserMapper;
 import com.ruoyi.system.service.ISysRoleService;
-import com.ruoyi.system.service.ISysUserService;
 import org.apache.commons.collections4.CollectionUtils;
 import org.dromara.warm.flow.core.entity.*;
 import org.dromara.warm.flow.core.enums.CooperateType;
@@ -24,6 +25,7 @@ import org.dromara.warm.flow.core.utils.StreamUtils;
 import org.dromara.warm.flow.orm.entity.FlowHisTask;
 import org.dromara.warm.flow.orm.entity.FlowTask;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -44,14 +46,15 @@ import java.util.Objects;
 @RestController
 @RequestMapping("/flow/execute")
 public class ExecuteController extends BaseController {
-    @Resource
-    private ISysUserService userService;
 
-    @Resource
-    private ISysDeptService deptService;
+    @Autowired
+    private SysUserMapper userMapper;
 
-    @Resource
-    private ISysRoleService roleService;
+    @Autowired
+    private SysDeptMapper deptMapper;
+
+    @Autowired
+    private SysRoleMapper roleMapper;
 
     @Resource
     private HisTaskService hisTaskService;
@@ -143,7 +146,7 @@ public class ExecuteController extends BaseController {
         SysUser sysUser = SecurityUtils.getLoginUser().getUser();
         flowHisTask.setApprover(sysUser.getUserId().toString());
         List<FlowHisTask> list = executeService.donePage(flowHisTask);
-        Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
+        Map<Long, String> userMap = StreamUtils.toMap(userMapper.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
         if (CollectionUtils.isNotEmpty(list)) {
             for (FlowHisTask hisTask : list) {
@@ -167,11 +170,11 @@ public class ExecuteController extends BaseController {
     }
 
     private String getName(String id) {
-        Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
+        Map<Long, String> userMap = StreamUtils.toMap(userMapper.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
-        Map<Long, String> deptMap = StreamUtils.toMap(deptService.selectDeptList(new SysDept())
+        Map<Long, String> deptMap = StreamUtils.toMap(deptMapper.selectDeptList(new SysDept())
                 , SysDept::getDeptId, SysDept::getDeptName);
-        Map<Long, String> roleMap = StreamUtils.toMap(roleService.selectRoleAll()
+        Map<Long, String> roleMap = StreamUtils.toMap(roleMapper.selectRoleAll()
                 , SysRole::getRoleId, SysRole::getRoleName);
         if (StringUtils.isNotNull(id)) {
             if (id.contains("user:")) {
@@ -213,7 +216,7 @@ public class ExecuteController extends BaseController {
     @GetMapping("/doneList/{instanceId}")
     public R<List<FlowHisTask>> doneList(@PathVariable("instanceId") Long instanceId) {
         List<HisTask> flowHisTasks = hisTaskService.orderById().desc().list(new FlowHisTask().setInstanceId(instanceId));
-        Map<Long, String> userMap = StreamUtils.toMap(userService.selectUserList(new SysUser())
+        Map<Long, String> userMap = StreamUtils.toMap(userMapper.selectUserList(new SysUser())
                 , SysUser::getUserId, SysUser::getNickName);
         List<FlowHisTask> flowHisTaskList = new ArrayList<>();
         if (CollectionUtils.isNotEmpty(flowHisTasks)) {
