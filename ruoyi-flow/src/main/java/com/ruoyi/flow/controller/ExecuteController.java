@@ -15,8 +15,8 @@ import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import com.ruoyi.system.mapper.SysDeptMapper;
 import com.ruoyi.system.mapper.SysRoleMapper;
 import com.ruoyi.system.mapper.SysUserMapper;
-import com.ruoyi.system.service.ISysRoleService;
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.dromara.warm.flow.core.entity.*;
 import org.dromara.warm.flow.core.enums.CooperateType;
 import org.dromara.warm.flow.core.enums.UserType;
@@ -101,19 +101,25 @@ public class ExecuteController extends BaseController {
                                 taskVo.setApprover("");
                             }
                             String name = getName(user.getProcessedBy());
-                            if (StringUtils.isNotEmpty(name)) taskVo.setApprover(taskVo.getApprover().concat(name).concat(";"));
+                            if (StringUtils.isNotEmpty(name)) {
+                                taskVo.setApprover(taskVo.getApprover().concat(name).concat(";"));
+                            }
                         } else if (UserType.TRANSFER.getKey().equals(user.getType())) {
                             if (StringUtils.isEmpty(taskVo.getTransferredBy())) {
                                 taskVo.setTransferredBy("");
                             }
                             String name = getName(user.getProcessedBy());
-                            if (StringUtils.isNotEmpty(name)) taskVo.setTransferredBy(taskVo.getTransferredBy().concat(name).concat(";"));
+                            if (StringUtils.isNotEmpty(name)) {
+                                taskVo.setTransferredBy(taskVo.getTransferredBy().concat(name).concat(";"));
+                            }
                         } else if (UserType.DEPUTE.getKey().equals(user.getType())) {
                             if (StringUtils.isEmpty(taskVo.getDelegate())) {
                                 taskVo.setDelegate("");
                             }
                             String name = getName(user.getProcessedBy());
-                            if (StringUtils.isNotEmpty(name)) taskVo.setDelegate(taskVo.getDelegate().concat(name).concat(";"));
+                            if (StringUtils.isNotEmpty(name)) {
+                                taskVo.setDelegate(taskVo.getDelegate().concat(name).concat(";"));
+                            }
                         }
                     }
                 }
@@ -156,7 +162,7 @@ public class ExecuteController extends BaseController {
                 }
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
                     String[] split = hisTask.getCollaborator().split(",");
-                    if (split.length > 1) {
+                    if (ArrayUtils.isNotEmpty(split)) {
                         List<String> names = new ArrayList<>();
                         for (String s : split) {
                             names.add(userMap.get(Long.valueOf(s)));
@@ -227,7 +233,7 @@ public class ExecuteController extends BaseController {
                 }
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
                     String[] split = hisTask.getCollaborator().split(",");
-                    if (split.length > 1) {
+                    if (ArrayUtils.isNotEmpty(split)) {
                         List<String> names = new ArrayList<>();
                         for (String s : split) {
                             names.add(userMap.get(Long.valueOf(s)));
