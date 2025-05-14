@@ -180,6 +180,7 @@ CREATE TABLE `contract_process` (
                                     `structure_and_nature` text COMMENT '合同结构和性质描述',
                                     `proposed_conditions` text COMMENT '拟定的合同条件',
                                     `negotiation_content` text COMMENT '谈判内容',
+                                    `file_id` varchar(100) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT '谈判附件',
                                     `negotiation_result` varchar(50) DEFAULT NULL COMMENT '谈判结果（如成功、有异议等）',
                                     `adjustment_scheme` text COMMENT '协商后的调整方案',
                                     `sign_date` datetime DEFAULT NULL COMMENT '合同签订日期',
@@ -198,6 +199,7 @@ CREATE TABLE `contract_process` (
                                     `del_flag` char(1) DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
                                     PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB COMMENT='合同流程表';
+
 
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1061, '测试菜单', 0, 60, 'test', NULL, NULL, 1, 0, 'M', '0', '0', '', 'example', 'admin', '2023-03-17 18:15:12', 'admin', '2023-10-26 17:21:45', '');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1092, 'OA 请假申请', 1061, 1, 'leave', 'system/leave/index', NULL, 1, 0, 'C', '0', '0', 'system:leave:list', '#', 'admin', '2023-04-02 18:14:21', 'admin', '2024-03-25 09:30:57', 'OA 请假申请菜单');
