@@ -29,7 +29,7 @@
 
         <el-form-item label="产品验收" prop="productInspection" v-if="form.productInspection === 1">
           <div v-if="infoVo && Object.keys(infoVo).length">{{ form.productInspection === 0 ? '合格': '不合格' }}</div>
-          <el-select v-else v-model="form.productInspection" clearable>
+          <el-select v-else :disabled="true" v-model="form.productInspection" clearable>
             <el-option label="合格" value="0"></el-option>
             <el-option label="不合格" value="1"></el-option>
           </el-select>
