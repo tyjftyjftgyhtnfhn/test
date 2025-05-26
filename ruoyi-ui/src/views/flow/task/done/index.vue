@@ -102,15 +102,9 @@
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
-    <el-dialog
-      title="流程图"
-      :visible.sync="flowChart"
-      width="80%">
-      <img
-        :src="imgUrl"
-        width="100%"
-        style="margin:0 auto"/>
-    </el-dialog>
+
+    <WarmChart :insId="insId" :flowChart.sync="flowChart"  v-if="flowChart"></WarmChart>
+
     <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :infoVo="infoVo" @refresh="getList"></component>
     <!-- 动态加载的组件 -->
     <el-dialog title="审批详情" :visible.sync="approveDialogVisible" width="80%">
@@ -125,10 +119,11 @@
 
 <script>
 import { donePage } from "@/api/flow/execute";
-import { flowImage } from "@/api/flow/definition";
+import WarmChart from "@/views/flow/definition/warm_chart.vue";
 
 export default {
   name: "Done",
+  components: {WarmChart},
   dicts: ['flow_status', 'cooperate_type'],
   data() {
     return {
@@ -137,7 +132,7 @@ export default {
       // 显示搜索条件
       showSearch: true,
       flowChart: false,
-      imgUrl: "",
+      insId: null,
       // 总条数
       total: 0,
       // 流程实例表格数据
@@ -188,10 +183,8 @@ export default {
       this.$router.push({ path: `/done/doneList/index/${instanceId}`, query: params });
     },
     toFlowImage(instanceId) {
-      flowImage(instanceId).then(response => {
-        this.flowChart = true;
-        this.imgUrl = "data:image/gif;base64," + response.data;
-      });
+      this.insId = instanceId;
+      this.flowChart = true
     },
     handle(row) {
       // 设置任务ID和业务ID

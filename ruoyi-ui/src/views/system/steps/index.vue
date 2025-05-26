@@ -188,9 +188,9 @@
         <el-button @click="cancel">取 消</el-button>
       </div>
     </el-dialog>
-    <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
-      <img :src="imgUrl" width="100%" style="margin:0 auto"/>
-    </el-dialog>
+
+    <WarmChart :insId="insId" :flowChart.sync="flowChart"  v-if="flowChart"></WarmChart>
+
   </div>
 </template>
 
@@ -205,10 +205,11 @@ import {
   revoke,
   taskBackByInsId
 } from "@/api/system/steps";
-import {flowImage} from "@/api/flow/definition";
+import WarmChart from "@/views/flow/definition/warm_chart.vue";
 
 export default {
   name: "Steps",
+  components: {WarmChart},
   dicts: ['flow_status'],
   data() {
     return {
@@ -217,7 +218,7 @@ export default {
       // 选中数组
       ids: [],
       flowChart: false,
-      imgUrl: "",
+      insId: null,
       // 非单个禁用
       single: true,
       // 非多个禁用
@@ -378,10 +379,8 @@ export default {
     },
 
     toFlowImage(instanceId) {
-      flowImage(instanceId).then(response => {
-        this.flowChart = true
-        this.imgUrl = "data:image/gif;base64," + response.data;
-      });
+      this.insId = instanceId;
+      this.flowChart = true
     },
 
     /** 删除按钮操作 */

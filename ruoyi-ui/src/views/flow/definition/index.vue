@@ -102,11 +102,6 @@
           <el-button
             size="mini"
             type="text"
-            @click="toFlowImage(scope.row.id)"
-          >流程图</el-button>
-          <el-button
-            size="mini"
-            type="text"
             v-if="scope.row.isPublish === 0"
             @click="handlePublish(scope.row.id)"
             v-hasPermi="['flow:definition:publish']"
@@ -209,7 +204,7 @@ import {
   publish,
   unPublish,
   copyDef,
-  chartDef, active, unActive
+  active, unActive
 } from '@/api/flow/definition'
 import Dialog from "@/views/flow/definition/dialog";
 import { getToken } from '@/utils/auth'
@@ -391,13 +386,6 @@ export default {
       this.queryParams.orderByColumn = column.prop;
       this.queryParams.isAsc = column.order;
       this.getList();
-    },
-
-    toFlowImage(id) {
-      chartDef(id).then(response => {
-        this.flowChart = true
-        this.imgUrl = "data:image/gif;base64," + response.data;
-      });
     },
 
     toActive(id) {

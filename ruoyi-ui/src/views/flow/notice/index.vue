@@ -72,25 +72,25 @@
       />
 
       <component v-bind:is="approve" v-model="businessId" :taskId="taskId" @refresh="getList"></component>
-      <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
-        <img :src="imgUrl" width="100%" style="margin:0 auto"/>
-      </el-dialog>
+
+      <WarmChart :insId="insId" :flowChart.sync="flowChart"  v-if="flowChart"></WarmChart>
 
     </div>
   </template>
 
   <script>
   import * as api from "@/api/flow/execute";
-  import { flowImage } from "@/api/flow/definition";
+  import WarmChart from "@/views/flow/definition/warm_chart.vue";
 
   export default {
     name: "Todo",
+    components: {WarmChart},
     dicts: ['flow_status'],
     data() {
       return {
         // 遮罩层
         loading: true,
-        imgUrl: "",
+        insId: null,
         flowChart: false,
         // 选中数组
         ids: [],
@@ -159,10 +159,8 @@
         }
       },
       toFlowImage(instanceId) {
-        flowImage(instanceId).then(response => {
-          this.flowChart = true
-          this.imgUrl = "data:image/gif;base64," + response.data;
-        });
+        this.insId = instanceId;
+        this.flowChart = true
       },
     }
   };
