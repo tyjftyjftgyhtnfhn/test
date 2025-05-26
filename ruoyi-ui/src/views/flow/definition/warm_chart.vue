@@ -37,7 +37,7 @@ export default {
   },
 
   created() {
-    this.url = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${this.insId}&type=FlowChart&_t=${Date.now()}&Authorization=Bearer ` + getToken();
+    this.url = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${this.insId}&type=FlowChart&Authorization=Bearer ` + getToken();
   },
 
 };
