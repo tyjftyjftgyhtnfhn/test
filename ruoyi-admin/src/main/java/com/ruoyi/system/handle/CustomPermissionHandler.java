@@ -46,9 +46,4 @@ public class CustomPermissionHandler implements PermissionHandler {
         return null;
     }
 
-    @Override
-    public List<String> convertPermissions(List<String> permissions) {
-        return permissions;
-    }
-
 }
