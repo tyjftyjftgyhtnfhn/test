@@ -130,7 +130,9 @@
 
     <component v-bind:is="approve" v-model="businessId" :type="'0'" :taskId="taskId" :showAnyNode="showAnyNode" :formId="formPath" @refresh="getList"></component>
 
-    <WarmChart :insId="insId" :flowChart.sync="flowChart"  v-if="flowChart"></WarmChart>
+    <el-dialog title="流程图" width="70%" :visible.sync="flowChart" append-to-body>
+      <WarmChart :insId="insId"></WarmChart>
+    </el-dialog>
 
     <!-- 权限标识：选择用户 -->
     <el-dialog :title="`${dialogTitle}用户选择`" v-if="userVisible" :visible.sync="userVisible" width="80%" append-to-body>
@@ -156,8 +158,8 @@ export default {
     return {
       // 遮罩层
       loading: true,
-      insId: null,
       flowChart: false,
+      insId: null,
       // 选中数组
       ids: [],
       // 非单个禁用
@@ -198,7 +200,7 @@ export default {
       userVisible: false
     };
   },
-  activated() {
+  created() {
     this.getList();
   },
   methods: {
@@ -247,7 +249,7 @@ export default {
 
     toFlowImage(instanceId) {
       this.insId = instanceId;
-      this.flowChart = true
+      this.flowChart = true;
     },
     /** 转办|加签|委派|减签弹框显示按钮操作 */
     transferShow(row, title) {

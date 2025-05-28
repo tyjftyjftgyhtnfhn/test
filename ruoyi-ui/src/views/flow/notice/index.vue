@@ -73,7 +73,9 @@
 
       <component v-bind:is="approve" v-model="businessId" :taskId="taskId" @refresh="getList"></component>
 
-      <WarmChart :insId="insId" :flowChart.sync="flowChart"  v-if="flowChart"></WarmChart>
+      <el-dialog title="流程图" width="70%" :visible.sync="flowChart" append-to-body>
+        <WarmChart :insId="insId"></WarmChart>
+      </el-dialog>
 
     </div>
   </template>

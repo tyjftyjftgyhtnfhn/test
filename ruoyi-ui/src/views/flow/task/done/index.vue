@@ -103,7 +103,9 @@
       @pagination="getList"
     />
 
-    <WarmChart :insId="insId" :flowChart.sync="flowChart"  v-if="flowChart"></WarmChart>
+    <el-dialog title="流程图" width="70%" :visible.sync="flowChart" append-to-body>
+      <WarmChart :insId="insId"></WarmChart>
+    </el-dialog>
 
     <component v-if="approve" v-bind:is="approve" :businessId="businessId" :taskId="taskId" :infoVo="infoVo" @refresh="getList"></component>
     <!-- 动态加载的组件 -->
