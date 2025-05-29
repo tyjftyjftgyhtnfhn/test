@@ -129,8 +129,9 @@
     />
 
     <component v-bind:is="approve" v-model="businessId" :type="'0'" :taskId="taskId" :showAnyNode="showAnyNode" :formId="formPath" @refresh="getList"></component>
-    <el-dialog title="流程图" :visible.sync="flowChart" width="80%">
-      <img :src="imgUrl" width="100%" style="margin:0 auto"/>
+
+    <el-dialog title="流程图" width="70%" :visible.sync="flowChart" append-to-body>
+      <WarmChart :insId="insId"></WarmChart>
     </el-dialog>
 
     <!-- 权限标识：选择用户 -->
@@ -142,22 +143,23 @@
 
 <script>
 import * as api from "@/api/flow/execute";
-import { flowImage } from "@/api/flow/definition";
 import {active, unActive} from "@/api/flow/execute";
 import selectUser from "@/views/components/selectUser";
+import WarmChart from "@/views/flow/definition/warm_chart.vue";
 
 export default {
   name: "Todo",
   dicts: ['flow_status', 'activity_status'],
   components: {
+    WarmChart,
     selectUser
   },
   data() {
     return {
       // 遮罩层
       loading: true,
-      imgUrl: "",
       flowChart: false,
+      insId: null,
       // 选中数组
       ids: [],
       // 非单个禁用
@@ -198,7 +200,7 @@ export default {
       userVisible: false
     };
   },
-  activated() {
+  created() {
     this.getList();
   },
   methods: {
@@ -246,10 +248,8 @@ export default {
     },
 
     toFlowImage(instanceId) {
-      flowImage(instanceId).then(response => {
-        this.flowChart = true
-        this.imgUrl = "data:image/gif;base64," + response.data;
-      });
+      this.insId = instanceId;
+      this.flowChart = true;
     },
     /** 转办|加签|委派|减签弹框显示按钮操作 */
     transferShow(row, title) {
