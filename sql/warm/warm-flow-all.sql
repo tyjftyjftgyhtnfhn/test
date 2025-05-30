@@ -415,7 +415,7 @@ CREATE TABLE `procurement_steps` (
                                      `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
                                      `del_flag` char(1) DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
                                      PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB COMMENT='企业采购流程表表';
+) ENGINE=InnoDB COMMENT='企业采购流程表';
 
 INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `avatar`, `password`, `status`, `del_flag`, `login_ip`, `login_date`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (114, 108, 'procurement_steps_1', '需求部门(用户)', '00', '', '', '0', '', '$2a$10$6fokjBkNAFFW/Egx3zZvK.AqGxnxsFPumoOSdjgYAieMo4BQj6qSy', '0', '0', '', NULL, 'admin', '2025-05-09 15:57:33', '', NULL, NULL);
 INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `avatar`, `password`, `status`, `del_flag`, `login_ip`, `login_date`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (115, 108, 'procurement_steps_2', '财政部门(用户)', '00', '', '', '0', '', '$2a$10$T1U0jsXyItwUfkJsga648uBO86eo5dpu.DnQFeRiLNikCUmi.A8E.', '0', '0', '', NULL, 'admin', '2025-05-09 15:58:14', '', NULL, NULL);
