@@ -75,7 +75,8 @@ public class CustomGlobalListener implements GlobalListener {
                     if (sysUser != null && StringUtils.isNotEmpty(sysUser.getNickName())) {
                         nodeJson.getExtMap().put("办理人", sysUser.getNickName());
                     }
-                    nodeJson.getExtMap().put("办理时间", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yy-MM-dd")));
+                    // 年月日时分秒
+                    nodeJson.getExtMap().put("办理时间", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
                 }
             }
             listenerVariable.getInstance().setDefJson(FlowEngine.jsonConvert.objToStr(defJson));
