@@ -1,16 +1,15 @@
 package com.ruoyi.system.service.impl;
 
 import org.dromara.warm.flow.core.dto.DefJson;
+import org.dromara.warm.flow.core.dto.PromptContent;
 import org.dromara.warm.flow.core.utils.MapUtil;
 import org.dromara.warm.flow.ui.service.ChartExtService;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 /**
- * 流程设计器-节点扩展属性
+ * 流程图提示信息
  *
  * @author warm
  */
@@ -26,12 +25,15 @@ public class ChartExtServiceImpl implements ChartExtService {
         defJson.getNodeList().forEach(nodeJson -> {
             Map<String, Object> extMap = nodeJson.getExtMap();
             if (MapUtil.isNotEmpty(extMap)) {
-                List<String> promptContent = new ArrayList<>();
                 for(Map.Entry<String, Object> entry : extMap.entrySet()){
-                    promptContent.add(entry.getKey() + ": " + entry.getValue());
+                    // 添加第二个条目
+                    PromptContent.InfoItem item2 = new PromptContent.InfoItem();
+                    item2.setPrefix(entry.getKey() + ": ");
+                    item2.setContent((String) entry.getValue());
+                    nodeJson.getPromptContent().getInfo().add(item2);
                 }
-                nodeJson.setPromptContent(promptContent);
             }
         });
     }
+
 }
