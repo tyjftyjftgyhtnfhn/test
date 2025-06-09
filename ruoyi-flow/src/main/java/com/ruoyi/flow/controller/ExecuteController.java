@@ -100,7 +100,7 @@ public class ExecuteController extends BaseController {
                             if (StringUtils.isEmpty(taskVo.getApprover())) {
                                 taskVo.setApprover("");
                             }
-                            String name = getName(user.getProcessedBy());
+                            String name = executeService.getName(user.getProcessedBy());
                             if (StringUtils.isNotEmpty(name)) {
                                 taskVo.setApprover(taskVo.getApprover().concat(name).concat(";"));
                             }
@@ -108,7 +108,7 @@ public class ExecuteController extends BaseController {
                             if (StringUtils.isEmpty(taskVo.getTransferredBy())) {
                                 taskVo.setTransferredBy("");
                             }
-                            String name = getName(user.getProcessedBy());
+                            String name = executeService.getName(user.getProcessedBy());
                             if (StringUtils.isNotEmpty(name)) {
                                 taskVo.setTransferredBy(taskVo.getTransferredBy().concat(name).concat(";"));
                             }
@@ -116,7 +116,7 @@ public class ExecuteController extends BaseController {
                             if (StringUtils.isEmpty(taskVo.getDelegate())) {
                                 taskVo.setDelegate("");
                             }
-                            String name = getName(user.getProcessedBy());
+                            String name = executeService.getName(user.getProcessedBy());
                             if (StringUtils.isNotEmpty(name)) {
                                 taskVo.setDelegate(taskVo.getDelegate().concat(name).concat(";"));
                             }
@@ -157,7 +157,7 @@ public class ExecuteController extends BaseController {
         if (CollectionUtils.isNotEmpty(list)) {
             for (FlowHisTask hisTask : list) {
                 if (StringUtils.isNotEmpty(hisTask.getApprover())) {
-                    String name = getName(hisTask.getApprover());
+                    String name = executeService.getName(hisTask.getApprover());
                     hisTask.setApprover(name);
                 }
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
@@ -175,45 +175,6 @@ public class ExecuteController extends BaseController {
         return getDataTable(list);
     }
 
-    private String getName(String id) {
-        Map<Long, String> userMap = StreamUtils.toMap(userMapper.selectUserList(new SysUser())
-                , SysUser::getUserId, SysUser::getNickName);
-        Map<Long, String> deptMap = StreamUtils.toMap(deptMapper.selectDeptList(new SysDept())
-                , SysDept::getDeptId, SysDept::getDeptName);
-        Map<Long, String> roleMap = StreamUtils.toMap(roleMapper.selectRoleAll()
-                , SysRole::getRoleId, SysRole::getRoleName);
-        if (StringUtils.isNotNull(id)) {
-            if (id.contains("user:")) {
-                String name = userMap.get(Long.valueOf(id.replace("user:", "")));
-                if (StringUtils.isNotEmpty(name)) {
-                    return "用户:" + name;
-                }
-            } else if (id.contains("dept:")) {
-                String name = deptMap.get(Long.valueOf(id.replace("dept:", "")));
-                if (StringUtils.isNotEmpty(name)) {
-                    return "部门:" + name;
-                }
-            } else if (id.contains("role")) {
-                String name = roleMap.get(Long.valueOf(id.replace("role:", "")));
-                if (StringUtils.isNotEmpty(name)) {
-                    return "角色:" + name;
-                }
-            } else {
-                try {
-                    long parseLong = Long.parseLong(id);
-                    String name = userMap.get(parseLong);
-                    if (StringUtils.isNotEmpty(name)) {
-                        return "用户:" + name;
-                    }
-                } catch (NumberFormatException e) {
-                    return id;
-                }
-
-            }
-        }
-        return "";
-    }
-
 
     /**
      * 查询已办任务历史记录
@@ -228,7 +189,7 @@ public class ExecuteController extends BaseController {
         if (CollectionUtils.isNotEmpty(flowHisTasks)) {
             for (HisTask hisTask : flowHisTasks) {
                 if (StringUtils.isNotEmpty(hisTask.getApprover())) {
-                    String name = getName(hisTask.getApprover());
+                    String name = executeService.getName(hisTask.getApprover());
                     hisTask.setApprover(name);
                 }
                 if (StringUtils.isNotEmpty(hisTask.getCollaborator())) {
