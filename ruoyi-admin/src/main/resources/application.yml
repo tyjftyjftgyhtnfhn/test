@@ -3,9 +3,9 @@ ruoyi:
   # 名称
   name: RuoYi
   # 版本
-  version: 3.8.8
+  version: 3.9.0
   # 版权年份
-  copyrightYear: 2024
+  copyrightYear: 2025
   # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
   profile: D:/ruoyi/uploadPath
   # 获取ip地址开关
@@ -149,7 +149,7 @@ warm-flow:
   key_type: SnowId19
   # 是否开启设计器ui，默认true
   ui: true
-  ## 如果需要工作流共享业务系统权限，默认Authorization，如果有多个token，用逗号分隔
+  # 如果需要工作流共享业务系统权限，默认Authorization，如果有多个token，用逗号分隔
   token-name: Authorization
 #  ##流程状态对应的三元色
 #  chart-status-color:

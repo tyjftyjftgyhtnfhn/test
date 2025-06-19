@@ -17,12 +17,17 @@ package com.ruoyi.system.listener;
 
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.flow.mapper.WarmFlowMapper;
+import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.system.service.ISysUserService;
 import org.dromara.warm.flow.core.FlowEngine;
 import org.dromara.warm.flow.core.dto.DefJson;
 import org.dromara.warm.flow.core.dto.NodeJson;
+import org.dromara.warm.flow.core.entity.Task;
 import org.dromara.warm.flow.core.listener.GlobalListener;
 import org.dromara.warm.flow.core.listener.ListenerVariable;
+import org.dromara.warm.flow.core.utils.CollUtil;
+import org.dromara.warm.flow.core.utils.MapUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -30,6 +35,8 @@ import org.springframework.stereotype.Component;
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 全局监听器: 整个系统只有一个，任务开始、分派、完成和创建时期执行
@@ -43,7 +50,13 @@ public class CustomGlobalListener implements GlobalListener {
     private static final Logger log = LoggerFactory.getLogger(CustomGlobalListener.class);
 
     @Resource
+    private WarmFlowMapper warmFlowMapper;
+
+    @Resource
     private ISysUserService userService;
+
+    @Resource
+    private ExecuteService executeService;
 
     /**
      * 开始监听器，任务开始办理时执行
@@ -70,13 +83,28 @@ public class CustomGlobalListener implements GlobalListener {
             DefJson defJson = FlowEngine.jsonConvert.strToBean(defJsonStr, DefJson.class);
             for (NodeJson nodeJson : defJson.getNodeList()) {
                 if (nodeJson.getNodeCode().equals(listenerVariable.getNode().getNodeCode())) {
+                    nodeJson.getExtMap().clear();
                     Long userId = Long.valueOf(listenerVariable.getFlowParams().getHandler());
                     SysUser sysUser = userService.selectUserById(userId);
                     if (sysUser != null && StringUtils.isNotEmpty(sysUser.getNickName())) {
-                        nodeJson.getExtMap().put("办理人", sysUser.getNickName());
+                        nodeJson.getExtMap().put("已办理人", sysUser.getNickName());
                     }
-                    nodeJson.getExtMap().put("办理时间", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yy-MM-dd")));
+                    // 年月日时分秒
+                    nodeJson.getExtMap().put("办理时间", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
                 }
+                List<Task> nextTasks = listenerVariable.getNextTasks();
+                for (Task task : nextTasks) {
+                    if (nodeJson.getNodeCode().equals(task.getNodeCode())) {
+                        List<String> permissionList = task.getPermissionList();
+                        if (CollUtil.isNotEmpty(permissionList)) {
+                            Map<String, String> nameMap = executeService.getNameMap(permissionList);
+                            if (MapUtil.isNotEmpty(nameMap)) {
+                                nameMap.forEach((k, v) -> nodeJson.getExtMap().put(k, v));
+                            }
+                        }
+                    }
+                }
+
             }
             listenerVariable.getInstance().setDefJson(FlowEngine.jsonConvert.objToStr(defJson));
         }

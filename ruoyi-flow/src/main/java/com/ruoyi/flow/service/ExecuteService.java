@@ -9,6 +9,7 @@ import org.dromara.warm.flow.orm.entity.FlowHisTask;
 import org.dromara.warm.flow.orm.entity.FlowTask;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 流程执行service
@@ -61,4 +62,8 @@ public interface ExecuteService {
      * @return 用户信息集合信息
      */
     public List<SysUser> selectUserList(WarmFlowInteractiveTypeVo warmFlowInteractiveTypeVo);
+
+    String getName(String id);
+
+    public Map<String, String> getNameMap(List<String> ids);
 }
