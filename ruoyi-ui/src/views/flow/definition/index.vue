@@ -248,13 +248,6 @@ export default {
   },
   created() {
     this.getList();
-    // 注册事件监听
-    window.addEventListener('refreshDefinitionList', this.handleRefresh);
-  },
-
-  beforeDestroy() {
-    // 避免内存泄漏
-    window.removeEventListener('refreshDefinitionList', this.handleRefresh);
   },
 
   activated() {
@@ -266,10 +259,6 @@ export default {
     }
   },
   methods: {
-    handleRefresh() {
-      this.getList();
-    },
-
     active,
     /** 查询流程定义列表 */
     getList() {
