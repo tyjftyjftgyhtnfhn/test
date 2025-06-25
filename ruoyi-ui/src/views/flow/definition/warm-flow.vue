@@ -45,6 +45,7 @@ export default {
       }
     },
     close() {
+      // 路由参数传递时间戳 来触发页面刷新
       const obj = { path: "/flow/definition", query: { t: Date.now(), pageNum: this.$route.query.pageNum } };
       this.$tab.closeOpenPage(obj);
     },
