@@ -77,7 +77,7 @@ public class DefController extends BaseController {
     @PostMapping
     @Transactional(rollbackFor = Exception.class)
     public R<Boolean> add(@RequestBody FlowDefinition flowDefinition) {
-        return R.ok(defService.saveAndInitNode(flowDefinition));
+        return R.ok(defService.checkAndSave(flowDefinition));
     }
 
     /**

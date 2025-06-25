@@ -169,7 +169,7 @@ export const dynamicRoutes = [
     permissions: ['flow:definition:design'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index/:id?',
         component: () => import('@/views/flow/definition/warm-flow'),
         name: 'Design',
         meta: { title: '流程设计', activeMenu: '/flow/definition' }

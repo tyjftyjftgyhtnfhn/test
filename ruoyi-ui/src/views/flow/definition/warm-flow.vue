@@ -45,6 +45,10 @@ export default {
       }
     },
     close() {
+      // 发送事件给父页面
+      const refreshEvent = new Event('refreshDefinitionList');
+      window.parent.dispatchEvent(refreshEvent);
+
       const obj = { path: "/flow/definition" };
       this.$tab.closeOpenPage(obj);
     },
