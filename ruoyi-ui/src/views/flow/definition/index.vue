@@ -134,13 +134,6 @@
           <el-button
             size="mini"
             type="text"
-            v-if="scope.row.isPublish === 0"
-            @click="handleUpdate(scope.row.id)"
-            v-hasPermi="['flow:definition:edit']"
-          >修改</el-button>
-          <el-button
-            size="mini"
-            type="text"
             @click="handleExport(scope.row)"
             v-hasPermi="['flow:definition:exportDefinition']"
           >导出流程</el-button>
@@ -162,7 +155,6 @@
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
-    <Dialog ref="dialog" @refresh="getList"></Dialog>
 
     <!-- 用户导入对话框 -->
     <el-dialog :title="upload.title" :visible.sync="upload.open" width="400px" append-to-body>
@@ -206,15 +198,11 @@ import {
   copyDef,
   active, unActive
 } from '@/api/flow/definition'
-import Dialog from "@/views/flow/definition/dialog";
 import { getToken } from '@/utils/auth'
 
 export default {
   name: "Definition",
   dicts: ['is_publish', 'activity_status'],
-  components: {
-    Dialog
-  },
   data() {
     return {
       // 遮罩层
@@ -261,6 +249,7 @@ export default {
   created() {
     this.getList();
   },
+
   activated() {
     const time = this.$route.query.t;
     if (time != null && time != this.uniqueId) {
@@ -296,9 +285,11 @@ export default {
       this.single = selection.length!==1
       this.multiple = !selection.length
     },
+
     /** 新增按钮操作 */
     handleAdd() {
-      this.$refs.dialog.show();
+      const params = { disabled: false, pageNum: this.queryParams.pageNum };
+      this.$tab.openPage("流程设计", '/flow/flow-design/index', params);
     },
 
     /** 流程设计按钮操作 */
@@ -325,11 +316,6 @@ export default {
         this.getList();
         this.$modal.msgSuccess("取消成功");
       }).catch(() => {});
-    },
-
-    /** 修改按钮操作 */
-    handleUpdate(id) {
-      this.$refs.dialog.show(id);
     },
 
     /** 删除按钮操作 */
