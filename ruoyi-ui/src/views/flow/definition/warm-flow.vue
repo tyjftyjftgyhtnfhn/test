@@ -27,7 +27,7 @@ export default {
     };
   },
   mounted() {
-    const baseUrl = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${this.$route.params.id}&disabled=${this.$route.query.disabled}`;
+    const baseUrl = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${this.$route.params.id}`;
     this.url = baseUrl + `&Authorization=Bearer ` + getToken();
     // this.url = baseUrl + `&showGrid=true&Authorization=Bearer ` + getToken();
     window.addEventListener("message", this.handleMessage);

@@ -96,7 +96,7 @@
           <el-button
             size="mini"
             type="text"
-            @click="handleDesign(scope.row.id, scope.row.isPublish)"
+            @click="handleDesign(scope.row.id)"
             v-hasPermi="['flow:definition:queryDesign']"
           >流程设计</el-button>
           <el-button
@@ -288,13 +288,13 @@ export default {
 
     /** 新增按钮操作 */
     handleAdd() {
-      const params = { disabled: false, pageNum: this.queryParams.pageNum };
+      const params = { pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index', params);
     },
 
     /** 流程设计按钮操作 */
-    handleDesign(id, isPublish) {
-      const params = { disabled: isPublish === 1, pageNum: this.queryParams.pageNum };
+    handleDesign(id) {
+      const params = { pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
     },
 
