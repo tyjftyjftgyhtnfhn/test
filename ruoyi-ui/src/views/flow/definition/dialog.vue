@@ -19,7 +19,7 @@
             <el-radio-group v-model="form.modelValue" :disabled="!!form.id">
               <el-radio label="CLASSICS">经典模型</el-radio>
               <el-radio label="MIMIC">仿钉钉模型
-                <span style="color: #ff4949; margin-left: 50px;">切换后重置节点，保存后不支持修改！</span>
+                <span style="color: #ff4949; margin-left: 50px;">保存后不支持修改！</span>
               </el-radio>
             </el-radio-group>
           </el-form-item>
