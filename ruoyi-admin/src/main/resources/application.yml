@@ -151,6 +151,8 @@ warm-flow:
   ui: true
   # 如果需要工作流共享业务系统权限，默认Authorization，如果有多个token，用逗号分隔
   token-name: Authorization
+  # 是否显示流程图顶部文字，默认为true：显示
+  top-text-show: true
 #  ##流程状态对应的三元色
 #  chart-status-color:
 #    ## 未办理

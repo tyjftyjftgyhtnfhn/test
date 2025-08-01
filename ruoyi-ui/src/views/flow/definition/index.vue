@@ -46,9 +46,17 @@
           plain
           icon="el-icon-plus"
           size="mini"
-          @click="handleAdd"
+          @click="handleAdd1"
           v-hasPermi="['flow:definition:add']"
-        >新增</el-button>
+        >新增①</el-button>
+        <el-button
+          type="primary"
+          plain
+          icon="el-icon-plus"
+          size="mini"
+          @click="handleAdd2"
+          v-hasPermi="['flow:definition:add']"
+        >新增②</el-button>
         <el-button
           type="primary"
           plain
@@ -75,6 +83,13 @@
           <el-tag>{{scope.row.version}}</el-tag>
         </template>
       </el-table-column>
+      <el-table-column label="流程类别" align="center" prop="modelValue" sortable="custom" :show-overflow-tooltip="true">
+        <template slot-scope="scope">
+          <el-tag v-if="scope.row.modelValue === 'CLASSICS'">经典模型</el-tag>
+          <el-tag v-else-if="scope.row.modelValue === 'MIMIC'">仿钉钉模型</el-tag>
+          <span v-else>{{ scope.row.modelValue }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="流程类别" align="center" prop="category" sortable="custom" :show-overflow-tooltip="true"/>
       <el-table-column label="是否发布" align="center" prop="isPublish" width="140" sortable="custom" :show-overflow-tooltip="true">
         <template slot-scope="scope">
@@ -96,9 +111,22 @@
           <el-button
             size="mini"
             type="text"
-            @click="handleDesign(scope.row.id, scope.row.isPublish)"
+            v-if="scope.row.isPublish === 0"
+            @click="handleUpdate(scope.row.id)"
+            v-hasPermi="['flow:definition:edit']"
+          >修改</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="handleDesign(scope.row.id)"
             v-hasPermi="['flow:definition:queryDesign']"
-          >流程设计</el-button>
+          >流程设计①</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="handleDesign(scope.row.id, true)"
+            v-hasPermi="['flow:definition:queryDesign']"
+          >流程设计②</el-button>
           <el-button
             size="mini"
             type="text"
@@ -156,6 +184,8 @@
       @pagination="getList"
     />
 
+    <Dialog ref="dialog" @refresh="getList"></Dialog>
+
     <!-- 用户导入对话框 -->
     <el-dialog :title="upload.title" :visible.sync="upload.open" width="400px" append-to-body>
       <el-upload
@@ -198,10 +228,14 @@ import {
   copyDef,
   active, unActive
 } from '@/api/flow/definition'
+import Dialog from "@/views/flow/definition/dialog";
 import { getToken } from '@/utils/auth'
 
 export default {
   name: "Definition",
+  components: {
+    Dialog
+  },
   dicts: ['is_publish', 'activity_status'],
   data() {
     return {
@@ -287,14 +321,24 @@ export default {
     },
 
     /** 新增按钮操作 */
-    handleAdd() {
-      const params = { disabled: false, pageNum: this.queryParams.pageNum };
+    handleAdd1() {
+      const params = { pageNum: this.queryParams.pageNum };
       this.$tab.openPage("流程设计", '/flow/flow-design/index', params);
     },
 
+    /** 新增按钮操作 */
+    handleAdd2() {
+      this.$refs.dialog.show();
+    },
+
+    /** 修改按钮操作 */
+    handleUpdate(id) {
+      this.$refs.dialog.show(id);
+    },
+
     /** 流程设计按钮操作 */
-    handleDesign(id, isPublish) {
-      const params = { disabled: isPublish === 1, pageNum: this.queryParams.pageNum };
+    handleDesign(id, onlyDesignShow) {
+      const params = { pageNum: this.queryParams.pageNum , onlyDesignShow: onlyDesignShow};
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
     },
 
