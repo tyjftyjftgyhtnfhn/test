@@ -75,7 +75,7 @@ public class SysLoginController
             params.add("client_secret", "885661ead47735120985d9e10931360685e4393ef147a90de7df1a3dd6f21b14");
             params.add("code", code);
             params.add("grant_type", "authorization_code");
-            params.add("redirect_uri", "http://www.hhzai.top/prod-api/gitee/callback");
+            params.add("redirect_uri", "http://www.warm-flow.cn/prod-api/gitee/callback");
 
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
@@ -91,16 +91,16 @@ public class SysLoginController
                 redisCache.setCacheObject("gitee_star:" + giteeStarId, accessToken, 12 * 60, TimeUnit.MINUTES);
                 log.info("giteeStarId:{}", giteeStarId);
                 // 重定向到/login页面
-                res.sendRedirect("http://www.hhzai.top/login?giteeStarId=" + giteeStarId);
+                res.sendRedirect("http://www.warm-flow.cn/login?giteeStarId=" + giteeStarId);
             } else {
                 log.info("response.getStatusCode()1:{}", response.getStatusCode());
-                res.sendRedirect("http://www.hhzai.top/login");
+                res.sendRedirect("http://www.warm-flow.cn/login");
             }
         } catch (Exception e) {
             // 重定向到/login页面
             try {
                 log.info("e.getMessage():{}", e.getMessage());
-                res.sendRedirect("http://www.hhzai.top/login");
+                res.sendRedirect("http://www.warm-flow.cn/login");
             } catch (IOException ex) {
                 log.info("ex.getMessage():{}", ex.getMessage());
                 throw new RuntimeException(ex);
@@ -132,7 +132,7 @@ public class SysLoginController
 
             }
         } catch (Exception e) {
-            return AjaxResult.error("大佬，检测未Star...").put("redirectUrl", "http://www.hhzai.top/login");
+            return AjaxResult.error("大佬，检测未Star...").put("redirectUrl", "http://www.warm-flow.cn/login");
         }
         return ajax;
     }

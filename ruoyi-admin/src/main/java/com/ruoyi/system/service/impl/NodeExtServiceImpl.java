@@ -125,8 +125,42 @@ public class NodeExtServiceImpl implements NodeExtService {
         dictItems6.add(new DictItem("选项A", "1", true));
         dictItems6.add(new DictItem("选项B", "2"));
         dictItems6.add(new DictItem("选项C", "3"));
+        dictItems6.add(new DictItem("选项D", "4"));
+        dictItems6.add(new DictItem("选项E", "5"));
         childNode6.setDict(dictItems6);
         childs2.add(childNode6);
+
+        ChildNode childNode7 = new ChildNode();
+        childNode7.setCode("new_tabs3");
+        childNode7.setLabel("人员1-选择弹框");
+        childNode7.setDesc("基础设置扩展属性4");
+        childNode7.setType(5);
+        childNode7.setMust(false);
+
+        List<DictItem> dictItems7 = new ArrayList<>();
+        dictItems7.add(new DictItem("选项3A", "1", true));
+        dictItems7.add(new DictItem("选项3B", "2"));
+        dictItems7.add(new DictItem("选项3C", "3"));
+        dictItems7.add(new DictItem("选项3D", "4"));
+        dictItems7.add(new DictItem("选项3E", "5"));
+        childNode7.setDict(dictItems7);
+        childs2.add(childNode7);
+
+        ChildNode childNode8 = new ChildNode();
+        childNode8.setCode("new_tabs4");
+        childNode8.setLabel("人员2-选择弹框");
+        childNode8.setDesc("基础设置扩展属性5");
+        childNode8.setType(5);
+        childNode8.setMust(false);
+
+        List<DictItem> dictItems8 = new ArrayList<>();
+        dictItems8.add(new DictItem("选项4A", "1", true));
+        dictItems8.add(new DictItem("选项4B", "2"));
+        dictItems8.add(new DictItem("选项4C", "3"));
+        dictItems8.add(new DictItem("选项4D", "4"));
+        dictItems8.add(new DictItem("选项4E", "5"));
+        childNode8.setDict(dictItems8);
+        childs2.add(childNode8);
 
         nodeExt2.setChilds(childs2);
         nodeExts.add(nodeExt2);
