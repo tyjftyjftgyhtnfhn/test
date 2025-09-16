@@ -37,7 +37,7 @@
 ## 部署流程
 - 导入[warm-flow-all.sql](https://gitee.com/min290/hh-vue/blob/master/sql/warm/warm-flow-all.sql)
 - 其他按照ruoyi-vue部署流程即可  
-- 导入[官网流程定义案例xml](https://gitee.com/dromara/warm-flow-test/tree/master/warm-flow-core-test/src/main/resources)
+- 导入[官网流程定义案例json](https://gitee.com/dromara/warm-flow-test/tree/master/warm-flow-core-test/src/main/resources)
 
 
 ## 工作流
@@ -53,7 +53,7 @@
 
 - admin/admin123
 
-演示地址：http://www.hhzai.top
+演示地址：http://www.warm-flow.cn
 
 ### 演示图
 

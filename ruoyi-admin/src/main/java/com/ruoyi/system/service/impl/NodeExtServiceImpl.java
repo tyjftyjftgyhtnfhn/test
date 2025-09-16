@@ -125,11 +125,41 @@ public class NodeExtServiceImpl implements NodeExtService {
         dictItems6.add(new DictItem("选项A", "1", true));
         dictItems6.add(new DictItem("选项B", "2"));
         dictItems6.add(new DictItem("选项C", "3"));
+        dictItems6.add(new DictItem("选项D", "4"));
+        dictItems6.add(new DictItem("选项E", "5"));
         childNode6.setDict(dictItems6);
         childs2.add(childNode6);
 
         nodeExt2.setChilds(childs2);
         nodeExts.add(nodeExt2);
+
+        // 第三个 NodeExt 对象
+        NodeExt nodeExt3 = new NodeExt();
+        nodeExt3.setCode("users");
+        nodeExt3.setName("其他用户选择");
+        nodeExt3.setDesc("其他用户选择");
+        nodeExt3.setType(2);
+
+        List<ChildNode> childs3 = new ArrayList<>();
+
+        ChildNode childNode7 = new ChildNode();
+        childNode7.setCode("users1");
+        childNode7.setLabel("抄送人");
+        childNode7.setDesc("抄送人");
+        childNode7.setType(5);
+        childNode7.setMust(false);
+        childs3.add(childNode7);
+
+        ChildNode childNode8 = new ChildNode();
+        childNode8.setCode("users2");
+        childNode8.setLabel("下个节点办理人");
+        childNode8.setDesc("下个节点办理人");
+        childNode8.setType(5);
+        childNode8.setMust(false);
+        childs3.add(childNode8);
+
+        nodeExt3.setChilds(childs3);
+        nodeExts.add(nodeExt3);
 
         return nodeExts;
     }
