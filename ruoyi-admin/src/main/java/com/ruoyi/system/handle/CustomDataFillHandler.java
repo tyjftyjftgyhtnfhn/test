@@ -1,9 +1,12 @@
 package com.ruoyi.system.handle;
 
+import org.dromara.warm.flow.core.FlowEngine;
 import org.dromara.warm.flow.core.entity.RootEntity;
 import org.dromara.warm.flow.core.handler.DataFillHandler;
+import org.dromara.warm.flow.core.handler.PermissionHandler;
 import org.dromara.warm.flow.core.utils.IdUtils;
 import org.dromara.warm.flow.core.utils.ObjectUtil;
+import org.dromara.warm.flow.core.utils.StringUtils;
 
 import java.util.Date;
 import java.util.Objects;
@@ -31,6 +34,14 @@ public class CustomDataFillHandler implements DataFillHandler {
         if (ObjectUtil.isNotNull(entity)) {
             entity.setCreateTime(ObjectUtil.isNotNull(entity.getCreateTime()) ? entity.getCreateTime() : new Date());
             entity.setUpdateTime(ObjectUtil.isNotNull(entity.getUpdateTime()) ? entity.getUpdateTime() : new Date());
+
+            PermissionHandler permissionHandler = FlowEngine.permissionHandler();
+            String handler = null;
+            if (permissionHandler != null) {
+                handler = permissionHandler.getHandler();
+            }
+            entity.setCreateBy(StringUtils.isNotEmpty(handler) ? handler : entity.getCreateBy());
+            entity.setUpdateBy(StringUtils.isNotEmpty(handler) ? handler : entity.getUpdateBy());
         }
     }
 
@@ -39,6 +50,13 @@ public class CustomDataFillHandler implements DataFillHandler {
         RootEntity entity = (RootEntity) object;
         if (ObjectUtil.isNotNull(entity)) {
             entity.setUpdateTime(ObjectUtil.isNotNull(entity.getUpdateTime()) ? entity.getUpdateTime() : new Date());
+
+            PermissionHandler permissionHandler = FlowEngine.permissionHandler();
+            String handler = null;
+            if (permissionHandler != null) {
+                handler = permissionHandler.getHandler();
+            }
+            entity.setUpdateBy(StringUtils.isNotEmpty(handler) ? handler : entity.getUpdateBy());
         }
     }
 }
