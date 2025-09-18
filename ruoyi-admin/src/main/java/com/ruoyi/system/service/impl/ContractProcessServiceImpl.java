@@ -158,14 +158,14 @@ public class ContractProcessServiceImpl implements IContractProcessService
         LoginUser user = SecurityUtils.getLoginUser();
         // 是通过流程还是退回流程 【必传】
         FlowParams flowParams = FlowParams.build().skipType(skipType);
-        // 作为办理人保存到历史记录表 【必传】
+        // 作为办理人保存到实例和历史表 【按需传，如果办理人权限处理器实现了就不需要传】
         flowParams.handler(user.getUser().getUserId().toString());
         // 如果需要任意跳转流程，传入此参数  【按需传】
         flowParams.nodeCode(nodeCode);
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message(message);
 
-        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
@@ -193,12 +193,12 @@ public class ContractProcessServiceImpl implements IContractProcessService
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build();
-        // 作为办理人保存到历史记录表 【必传】
+        // 作为办理人保存到实例和历史表 【按需传，如果办理人权限处理器实现了就不需要传】
         flowParams.handler(user.getUser().getUserId().toString());
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message(message);
 
-        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
@@ -226,12 +226,12 @@ public class ContractProcessServiceImpl implements IContractProcessService
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build();
-        // 作为办理人保存到历史记录表 【必传】
+        // 作为办理人保存到实例和历史表 【按需传，如果办理人权限处理器实现了就不需要传】
         flowParams.handler(user.getUser().getUserId().toString());
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message(message);
 
-        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【必传】
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
         List<SysRole> roles = user.getUser().getRoles();
         List<String> permissionList = new ArrayList<>();
         if (Objects.nonNull(roles)) {
@@ -260,7 +260,7 @@ public class ContractProcessServiceImpl implements IContractProcessService
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build();
-        // 作为办理人保存到历史记录表 【必传】
+        // 作为办理人保存到实例和历史表 【按需传，如果办理人权限处理器实现了就不需要传】
         flowParams.handler(user.getUser().getUserId().toString());
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message("撤销流程");
@@ -284,7 +284,7 @@ public class ContractProcessServiceImpl implements IContractProcessService
         // 设置流转参数
         LoginUser user = SecurityUtils.getLoginUser();
         FlowParams flowParams = FlowParams.build();
-        // 作为办理人保存到历史记录表 【必传】
+        // 作为办理人保存到实例和历史表 【按需传，如果办理人权限处理器实现了就不需要传】
         flowParams.handler(user.getUser().getUserId().toString());
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message("撤销流程");
@@ -308,7 +308,7 @@ public class ContractProcessServiceImpl implements IContractProcessService
         LoginUser user = SecurityUtils.getLoginUser();
         // 作为审批意见保存到历史记录表  【按需传】
         flowParams.message("终止流程");
-        // 作为办理人保存到历史记录表 【必传】
+        // 作为办理人保存到实例和历史表 【按需传，如果办理人权限处理器实现了就不需要传】
         flowParams.handler(user.getUserId().toString());
 
         Instance instance = taskService.terminationByInsId(contractProcess.getInstanceId(), flowParams);
