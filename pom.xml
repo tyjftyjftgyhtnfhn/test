@@ -36,7 +36,7 @@
         <spring-security.version>5.7.12</spring-security.version>
         <spring-framework.version>5.3.39</spring-framework.version>
 
-        <warm-flow>1.8.2-m3</warm-flow>
+        <warm-flow>1.8.2-m5</warm-flow>
     </properties>
 
     <!-- 依赖声明 -->
