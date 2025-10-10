@@ -81,15 +81,6 @@ public class NodeExtServiceImpl implements NodeExtService {
         childNode4.setDict(dictItems4);
         childs1.add(childNode4);
 
-        //TODO
-        ChildNode childNode9 = new ChildNode();
-        childNode9.setCode("users1");
-        childNode9.setLabel("抄送人");
-        childNode9.setDesc("抄送人");
-        childNode9.setType(5);
-        childNode9.setMust(false);
-        childs1.add(childNode9);
-
         nodeExt1.setChilds(childs1);
         nodeExts.add(nodeExt1);
 
