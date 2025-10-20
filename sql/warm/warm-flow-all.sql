@@ -159,6 +159,8 @@ CREATE TABLE `flow_user`
     KEY `user_associated` (`associated`) USING BTREE
 ) ENGINE = InnoDB COMMENT ='流程用户表';
 
+
+
 -- ----------------------------
 -- Table structure for test_leave
 -- ----------------------------
