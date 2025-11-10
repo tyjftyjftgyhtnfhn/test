@@ -130,6 +130,18 @@
           <el-button
             size="mini"
             type="text"
+            @click="handleDesign(scope.row.id, false, true)"
+            v-hasPermi="['flow:definition:queryDesign']"
+          >查看流程图①</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            @click="handleDesign(scope.row.id, true, true)"
+            v-hasPermi="['flow:definition:queryDesign']"
+          >查看流程图②</el-button>
+          <el-button
+            size="mini"
+            type="text"
             v-if="scope.row.isPublish === 0"
             @click="handlePublish(scope.row.id)"
             v-hasPermi="['flow:definition:publish']"
@@ -336,9 +348,14 @@ export default {
       this.$refs.dialog.show(id);
     },
 
-    /** 流程设计按钮操作 */
-    handleDesign(id, onlyDesignShow) {
-      const params = { pageNum: this.queryParams.pageNum , onlyDesignShow: onlyDesignShow};
+    /**
+     * 设计按钮
+     * @param id 流程定义id
+     * @param onlyDesignShow 是否只显示设计器, true:只显示设计器 false:显示基础信息和设计器
+     * @param disabled 是否可编辑 , true:不可标记 false:可标记 (本身warm-flow工作流内部会通过发布状态自行判断是否可以编辑，但是如果是需要查看的场景可以单独可控制)
+     */
+    handleDesign(id, onlyDesignShow, disabled) {
+      const params = { pageNum: this.queryParams.pageNum , onlyDesignShow: onlyDesignShow, disabled: disabled};
       this.$tab.openPage("流程设计", '/flow/flow-design/index/' + id, params);
     },
 
