@@ -107,7 +107,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         variable.put("businessData", testLeave);
         variable.put("businessType", "testLeave");
         // 条件表达式替换，判断是否满足某个任务的跳转条件  【按需传】
-        variable.put("flag", String.valueOf(testLeave.getDay()));
+        variable.put("flag", testLeave.getDay());
         // 办理人表达式替换  【按需传】
         variable.put("handler1", Arrays.asList(4, "5", 100L));
         variable.put("handler2", 12L);
@@ -212,7 +212,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
         // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(testLeave.getDay()));
+        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
 
         // 更新请假表
@@ -254,7 +254,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
         // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(testLeave.getDay()));
+        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -298,7 +298,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
         // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(testLeave.getDay()));
+        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -342,7 +342,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
         // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(testLeave.getDay()));
+        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -377,7 +377,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
         // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(testLeave.getDay()));
+        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
@@ -408,7 +408,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
         // 办理人表达式替换  【按需传】
-        variable.put("flag", String.valueOf(testLeave.getDay()));
+        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
