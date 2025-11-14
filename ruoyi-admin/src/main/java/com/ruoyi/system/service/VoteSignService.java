@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- * 票签通过率计算
+ * 票签spel表达式计算
  *
  * @author warm
  * @since 2025/11/7
@@ -22,22 +22,24 @@ public class VoteSignService {
     /**
      * 票签通过率计算
      *
-     * @param skipType 跳过类型
-     * @param passNum  通过数量
-     * @param rejectNum 拒绝数量
-     * @param todoNum  待处理数量
-     * @param passList 通过历史任务列表
-     * @param rejectList 拒绝历史任务列表
+     * @param skipType 跳转类型
+     * @param passNum  审批通过人数
+     * @param rejectNum 审批驳回人数
+     * @param todoNum  待处理人数
+     * @param allNum  总人数
+     * @param passList List<HisTask> 通过历史任务列表，HisTask中approver字段是审批人的唯一标识
+     * @param rejectList List<HisTask> 拒绝历史任务列表，HisTask中approver字段是审批人的唯一标识
      * @param todoList 待处理用户列表
      * @return  boolean
      */
-    public boolean eval(String skipType, Integer passNum, Integer rejectNum, Integer todoNum
+    public boolean eval(String skipType, Integer passNum, Integer rejectNum, Integer todoNum, Integer allNum
             , List<HisTask> passList, List<HisTask> rejectList, List<User> todoList ) {
 
         log.info("跳过类型: {}", skipType);
         log.info("通过数量: {}", passNum);
         log.info("拒绝数量: {}", rejectNum);
         log.info("待处理数量: {}", todoNum);
+        log.info("总人数: {}", allNum);
         log.info("通过历史任务列表: {}", passList);
         log.info("拒绝历史任务列表: {}", rejectList);
         log.info("待处理用户列表: {}", todoList);
