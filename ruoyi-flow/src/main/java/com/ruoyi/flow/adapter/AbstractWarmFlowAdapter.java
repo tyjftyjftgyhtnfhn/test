@@ -1,10 +1,9 @@
 package com.ruoyi.flow.adapter;
 
-import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
+import com.ruoyi.flow.utils.PermissionsUtil;
 import org.dromara.warm.flow.core.enums.CooperateType;
 import org.dromara.warm.flow.core.service.TaskService;
-import org.dromara.warm.flow.core.utils.StreamUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -21,11 +20,7 @@ public abstract class AbstractWarmFlowAdapter {
      * @return 权限列表
      */
     protected List<String> permissionList(SysUser sysUser, String userId) {
-        List<SysRole> roles = sysUser.getRoles();
-        List<String> permissionList = StreamUtils.toList(roles, role -> "role:" + role.getRoleId());
-        permissionList.add(userId);
-        permissionList.add("dept:" + sysUser.getDeptId());
-        return permissionList;
+        return PermissionsUtil.getPermissions();
     }
 
     /**
