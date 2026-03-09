@@ -279,8 +279,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -317,8 +315,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -352,8 +348,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
@@ -383,8 +377,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));

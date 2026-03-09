@@ -40,7 +40,6 @@
           {{ scope.$index + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="id" width="100" align="center" prop="id" :show-overflow-tooltip="true"/>
       <el-table-column label="流程名称" align="center" prop="flowName" :show-overflow-tooltip="true"/>
       <el-table-column label="任务名称" width="200" align="center" prop="nodeName" :show-overflow-tooltip="true"/>
       <el-table-column label="审批人" align="center" prop="approver" :show-overflow-tooltip="true"/>
