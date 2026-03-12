@@ -256,14 +256,12 @@ public class ExecuteController extends BaseController {
         List<SysUser> list;
         Long taskId = warmFlowInteractiveTypeVo.getTaskId();
         List<User> users = flowUserservice.listByAssociatedAndTypes(taskId);
+        List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
+        warmFlowInteractiveTypeVo.setUserIds(userIds);
         if (!Objects.equals(CooperateType.REDUCTION_SIGNATURE.getKey(), operatorType)) {
-            List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
-            warmFlowInteractiveTypeVo.setUserIds(userIds);
             startPage();
             list = executeService.selectNotUserList(warmFlowInteractiveTypeVo);
         } else {
-            List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
-            warmFlowInteractiveTypeVo.setUserIds(userIds);
             startPage();
             list = executeService.selectUserList(warmFlowInteractiveTypeVo);
             list = StreamUtils.filter(list, sysUser -> !Objects.equals(userId, sysUser.getUserId()));
