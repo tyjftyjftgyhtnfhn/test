@@ -11,8 +11,6 @@ import com.ruoyi.flow.service.HhDefService;
 import com.ruoyi.flow.utils.PermissionsUtil;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
-import com.ruoyi.system.mapper.SysDeptMapper;
-import com.ruoyi.system.mapper.SysRoleMapper;
 import com.ruoyi.system.mapper.SysUserMapper;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
@@ -48,12 +46,6 @@ public class ExecuteController extends BaseController {
 
     @Autowired
     private SysUserMapper userMapper;
-
-    @Autowired
-    private SysDeptMapper deptMapper;
-
-    @Autowired
-    private SysRoleMapper roleMapper;
 
     @Resource
     private HisTaskService hisTaskService;

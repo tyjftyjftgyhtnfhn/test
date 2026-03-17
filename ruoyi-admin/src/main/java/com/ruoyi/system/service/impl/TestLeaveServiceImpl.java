@@ -332,6 +332,36 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         return testLeaveMapper.updateTestLeave(testLeave);
     }
 
+    @Override
+    public int pending(String id, String flowStatus) {
+        // 设置流转参数
+        TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
+        LoginUser user = SecurityUtils.getLoginUser();
+        // 作为办理人保存到实例和历史表 【按需传，如果办理人权限处理器实现了就不需要传】
+        FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString());
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
+        List<String> permissionList = PermissionsUtil.getPermissions();
+        flowParams.permissionFlag(permissionList);
+        // 自定义流程状态扩展  【按需传】
+        if (StringUtils.isNotEmpty(flowStatus)) {
+            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
+        }
+        // 流程变量
+        Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
+        variable.put("businessType", "testLeave");
+        flowParams.variable(variable);
+
+        // 更新请假表
+        Instance instance = taskService.pendingByInsId(testLeave.getInstanceId(), flowParams);
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+        testLeave.setUpdateTime(DateUtils.getNowDate());
+        return testLeaveMapper.updateTestLeave(testLeave);
+    }
+
     @Transactional(rollbackFor = Exception.class)
     @Override
     public int revoke(String id) {

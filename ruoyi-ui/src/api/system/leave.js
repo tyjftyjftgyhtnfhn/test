@@ -43,6 +43,14 @@ export function delLeave(id) {
   })
 }
 
+// 暂存审批OA 请假申请
+export function pending(id, flowStatus) {
+  return request({
+    url: '/system/leave/pending?id=' + id + '&flowStatus=' + flowStatus,
+    method: 'get'
+  })
+}
+
 // 提交审批OA 请假申请
 export function submit(id, flowStatus) {
   return request({
