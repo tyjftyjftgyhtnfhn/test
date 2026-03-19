@@ -19,7 +19,11 @@ public class CustomPermissionHandler implements PermissionHandler {
      */
     @Override
     public List<String> permissions() {
-        return PermissionsUtil.getPermissions();
+        try {
+            return PermissionsUtil.getPermissions();
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /**
@@ -28,8 +32,13 @@ public class CustomPermissionHandler implements PermissionHandler {
      */
     @Override
     public String getHandler() {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        if (sysUser.getUserId() != null) {
+        SysUser sysUser;
+        try {
+            sysUser = SecurityUtils.getLoginUser().getUser();
+        } catch (Exception e) {
+            return null;
+        }
+        if (sysUser != null && sysUser.getUserId() != null) {
             return String.valueOf(sysUser.getUserId());
         }
         return null;
