@@ -232,6 +232,22 @@ public class NodeExtServiceImpl implements NodeExtService {
         childNode15.setDateFormat("HH:mm:ss");
         childs3.add(childNode15);
 
+        ChildNode childNode16 = new ChildNode();
+        childNode16.setCode("httpUrl");
+        childNode16.setLabel("远程访问");
+        childNode16.setDesc("请输入远程访问地址");
+        childNode16.setType(1);
+        childNode16.setMust(false);
+        childs3.add(childNode16);
+
+        ChildNode childNode17 = new ChildNode();
+        childNode17.setCode("script");
+        childNode17.setLabel("脚本");
+        childNode17.setDesc("请输入脚本信息");
+        childNode17.setType(2);
+        childNode17.setMust(false);
+        childs3.add(childNode17);
+
         nodeExt3.setChilds(childs3);
         nodeExts.add(nodeExt3);
 
