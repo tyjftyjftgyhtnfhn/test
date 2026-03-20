@@ -21,10 +21,8 @@ import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.system.service.ISysUserService;
 import org.dromara.warm.flow.core.FlowEngine;
 import org.dromara.warm.flow.core.dto.DefJson;
-import org.dromara.warm.flow.core.dto.FlowParams;
 import org.dromara.warm.flow.core.dto.NodeJson;
 import org.dromara.warm.flow.core.entity.Task;
-import org.dromara.warm.flow.core.enums.SkipType;
 import org.dromara.warm.flow.core.listener.GlobalListener;
 import org.dromara.warm.flow.core.listener.ListenerVariable;
 import org.dromara.warm.flow.core.service.NodeService;
@@ -41,7 +39,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
 /**
  * 全局监听器: 整个系统只有一个，任务开始、分派、完成和创建时期执行
@@ -145,26 +142,6 @@ public class CustomGlobalListener implements GlobalListener {
     @Override
     public void create(ListenerVariable listenerVariable) {
         log.info("全局创建监听器开始执行......");
-
-        // 设置自动审批
-        Map<String, String> extMap = nodeService.getExt(listenerVariable.getNode());
-        // 获取超时时间
-        String autoApprovalTime = extMap.get("autoApproval");
-        if (StringUtils.isNotEmpty(autoApprovalTime)) {
-            // value为保留两位小数的时间，单位为小时，转成秒，如1.1小时转成3960秒
-            long seconds = (long) (Double.parseDouble(autoApprovalTime) * 60 * 60);
-            // 自动审批不需要校验办理人权限, 默认审批通过
-            FlowParams flowParams = FlowParams.build().ignore(true)
-                    .skipType(SkipType.PASS.getKey())
-                    .message("超时自动审批");
-            // 获取超时后执行动作，通过还是退回
-            if (!SkipType.isPass(extMap.get("autoApproval_skipType"))) {
-                flowParams.skipType(SkipType.REJECT.getKey());
-            }
-            // 通过jdk的定时任务，自动审批
-            Task task = listenerVariable.getTask();
-            executor.schedule(() -> taskService.skip(task.getId(), flowParams), seconds, TimeUnit.SECONDS);
-        }
 
         log.info("全局创建监听器执行结束......");
     }
