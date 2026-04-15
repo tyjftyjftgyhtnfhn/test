@@ -1,17 +1,17 @@
 <template>
   <div :style="'height:' + height">
-<!--    <el-header style="border-bottom: 1px solid rgb(218 218 218); height: auto">-->
-<!--      <div style="padding: 10px 0px; text-align: right;">-->
-<!--        <div>-->
-<!--          <el-tooltip effect="dark" content="暗模式" placement="bottom">-->
-<!--            <el-button size="small" icon="Rank" @click="handleTheme('theme-dark')">暗模式</el-button>-->
-<!--          </el-tooltip>-->
-<!--          <el-tooltip effect="dark" content="明模式" placement="bottom">-->
-<!--            <el-button size="small" icon="Rank" @click="handleTheme('theme-light')">明模式</el-button>-->
-<!--          </el-tooltip>-->
-<!--        </div>-->
-<!--      </div>-->
-<!--    </el-header>-->
+    <el-header>
+      <div style="padding: 10px 0px; text-align: right;">
+        <div>
+          <el-tooltip effect="dark" content="暗模式" placement="bottom">
+            <el-button size="small" @click="handleTheme('theme-dark')">暗模式</el-button>
+          </el-tooltip>
+          <el-tooltip effect="dark" content="明模式" placement="bottom">
+            <el-button size="small" @click="handleTheme('theme-light')">明模式</el-button>
+          </el-tooltip>
+        </div>
+      </div>
+    </el-header>
     <iframe id="warmChart" :src="url" style="width: 100%; height: 100%"/>
   </div>
 </template>
@@ -23,9 +23,10 @@ export default {
   data() {
     return {
       height: document.documentElement.clientHeight - 94.5 + "px;",
-      url: ""
+      url: "",
     };
   },
+
   mounted() {
     // 流程定义id
     const id = this.$route.params.id
@@ -33,7 +34,8 @@ export default {
     const onlyDesignShow = this.$route.query.onlyDesignShow
     // 是否可编辑 , true:不可编辑  false:可编辑  (本身warm-flow工作流内部会通过发布状态自行判断是否可以编辑，但是如果是需要查看的场景可以单独可控制)
     const disabled = this.$route.query.disabled
-    const baseUrl = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${id}&onlyDesignShow=${onlyDesignShow}&disabled=${disabled}`;
+    const themeParam ='&theme=theme-dark';
+    const baseUrl = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${id}&onlyDesignShow=${onlyDesignShow}&disabled=${disabled}${themeParam}`;
     this.url = baseUrl + `&Authorization=Bearer ` + getToken();
     // this.url = baseUrl + `&showGrid=true&Authorization=Bearer ` + getToken();
     window.addEventListener("message", this.handleMessage);

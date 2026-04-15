@@ -1,17 +1,17 @@
 <template>
   <div :style="'height:' + height">
-<!--    <el-header style="border-bottom: 1px solid rgb(218 218 218); height: auto">-->
-<!--      <div style="padding: 10px 0px; text-align: right;">-->
-<!--        <div>-->
-<!--          <el-tooltip effect="dark" content="暗模式" placement="bottom">-->
-<!--            <el-button size="small" icon="Rank" @click="handleTheme('theme-dark')">暗模式</el-button>-->
-<!--          </el-tooltip>-->
-<!--          <el-tooltip effect="dark" content="明模式" placement="bottom">-->
-<!--            <el-button size="small" icon="Rank" @click="handleTheme('theme-light')">明模式</el-button>-->
-<!--          </el-tooltip>-->
-<!--        </div>-->
-<!--      </div>-->
-<!--    </el-header>-->
+    <el-header>
+      <div style="padding: 10px 0px; text-align: right;">
+        <div>
+          <el-tooltip effect="dark" content="暗模式" placement="bottom">
+            <el-button size="small" icon="Rank" @click="handleTheme('theme-dark')">暗模式</el-button>
+          </el-tooltip>
+          <el-tooltip effect="dark" content="明模式" placement="bottom">
+            <el-button size="small" icon="Rank" @click="handleTheme('theme-light')">明模式</el-button>
+          </el-tooltip>
+        </div>
+      </div>
+    </el-header>
     <iframe id="warmChart" :src="url"  style="width: 100%; height: 100%"/>
   </div>
 </template>
@@ -35,7 +35,8 @@ export default {
     insId: {
       immediate: true, // 立即执行 handler 方法
       handler(newVal) {
-        const baseUrl = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${newVal}&type=FlowChart`;
+        const themeParam ='&theme=theme-dark';
+        const baseUrl = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${newVal}&type=FlowChart${themeParam}`;
         this.url = baseUrl + `&Authorization=Bearer ${getToken()}`;
         // this.url = baseUrl + `&showGrid=true&Authorization=Bearer ${getToken()}`;
       }
