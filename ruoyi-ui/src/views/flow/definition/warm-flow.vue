@@ -45,7 +45,6 @@ export default {
   },
   methods: {
     handleMessage(event) {
-      console.log(event.data.method, event);
       switch (event.data.method) {
         case "close":
           this.close();
