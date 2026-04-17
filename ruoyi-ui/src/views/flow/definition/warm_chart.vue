@@ -66,3 +66,13 @@ export default {
   flex: 1;
 }
 </style>
+
+<!-- 全局样式：移动端弹窗自适应宽度 -->
+<style>
+@media (max-width: 768px) {
+  .el-dialog__wrapper .el-dialog {
+    width: 92% !important;
+    margin-top: 3vh !important;
+  }
+}
+</style>
