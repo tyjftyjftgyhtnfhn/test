@@ -1,5 +1,5 @@
 <template>
-  <div :style="'height:' + height">
+  <div :style="'height:' + height" class="warm-flow-iframe-wrapper">
         <el-header style="border-bottom: 1px solid rgb(218 218 218); height: auto">
           <div style="padding: 10px 0px; text-align: right;">
             <div>
@@ -12,7 +12,7 @@
             </div>
           </div>
         </el-header>
-    <iframe id="warmChart" :src="url"  style="width: 100%; height: 100%"/>
+    <iframe id="warmChart" :src="url" style="width: 100%; height: 100%"/>
   </div>
 </template>
 <script>
@@ -53,3 +53,16 @@ export default {
 
 };
 </script>
+
+<style scoped>
+.warm-flow-iframe-wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.warm-flow-iframe-wrapper iframe {
+  border: none;
+  flex: 1;
+}
+</style>

@@ -1,5 +1,5 @@
 <template>
-  <div :style="'height:' + height">
+  <div :style="'height:' + height" class="warm-flow-iframe-wrapper">
     <el-header style="border-bottom: 1px solid rgb(218 218 218); height: auto">
       <div style="padding: 10px 0px; text-align: right;">
         <div>
@@ -64,3 +64,18 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+.warm-flow-iframe-wrapper {
+  /* 真机兼容：使用 flex 布局确保 iframe 容器正确撑满可用空间 */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.warm-flow-iframe-wrapper iframe {
+  /* 确保 iframe 在移动端不出现滚动条问题 */
+  border: none;
+  flex: 1;
+}
+</style>
