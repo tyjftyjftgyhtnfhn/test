@@ -26,7 +26,8 @@ export default {
   },
   data() {
     return {
-      height: document.documentElement.clientHeight - 200 + "px;",
+      // 移动端减少偏移量，使弹框底部贴近屏幕底部
+      height: this.calcHeight(),
       url: "",
     };
   },
@@ -44,6 +45,14 @@ export default {
   },
 
   methods: {
+    /** 计算iframe高度，移动端减少偏移使弹框贴近屏幕底部 */
+    calcHeight() {
+      const clientH = document.documentElement.clientHeight;
+      const isMobile = window.innerWidth <= 768;
+      // 移动端只减去标题栏+少量间距（约90px），PC端减200px
+      const offset = isMobile ? 90 : 200;
+      return (clientH - offset) + "px";
+    },
     handleTheme(theme) {
       // 获取目标窗口对象
       const targetWindow = document.getElementById('warmChart').contentWindow;
@@ -71,8 +80,16 @@ export default {
 <style>
 @media (max-width: 768px) {
   .el-dialog__wrapper .el-dialog {
-    width: 92% !important;
-    margin-top: 3vh !important;
+    width: 96% !important;
+    margin-top: 2vh !important;
+    margin-bottom: 2vh !important;
+  }
+  
+  /* 流程图弹框高度自适应 */
+  .el-dialog__body {
+    padding: 0 !important;
+    max-height: calc(100vh - 60px) !important;
+    overflow: hidden !important;
   }
 }
 </style>
