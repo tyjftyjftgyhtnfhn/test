@@ -1,17 +1,17 @@
 <template>
   <div :style="'height:' + height" class="warm-flow-iframe-wrapper">
-        <el-header style="border-bottom: 1px solid rgb(218 218 218); height: auto">
-          <div style="padding: 10px 0px; text-align: right;">
-            <div>
-              <el-tooltip effect="dark" content="暗模式" placement="bottom">
-                <el-button size="small" icon="Rank" @click="handleTheme('theme-dark')">暗模式</el-button>
-              </el-tooltip>
-              <el-tooltip effect="dark" content="明模式" placement="bottom">
-                <el-button size="small" icon="Rank" @click="handleTheme('theme-light')">明模式</el-button>
-              </el-tooltip>
-            </div>
-          </div>
-        </el-header>
+<!--        <el-header style="border-bottom: 1px solid rgb(218 218 218); height: auto">-->
+<!--          <div style="padding: 10px 0px; text-align: right;">-->
+<!--            <div>-->
+<!--              <el-tooltip effect="dark" content="暗模式" placement="bottom">-->
+<!--                <el-button size="small" icon="Rank" @click="handleTheme('theme-dark')">暗模式</el-button>-->
+<!--              </el-tooltip>-->
+<!--              <el-tooltip effect="dark" content="明模式" placement="bottom">-->
+<!--                <el-button size="small" icon="Rank" @click="handleTheme('theme-light')">明模式</el-button>-->
+<!--              </el-tooltip>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </el-header>-->
     <iframe id="warmChart" :src="url" style="width: 100%; height: 100%"/>
   </div>
 </template>
@@ -84,7 +84,7 @@ export default {
     margin-top: 2vh !important;
     margin-bottom: 2vh !important;
   }
-  
+
   /* 流程图弹框高度自适应 */
   .el-dialog__body {
     padding: 0 !important;
