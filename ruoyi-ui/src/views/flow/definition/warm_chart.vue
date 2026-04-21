@@ -35,7 +35,7 @@ export default {
     insId: {
       immediate: true,
       handler(newVal) {
-        // const themeParam = '&theme=dark'
+        // const themeParam = '&theme=theme-dark'
         const themeParam = ''
         const baseUrl = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${newVal}&type=FlowChart${themeParam}`;
         this.url = baseUrl + `&Authorization=Bearer ${getToken()}`;

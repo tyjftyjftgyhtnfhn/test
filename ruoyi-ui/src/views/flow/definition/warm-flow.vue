@@ -33,8 +33,8 @@ export default {
     const onlyDesignShow = this.$route.query.onlyDesignShow
     // 是否可编辑 , true:不可编辑  false:可编辑  (本身warm-flow工作流内部会通过发布状态自行判断是否可以编辑，但是如果是需要查看的场景可以单独可控制)
     const disabled = this.$route.query.disabled
-    // const themeParam = '&theme=dark'
-    const themeParam = ''
+    const themeParam = '&theme=theme-dark'
+    // const themeParam = ''
     const baseUrl = `${process.env.VUE_APP_FLOW_API}/warm-flow-ui/index.html?id=${id}&onlyDesignShow=${onlyDesignShow}&disabled=${disabled}${themeParam}`;
     this.url = baseUrl + `&Authorization=Bearer ` + getToken();
     // this.url = baseUrl + `&showGrid=true&Authorization=Bearer ` + getToken();
