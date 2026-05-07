@@ -1,7 +1,6 @@
 package com.ruoyi.system.service.impl;
 
 import com.alibaba.fastjson2.JSON;
-import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.domain.model.LoginUser;
 import com.ruoyi.common.exception.ServiceException;
@@ -9,6 +8,7 @@ import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.flow.mapper.WarmFlowMapper;
+import com.ruoyi.flow.utils.PermissionsUtil;
 import com.ruoyi.system.domain.ContractProcess;
 import com.ruoyi.system.mapper.ContractProcessMapper;
 import com.ruoyi.system.service.IContractProcessService;
@@ -22,7 +22,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -166,13 +168,7 @@ public class ContractProcessServiceImpl implements IContractProcessService
         flowParams.message(message);
 
         // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
-        List<SysRole> roles = user.getUser().getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (Objects.nonNull(roles)) {
-            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-        }
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(user.getUser().getUserId().toString());
+        List<String> permissionList = PermissionsUtil.getPermissions();
         flowParams.permissionFlag(permissionList);
 
         // 合同签订信息存入flowParams,方便查看历史审批数据  【按需传】
@@ -199,13 +195,7 @@ public class ContractProcessServiceImpl implements IContractProcessService
         flowParams.message(message);
 
         // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
-        List<SysRole> roles = user.getUser().getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (Objects.nonNull(roles)) {
-            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-        }
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(user.getUser().getUserId().toString());
+        List<String> permissionList = PermissionsUtil.getPermissions();
         flowParams.permissionFlag(permissionList);
 
         // 合同签订信息存入flowParams,方便查看历史审批数据  【按需传】
@@ -232,13 +222,7 @@ public class ContractProcessServiceImpl implements IContractProcessService
         flowParams.message(message);
 
         // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
-        List<SysRole> roles = user.getUser().getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (Objects.nonNull(roles)) {
-            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-        }
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(user.getUser().getUserId().toString());
+        List<String> permissionList = PermissionsUtil.getPermissions();
         flowParams.permissionFlag(permissionList);
 
         // 合同签订信息存入flowParams,方便查看历史审批数据  【按需传】

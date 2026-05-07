@@ -136,8 +136,8 @@ public class NodeExtServiceImpl implements NodeExtService {
         // 第三个 NodeExt 对象
         NodeExt nodeExt3 = new NodeExt();
         nodeExt3.setCode("users");
-        nodeExt3.setName("其他用户选择");
-        nodeExt3.setDesc("其他用户选择");
+        nodeExt3.setName("服务");
+        nodeExt3.setDesc("服务");
         nodeExt3.setType(2);
 
         List<ChildNode> childs3 = new ArrayList<>();
@@ -157,6 +157,96 @@ public class NodeExtServiceImpl implements NodeExtService {
         childNode8.setType(5);
         childNode8.setMust(false);
         childs3.add(childNode8);
+
+        ChildNode childNode9 = new ChildNode();
+        childNode9.setCode("autoApproval");
+        childNode9.setLabel("超时自动审批");
+        childNode9.setDesc("请输入超时时间，单位为小时");
+        childNode9.setType(6);
+        childNode9.setMust(false);
+        childNode9.setPrecision(2);
+        childNode9.setStep("0.01");
+        childNode9.setMin("0");
+        childs3.add(childNode9);
+
+        ChildNode childNode12 = new ChildNode();
+        childNode12.setCode("autoApproval_skipType");
+        childNode12.setLabel("超时自动审批后动作");
+        childNode12.setDesc("通过还是退回，退回需要画退回线或者设置驳回到指定节点");
+        childNode12.setType(4);
+        childNode12.setMust(false);
+
+        List<DictItem> dictItems7 = new ArrayList<>();
+        dictItems7.add(new DictItem("审批通过", "PASS"));
+        dictItems7.add(new DictItem("审批退回", "REJECT"));
+        childNode12.setDict(dictItems7);
+        childs3.add(childNode12);
+
+        ChildNode childNode10 = new ChildNode();
+        childNode10.setCode("time1");
+        childNode10.setLabel("年月日");
+        childNode10.setDesc("请选择年月日");
+        childNode10.setType(7);
+        childNode10.setMust(false);
+        childNode10.setDateType("date");
+        childNode10.setDateFormat("YYYY-MM-DD");
+        childs3.add(childNode10);
+
+        ChildNode childNode11 = new ChildNode();
+        childNode11.setCode("time2");
+        childNode11.setLabel("年月日时分秒");
+        childNode11.setDesc("请选择年月日时分秒");
+        childNode11.setType(7);
+        childNode11.setMust(false);
+        childNode11.setDateType("datetime");
+        childNode11.setDateFormat("YYYY-MM-DD HH:mm:ss");
+        childs3.add(childNode11);
+
+        ChildNode childNode13 = new ChildNode();
+        childNode13.setCode("time3");
+        childNode13.setLabel("年月日时分秒-时间范围");
+        childNode13.setDesc("请选择年月日时分秒-时间范围");
+        childNode13.setType(7);
+        childNode13.setMust(false);
+        childNode13.setDateType("datetimerange");
+        childNode13.setDateFormat("YYYY-MM-DD HH:mm:ss");
+        childs3.add(childNode13);
+
+        ChildNode childNode14 = new ChildNode();
+        childNode14.setCode("time4");
+        childNode14.setLabel("时分秒");
+        childNode14.setDesc("请选择时分秒");
+        childNode14.setType(7);
+        childNode14.setMust(false);
+        childNode14.setDateType("timepicker");
+        childNode14.setDateFormat("HH:mm:ss");
+        childs3.add(childNode14);
+
+        ChildNode childNode15 = new ChildNode();
+        childNode15.setCode("time5");
+        childNode15.setLabel("时分秒-时间范围");
+        childNode15.setDesc("请选择时分秒-时间范围");
+        childNode15.setType(7);
+        childNode15.setMust(false);
+        childNode15.setDateType("timepickerrange");
+        childNode15.setDateFormat("HH:mm:ss");
+        childs3.add(childNode15);
+
+        ChildNode childNode16 = new ChildNode();
+        childNode16.setCode("httpUrl");
+        childNode16.setLabel("远程访问");
+        childNode16.setDesc("请输入远程访问地址");
+        childNode16.setType(1);
+        childNode16.setMust(false);
+        childs3.add(childNode16);
+
+        ChildNode childNode17 = new ChildNode();
+        childNode17.setCode("script");
+        childNode17.setLabel("脚本");
+        childNode17.setDesc("请输入脚本信息");
+        childNode17.setType(2);
+        childNode17.setMust(false);
+        childs3.add(childNode17);
 
         nodeExt3.setChilds(childs3);
         nodeExts.add(nodeExt3);

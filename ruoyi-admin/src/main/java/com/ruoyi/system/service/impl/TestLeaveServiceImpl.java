@@ -2,12 +2,12 @@ package com.ruoyi.system.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.ruoyi.common.core.domain.entity.SysDictData;
-import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.model.LoginUser;
 import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.flow.utils.PermissionsUtil;
 import com.ruoyi.system.domain.TestLeave;
 import com.ruoyi.system.mapper.TestLeaveMapper;
 import com.ruoyi.system.service.ISysDictTypeService;
@@ -195,13 +195,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         // 作为办理人保存到实例和历史表 【按需传，如果办理人权限处理器实现了就不需要传】
         flowParams.handler(user.getUser().getUserId().toString());
         // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
-        List<SysRole> roles = user.getUser().getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (Objects.nonNull(roles)) {
-            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-        }
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(user.getUser().getUserId().toString());
+        List<String> permissionList = PermissionsUtil.getPermissions();
         flowParams.permissionFlag(permissionList);
         // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -240,13 +234,7 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         flowParams.message(message);
 
         // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
-        List<SysRole> roles = user.getUser().getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (Objects.nonNull(roles)) {
-            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-        }
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(user.getUser().getUserId().toString());
+        List<String> permissionList = PermissionsUtil.getPermissions();
         flowParams.permissionFlag(permissionList);
 
         // 流程变量
@@ -284,21 +272,13 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         flowParams.message(message);
 
         // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
-        List<SysRole> roles = user.getUser().getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (Objects.nonNull(roles)) {
-            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-        }
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(user.getUser().getUserId().toString());
+        List<String> permissionList = PermissionsUtil.getPermissions();
         flowParams.permissionFlag(permissionList);
 
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -328,21 +308,13 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         flowParams.message(message);
 
         // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
-        List<SysRole> roles = user.getUser().getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (Objects.nonNull(roles)) {
-            permissionList = roles.stream().map(role -> "role:" + role.getRoleId()).collect(Collectors.toList());
-        }
-        permissionList.add("dept:" + SecurityUtils.getLoginUser().getUser().getDeptId());
-        permissionList.add(user.getUser().getUserId().toString());
+        List<String> permissionList = PermissionsUtil.getPermissions();
         flowParams.permissionFlag(permissionList);
 
         // 流程变量
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 自定义流程状态扩展  【按需传】
         if (StringUtils.isNotEmpty(flowStatus)) {
@@ -357,6 +329,36 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         testLeave.setNodeName(instance.getNodeName());
         testLeave.setNodeType(instance.getNodeType());
         testLeave.setFlowStatus(instance.getFlowStatus());
+        return testLeaveMapper.updateTestLeave(testLeave);
+    }
+
+    @Override
+    public int pending(String id, String flowStatus) {
+        // 设置流转参数
+        TestLeave testLeave = testLeaveMapper.selectTestLeaveById(id);
+        LoginUser user = SecurityUtils.getLoginUser();
+        // 作为办理人保存到实例和历史表 【按需传，如果办理人权限处理器实现了就不需要传】
+        FlowParams flowParams = FlowParams.build().handler(user.getUser().getUserId().toString());
+        // 设置办理人拥有的权限，办理中需要校验是否有权限办理 【按需传，如果节点没有设置办理人，办理人权限处理器实现了，就不需要传】
+        List<String> permissionList = PermissionsUtil.getPermissions();
+        flowParams.permissionFlag(permissionList);
+        // 自定义流程状态扩展  【按需传】
+        if (StringUtils.isNotEmpty(flowStatus)) {
+            flowParams.flowStatus(flowStatus).hisStatus(flowStatus);
+        }
+        // 流程变量
+        Map<String, Object> variable = new HashMap<>();
+        // 流程变量传递业务数据，按实际业务需求传递  【按需传】
+        variable.put("businessType", "testLeave");
+        flowParams.variable(variable);
+
+        // 更新请假表
+        Instance instance = taskService.pendingByInsId(testLeave.getInstanceId(), flowParams);
+        testLeave.setNodeCode(instance.getNodeCode());
+        testLeave.setNodeName(instance.getNodeName());
+        testLeave.setNodeType(instance.getNodeType());
+        testLeave.setFlowStatus(instance.getFlowStatus());
+        testLeave.setUpdateTime(DateUtils.getNowDate());
         return testLeaveMapper.updateTestLeave(testLeave);
     }
 
@@ -376,8 +378,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));
@@ -407,8 +407,6 @@ public class TestLeaveServiceImpl implements ITestLeaveService
         Map<String, Object> variable = new HashMap<>();
         // 流程变量传递业务数据，按实际业务需求传递  【按需传】
         variable.put("businessType", "testLeave");
-        // 办理人表达式替换  【按需传】
-        variable.put("flag", testLeave.getDay());
         flowParams.variable(variable);
         // 请假信息存入flowParams,方便查看历史审批数据  【按需传】
         flowParams.hisTaskExt(JSON.toJSONString(testLeave));

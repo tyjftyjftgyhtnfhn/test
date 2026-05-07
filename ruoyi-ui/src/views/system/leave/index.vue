@@ -260,8 +260,9 @@
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="open = false">取消</el-button>
-        <el-button type="primary" v-if="!disabled" @click="submitForm">确定</el-button>
-        <el-button type="primary" v-if="disabled" @click="handleSubmit">提交审批</el-button>
+        <el-button type="primary" v-if="!isApprove" @click="submitForm">确定</el-button>
+        <el-button type="primary" v-if="isApprove" @click="handlePending">暂存</el-button>
+        <el-button type="primary" v-if="isApprove" @click="handleSubmit">提交</el-button>
       </div>
     </el-dialog>
 
@@ -282,7 +283,7 @@ import {
   submit,
   termination,
   revoke,
-  taskBackByInsId
+  taskBackByInsId, pending
 } from "@/api/system/leave";
 import {listUser} from "@/api/system/user";
 import WarmChart from "@/views/flow/definition/warm_chart.vue";
@@ -302,6 +303,7 @@ export default {
       // 自定义流程状态扩展
       flowStatus: "",
       disabled: false,
+      isApprove: false,
       // 非单个禁用
       single: true,
       // 非多个禁用
@@ -422,6 +424,7 @@ export default {
         delFlag: null
       };
       this.disabled = false;
+      this.isApprove = false;
       this.flowStatus = "";
       this.resetForm("form");
     },
@@ -511,7 +514,7 @@ export default {
       getLeave(id).then(response => {
         this.form = response.data;
         this.open = true;
-        this.disabled = true;
+        this.isApprove = true;
         this.title = "OA请假申请审批";
       });
     },
@@ -553,6 +556,15 @@ export default {
           }
         }
       });
+    },
+
+    /** 暂存审批按钮操作 */
+    handlePending(){
+      pending(this.form.id, this.flowStatus).then(response => {
+        this.$modal.msgSuccess("暂存审批成功");
+        this.open = false;
+        this.getList();
+      })
     },
 
     /** 提交审批按钮操作 */

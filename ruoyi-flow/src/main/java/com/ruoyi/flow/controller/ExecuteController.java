@@ -2,18 +2,15 @@ package com.ruoyi.flow.controller;
 
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.R;
-import com.ruoyi.common.core.domain.entity.SysDept;
-import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.flow.service.ExecuteService;
 import com.ruoyi.flow.service.HhDefService;
+import com.ruoyi.flow.utils.PermissionsUtil;
 import com.ruoyi.flow.vo.FlowTaskVo;
 import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
-import com.ruoyi.system.mapper.SysDeptMapper;
-import com.ruoyi.system.mapper.SysRoleMapper;
 import com.ruoyi.system.mapper.SysUserMapper;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
@@ -50,12 +47,6 @@ public class ExecuteController extends BaseController {
     @Autowired
     private SysUserMapper userMapper;
 
-    @Autowired
-    private SysDeptMapper deptMapper;
-
-    @Autowired
-    private SysRoleMapper roleMapper;
-
     @Resource
     private HisTaskService hisTaskService;
 
@@ -83,8 +74,7 @@ public class ExecuteController extends BaseController {
     @PreAuthorize("@ss.hasPermi('flow:execute:toDoPage')")
     @GetMapping("/toDoPage")
     public TableDataInfo toDoPage(FlowTask flowTask) {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), sysUser.getDeptId(), sysUser);
+        List<String> permissionList = PermissionsUtil.getPermissions();
         flowTask.setPermissionList(permissionList);
         startPage();
         List<FlowTaskVo> list = executeService.toDoPage(flowTask);
@@ -135,8 +125,7 @@ public class ExecuteController extends BaseController {
     @PreAuthorize("@ss.hasPermi('flow:execute:copyPage')")
     @GetMapping("/copyPage")
     public TableDataInfo copyPage(FlowTask flowTask) {
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        List<String> permissionList = permissionList(String.valueOf(sysUser.getUserId()), sysUser.getDeptId(), sysUser);
+        List<String> permissionList = PermissionsUtil.getPermissions();
         flowTask.setPermissionList(permissionList);
         startPage();
         List<FlowHisTask> list = executeService.copyPage(flowTask);
@@ -259,14 +248,12 @@ public class ExecuteController extends BaseController {
         List<SysUser> list;
         Long taskId = warmFlowInteractiveTypeVo.getTaskId();
         List<User> users = flowUserservice.listByAssociatedAndTypes(taskId);
+        List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
+        warmFlowInteractiveTypeVo.setUserIds(userIds);
         if (!Objects.equals(CooperateType.REDUCTION_SIGNATURE.getKey(), operatorType)) {
-            List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
-            warmFlowInteractiveTypeVo.setUserIds(userIds);
             startPage();
             list = executeService.selectNotUserList(warmFlowInteractiveTypeVo);
         } else {
-            List<String> userIds = StreamUtils.toList(users, User::getProcessedBy);
-            warmFlowInteractiveTypeVo.setUserIds(userIds);
             startPage();
             list = executeService.selectUserList(warmFlowInteractiveTypeVo);
             list = StreamUtils.filter(list, sysUser -> !Objects.equals(userId, sysUser.getUserId()));
@@ -294,28 +281,6 @@ public class ExecuteController extends BaseController {
     @GetMapping("/unActive/{instanceId}")
     public R<Boolean> unActive(@PathVariable("instanceId") Long instanceId) {
         return R.ok(insService.unActive(instanceId));
-    }
-
-    /**
-     * 获取权限
-     *
-     * @param userId  用户编号
-     * @param deptId  部门编号
-     * @param sysUser 登陆用户
-     * @return 权限列表
-     */
-    private List<String> permissionList(String userId, Long deptId, SysUser sysUser) {
-        List<SysRole> roles = sysUser.getRoles();
-        List<String> permissionList = new ArrayList<>();
-        if (CollectionUtils.isNotEmpty(roles)) {
-            permissionList = StreamUtils.toList(roles, role -> "role:" + role.getRoleId());
-        }
-        permissionList.add(userId);
-        if (Objects.nonNull(deptId)) {
-            permissionList.add("dept:" + deptId);
-        }
-        logger.info("当前用户所有权限[{}]", permissionList);
-        return permissionList;
     }
 
     /**

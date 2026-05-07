@@ -3,9 +3,9 @@ ruoyi:
   # 名称
   name: RuoYi
   # 版本
-  version: 3.9.0
+  version: 3.9.1
   # 版权年份
-  copyrightYear: 2025
+  copyrightYear: 2026
   # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
   profile: D:/ruoyi/uploadPath
   # 获取ip地址开关
@@ -130,6 +130,13 @@ swagger:
   # 请求前缀
   pathMapping: /dev-api
 
+# 防盗链配置
+referer:
+  # 防盗链开关
+  enabled: false
+  # 允许的域名列表
+  allowed-domains: localhost,127.0.0.1,ruoyi.vip,www.ruoyi.vip
+
 # 防止XSS攻击
 xss:
   # 过滤开关
@@ -156,27 +163,27 @@ warm-flow:
 #  # 公共模型流程状态对应的三元色：如果只配置了这个，经典模式和仿钉钉模型的节点颜色共用这个
 #  chart-status-color:
 #    ## 未办理
-#    - 166,178,189
+#    - 107,114,128
 #    ## 待办理
-#    - 255,197,90
+#    - 245,158,11
 #    ## 已办理
-#    - 135,206,250
+#    - 56,161,105
 #  # 经典模型流程状态对应的三元色：如果配置了，经典模型优先这个
 #  chart-status-color-classics:
 #    ## 未办理
-#    - 166,178,189
+#    - 107,114,128
 #    ## 待办理
-#    - 255,197,90
+#    - 245,158,11
 #    ## 已办理
-#    - 135,206,250
+#    - 56,161,105
 #  # 仿钉钉模型流程状态对应的三元色：如果配置了，仿钉钉模型优先这个
 #  chart-status-color-mimic:
 #    ## 未办理
-#    - 62,62,62
+#    - 107,114,128
 #    ## 待办理
-#    - 255,205,23
+#    - 245,158,11
 #    ## 已办理
-#    - 157,255,0
+#    - 56,161,105
 
 #  # 填充器，内部有默认实现，如果不满足实际业务，可通过此配置自定义实现
 #  data-fill-handler-path: com.ruoyi.system.handle.CustomDataFillHandler

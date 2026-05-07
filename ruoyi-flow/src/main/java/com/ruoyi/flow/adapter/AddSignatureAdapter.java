@@ -1,7 +1,7 @@
 package com.ruoyi.flow.adapter;
 
-import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.utils.SecurityUtils;
+import com.ruoyi.flow.utils.PermissionsUtil;
 import com.ruoyi.flow.vo.WarmFlowInteractiveTypeVo;
 import org.dromara.warm.flow.core.dto.FlowParams;
 import org.dromara.warm.flow.core.enums.CooperateType;
@@ -22,11 +22,10 @@ public class AddSignatureAdapter extends AbstractWarmFlowAdapter implements Warm
     @Override
     public boolean adapter(WarmFlowInteractiveTypeVo obj) {
         Long taskId = obj.getTaskId();
-        SysUser sysUser = SecurityUtils.getLoginUser().getUser();
-        String userId = String.valueOf(sysUser.getUserId());
+        String userId = String.valueOf(SecurityUtils.getUserId());
         FlowParams flowParams = new FlowParams()
                 .handler(userId)
-                .permissionFlag(permissionList(sysUser, userId))
+                .permissionFlag(PermissionsUtil.getPermissions())
                 .addHandlers(obj.getAddHandlers())
                 .message(this.type(obj.getOperatorType()));
 

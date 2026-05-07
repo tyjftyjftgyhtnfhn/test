@@ -137,9 +137,6 @@ export default {
     async show(id, disabled) {
       this.reset();
       this.disabled = disabled
-      // TODO form 开发中
-      // this.getDefinition();
-
       if (id) {
         await getDefinition(id).then(response => {
           this.form = response.data;
@@ -164,12 +161,7 @@ export default {
         this.title = "新增"
       }
     },
-    /** 查询表单定义列表 */
-    getDefinition() {
-      publishedList().then(response => {
-        this.definitionList = response.data;
-      });
-    },
+
     // 取消按钮
     cancel() {
       this.open = false;

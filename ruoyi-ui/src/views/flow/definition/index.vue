@@ -130,15 +130,9 @@
           <el-button
             size="mini"
             type="text"
-            @click="handleDesign(scope.row.id, false, true)"
-            v-hasPermi="['flow:definition:queryDesign']"
-          >查看流程图①</el-button>
-          <el-button
-            size="mini"
-            type="text"
             @click="handleDesign(scope.row.id, true, true)"
             v-hasPermi="['flow:definition:queryDesign']"
-          >查看流程图②</el-button>
+          >流程图</el-button>
           <el-button
             size="mini"
             type="text"

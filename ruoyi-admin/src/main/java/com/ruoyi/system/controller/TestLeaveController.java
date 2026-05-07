@@ -100,6 +100,17 @@ public class TestLeaveController extends BaseController
     }
 
     /**
+     * 暂存审批
+     */
+    @PreAuthorize("@ss.hasPermi('system:leave:submit')")
+    @Log(title = "OA 请假申请", businessType = BusinessType.OTHER)
+    @GetMapping(value = "/pending")
+    @Transactional(rollbackFor = Exception.class)
+    public AjaxResult pending(String id, String flowStatus) {
+        return toAjax(testLeaveService.pending(id, flowStatus));
+    }
+
+    /**
      * 提交审批
      */
     @PreAuthorize("@ss.hasPermi('system:leave:submit')")

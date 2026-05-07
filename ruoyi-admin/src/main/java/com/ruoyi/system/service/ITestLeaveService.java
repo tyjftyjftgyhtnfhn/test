@@ -118,4 +118,11 @@ public interface ITestLeaveService
      * @param flowStatus 自定义流程状态扩展
      */
     int taskBack(TestLeave testLeave, Long taskId, String message, String flowStatus);
+
+    /**
+     * 暂存审批
+     * @param id 业务id
+     * @param flowStatus 自定义流程状态扩展
+     */
+    int pending(String id, String flowStatus);
 }
