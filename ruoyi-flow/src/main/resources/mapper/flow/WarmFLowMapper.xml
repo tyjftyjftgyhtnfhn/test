@@ -99,8 +99,8 @@
     <select id="donePage" resultMap="FlowHisTaskResult">
         select
             t.id,
-            t.node_code,
-            t.node_name,
+            i.node_code,
+            i.node_name,
             t.cooperate_type,
             t.approver,
             t.collaborator,
